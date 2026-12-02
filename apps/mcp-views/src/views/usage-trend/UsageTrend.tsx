@@ -51,6 +51,10 @@ function percent(value: number): string {
     if (value <= 0 || value >= 0.05) return `${value.toFixed(1)}%`;
     return value < 0.005 ? "<0.01%" : `${value.toFixed(2)}%`;
 }
+/** Two decimals for the table and hover, the tool's own precision, with the same floor. */
+function exactPercent(value: number): string {
+    return value > 0 && value < 0.005 ? "<0.01%" : `${value.toFixed(2)}%`;
+}
 const rankLabel = (rank: number) => `#${rank}`;
 
 interface Summary {
@@ -466,7 +470,7 @@ function Chart({
             </div>
             <figcaption class={chart.labelAll ? "trend-caption" : "trend-caption hoverable"}>
                 {hovered
-                    ? `${monthName(monthIndex(hovered.month), true)}: ${hovered.usagePercent.toFixed(2)}% of teams, rank ${hovered.rank}`
+                    ? `${monthName(monthIndex(hovered.month), true)}: ${exactPercent(hovered.usagePercent)} of teams, rank ${hovered.rank}`
                     : chart.labelAll
                       ? "Each label is the share of teams that month, with the Pokémon's usage rank (#) under it."
                       : "Labelled: the first month, the last month and the peak, each with its usage rank (#). The table has every month."}
@@ -520,7 +524,7 @@ function DataTable({ points, peakIndex }: { points: TrendPoint[]; peakIndex: num
                                 {monthName(monthIndex(p.month), true)}
                                 {i === peakIndex && <span class="peak-tag"> (peak)</span>}
                             </th>
-                            <td>{p.usagePercent.toFixed(2)}%</td>
+                            <td>{exactPercent(p.usagePercent)}</td>
                             <td>{rankLabel(p.rank)}</td>
                         </tr>
                     ))}

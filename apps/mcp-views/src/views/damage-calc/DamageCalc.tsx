@@ -321,15 +321,31 @@ function ControlPanel(props: {
  * (Weather Ball in rain), the description carries the real ones right after
  * the move name, as "(100 BP Water)" or "(130 BP)", and those are shown.
  */
+const ATE_ABILITIES: Record<string, string> = {
+    Pixilate: "Fairy",
+    Aerilate: "Flying",
+    Refrigerate: "Ice",
+    Galvanize: "Electric",
+};
+
+function abilityType(ability: string, moveType: string): string | undefined {
+    if (moveType === "Normal" && Object.hasOwn(ATE_ABILITIES, ability)) return ATE_ABILITIES[ability];
+    if (ability === "Normalize" && moveType !== "Normal") return "Normal";
+    return undefined;
+}
+
 function moveFacts(data: DamageCalcData): string[] {
     const { move, description } = data;
     const at = description.indexOf(`${move.name} (`);
     const used =
         at < 0
             ? null
-            : /^\((\d+) BP(?: ([A-Za-z]+))?\)/.exec(description.slice(at + move.name.length + 1));
+            : /^\((\d+(?:\.\d+)?) BP(?: ([A-Za-z]+))?\)/.exec(description.slice(at + move.name.length + 1));
     const power = used ? Number(used[1]) : move.basePower;
-    const type = used?.[2] ?? move.type;
+    // The calc doesn't annotate a type an ability changed (Pixilate's Hyper
+    // Voice is Fairy with no "(… Fairy)"), so name those from the ability.
+    const byAbility = used?.[2] ? undefined : abilityType(data.attacker.ability, move.type);
+    const type = used?.[2] ?? byAbility ?? move.type;
     const typeChanged = type !== move.type;
     const powerChanged = power !== move.basePower;
     return [

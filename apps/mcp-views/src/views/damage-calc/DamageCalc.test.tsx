@@ -749,6 +749,23 @@ describe("the move's type and power as calculated (from review)", () => {
         expect(subtitle(data)).toBe("Normal type · Special · 50 base power");
         expect(subtitle(DAMAGE_CALC_FIXTURE)).toContain("Ground type · Physical · 100 base power");
     });
+
+    it("reads a fractional power (second review)", () => {
+        const data = clone();
+        delete data.formatName;
+        data.move = { name: "Knock Off", type: "Dark", category: "Physical", basePower: 65 };
+        data.description = "Weavile Knock Off (97.5 BP) vs. Garchomp: 80-95";
+        expect(subtitle(data)).toBe("Dark type · Physical · 97.5 base power in this calculation");
+    });
+
+    it("names a type an ability changed, which the calc doesn't annotate (second review)", () => {
+        const data = clone();
+        delete data.formatName;
+        data.attacker.ability = "Pixilate";
+        data.move = { name: "Hyper Voice", type: "Normal", category: "Special", basePower: 90 };
+        data.description = "32+ SpA Pixilate Sylveon Hyper Voice vs. Kingambit: 60-72";
+        expect(subtitle(data)).toBe("Fairy type in this calculation · Special · 90 base power");
+    });
 });
 
 describe("sets filled in differently by a recalculation (from review)", () => {

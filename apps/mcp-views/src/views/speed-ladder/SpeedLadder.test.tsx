@@ -489,19 +489,52 @@ describe("Tailwind recalculation", () => {
         calls[0].resolve({ ok: true, data: next });
         await done;
         const notice =
-            "The recalculation filled in a different set for Dragonite (now Jolly, 32 Speed points, no item), from current usage statistics.";
+            "The recalculation filled in a different set than the original result for Dragonite (now Jolly, 32 Speed points, no item), from current usage statistics.";
         expect(store.getState().notice).toBe(notice);
         expect(tellModel.mock.calls[0][0]).toMatch(/^In the Speed ladder view the user turned on Tailwind for Garchomp: /);
         expect(tellModel.mock.calls[0][0].endsWith(` ${notice}`)).toBe(true);
         expect(render(<SpeedLadderView {...store.getState()} />)).toContain(notice);
 
-        // The same sets again: the notice goes.
+        // The refilled set is still on screen while the next call runs, and after
+        // it returns the same set again, so the notice stays (compared with the
+        // original result, not the previous response).
         const again = store.toggleTailwind(1);
-        expect(store.getState().notice).toBe(null);
+        expect(store.getState().notice).toBe(notice);
         calls[1].resolve({ ok: true, data: next });
         await again;
+        expect(store.getState().notice).toBe(notice);
+        expect(tellModel.mock.calls[1][0]).toContain("different set");
+
+        // A failed call keeps the refilled ladder, and with it the notice.
+        const failed = store.toggleTailwind(1);
+        calls[2].resolve({ ok: false, message: "That recalculation failed." });
+        await failed;
+        expect(store.getState().notice).toBe(notice);
+
+        // Once a response matches the original sets, the notice goes.
+        const back = store.toggleTailwind(1);
+        calls[3].resolve({ ok: true, data: withSpeed(3, 127) });
+        await back;
         expect(store.getState().notice).toBe(null);
-        expect(tellModel.mock.calls[1][0]).not.toContain("different set");
+        expect(tellModel.mock.calls.at(-1)?.[0]).not.toContain("different set");
+    });
+
+    it("names a changed ability that doesn't affect Speed (from review)", async () => {
+        const { calls, recalculate } = deferred();
+        const store = createLadderStore({
+            data: SPEED_LADDER_FIXTURE,
+            input: input(),
+            recalculate,
+            tellModel: vi.fn(),
+        });
+        const next = withSpeed(3, 127);
+        for (const entry of next.order) {
+            if (entry.slot === 3) Object.assign(entry, { ability: "Multiscale" });
+        }
+        const done = store.toggleTailwind(1);
+        calls[0].resolve({ ok: true, data: next });
+        await done;
+        expect(store.getState().notice).toContain("Dragonite (now Adamant, 27 Speed points, Life Orb, Multiscale)");
     });
 
     it("needs a named Pokémon in every slot of the arguments (from review)", () => {

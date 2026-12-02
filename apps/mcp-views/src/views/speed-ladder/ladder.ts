@@ -241,6 +241,8 @@ export function createLadderStore(options: {
     let wanted = committed;
     let latest = 0;
     let disposed = false;
+    /** The model's own result, which every changed-set notice compares against. */
+    const original = options.data.order;
     const flags = (input: LadderInput | null) =>
         input ? input.pokemon.map((entry) => Boolean(entry.tailwind)) : null;
 
@@ -291,7 +293,6 @@ export function createLadderStore(options: {
                 tailwind: flags(sent),
                 pending: `Recalculating with Tailwind ${on ? "on" : "off"} for ${name}…`,
                 error: null,
-                notice: null,
             });
             const result = await recalculate(sent).catch(() => ({
                 ok: false as const,
@@ -312,15 +313,22 @@ export function createLadderStore(options: {
             }
             committed = sent;
             const labels = slotLabels(result.data.order);
-            const refilled = changedSets(state.data.order, result.data.order).map(
-                (entry) => `${labels.get(entry.slot) ?? entry.pokemon} (now ${setLine(entry).replaceAll(" · ", ", ")})`,
-            );
+            // Against the original result, so the notice stays while a refilled
+            // set is on screen, whatever happened in between.
+            const before = new Map(original.map((entry) => [entry.slot, entry]));
+            const refilled = changedSets(original, result.data.order).map((entry) => {
+                const line = setLine(entry).replaceAll(" · ", ", ");
+                // setLine names only Speed abilities; name any other that changed.
+                const abilityChanged = before.get(entry.slot)?.ability !== entry.ability;
+                const ability = abilityChanged && !line.includes(entry.ability) ? `, ${entry.ability}` : "";
+                return `${labels.get(entry.slot) ?? entry.pokemon} (now ${line}${ability})`;
+            });
             set({
                 data: result.data,
                 pending: null,
                 error: null,
                 notice: refilled.length
-                    ? `The recalculation filled in a different set for ${listed(refilled)}, from current usage statistics.`
+                    ? `The recalculation filled in a different set than the original result for ${listed(refilled)}, from current usage statistics.`
                     : null,
             });
             tell(`turned ${on ? "on" : "off"} Tailwind for ${name}`);

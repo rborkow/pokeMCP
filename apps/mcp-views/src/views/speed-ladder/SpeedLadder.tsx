@@ -10,7 +10,7 @@
  * Everything here renders through Preact text nodes. Names, items and
  * conditions echo what the caller typed, so nothing may be written as HTML.
  */
-import { useEffect, useMemo, useReducer, useRef } from "preact/hooks";
+import { useEffect, useMemo, useReducer, useRef, useLayoutEffect } from "preact/hooks";
 import type { Recalculate, TellModel } from "../../shared/serverTool.js";
 import {
     createLadderStore,
@@ -67,7 +67,9 @@ export function SpeedLadder({
         [data, input, canRecalculate, initialTrickRoom],
     );
     const [, redraw] = useReducer((count: number) => count + 1, 0);
-    useEffect(() => {
+    // A layout effect, so a replaced store is disposed before any later
+    // microtask can resolve its request and report a stale order.
+    useLayoutEffect(() => {
         const unsubscribe = store.subscribe(() => redraw(0));
         // A replaced store must not apply or report a response still in flight.
         return () => {

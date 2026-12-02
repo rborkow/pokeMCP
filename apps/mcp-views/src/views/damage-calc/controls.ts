@@ -69,7 +69,8 @@ const UNUSUAL_STATS: Record<string, StagedStats> = {
  * get their category's usual pair: the result doesn't say which was used.
  */
 export function stagedStats(move: MoveRef): StagedStats | null {
-    const unusual = UNUSUAL_STATS[move.name.toLowerCase().replace(/[^a-z0-9]/g, "")];
+    const key = move.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const unusual = Object.hasOwn(UNUSUAL_STATS, key) ? UNUSUAL_STATS[key] : undefined;
     if (unusual) return unusual;
     if (move.category === "Physical") {
         return { attack: { side: "attacker", stat: "atk" }, defence: "def" };
