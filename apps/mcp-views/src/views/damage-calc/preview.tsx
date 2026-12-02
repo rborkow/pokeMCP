@@ -1,7 +1,8 @@
 /**
  * Preview states for the damage calculator: ?view=damage-calc, plus
  * &interactive=1 for the controls (a fake recalculation that scales the
- * fixture; &fail=1 makes it fail) and &immune=1 for the no-damage result.
+ * fixture; &fail=1 makes it fail, &refill=1 makes it fill the defender's item
+ * in differently) and &immune=1 for the no-damage result.
  */
 import "./damage-calc.css";
 import type { Recalculate } from "../../shared/serverTool.js";
@@ -13,11 +14,14 @@ import type { DamageCalcData } from "./types.js";
 const stageMultiplier = (stage: number) => (stage >= 0 ? (2 + stage) / 2 : 2 / (2 - stage));
 
 /** A rough stand-in for the real tool: plausible numbers, not a damage formula. */
-function fakeRecalculate(base: DamageCalcData, fail: boolean): Recalculate<DamageCalcData> {
+function fakeRecalculate(
+    base: DamageCalcData,
+    mode: "ok" | "fail" | "refill",
+): Recalculate<DamageCalcData> {
     return async (args) => {
         await new Promise((resolve) => setTimeout(resolve, 350));
-        if (fail) return { ok: false, message: "Too many requests. Wait a moment and try again." };
-        const controls = readControls(args, base.move.category);
+        if (mode === "fail") return { ok: false, message: "Too many requests. Wait a moment and try again." };
+        const controls = readControls(args, base.move);
         if (!controls) return { ok: false, message: "That recalculation failed." };
         const { toggles } = controls;
         const factor =
@@ -52,7 +56,11 @@ function fakeRecalculate(base: DamageCalcData, fail: boolean): Recalculate<Damag
             data: {
                 ...base,
                 attacker: { ...base.attacker, ...boosts(controls.attackStage, "atk") },
-                defender: { ...base.defender, ...boosts(controls.defenceStage, "def") },
+                defender: {
+                    ...base.defender,
+                    ...(mode === "refill" ? { item: "Leftovers" } : {}),
+                    ...boosts(controls.defenceStage, "def"),
+                },
                 damage: { min, max, minPercent, maxPercent, defenderHp: hp },
                 knockOut: {
                     hits,
@@ -75,7 +83,11 @@ export function preview(params: URLSearchParams) {
         <DamageCalc
             data={DAMAGE_CALC_FIXTURE}
             input={DAMAGE_CALC_INPUT}
-            recalculate={RECALCULATE[params.get("fail") === "1" ? "fail" : "ok"]}
+            recalculate={
+                RECALCULATE[
+                    params.get("fail") === "1" ? "fail" : params.get("refill") === "1" ? "refill" : "ok"
+                ]
+            }
             tellModel={(summary) => console.log(summary)}
         />
     );
@@ -83,6 +95,7 @@ export function preview(params: URLSearchParams) {
 
 // Module constants, so a re-render doesn't hand the card a new function.
 const RECALCULATE = {
-    ok: fakeRecalculate(DAMAGE_CALC_FIXTURE, false),
-    fail: fakeRecalculate(DAMAGE_CALC_FIXTURE, true),
+    ok: fakeRecalculate(DAMAGE_CALC_FIXTURE, "ok"),
+    fail: fakeRecalculate(DAMAGE_CALC_FIXTURE, "fail"),
+    refill: fakeRecalculate(DAMAGE_CALC_FIXTURE, "refill"),
 };

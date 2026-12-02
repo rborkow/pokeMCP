@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from "preact/hooks";
 import type { Recalculate, TellModel } from "../../shared/serverTool.js";
 import {
     type Controls,
+    describeSpread,
     MAX_STAGE,
     MIN_STAGE,
     percent,
@@ -51,12 +52,12 @@ function HpBar({ data }: { data: DamageCalcData }) {
     const taken =
         max === 0
             ? ""
-            : `One hit takes ${range(min, max)} of ${defenderHp} HP ` +
+            : `One use of the move takes ${range(min, max)} of ${defenderHp} HP ` +
               `(${percent(minPercent)}–${percent(maxPercent)}%). `;
 
     return (
         <div class="dc-hp">
-            <div class="dc-bar" role="img" aria-label={`${defender}'s HP after one hit. ${taken}${after}`}>
+            <div class="dc-bar" role="img" aria-label={`${defender}'s HP after one use of the move. ${taken}${after}`}>
                 {left > 0 && <span class="dc-seg dc-seg-left" style={{ width: `${left}%` }} />}
                 {rolled > 0 && <span class="dc-seg dc-seg-roll" style={{ width: `${rolled}%` }} />}
                 {lost > 0 && <span class="dc-seg dc-seg-lost" style={{ width: `${lost}%` }} />}
@@ -67,7 +68,7 @@ function HpBar({ data }: { data: DamageCalcData }) {
             <p class="dc-hp-text">
                 {taken && (
                     <>
-                        One hit takes{" "}
+                        One use of the move takes{" "}
                         <strong>
                             {range(min, max)} of {defenderHp} HP
                         </strong>
@@ -96,12 +97,6 @@ function HpBar({ data }: { data: DamageCalcData }) {
     );
 }
 
-function statPoints(set: SetEcho): string {
-    const spent = STAT_IDS.filter((stat) => set.statPoints[stat] > 0);
-    if (spent.length === 0) return "no stat points";
-    return spent.map((stat) => `${set.statPoints[stat]} ${STAT_LABELS[stat]}`).join(" / ");
-}
-
 function stages(set: SetEcho): string {
     return Object.entries(set.boosts ?? {})
         .filter(([, stage]) => stage !== 0)
@@ -118,9 +113,7 @@ function SetCard({ role, set, used }: { role: string; set: SetEcho; used: StatId
             <dl>
                 <div>
                     <dt>Spread</dt>
-                    <dd>
-                        {set.nature}, {statPoints(set)}
-                    </dd>
+                    <dd>{describeSpread(set)}</dd>
                 </div>
                 <div>
                     <dt>Ability</dt>
@@ -238,7 +231,7 @@ function ControlPanel(props: {
     onReset: () => void;
 }) {
     const { data, controls, changes, pending, error, onChange } = props;
-    const stats = stagedStats(data.move.category);
+    const stats = stagedStats(data.move);
     return (
         <section class="dc-controls" aria-label="Try other conditions">
             <h2>Try other conditions</h2>
@@ -258,8 +251,8 @@ function ControlPanel(props: {
                 {stats && (
                     <>
                         <Stepper
-                            pokemon={data.attacker.pokemon}
-                            stat={stats.attack}
+                            pokemon={data[stats.attack.side].pokemon}
+                            stat={stats.attack.stat}
                             value={controls.attackStage}
                             onChange={(attackStage) => onChange({ ...controls, attackStage })}
                         />
@@ -322,6 +315,32 @@ function ControlPanel(props: {
     );
 }
 
+/**
+ * The move's type, category and base power for the subtitle. The result's
+ * `move` holds the move's base values; when the calculation changed them
+ * (Weather Ball in rain), the description carries the real ones right after
+ * the move name, as "(100 BP Water)" or "(130 BP)", and those are shown.
+ */
+function moveFacts(data: DamageCalcData): string[] {
+    const { move, description } = data;
+    const at = description.indexOf(`${move.name} (`);
+    const used =
+        at < 0
+            ? null
+            : /^\((\d+) BP(?: ([A-Za-z]+))?\)/.exec(description.slice(at + move.name.length + 1));
+    const power = used ? Number(used[1]) : move.basePower;
+    const type = used?.[2] ?? move.type;
+    const typeChanged = type !== move.type;
+    const powerChanged = power !== move.basePower;
+    return [
+        `${type} type${typeChanged ? " in this calculation" : ""}`,
+        move.category,
+        ...(power > 0
+            ? [`${power} base power${powerChanged && !typeChanged ? " in this calculation" : ""}`]
+            : []),
+    ];
+}
+
 const FILLED_IN = /(was|were) given\)$/;
 
 export interface DamageCardProps extends SessionState {
@@ -333,14 +352,13 @@ export interface DamageCardProps extends SessionState {
 export function DamageCard(props: DamageCardProps) {
     const { data, controls, pending } = props;
     const { attacker, defender, move, damage } = data;
-    const stats = stagedStats(move.category);
+    const stats = stagedStats(move);
     const filledIn = data.assumptions.filter((line) => FILLED_IN.test(line)).length;
-    const facts = [
-        `${move.type} type`,
-        move.category,
-        ...(move.basePower > 0 ? [`${move.basePower} base power`] : []),
-        ...(data.formatName ? [data.formatName] : []),
-    ];
+    const facts = [...moveFacts(data), ...(data.formatName ? [data.formatName] : [])];
+    const attackerUsed: StatId[] = stats?.attack.side === "attacker" ? [stats.attack.stat] : [];
+    const defenderUsed: StatId[] = stats
+        ? ["hp", stats.defence, ...(stats.attack.side === "defender" ? [stats.attack.stat] : [])]
+        : ["hp"];
 
     return (
         <article class="damage-calc view" aria-busy={pending}>
@@ -380,13 +398,17 @@ export function DamageCard(props: DamageCardProps) {
                 <p class="dc-readonly">To try other conditions or stat stages, ask in the chat.</p>
             )}
 
+            {props.setNotes.length > 0 && (
+                <p class="dc-notice">
+                    <strong>Not only your change.</strong> {props.setNotes.join(". ")}. The
+                    recalculation replays the original call, and what it left out was filled in
+                    from usage again.
+                </p>
+            )}
+
             <section class="dc-sets" aria-label="The sets used">
-                <SetCard role="Attacker" set={attacker} used={stats ? [stats.attack] : []} />
-                <SetCard
-                    role="Defender"
-                    set={defender}
-                    used={stats ? ["hp", stats.defence] : ["hp"]}
-                />
+                <SetCard role="Attacker" set={attacker} used={attackerUsed} />
+                <SetCard role="Defender" set={defender} used={defenderUsed} />
             </section>
 
             <dl class="dc-facts">

@@ -3,7 +3,7 @@
  * arguments for a recalculation, and the words for what the user changed.
  * No Preact here, so the tests can drive it directly.
  */
-import type { DamageCalcData } from "./types.js";
+import { type DamageCalcData, type SetEcho, STAT_IDS } from "./types.js";
 
 export const WEATHERS = ["sun", "rain", "sand", "snow"] as const;
 export const TERRAINS = ["electric", "grassy", "misty", "psychic"] as const;
@@ -29,9 +29,9 @@ export interface Controls {
     weather: Weather | null;
     terrain: Terrain | null;
     toggles: Record<ToggleKey, boolean>;
-    /** Stage of the attacker's attacking stat (Atk or SpA, by move category). */
+    /** Stage of the stat the move attacks with (see `stagedStats` for whose). */
     attackStage: number;
-    /** Stage of the defender's matching defence (Def or SpD). */
+    /** Stage of the defender's stat the move hits. */
     defenceStage: number;
 }
 
@@ -40,16 +40,43 @@ export type ToolArguments = Record<string, unknown>;
 const isObject = (value: unknown): value is Record<string, unknown> =>
     typeof value === "object" && value !== null && !Array.isArray(value);
 
+type BoostStat = "atk" | "def" | "spa" | "spd";
+
+/** The two stats a move's damage reads, and whose stat the attacking one is. */
+export interface StagedStats {
+    attack: { side: "attacker" | "defender"; stat: BoostStat };
+    /** Always the defender's. */
+    defence: BoostStat;
+}
+/** The move a result or a call names: enough to tell which stats it reads. */
+export type MoveRef = { name: string; category: string };
+
+/** Moves that don't read the pair their category suggests. Keys are move ids. */
+const UNUSUAL_STATS: Record<string, StagedStats> = {
+    // Attacks with the user's own Defense.
+    bodypress: { attack: { side: "attacker", stat: "def" }, defence: "def" },
+    // Attacks with the target's Attack.
+    foulplay: { attack: { side: "defender", stat: "atk" }, defence: "def" },
+    // Special moves that hit Defense.
+    psyshock: { attack: { side: "attacker", stat: "spa" }, defence: "def" },
+    psystrike: { attack: { side: "attacker", stat: "spa" }, defence: "def" },
+    secretsword: { attack: { side: "attacker", stat: "spa" }, defence: "def" },
+};
+
 /**
- * The stats a move's damage reads, or null for a status move. A few moves
- * break the rule (Body Press attacks with Defense, Psyshock hits Defense);
- * the result doesn't say which stats were used, so those get the usual pair.
+ * The stats a move's damage reads, or null for a status move. Moves that
+ * choose their stats during the calculation (Photon Geyser, Shell Side Arm)
+ * get their category's usual pair: the result doesn't say which was used.
  */
-export function stagedStats(
-    category: string,
-): { attack: "atk" | "spa"; defence: "def" | "spd" } | null {
-    if (category === "Physical") return { attack: "atk", defence: "def" };
-    if (category === "Special") return { attack: "spa", defence: "spd" };
+export function stagedStats(move: MoveRef): StagedStats | null {
+    const unusual = UNUSUAL_STATS[move.name.toLowerCase().replace(/[^a-z0-9]/g, "")];
+    if (unusual) return unusual;
+    if (move.category === "Physical") {
+        return { attack: { side: "attacker", stat: "atk" }, defence: "def" };
+    }
+    if (move.category === "Special") {
+        return { attack: { side: "attacker", stat: "spa" }, defence: "spd" };
+    }
     return null;
 }
 
@@ -77,19 +104,22 @@ function readStage(set: unknown, stat: string | undefined): number {
  * The controls as the original call set them, or null when the arguments
  * can't be rebuilt into a call (the view then stays read-only).
  */
-export function readControls(input: ToolArguments | null | undefined, category: string): Controls | null {
+export function readControls(
+    input: ToolArguments | null | undefined,
+    move: MoveRef,
+): Controls | null {
     if (!isObject(input) || !isObject(input.attacker) || !isObject(input.defender)) return null;
     if (typeof input.move !== "string") return null;
     if (input.field !== undefined && !isObject(input.field)) return null;
     const field = input.field ?? {};
-    const stats = stagedStats(category);
+    const stats = stagedStats(move);
     const toggles = {} as Record<ToggleKey, boolean>;
     for (const { key } of TOGGLES) toggles[key] = field[key] === true;
     return {
         weather: WEATHERS.find((weather) => weather === field.weather) ?? null,
         terrain: TERRAINS.find((terrain) => terrain === field.terrain) ?? null,
         toggles,
-        attackStage: readStage(input.attacker, stats?.attack),
+        attackStage: readStage(stats && input[stats.attack.side], stats?.attack.stat),
         defenceStage: readStage(input.defender, stats?.defence),
     };
 }
@@ -123,9 +153,13 @@ function withStage(set: unknown, stat: string | undefined, stage: number, origin
  * are strict, so an option that is off is left out rather than sent as
  * "none" or null.
  */
-export function buildArguments(input: ToolArguments, controls: Controls, category: string): ToolArguments {
-    const original = readControls(input, category);
-    const stats = stagedStats(category);
+export function buildArguments(
+    input: ToolArguments,
+    controls: Controls,
+    move: MoveRef,
+): ToolArguments {
+    const original = readControls(input, move);
+    const stats = stagedStats(move);
     const field: Record<string, unknown> = { ...(isObject(input.field) ? input.field : {}) };
     const set = (key: string, value: unknown) => {
         if (value) field[key] = value;
@@ -135,18 +169,21 @@ export function buildArguments(input: ToolArguments, controls: Controls, categor
     set("terrain", controls.terrain);
     for (const { key } of TOGGLES) set(key, controls.toggles[key]);
 
-    const { field: _field, ...rest } = input;
-    return {
-        ...rest,
-        attacker: withStage(input.attacker, stats?.attack, controls.attackStage, original?.attackStage ?? 0),
-        defender: withStage(
-            input.defender,
-            stats?.defence,
+    // Both stages can land on the defender (Foul Play), so they are applied in turn.
+    const sets = { attacker: input.attacker, defender: input.defender };
+    if (stats) {
+        const { side, stat } = stats.attack;
+        sets[side] = withStage(sets[side], stat, controls.attackStage, original?.attackStage ?? 0);
+        sets.defender = withStage(
+            sets.defender,
+            stats.defence,
             controls.defenceStage,
             original?.defenceStage ?? 0,
-        ),
-        ...(Object.keys(field).length ? { field } : {}),
-    };
+        );
+    }
+
+    const { field: _field, ...rest } = input;
+    return { ...rest, ...sets, ...(Object.keys(field).length ? { field } : {}) };
 }
 
 /**
@@ -167,13 +204,16 @@ export function deviations(original: Controls, current: Controls, data: DamageCa
             out.push(`${label} ${current.toggles[key] ? "on" : "off"}`);
         }
     }
-    const stats = stagedStats(data.move.category);
-    const stage = (pokemon: string, stat: string | undefined, before: number, after: number) => {
-        if (!stat || before === after) return;
+    const stats = stagedStats(data.move);
+    const stage = (pokemon: string, stat: string, before: number, after: number) => {
+        if (before === after) return;
         out.push(`${pokemon} at ${signed(after)} ${STAT_LABELS[stat]} (was ${signed(before)})`);
     };
-    stage(data.attacker.pokemon, stats?.attack, original.attackStage, current.attackStage);
-    stage(data.defender.pokemon, stats?.defence, original.defenceStage, current.defenceStage);
+    if (stats) {
+        const { side, stat } = stats.attack;
+        stage(data[side].pokemon, stat, original.attackStage, current.attackStage);
+        stage(data.defender.pokemon, stats.defence, original.defenceStage, current.defenceStage);
+    }
     return out;
 }
 
@@ -200,12 +240,51 @@ function outcome(data: DamageCalcData, verb: string): string {
     return `${subject} ${verb} ${range} to ${defender.pokemon}${knockOut ? ` (${knockOut.text})` : ""}`;
 }
 
+/** "Adamant, 2 HP / 32 Atk / 32 Spe". */
+export function describeSpread(set: SetEcho): string {
+    const spent = STAT_IDS.filter((stat) => set.statPoints[stat] > 0);
+    const points = spent.map((stat) => `${set.statPoints[stat]} ${STAT_LABELS[stat]}`).join(" / ");
+    return `${set.nature}, ${points || "no stat points"}`;
+}
+
+/**
+ * Where a recalculation resolved a set differently from the original result.
+ * A recalculation replays the original call, so whatever the call left out is
+ * filled in from usage again, and that can come out differently (new monthly
+ * statistics, say). The card and the model are told when it does.
+ */
+export function setDifferences(original: DamageCalcData, current: DamageCalcData): string[] {
+    const out: string[] = [];
+    for (const side of ["attacker", "defender"] as const) {
+        const before = original[side];
+        const after = current[side];
+        const parts: string[] = [];
+        if (after.pokemon !== before.pokemon) parts.push(`${after.pokemon} instead of ${before.pokemon}`);
+        if (describeSpread(after) !== describeSpread(before)) {
+            parts.push(`${describeSpread(after)} instead of ${describeSpread(before)}`);
+        }
+        if (after.ability !== before.ability) {
+            parts.push(`${after.ability || "no ability"} instead of ${before.ability || "no ability"}`);
+        }
+        if (after.item !== before.item) {
+            parts.push(`${after.item ?? "no item"} instead of ${before.item ?? "no item"}`);
+        }
+        if (parts.length) {
+            out.push(
+                `${possessive(before.pokemon)} set was filled in differently this time: ${parts.join("; ")}`,
+            );
+        }
+    }
+    return out;
+}
+
 /**
  * One standalone note for the model about what the card shows now. Each note
  * replaces the last one, so it names every current change, and a reset says
- * so instead of leaving the previous change standing.
+ * so instead of leaving the previous change standing. It claims the rest is
+ * unchanged only when `setNotes` (from `setDifferences`) is empty.
  */
-export function summarize(data: DamageCalcData, changes: string[]): string {
+export function summarize(data: DamageCalcData, changes: string[], setNotes: string[] = []): string {
     if (changes.length === 0) {
         return (
             "In the damage calculator the user undid their changes, so it shows the original " +
@@ -214,6 +293,9 @@ export function summarize(data: DamageCalcData, changes: string[]): string {
     }
     return (
         `In the damage calculator the user changed the conditions (${changes.join("; ")}): ` +
-        `${outcome(data, "now does")}. Everything else is unchanged from the original call.`
+        `${outcome(data, "now does")}. ` +
+        (setNotes.length
+            ? `${setNotes.join(". ")}. Nothing else differs from the original call.`
+            : "Everything else is unchanged from the original call.")
     );
 }
