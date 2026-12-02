@@ -43,13 +43,27 @@ const yearOf = (index: number) => Math.floor(index / 12);
 const monthName = (index: number, withYear: boolean) =>
     withYear ? `${MONTHS[index % 12]} ${yearOf(index)}` : MONTHS[index % 12];
 
-const percent = (value: number) => `${value.toFixed(1)}%`;
+/**
+ * One decimal, except that a usage above zero never reads as "0.0%": the tool
+ * rounds to two decimals, so small shares get both.
+ */
+function percent(value: number): string {
+    if (value <= 0 || value >= 0.05) return `${value.toFixed(1)}%`;
+    return value < 0.005 ? "<0.01%" : `${value.toFixed(2)}%`;
+}
 const rankLabel = (rank: number) => `#${rank}`;
 
 interface Summary {
     first: TrendPoint;
     last: TrendPoint;
     peakIndex: number;
+    /**
+     * The range the tool reports (`from` to `to`) as month indexes, widened to
+     * the points if they somehow fall outside it. The points may not reach
+     * either end: the tool returns only the months that have usage.
+     */
+    start: number;
+    end: number;
     /** Whether month names need their year to be unambiguous. */
     withYear: boolean;
 }
@@ -65,17 +79,24 @@ function summarise(data: UsageTrendData): Summary {
             0,
         );
     }
-    const withYear = yearOf(monthIndex(first.month)) !== yearOf(monthIndex(last.month));
-    return { first, last, peakIndex, withYear };
+    const start = Math.min(monthIndex(data.from), monthIndex(first.month));
+    const end = Math.max(monthIndex(data.to), monthIndex(last.month));
+    return { first, last, peakIndex, start, end, withYear: yearOf(start) !== yearOf(end) };
 }
 
-/** "up 1.2 points since September", decided from the rounded figure so "up 0.0" can't appear. */
+/**
+ * "up 1.2 points since September". The direction comes from the figure as the
+ * tool rounds it (two decimals), and a change too small for one decimal is
+ * given with two, so "up 0.0 points" can't appear and 0.01% to 0.02% isn't
+ * called unchanged.
+ */
 function changePhrase(summary: Summary): string {
     const { first, last, withYear } = summary;
-    const change = Math.round((last.usagePercent - first.usagePercent) * 10) / 10;
+    const change = Math.round((last.usagePercent - first.usagePercent) * 100) / 100;
     const since = `since ${monthName(monthIndex(first.month), withYear)}`;
     if (change === 0) return `unchanged ${since}`;
-    return `${change > 0 ? "up" : "down"} ${Math.abs(change).toFixed(1)} points ${since}`;
+    const size = Math.abs(change);
+    return `${change > 0 ? "up" : "down"} ${size.toFixed(size < 0.05 ? 2 : 1)} points ${since}`;
 }
 
 export function headline(data: UsageTrendData): string {
@@ -89,17 +110,50 @@ export function headline(data: UsageTrendData): string {
 }
 
 /** "September to October 2026", "November 2025 to October 2026" or "October 2026". */
-function rangeText({ first, last, withYear }: Summary): string {
-    const from = monthIndex(first.month);
-    const to = monthIndex(last.month);
-    if (from === to) return monthName(to, true);
-    return `${monthName(from, withYear)} to ${monthName(to, true)}`;
+function rangeText({ start, end, withYear }: Summary): string {
+    if (start === end) return monthName(end, true);
+    return `${monthName(start, withYear)} to ${monthName(end, true)}`;
+}
+
+/** How many missing months are still worth naming one by one. */
+const NAMED_MONTHS = 3;
+
+/**
+ * Says which months of the range have no point, or null when every month has
+ * one: "No usage was recorded for September or November 2026."
+ */
+function missingNote(points: TrendPoint[], summary: Summary): string | null {
+    const { start, end, withYear } = summary;
+    const span = end - start + 1;
+    const missing = span - points.length;
+    if (missing <= 0) return null;
+    const recorded = new Set(points.map((p) => monthIndex(p.month)));
+    const inside =
+        monthIndex(summary.last.month) - monthIndex(summary.first.month) + 1 > points.length;
+    const bridge = inside && points.length > 1 ? " The dashed line bridges the gap." : "";
+    if (missing > NAMED_MONTHS) {
+        return `No usage was recorded for ${missing} of the ${span} months in this range.${bridge}`;
+    }
+    const names: string[] = [];
+    for (let index = start; index <= end; index++) {
+        if (!recorded.has(index)) names.push(monthName(index, withYear));
+    }
+    // One year for the whole range: say it once, after the last month.
+    if (!withYear) names[names.length - 1] += ` ${yearOf(end)}`;
+    const list =
+        names.length === 1
+            ? names[0]
+            : `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}`;
+    return `No usage was recorded for ${list}.${bridge}`;
 }
 
 // --- chart geometry ---
 
 const HEIGHT = 220;
-const MARGIN = { top: 46, right: 12, bottom: 26, left: 40 };
+const MARGIN = { top: 46, right: 12, bottom: 26 };
+/** Room for the y-axis labels: "40%" needs less than "0.025%". */
+const LEFT = 40;
+const LEFT_SMALL_VALUES = 54;
 const PLOT_BOTTOM = HEIGHT - MARGIN.bottom;
 /** Horizontal room a point needs for every point to carry its own label. */
 const LABEL_BAND = 72;
@@ -108,13 +162,31 @@ const LABEL_HALF_WIDTH = 34;
 const TICK_SPACING = 56;
 const TICK_SPACING_WITH_YEARS = 68;
 
-/** A y-axis from 0 to a round number at or above the highest value, in about four steps. */
-function niceScale(max: number): { step: number; top: number } {
-    const raw = (max > 0 ? max : 1) / 4;
-    const power = 10 ** Math.floor(Math.log10(raw));
-    const n = raw / power;
-    const step = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * power;
-    return { step, top: Math.max(step, Math.ceil(max / step - 1e-9) * step) };
+/** The tool rounds usage to two decimals, so no axis needs finer steps than this allows. */
+const MIN_AXIS_TOP = 0.04;
+const MAX_DIVISIONS = 5;
+
+/**
+ * A y-axis from 0 to a round number at or above the highest value, in at most
+ * five steps. The step is the smallest of 1, 2, 2.5 or 5 times a power of ten
+ * that fits, so the number of ticks is bounded whatever the value, and
+ * `decimals` is what the labels need to tell the ticks apart.
+ */
+export function axisScale(max: number): { ticks: number[]; top: number; decimals: number } {
+    const target = Math.max(Number.isFinite(max) ? max : 0, MIN_AXIS_TOP);
+    for (let exponent = -2; exponent <= 15; exponent++) {
+        for (const mantissa of [1, 2, 2.5, 5]) {
+            const step = mantissa * 10 ** exponent;
+            const divisions = Math.ceil(target / step - 1e-9);
+            if (divisions > MAX_DIVISIONS) continue;
+            const decimals = Math.max(0, -exponent + (mantissa === 2.5 ? 1 : 0));
+            const ticks = Array.from({ length: divisions + 1 }, (_, i) =>
+                Number((i * step).toFixed(decimals)),
+            );
+            return { ticks, top: ticks[divisions], decimals };
+        }
+    }
+    return { ticks: [0, target], top: target, decimals: 0 };
 }
 
 interface PlacedPoint extends TrendPoint {
@@ -134,25 +206,32 @@ interface Box {
     y1: number;
 }
 
-function layoutChart(points: TrendPoint[], peakIndex: number, width: number) {
-    const plotWidth = Math.max(width - MARGIN.left - MARGIN.right, 80);
-    const plotRight = MARGIN.left + plotWidth;
-    const start = monthIndex(points[0].month);
-    const slots = monthIndex(points[points.length - 1].month) - start + 1;
+function layoutChart(points: TrendPoint[], summary: Summary, width: number) {
+    const { peakIndex, start, end } = summary;
+    const scale = axisScale(points.reduce((max, p) => Math.max(max, p.usagePercent), 0));
+    const { top } = scale;
+    const left = scale.decimals >= 2 ? LEFT_SMALL_VALUES : LEFT;
+    const plotWidth = Math.max(width - left - MARGIN.right, 80);
+    const plotRight = left + plotWidth;
+    // The axis covers the whole reported range, so a month with no usage at
+    // either end still has its place and its label.
+    const slots = end - start + 1;
     const band = plotWidth / slots;
-    const { step, top } = niceScale(Math.max(...points.map((p) => p.usagePercent)));
     const yOf = (value: number) => MARGIN.top + (PLOT_BOTTOM - MARGIN.top) * (1 - value / top);
 
     // Points sit at the centre of their calendar month's band, so a month with
     // no data leaves a gap instead of pulling its neighbours together.
     const placed: PlacedPoint[] = points.map((p) => ({
         ...p,
-        x: MARGIN.left + (monthIndex(p.month) - start + 0.5) * band,
+        x: left + (monthIndex(p.month) - start + 0.5) * band,
         y: yOf(p.usagePercent),
     }));
 
-    const yTicks: { value: number; y: number }[] = [];
-    for (let i = 0; i * step <= top + 1e-9; i++) yTicks.push({ value: i * step, y: yOf(i * step) });
+    const yTicks = scale.ticks.map((value) => ({
+        value,
+        y: yOf(value),
+        text: `${value.toFixed(scale.decimals)}%`,
+    }));
 
     const crossesYear = yearOf(start) !== yearOf(start + slots - 1);
     const spacing = crossesYear ? TICK_SPACING_WITH_YEARS : TICK_SPACING;
@@ -163,7 +242,7 @@ function layoutChart(points: TrendPoint[], peakIndex: number, width: number) {
         const index = start + slot;
         const text = MONTHS[index % 12].slice(0, 3);
         xTicks.push({
-            x: MARGIN.left + (slot + 0.5) * band,
+            x: left + (slot + 0.5) * band,
             text: yearOf(index) === shownYear ? text : `${text} ${yearOf(index)}`,
         });
         shownYear = yearOf(index);
@@ -187,7 +266,7 @@ function layoutChart(points: TrendPoint[], peakIndex: number, width: number) {
     for (const index of wanted) {
         const p = placed[index];
         const x = Math.min(
-            Math.max(p.x, MARGIN.left + LABEL_HALF_WIDTH - 6),
+            Math.max(p.x, left + LABEL_HALF_WIDTH - 6),
             plotRight - LABEL_HALF_WIDTH + 6,
         );
         const sides = {
@@ -220,7 +299,7 @@ function layoutChart(points: TrendPoint[], peakIndex: number, width: number) {
         labels.push({ index, x, y: side === "above" ? p.y - 26 : p.y + 22 });
     }
 
-    return { width, plotRight, placed, yTicks, xTicks, runs, labels, labelAll, band };
+    return { width, left, plotRight, placed, yTicks, xTicks, runs, labels, labelAll, band };
 }
 
 const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
@@ -262,7 +341,7 @@ function Chart({
     }, []);
 
     const { peakIndex } = summary;
-    const chart = layoutChart(data.points, peakIndex, width);
+    const chart = layoutChart(data.points, summary, width);
     const { placed } = chart;
     const peak = placed[peakIndex];
     const hovered = active === null ? null : (placed[active] ?? null);
@@ -286,13 +365,13 @@ function Chart({
                         <g key={tick.value}>
                             <line
                                 class={tick.value === 0 ? "axis" : "grid"}
-                                x1={MARGIN.left}
+                                x1={chart.left}
                                 x2={chart.plotRight}
                                 y1={tick.y}
                                 y2={tick.y}
                             />
-                            <text class="tick" x={MARGIN.left - 6} y={tick.y + 4} text-anchor="end">
-                                {Number(tick.value.toFixed(2))}%
+                            <text class="tick" x={chart.left - 6} y={tick.y + 4} text-anchor="end">
+                                {tick.text}
                             </text>
                         </g>
                     ))}
@@ -365,7 +444,7 @@ function Chart({
 
                     {!chart.labelAll &&
                         placed.map((p, i) => {
-                            const left = i === 0 ? MARGIN.left : (placed[i - 1].x + p.x) / 2;
+                            const left = i === 0 ? chart.left : (placed[i - 1].x + p.x) / 2;
                             const right =
                                 i === placed.length - 1
                                     ? chart.plotRight
@@ -396,7 +475,7 @@ function Chart({
     );
 }
 
-function SingleMonth({ point }: { point: TrendPoint }) {
+function SingleMonth({ point, alone }: { point: TrendPoint; alone: boolean }) {
     return (
         <div class="trend-single">
             <dl class="trend-stats">
@@ -414,7 +493,9 @@ function SingleMonth({ point }: { point: TrendPoint }) {
                 </div>
             </dl>
             <p class="trend-note">
-                There is only one month of data in this range, so there is no trend to draw.
+                {alone
+                    ? "There is only one month of data in this range, so there is no trend to draw."
+                    : `Only ${MONTHS[monthIndex(point.month) % 12]} has recorded usage in this range, so there is no trend to draw.`}
             </p>
         </div>
     );
@@ -459,8 +540,7 @@ export function UsageTrend({
     const summary = summarise(data);
     const { points } = data;
     const single = points.length === 1;
-    const span = monthIndex(summary.last.month) - monthIndex(summary.first.month) + 1;
-    const missing = span - points.length;
+    const note = missingNote(points, summary);
     const regulation = data.formatName ?? data.format;
 
     return (
@@ -472,16 +552,11 @@ export function UsageTrend({
             </p>
 
             {single ? (
-                <SingleMonth point={points[0]} />
+                <SingleMonth point={points[0]} alone={summary.start === summary.end} />
             ) : (
                 <Chart data={data} summary={summary} initialWidth={initialWidth} />
             )}
-            {missing > 0 && (
-                <p class="trend-note">
-                    No usage was recorded for {missing} of these {span} months; the dashed line
-                    bridges the gap.
-                </p>
-            )}
+            {!single && note && <p class="trend-note">{note}</p>}
             {!single && <DataTable points={points} peakIndex={summary.peakIndex} />}
 
             <p class="trend-footnote">

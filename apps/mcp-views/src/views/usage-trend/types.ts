@@ -24,6 +24,8 @@ const isMonth = (value: unknown): value is string =>
     typeof value === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
 const isAmount = (value: unknown): value is number =>
     typeof value === "number" && Number.isFinite(value) && value >= 0;
+/** A share of teams: 0–100. */
+const isPercent = (value: unknown): value is number => isAmount(value) && value <= 100;
 const isOptionalString = (value: unknown) => value === undefined || typeof value === "string";
 
 /**
@@ -31,21 +33,24 @@ const isOptionalString = (value: unknown) => value === undefined || typeof value
  * view an error result or a result from an older server; show a message then
  * instead of throwing. Checks every point, because the chart places points by
  * calendar month: one malformed month or a non-number would draw NaN
- * coordinates. Months must also ascend, as the tool returns them.
+ * coordinates. Months must also ascend, as the tool returns them. Every string
+ * the view renders is checked to be one: the Pokémon, the regulation's name and
+ * id, and each month.
  */
 export function isUsageTrendData(value: unknown): value is UsageTrendData {
     if (!isObject(value)) return false;
     const { pokemon, points, peak } = value;
     if (typeof pokemon !== "string") return false;
     if (!isOptionalString(value.format) || !isOptionalString(value.formatName)) return false;
-    if (!isMonth(value.from) || !isMonth(value.to)) return false;
-    if (!isObject(peak) || !isMonth(peak.month) || !isAmount(peak.usagePercent)) return false;
+    // The subtitle and the x-axis cover `from` to `to`.
+    if (!isMonth(value.from) || !isMonth(value.to) || value.from > value.to) return false;
+    if (!isObject(peak) || !isMonth(peak.month) || !isPercent(peak.usagePercent)) return false;
     if (!Array.isArray(points) || points.length === 0) return false;
     return points.every(
         (point, i) =>
             isObject(point) &&
             isMonth(point.month) &&
-            isAmount(point.usagePercent) &&
+            isPercent(point.usagePercent) &&
             isAmount(point.rank) &&
             // "YYYY-MM" strings order the same as the months they name.
             (i === 0 || (points[i - 1] as TrendPoint).month < point.month),
