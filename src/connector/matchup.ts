@@ -23,7 +23,8 @@
 import { BoundedTtlCache } from "../bounded-cache.js";
 import type { RegulationSet } from "../regulations/types.js";
 import { getFormatIndex, getPokemonStats, type PokemonStats } from "../stats.js";
-import { formatFields, resolveRegulation } from "./formats.js";
+import { CALC_UNAPPLIED_ITEMS, championsGeneration } from "./champions-calc.js";
+import { formatFields, resolveRegulation, usageRegulationFor } from "./formats.js";
 import { pokemonNotFound, resolvePokemon } from "./pokemon.js";
 import { type Failure, fail, ok, round2, type ToolOutcome } from "./types.js";
 
@@ -244,16 +245,43 @@ function findSpecies(gen: Calc, input: string): Resolved<FoundSpecies> {
     };
 }
 
+export interface UsageSource {
+    /** Smogon stats id to read, when any regulation's statistics can stand in. */
+    statsId?: string;
+    /** Regulation the statistics belong to, e.g. "Champions Reg M-C". */
+    label: string;
+    /** Empty, or a parenthetical saying the statistics are borrowed. */
+    note: string;
+}
+
+/**
+ * Whose usage statistics a calculation under `regulation` reads. A regulation
+ * without published statistics borrows the newest earlier one's (see
+ * `usageRegulationFor`), and every text that names the source says so.
+ */
+export function usageSource(regulation: RegulationSet): UsageSource {
+    const source = usageRegulationFor(regulation);
+    if (!source || source.id === regulation.id) {
+        return { statsId: source?.showdownFormatId, label: regulation.shortLabel, note: "" };
+    }
+    return {
+        statsId: source.showdownFormatId,
+        label: source.shortLabel,
+        note: ` (${regulation.shortLabel} has no published statistics yet)`,
+    };
+}
+
 export async function loadTypical(
     name: string,
     regulation: RegulationSet,
     env: Env,
 ): Promise<TypicalSet | null> {
-    if (!regulation.showdownFormatId || !env?.POKEMON_STATS) return null;
-    const key = `${regulation.showdownFormatId}:${toId(name)}`;
+    const { statsId } = usageSource(regulation);
+    if (!statsId || !env?.POKEMON_STATS) return null;
+    const key = `${statsId}:${toId(name)}`;
     const cached = typicalSets.get(key);
     if (cached) return cached;
-    const usage = await getPokemonStats(name, regulation.showdownFormatId, env);
+    const usage = await getPokemonStats(name, statsId, env);
     if (!usage) return null;
     const typical = summarize(usage);
     typicalSets.set(key, typical);
@@ -278,7 +306,8 @@ export async function resolveSet(
         input.ability === undefined ||
         input.item === undefined;
     const typical = needsUsage ? await loadTypical(input.pokemon, regulation, env) : null;
-    const from = `most common in ${regulation.shortLabel} usage`;
+    const usageFrom = usageSource(regulation);
+    const from = `most common in ${usageFrom.label} usage${usageFrom.note}`;
 
     // Nature and stat points travel together: a spread only makes sense whole.
     let nature = "Hardy";
@@ -368,6 +397,14 @@ export async function resolveSet(
             item
                 ? `${species.name}: ${item} (${from}; no item was given)`
                 : `${species.name}: no item (none was given)`,
+        );
+    }
+
+    const unapplied = item ? CALC_UNAPPLIED_ITEMS[toId(item)] : undefined;
+    if (unapplied) {
+        assumptions.push(
+            `${species.name}: ${item}'s 1.5× ${unapplied} is not included; the calculator does ` +
+                "not apply it in Pokémon Champions yet",
         );
     }
 
@@ -633,7 +670,7 @@ export async function calculateDamage(
     env: Env,
 ): Promise<ToolOutcome> {
     const { calc } = await loadCalc();
-    const gen = calc.Generations.get(0);
+    const gen = championsGeneration(calc);
     const regulation = resolveRegulation(args.format);
     const field = args.field ?? {};
 
@@ -738,7 +775,7 @@ export async function compareSpeed(
     env: Env,
 ): Promise<ToolOutcome> {
     const { calc, getFinalSpeed } = await loadCalc();
-    const gen = calc.Generations.get(0);
+    const gen = championsGeneration(calc);
     const regulation = resolveRegulation(args.format);
     const field = buildField(calc, { weather: args.weather, terrain: args.terrain });
 
@@ -951,7 +988,7 @@ export async function checkTeamThreats(
     env: Env,
 ): Promise<ToolOutcome> {
     const { calc, getFinalSpeed } = await loadCalc();
-    const gen = calc.Generations.get(0);
+    const gen = championsGeneration(calc);
     const regulation = resolveRegulation(args.format);
     const field = buildField(calc);
     const side = new calc.Side({});
@@ -987,9 +1024,10 @@ export async function checkTeamThreats(
                 set.value.typical ?? (await loadTypical(member.pokemon, regulation, env));
             moves = commonAttacks(gen, typical, 4);
             if (!moves.length) {
+                const source = usageSource(regulation);
                 return fail(
                     `No moves were given for ${name} and it has no usage data in ` +
-                        `${regulation.shortLabel} to take them from. Pass its moves.`,
+                        `${source.label}${source.note} to take them from. Pass its moves.`,
                     "no_usage",
                 );
             }
@@ -1006,9 +1044,8 @@ export async function checkTeamThreats(
     // The threats: named by the caller, or the most used Pokémon in the format.
     let threatNames: string[];
     const usagePercent = new Map<string, number>();
-    const index = regulation.showdownFormatId
-        ? await getFormatIndex(regulation.showdownFormatId, env)
-        : null;
+    const threatSource = usageSource(regulation);
+    const index = threatSource.statsId ? await getFormatIndex(threatSource.statsId, env) : null;
     for (const [name, usage] of Object.entries(index?.pokemon ?? {})) {
         usagePercent.set(toId(name), round2(usage * 100));
     }
@@ -1017,7 +1054,7 @@ export async function checkTeamThreats(
     } else {
         if (!index) {
             return fail(
-                `Usage statistics for ${regulation.shortLabel} are unavailable, so the most used ` +
+                `Usage statistics for ${threatSource.label} are unavailable, so the most used ` +
                     "Pokémon cannot be listed. Pass the threats to check, or try again later.",
                 "data_unavailable",
             );
@@ -1061,7 +1098,7 @@ export async function checkTeamThreats(
         });
     }
     assumptions.push(
-        `each threat uses its most common spread, ability, item and attacks in ${regulation.shortLabel} usage`,
+        `each threat uses its most common spread, ability, item and attacks in ${threatSource.label} usage${threatSource.note}`,
     );
 
     const hitText = (hit: Hit | null, who: (hit: Hit) => string) =>

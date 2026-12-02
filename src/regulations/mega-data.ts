@@ -288,3 +288,44 @@ export const CHAMPIONS_REGMC_MEGAS: MegaForm[] = (() => {
         (a, b) => a.megaName.localeCompare(b.megaName),
     );
 })();
+
+/**
+ * Reg M-D (2026-12-02): every M-C Mega plus Latias-Mega and Latios-Mega (in
+ * the dex snapshot) and Heatran-Mega and the three Tatsugiri Megas (not in it).
+ */
+const REGMD_MEGA_EXCLUDED_BASE = new Set(["Diancie", "Mewtwo", "Zygarde"].map(toID));
+/**
+ * Megas new with M-D that the dex snapshot does not model. Types and base
+ * stats agree between Pokémon Showdown master and @smogon/calc (2026-12-02);
+ * their abilities disagree (Showdown: Water Compaction and Special Order;
+ * the calculator: Flash Fire and Commander), so abilities stay pending until
+ * M-D ladder data shows them. All three Tatsugiri Megas use one stone.
+ */
+const REGMD_NEW_MEGAS_PENDING: MegaForm[] = [
+    {
+        basePokemon: "Heatran",
+        megaName: "Heatran-Mega",
+        megaStone: "Heatranite",
+        postMegaTypes: ["Fire", "Steel"],
+        postMegaBaseStats: { hp: 91, atk: 120, def: 106, spa: 175, spd: 141, spe: 67 },
+        championsExclusive: true,
+    },
+    ...(["Tatsugiri", "Tatsugiri-Droopy", "Tatsugiri-Stretchy"] as const).map(
+        (base): MegaForm => ({
+            basePokemon: base,
+            megaName: `${base === "Tatsugiri" ? "Tatsugiri-Curly" : base}-Mega`,
+            megaStone: "Tatsugirinite",
+            postMegaTypes: ["Dragon", "Water"],
+            postMegaBaseStats: { hp: 68, atk: 65, def: 90, spa: 135, spd: 125, spe: 92 },
+            championsExclusive: true,
+        }),
+    ),
+];
+export const CHAMPIONS_REGMD_MEGAS: MegaForm[] = (() => {
+    const fromDex = buildChampionsMegas(REGMD_MEGA_EXCLUDED_BASE);
+    const known = new Set(fromDex.map((m) => m.megaName));
+    const pending = [...REGMC_NEW_MEGAS_PENDING, ...REGMD_NEW_MEGAS_PENDING];
+    return [...fromDex, ...pending.filter((m) => !known.has(m.megaName))].sort((a, b) =>
+        a.megaName.localeCompare(b.megaName),
+    );
+})();

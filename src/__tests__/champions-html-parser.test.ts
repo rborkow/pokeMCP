@@ -157,6 +157,10 @@ describe("normalizeChampionsFormName", () => {
         ["Lycanroc (Dusk Form)", "Lycanroc-Dusk"],
         ["Toxtricity (Amped Form)", "Toxtricity"],
         ["Toxtricity (Low Key Form)", "Toxtricity-Low-Key"],
+        ["Greninja (Battle Bond)", "Greninja-Bond"],
+        ["Tatsugiri (Curly Form)", "Tatsugiri"],
+        ["Tatsugiri (Droopy Form)", "Tatsugiri-Droopy"],
+        ["Tatsugiri (Stretchy Form)", "Tatsugiri-Stretchy"],
     ];
 
     for (const [input, expected] of cases) {

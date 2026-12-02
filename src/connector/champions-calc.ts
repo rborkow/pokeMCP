@@ -1,0 +1,132 @@
+/**
+ * The calculator's Pokémon Champions data, extended with what later
+ * regulations added before `@smogon/calc` ships it.
+ *
+ * `@smogon/calc` 0.12.0 (the newest release, 2026-09-18) models the game
+ * through Regulation M-C. Regulation M-D (2026-12-02) added Pokémon, items and
+ * Mega Evolutions its Champions data lacks, so every calculation naming one
+ * failed as an unknown name. This wraps the Champions generation so those
+ * entries fall back to the calculator's Gen 9 data, which has them with the
+ * same base stats, types and move data the game uses unless a balance update
+ * changed them. Everything else still comes from the Champions data, and a
+ * name outside these lists stays unknown.
+ *
+ * Remove an entry once the calculator's Champions data has it; a test fails
+ * when one becomes redundant.
+ */
+import { getFullLearnset, toID } from "../data-loader.js";
+
+type Calc = any;
+
+/** Pokémon and Mega Evolutions Regulation M-D added. */
+export const CALC_SPECIES_ADDITIONS: readonly string[] = [
+    "Grumpig",
+    "Flygon",
+    "Zangoose",
+    "Seviper",
+    "Kecleon",
+    "Regirock",
+    "Regice",
+    "Registeel",
+    "Latias",
+    "Latios",
+    "Porygon-Z",
+    "Heatran",
+    "Heatran-Mega",
+    "Regigigas",
+    "Cryogonal",
+    "Cobalion",
+    "Terrakion",
+    "Virizion",
+    "Greninja-Bond",
+    "Regieleki",
+    "Regidrago",
+    "Grafaiai",
+    "Flamigo",
+    "Dondozo",
+    "Tatsugiri",
+    "Tatsugiri-Droopy",
+    "Tatsugiri-Stretchy",
+    "Tatsugiri-Curly-Mega",
+    "Tatsugiri-Droopy-Mega",
+    "Tatsugiri-Stretchy-Mega",
+];
+
+/** Held items Regulation M-D added, including its new Mega Stones. */
+export const CALC_ITEM_ADDITIONS: readonly string[] = [
+    "Adrenaline Orb",
+    "Assault Vest",
+    "Choice Band",
+    "Choice Specs",
+    "Flame Orb",
+    "Mirror Herb",
+    "Toxic Orb",
+    "Weakness Policy",
+    "Heatranite",
+    "Latiasite",
+    "Latiosite",
+    "Tatsugirinite",
+];
+
+/**
+ * Items new to Champions in Regulation M-D whose stat boost the calculator's
+ * Champions mechanics do not apply (they were banned until M-D, so it never
+ * modelled them). A result for a Pokémon holding one says the boost is left out.
+ * Weakness Policy, the Orbs and Mirror Herb change nothing in a single hit.
+ */
+export const CALC_UNAPPLIED_ITEMS: Readonly<Record<string, string>> = {
+    choiceband: "Attack",
+    choicespecs: "Special Attack",
+    assaultvest: "Special Defense",
+};
+
+let cached: { calc: Calc; generation: Calc } | null = null;
+
+/**
+ * The Champions generation (`Generations.get(0)`) with the additions above.
+ * Abilities and moves fall back for the added Pokémon only: their own
+ * abilities, and the moves they learn in Pokémon Scarlet and Violet (the
+ * closest published list to their Champions movepools).
+ */
+export function championsGeneration(calc: Calc): Calc {
+    if (cached?.calc === calc) return cached.generation;
+    const champions = calc.Generations.get(0);
+    const gen9 = calc.Generations.get(9);
+
+    const species = new Set(CALC_SPECIES_ADDITIONS.map(toID));
+    const items = new Set(CALC_ITEM_ADDITIONS.map(toID));
+    const abilities = new Set<string>();
+    const moves = new Set<string>();
+    for (const id of species) {
+        const data = gen9.species.get(id);
+        for (const ability of Object.values(data?.abilities ?? {})) {
+            abilities.add(toID(String(ability)));
+        }
+        const learnset = getFullLearnset(data?.baseSpecies ?? data?.name ?? id) ?? {};
+        for (const [move, sources] of Object.entries(learnset)) {
+            if (sources.some((source) => source.startsWith("9"))) moves.add(move);
+        }
+    }
+
+    const withFallback = (table: Calc, fallback: Calc, allowed: Set<string>) => ({
+        get: (id: string) => table.get(id) ?? (allowed.has(id) ? fallback.get(id) : undefined),
+        *[Symbol.iterator]() {
+            yield* table;
+            for (const id of allowed) {
+                if (!table.get(id) && fallback.get(id)) yield fallback.get(id);
+            }
+        },
+    });
+
+    const generation = {
+        num: champions.num,
+        natures: champions.natures,
+        types: champions.types,
+        species: withFallback(champions.species, gen9.species, species),
+        items: withFallback(champions.items, gen9.items, items),
+        abilities: withFallback(champions.abilities, gen9.abilities, abilities),
+        moves: withFallback(champions.moves, gen9.moves, moves),
+    };
+    cached = { calc, generation };
+    return generation;
+}

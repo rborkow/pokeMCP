@@ -16,7 +16,7 @@ import {
     resolveRange,
 } from "../meta-history.js";
 import type { RegulationSet } from "../regulations/types.js";
-import { formatFields, resolveRegulation } from "./formats.js";
+import { formatFields, resolveUsageRegulation } from "./formats.js";
 import { isKnownPokemon } from "./pokemon.js";
 import { type Failure, fail, ok, round2, type ToolOutcome, toPercent } from "./types.js";
 
@@ -31,7 +31,7 @@ type History = Failure | { ok: true; regulation: RegulationSet; statsId: string;
 
 /** Resolve the format and load the months it has history for. */
 async function loadHistory(format: string | undefined, env: Env): Promise<History> {
-    const regulation = resolveRegulation(format);
+    const regulation = resolveUsageRegulation(format);
     if (!regulation.showdownFormatId) {
         return {
             ok: false,

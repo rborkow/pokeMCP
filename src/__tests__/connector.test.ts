@@ -15,19 +15,25 @@ import { before, describe, it } from "node:test";
 import { Client } from "@modelcontextprotocol/client";
 import { InMemoryTransport, McpServer } from "@modelcontextprotocol/server";
 
-import { getDefaultRegulation } from "../connector/formats.js";
+import {
+    getCurrentRegulation,
+    getDefaultUsageRegulation,
+    usageRegulationFor,
+} from "../connector/formats.js";
 import { type ConnectorCallInfo, registerConnectorTools } from "../connector/register.js";
 import { listFormats } from "../connector/team.js";
 import { CONNECTOR_INFO, CONNECTOR_INSTRUCTIONS, CONNECTOR_TOOLS } from "../connector/tools.js";
 import { getFullLearnset, getPokemonLearnset } from "../data-loader.js";
-import { listRegulationIds } from "../regulations/registry.js";
+import { getRegulation, listRegulationIds } from "../regulations/registry.js";
 
 // --- Fixtures ---
 
 // Fixtures hang off whichever regulation the connector currently defaults to,
-// so registering a new regulation does not invalidate them.
-const REG = getDefaultRegulation();
-const STATS_FORMAT = REG.showdownFormatId as string;
+// so registering a new regulation does not invalidate them. Usage data sits
+// where that regulation reads it: its own statistics, or an earlier
+// regulation's while it has none.
+const REG = getCurrentRegulation();
+const STATS_FORMAT = usageRegulationFor(REG)?.showdownFormatId as string;
 const MONTHS = ["2026-06", "2026-07", "2026-08", "2026-09"];
 
 /** Usage fraction per month, oldest first. `null` = absent that month. */
@@ -296,14 +302,17 @@ describe("connector data tools", () => {
 
     it("list_formats reports regulations and the default", async () => {
         const out = await data(client, "list_formats");
-        assert.equal(out.defaultFormat, getDefaultRegulation().id);
+        assert.equal(out.defaultFormat, getCurrentRegulation().id);
+        assert.equal(out.defaultUsageFormat, getDefaultUsageRegulation().id);
         // Newest first.
         assert.deepEqual(
             out.formats.map((f: { id: string }) => f.id),
             [...listRegulationIds()].reverse(),
         );
         assert.equal(out.formats[0].bringCount, 4);
-        assert.equal(out.formats[0].usageStats, true);
+        for (const format of out.formats) {
+            assert.equal(format.usageStats, Boolean(getRegulation(format.id)?.showdownFormatId));
+        }
         for (const format of out.formats) {
             assert.ok(["upcoming", "current", "ended"].includes(format.status));
         }

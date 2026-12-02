@@ -2,6 +2,7 @@
 import { toID } from "../data-loader.js";
 import { loadRegulation } from "../regulations/loader.js";
 import { getFormatIndex } from "../stats.js";
+import { championsGeneration } from "./champions-calc.js";
 import { formatFields, resolveRegulation } from "./formats.js";
 import {
     bestHit,
@@ -14,6 +15,7 @@ import {
     type ResolvedSet,
     resolveSet,
     type SetInput,
+    usageSource,
 } from "./matchup.js";
 import { resolvePokemon } from "./pokemon.js";
 import { fail, ok, round2, type ToolOutcome } from "./types.js";
@@ -88,7 +90,7 @@ export async function findCounters(
     env: Env,
 ): Promise<ToolOutcome> {
     const { calc, getFinalSpeed } = await loadCalc();
-    const gen = calc.Generations.get(0);
+    const gen = championsGeneration(calc);
     const regulation = resolveRegulation(args.format);
     const assumptions = [
         "level 50, full HP, doubles, no screens, stat changes, switching or partner support; deterministic single-hit calculations, not a battle simulation",
@@ -127,7 +129,7 @@ export async function findCounters(
             if (!typical)
                 return {
                     ok: false as const,
-                    error: `No usage set is available for ${set.value.echo.pokemon} in ${regulation.shortLabel}. Pass its moves, nature, stat points, ability and item.`,
+                    error: `No usage set is available for ${set.value.echo.pokemon} in ${usageSource(regulation).label}${usageSource(regulation).note}. Pass its moves, nature, stat points, ability and item.`,
                     reason: "no_usage" as const,
                 };
             moves = commonAttacks(
@@ -187,12 +189,11 @@ export async function findCounters(
         a.pokemon.localeCompare(b.pokemon);
     const suggestions: (ReturnType<typeof evaluate> & { usagePercent: number })[] = [];
     if (!team.some((row) => RANK[row.verdict] <= RANK.Check) && args.suggest !== false) {
-        const index = regulation.showdownFormatId
-            ? await getFormatIndex(regulation.showdownFormatId, env)
-            : null;
+        const source = usageSource(regulation);
+        const index = source.statsId ? await getFormatIndex(source.statsId, env) : null;
         if (!index)
             return fail(
-                `Usage statistics for ${regulation.shortLabel} are unavailable. Try again later, or set suggest to false to check only your team.`,
+                `Usage statistics for ${source.label} are unavailable. Try again later, or set suggest to false to check only your team.`,
                 "data_unavailable",
             );
         let legal: Awaited<ReturnType<typeof loadRegulation>>;

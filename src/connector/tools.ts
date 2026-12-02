@@ -16,7 +16,13 @@ import {
     MAX_COUNTER_CANDIDATES,
     MAX_COUNTER_LIMIT,
 } from "./counters.js";
-import { formatInput, formatOutput, getDefaultRegulation } from "./formats.js";
+import {
+    formatInput,
+    formatOutput,
+    getCurrentRegulation,
+    getDefaultUsageRegulation,
+    usageFormatInput,
+} from "./formats.js";
 import {
     calculateDamage,
     checkTeamThreats,
@@ -53,6 +59,23 @@ export const CONNECTOR_INFO = {
     ],
 };
 
+/**
+ * What an omitted `format` means. While the regulation in effect has no usage
+ * statistics yet, the usage tools and the calculations' usage sets fall back
+ * to the newest regulation that has some.
+ */
+function defaultFormatSentence(): string {
+    const current = getCurrentRegulation();
+    const usage = getDefaultUsageRegulation();
+    if (current.id === usage.id) return `when a tool's format is omitted it uses ${current.id}.`;
+    return (
+        `when a tool's format is omitted, legality checks and calculations use ${current.id}, ` +
+        `the regulation in effect, and the usage-statistics tools use ${usage.id}, the newest ` +
+        `with published statistics. Until ${current.id} has statistics, calculations take ` +
+        `unstated sets from ${usage.id} usage and say so.`
+    );
+}
+
 export const CONNECTOR_INSTRUCTIONS =
     "VGC Teambuilder provides read-only data tools for building competitive Pokémon doubles " +
     "(VGC) teams under Pokémon Champions regulations: Pokémon data, move and team legality " +
@@ -61,8 +84,8 @@ export const CONNECTOR_INSTRUCTIONS =
     "calculation tools instead of estimating numbers, and tell the user what a result assumed. " +
     "They are single calculations, not battle simulations. Usage figures come from " +
     "Pokémon Showdown ladder data that Smogon publishes monthly; percentages are shares of " +
-    "teams or sets, not win rates. Formats are regulation ids from list_formats; when a tool's " +
-    `format is omitted it uses ${getDefaultRegulation().id}. Use English Pokémon names, with ` +
+    "teams or sets, not win rates. Formats are regulation ids from list_formats; " +
+    `${defaultFormatSentence()} Use English Pokémon names, with ` +
     "alternate forms hyphenated (Landorus-Therian, Charizard-Mega-Y). This is an unofficial " +
     "fan project, not affiliated with or endorsed by Nintendo, Creatures Inc., GAME FREAK inc. " +
     "or The Pokémon Company.";
@@ -325,7 +348,18 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "format they use by default.",
         inputSchema: {},
         outputSchema: {
-            defaultFormat: z.string().describe("Format used when a tool's `format` is omitted"),
+            defaultFormat: z
+                .string()
+                .describe(
+                    "Format legality and calculation tools use when `format` is omitted: the " +
+                        "regulation in effect",
+                ),
+            defaultUsageFormat: z
+                .string()
+                .describe(
+                    "Format usage-statistics tools use when `format` is omitted: the newest " +
+                        "regulation with published statistics",
+                ),
             formats: z.array(
                 z.object({
                     id: z.string(),
@@ -422,8 +456,9 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "moves are learnable and abilities belong to the Pokémon. A Mega Evolution named " +
             'directly (e.g. "Charizard-Mega-Y") is checked as its base Pokémon holding its Mega ' +
             "Stone. It does not check stat spreads or held-item availability. Move data comes " +
-            "from Pokémon Showdown across all generations, not Pokémon Champions' own move " +
-            "lists, so a move from an older game can pass and a Champions-only move can fail.",
+            "from Pokémon Showdown across all generations, plus moves Pokémon Champions' balance " +
+            "updates added, not Champions' own move lists, so a move from an older game can " +
+            "pass and another Champions-only move can fail.",
         inputSchema: {
             team: z
                 .array(
@@ -507,7 +542,7 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "on, from the most recent month of usage statistics loaded for that regulation (the " +
             "month itself is not reported; get_usage_trend shows dated history). Use it to see " +
             "what a team should expect to face. Mega Evolutions are ranked as separate entries.",
-        inputSchema: { format: formatInput, limit: limitInput(20, 50) },
+        inputSchema: { format: usageFormatInput, limit: limitInput(20, 50) },
         outputSchema: {
             ...formatOutput,
             battles: z.number().describe("Battles in the month's sample"),
@@ -530,7 +565,7 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "the most common abilities, items, moves and stat spreads as a share of its recorded " +
             "sets. Spreads use the stat-point scale the ladder records (0–32 per stat in " +
             "Pokémon Champions).",
-        inputSchema: { pokemon: statsPokemonInput, format: formatInput },
+        inputSchema: { pokemon: statsPokemonInput, format: usageFormatInput },
         outputSchema: {
             pokemon: z.string(),
             ...formatOutput,
@@ -563,7 +598,7 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "partners and cores.",
         inputSchema: {
             pokemon: statsPokemonInput,
-            format: formatInput,
+            format: usageFormatInput,
             limit: limitInput(10, 30),
         },
         outputSchema: {
@@ -588,7 +623,7 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "with few recorded matchups have no data.",
         inputSchema: {
             pokemon: statsPokemonInput,
-            format: formatInput,
+            format: usageFormatInput,
             limit: limitInput(10, 30),
         },
         outputSchema: {
@@ -618,7 +653,7 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "ladder was active.",
         inputSchema: {
             pokemon: statsPokemonInput,
-            format: formatInput,
+            format: usageFormatInput,
             ...rangeInput,
             months: monthsInput(12),
         },
@@ -649,7 +684,7 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "Pokémon that newly reached meaningful usage and Pokémon that dropped out. Use it to " +
             "see how the metagame changed. Needs at least two months of history.",
         inputSchema: {
-            format: formatInput,
+            format: usageFormatInput,
             ...rangeInput,
             months: monthsInput(3),
             limit: limitInput(10, 25),
@@ -677,7 +712,7 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "leaves the volatile list empty and says so in `note`. Treat the result as a " +
             "direction, not a measurement.",
         inputSchema: {
-            format: formatInput,
+            format: usageFormatInput,
             ...rangeInput,
             months: monthsInput(6),
             limit: limitInput(10, 25),

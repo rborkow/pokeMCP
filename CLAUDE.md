@@ -305,17 +305,23 @@ is "on" (development and staging today).
 **Adding a new Champions regulation (e.g. M-D):**
 
 1. Add `src/regulations/champions-reg<x>.ts` and register it in `registry.ts`; set the
-   previous regulation's `endDate`. Defaults (stats tools, Limitless ingestion, reports)
-   follow the newest regulation that has `showdownFormatId` / `limitlessFormatId` set
-2. Find the official eligible-Pokémon page and set `officialLegalityUrl`. Run
+   previous regulation's `endDate`. Legality and calculation tools default to it from its
+   `startDate`. Leave `showdownFormatId` unset until Smogon publishes its first month: the
+   usage tools, reports and stats fetch follow the newest regulation that has it, and
+   calculations borrow the previous regulation's usage sets meanwhile
+2. Check that `@smogon/calc` knows the new Pokémon, items and moves (`Generations.get(0)`);
+   until a release does, list them in `src/connector/champions-calc.ts`. Add moves a
+   balance update grants to `src/champions-learnsets.ts`
+3. Find the official eligible-Pokémon page and set `officialLegalityUrl`. Run
    `bun run fetch-champions-legality -- <id>`; if it throws on a new form label, add the
    mapping in `champions-html-parser.ts`. Cross-check the list against the ladder data
-3. `bun run upload-champions-legality` (production KV) — team validation fails loudly
+4. `bun run upload-champions-legality` (production KV) — team validation fails loudly
    for the regulation until this is done
-4. Megas come from the bundled dex snapshot, which lags. Add any Mega seen on the ladder
+5. Megas come from the bundled dex snapshot, which lags. Add any Mega seen on the ladder
    but missing from it to the pending list in `mega-data.ts` (stone id from the ladder's
    item ids)
-5. Run the "Update Smogon Stats" workflow from `main`, then "Backfill Metagame History"
+6. Once Smogon has published the first month, set `showdownFormatId`, then run the
+   "Update Smogon Stats" workflow from `main` and "Backfill Metagame History"
    for the new format id if the regulation started more than a month ago
 
 **Updating usage stats (monthly):**

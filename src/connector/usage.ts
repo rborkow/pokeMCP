@@ -13,7 +13,7 @@ import {
     type PokemonStats,
     parseChecksCounters,
 } from "../stats.js";
-import { formatFields, resolveRegulation } from "./formats.js";
+import { formatFields, resolveUsageRegulation } from "./formats.js";
 import { isKnownPokemon } from "./pokemon.js";
 import { type Failure, fail, ok, round2, type ToolOutcome, toPercent } from "./types.js";
 
@@ -36,7 +36,7 @@ function statsUnavailable(regulation: RegulationSet): string {
 }
 
 async function loadIndex(format: string | undefined, env: Env): Promise<Loaded<FormatIndex>> {
-    const regulation = resolveRegulation(format);
+    const regulation = resolveUsageRegulation(format);
     if (!regulation.showdownFormatId) {
         return { ok: false, regulation, error: noStatsYet(regulation), reason: "data_unavailable" };
     }
@@ -58,7 +58,7 @@ async function loadPokemon(
     format: string | undefined,
     env: Env,
 ): Promise<Loaded<{ stats: PokemonStats; rank: number; weight: number }>> {
-    const regulation = resolveRegulation(format);
+    const regulation = resolveUsageRegulation(format);
     if (!regulation.showdownFormatId) {
         return { ok: false, regulation, error: noStatsYet(regulation), reason: "data_unavailable" };
     }
