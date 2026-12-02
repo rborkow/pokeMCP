@@ -297,9 +297,10 @@ const REGMD_MEGA_EXCLUDED_BASE = new Set(["Diancie", "Mewtwo", "Zygarde"].map(to
 /**
  * Megas new with M-D that the dex snapshot does not model. Types and base
  * stats agree between Pokémon Showdown master and @smogon/calc (2026-12-02);
- * their abilities disagree (Showdown: Water Compaction and Special Order;
- * the calculator: Flash Fire and Commander), so abilities stay pending until
- * M-D ladder data shows them. All three Tatsugiri Megas use one stone.
+ * Mega Tatsugiri's ability is Special Order (+1 Special Attack on entry).
+ * Mega Heatran's is unconfirmed (Showdown: Water Compaction; the calculator:
+ * Flash Fire), so it stays pending until M-D ladder data shows it. All three
+ * Tatsugiri Megas use one stone.
  */
 const REGMD_NEW_MEGAS_PENDING: MegaForm[] = [
     {
@@ -318,6 +319,7 @@ const REGMD_NEW_MEGAS_PENDING: MegaForm[] = [
             basePokemon: "Tatsugiri",
             megaName: `Tatsugiri-${form}-Mega`,
             megaStone: "Tatsugirinite",
+            postMegaAbility: "Special Order",
             postMegaTypes: ["Dragon", "Water"],
             postMegaBaseStats: { hp: 68, atk: 65, def: 90, spa: 135, spd: 125, spe: 92 },
             championsExclusive: true,

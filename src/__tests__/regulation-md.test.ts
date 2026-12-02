@@ -83,6 +83,7 @@ describe("Regulation M-D registration", () => {
         assert.equal(heatran?.postMegaBaseStats?.spa, 175);
         const droopy = REGMD.megaForms.find((m) => m.megaName === "Tatsugiri-Droopy-Mega");
         assert.equal(droopy?.basePokemon, "Tatsugiri");
+        assert.equal(droopy?.postMegaAbility, "Special Order");
         assert.equal(droopy?.megaStone, "Tatsugirinite");
     });
 
@@ -163,6 +164,55 @@ describe("Mega Tatsugiri", () => {
             assert.equal(resolvePokemon(name)?.mega?.megaName, name);
             assert.equal(lookupPokemon({ pokemon: name }).ok, true, name);
         }
+    });
+
+    it("raises Special Attack one stage with Special Order unless a stage is given", async () => {
+        const calc = (boosts?: { spa: number }) =>
+            calculateDamage(
+                {
+                    attacker: {
+                        pokemon: "Tatsugiri-Curly-Mega",
+                        nature: "Modest",
+                        statPoints: { spa: 32 },
+                        ...(boosts ? { boosts } : {}),
+                    },
+                    defender: { pokemon: "Garchomp", nature: "Jolly", statPoints: { hp: 2 } },
+                    move: "Draco Meteor",
+                    format: "champions-regmd",
+                },
+                {} as Env,
+            );
+        const boosted = await calc();
+        const plain = await calc({ spa: 0 });
+        if (!boosted.ok || !plain.ok) assert.fail("calculation failed");
+        else {
+            assert.match(boosted.text, /\+1 32\+ SpA Tatsugiri-Curly-Mega/);
+            assert.match(boosted.text, /\+1 Special Attack from Special Order on entry/);
+            assert.doesNotMatch(plain.text, /Special Order on entry/);
+            assert.doesNotMatch(plain.text, /\+1 32\+ SpA/);
+        }
+    });
+
+    it("accepts Special Order as the Mega's ability", async () => {
+        const env = envWithLegality(REGMD, ["Tatsugiri"]);
+        const outcome = await validateTeam(
+            {
+                team: [{ pokemon: "Tatsugiri-Curly-Mega", ability: "Special Order" }],
+                format: "champions-regmd",
+            },
+            env,
+        );
+        assert.equal(outcome.ok, true);
+        if (outcome.ok) assert.equal(outcome.data.valid, true, String(outcome.data.errors));
+        const calc = await calculateDamage(
+            {
+                attacker: { pokemon: "Tatsugiri-Droopy-Mega", ability: "Special Order" },
+                defender: { pokemon: "Dondozo" },
+                move: "Muddy Water",
+            },
+            {} as Env,
+        );
+        assert.equal(calc.ok, true);
     });
 
     it("validates every form under M-D", async () => {

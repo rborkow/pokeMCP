@@ -24,6 +24,7 @@ import { BoundedTtlCache } from "../bounded-cache.js";
 import type { RegulationSet } from "../regulations/types.js";
 import { getFormatIndex, getPokemonStats, type PokemonStats } from "../stats.js";
 import {
+    CALC_ENTRY_BOOSTS,
     CALC_UNAPPLIED_ABILITIES,
     CALC_UNAPPLIED_ITEMS,
     championsGeneration,
@@ -431,6 +432,14 @@ export async function resolveSet(
     const boosts: Record<string, number> = {};
     for (const [stat, stage] of Object.entries(input.boosts ?? {})) {
         if (stage) boosts[stat] = stage;
+    }
+    const entryBoost = ability ? CALC_ENTRY_BOOSTS[toId(ability)] : undefined;
+    if (entryBoost && input.boosts?.[entryBoost.stat] === undefined) {
+        boosts[entryBoost.stat] = entryBoost.stages;
+        assumptions.push(
+            `${species.name}: +${entryBoost.stages} ${entryBoost.label} from ${ability} on entry ` +
+                `(no ${entryBoost.label} stage was given)`,
+        );
     }
 
     const pokemon = new calc.Pokemon(gen, species.calcName, {

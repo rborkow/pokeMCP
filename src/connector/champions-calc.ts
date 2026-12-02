@@ -73,11 +73,31 @@ export const CALC_ITEM_ADDITIONS: readonly string[] = [
  * the calculator gives it Flash Fire, which makes it immune to Fire; Pokémon
  * Showdown has Water Compaction, and the 2 December 2026 balance notes say a
  * Flash Fire boost now survives Mega Evolution, i.e. the Mega loses Flash Fire.
- * (Mega Tatsugiri keeps the calculator's Commander, which changes no damage;
- * Showdown's Special Order is unknown to the calculator.)
+ * Mega Tatsugiri: the calculator gives it Commander; in Champions it has
+ * Special Order, which the calculator does not know (see `EXTRA_ABILITIES`).
  */
+const SPECIAL_ORDER = { abilities: { 0: "Special Order" } };
 const SPECIES_OVERRIDES: Readonly<Record<string, { abilities: Record<string, string> }>> = {
     heatranmega: { abilities: { 0: "Water Compaction" } },
+    tatsugiricurlymega: SPECIAL_ORDER,
+    tatsugiridroopymega: SPECIAL_ORDER,
+    tatsugiristretchymega: SPECIAL_ORDER,
+};
+
+/** Champions abilities the calculator has no record of at all. */
+const EXTRA_ABILITIES: Readonly<Record<string, { kind: "Ability"; id: string; name: string }>> = {
+    specialorder: { kind: "Ability", id: "specialorder", name: "Special Order" },
+};
+
+/**
+ * Abilities that raise a stat when the Pokémon enters battle, which the
+ * calculator's Champions mechanics do not apply. A calculation applies the
+ * boost unless the caller gave that stat's stage, and says so.
+ */
+export const CALC_ENTRY_BOOSTS: Readonly<
+    Record<string, { stat: "atk" | "def" | "spa" | "spd" | "spe"; stages: number; label: string }>
+> = {
+    specialorder: { stat: "spa", stages: 1, label: "Special Attack" },
 };
 
 /**
@@ -160,7 +180,11 @@ export function championsGeneration(calc: Calc): Calc {
         types: champions.types,
         species: withFallback(champions.species, speciesTable, species),
         items: withFallback(champions.items, gen9.items, items),
-        abilities: withFallback(champions.abilities, gen9.abilities, abilities),
+        abilities: withFallback(
+            champions.abilities,
+            { get: (id: string) => gen9.abilities.get(id) ?? EXTRA_ABILITIES[id] },
+            new Set([...abilities, ...Object.keys(EXTRA_ABILITIES)]),
+        ),
         moves: withFallback(champions.moves, gen9.moves, moves),
     };
     cached = { calc, generation };
