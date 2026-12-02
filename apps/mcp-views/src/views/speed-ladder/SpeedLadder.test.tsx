@@ -94,6 +94,21 @@ describe("isSpeedLadderData", () => {
             (d) => {
                 d.trickRoom = "no";
             },
+            (d) => {
+                d.formatName = { toString: 0 };
+            },
+            (d) => {
+                d.format = 9;
+            },
+            (d) => {
+                d.order[0].ability = null;
+            },
+            (d) => {
+                d.order[0].nature = {};
+            },
+            (d) => {
+                d.ties = [[1]];
+            },
         ];
         for (const mutate of mutations) {
             const data = clone() as any;
@@ -116,7 +131,9 @@ describe("the ladder", () => {
             "Kingambit",
         ]);
         expect(html).toContain("Sneasler moves first; Kingambit moves last");
-        expect(html).toContain("Adamant · 32 Speed points · White Herb");
+        // An ability that can change Speed is named; others are not.
+        expect(html).toContain("Adamant · 32 Speed points · White Herb · Unburden<");
+        expect(html).toContain("Adamant · 32 Speed points · Choice Scarf<");
         expect(html).toContain("Bold · 1 Speed point · Colbur Berry");
         expect(html).toContain("Tailwind · 172 before modifiers");
         expect(html).toContain("154 before modifiers");
@@ -167,6 +184,7 @@ describe("the ladder", () => {
             trickRoom: false,
             tailwind: [true, true, false, false, false, false, false],
             error: null,
+            notice: null,
         };
         const pending = render(
             <SpeedLadderView {...state} pending="Recalculating with Tailwind on for Garchomp…" />,
@@ -198,6 +216,7 @@ describe("the ladder", () => {
                 tailwind={data.order.map(() => false)}
                 pending="<script>alert(5)</script>"
                 error="<img src=x onerror=alert(6)>"
+                notice="<script>alert(7)</script>"
             />,
         );
         for (const tag of ["<img", "<script", "<svg", "<iframe", "<style", "<b>"]) {
@@ -425,6 +444,73 @@ describe("Tailwind recalculation", () => {
         recalculate.mockImplementationOnce(() => Promise.reject(new Error("boom")));
         await store.toggleTailwind(2);
         expect(store.getState().error).toBe("That recalculation failed.");
+    });
+
+    it("a retired store neither applies a late response nor tells the model (from review)", async () => {
+        const { calls, recalculate } = deferred();
+        const tellModel = vi.fn();
+        const store = createLadderStore({
+            data: SPEED_LADDER_FIXTURE,
+            input: input(),
+            recalculate,
+            tellModel,
+        });
+        const listener = vi.fn();
+        store.subscribe(listener);
+        const done = store.toggleTailwind(1);
+        listener.mockClear();
+        store.dispose();
+        calls[0].resolve({ ok: true, data: withSpeed(1, 462) });
+        await done;
+        expect(tellModel).not.toHaveBeenCalled();
+        expect(listener).not.toHaveBeenCalled();
+        expect(store.getState().data).toBe(SPEED_LADDER_FIXTURE);
+        // Nor does anything else on it reach the model or the server.
+        store.setTrickRoom(true);
+        await store.toggleTailwind(2);
+        expect(tellModel).not.toHaveBeenCalled();
+        expect(recalculate).toHaveBeenCalledTimes(1);
+    });
+
+    it("says so when a recalculation fills in a different set (from review)", async () => {
+        const { calls, recalculate } = deferred();
+        const tellModel = vi.fn();
+        const store = createLadderStore({
+            data: SPEED_LADDER_FIXTURE,
+            input: input(),
+            recalculate,
+            tellModel,
+        });
+        const next = withSpeed(3, 145);
+        for (const entry of next.order) {
+            if (entry.slot === 3) Object.assign(entry, { nature: "Jolly", speedStatPoints: 32, item: null });
+        }
+        const done = store.toggleTailwind(1);
+        calls[0].resolve({ ok: true, data: next });
+        await done;
+        const notice =
+            "The recalculation filled in a different set for Dragonite (now Jolly, 32 Speed points, no item), from current usage statistics.";
+        expect(store.getState().notice).toBe(notice);
+        expect(tellModel.mock.calls[0][0]).toMatch(/^In the Speed ladder view the user turned on Tailwind for Garchomp: /);
+        expect(tellModel.mock.calls[0][0].endsWith(` ${notice}`)).toBe(true);
+        expect(render(<SpeedLadderView {...store.getState()} />)).toContain(notice);
+
+        // The same sets again: the notice goes.
+        const again = store.toggleTailwind(1);
+        expect(store.getState().notice).toBe(null);
+        calls[1].resolve({ ok: true, data: next });
+        await again;
+        expect(store.getState().notice).toBe(null);
+        expect(tellModel.mock.calls[1][0]).not.toContain("different set");
+    });
+
+    it("needs a named Pokémon in every slot of the arguments (from review)", () => {
+        const bad = input();
+        bad.pokemon[2] = { item: "Choice Scarf" };
+        expect(isLadderInput(bad, SPEED_LADDER_FIXTURE)).toBe(false);
+        bad.pokemon[2] = { pokemon: 7 };
+        expect(isLadderInput(bad, SPEED_LADDER_FIXTURE)).toBe(false);
+        expect(isLadderInput(input(), SPEED_LADDER_FIXTURE)).toBe(true);
     });
 
     it("does nothing when read-only", async () => {

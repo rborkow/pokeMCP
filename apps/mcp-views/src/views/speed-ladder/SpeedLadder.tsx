@@ -19,6 +19,7 @@ import {
     listed,
     moveOrder,
     ordinal,
+    setLine,
     slotLabels,
     tiedWith,
 } from "./ladder.js";
@@ -66,7 +67,14 @@ export function SpeedLadder({
         [data, input, canRecalculate, initialTrickRoom],
     );
     const [, redraw] = useReducer((count: number) => count + 1, 0);
-    useEffect(() => store.subscribe(() => redraw(0)), [store]);
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => redraw(0));
+        // A replaced store must not apply or report a response still in flight.
+        return () => {
+            unsubscribe();
+            store.dispose();
+        };
+    }, [store]);
 
     return (
         <SpeedLadderView
@@ -87,6 +95,7 @@ export function SpeedLadderView({
     tailwind,
     pending,
     error,
+    notice,
     onTrickRoom,
     onTailwind,
 }: LadderState & {
@@ -153,6 +162,12 @@ export function SpeedLadderView({
                 </p>
             )}
 
+            {notice && (
+                <p class="sl-notice" role="status">
+                    {notice}
+                </p>
+            )}
+
             <ol class="sl-rows" aria-busy={pending ? "true" : undefined}>
                 {order.map((entry, index) => {
                     const was = normalPlace.get(entry.slot) ?? index;
@@ -181,13 +196,7 @@ export function SpeedLadderView({
                             </span>
                             <span class="sl-who">
                                 <span class="sl-name">{label(entry)}</span>
-                                <span class="sl-set">
-                                    {[
-                                        entry.nature,
-                                        `${entry.speedStatPoints} Speed ${entry.speedStatPoints === 1 ? "point" : "points"}`,
-                                        entry.item ?? "no item",
-                                    ].join(" · ")}
-                                </span>
+                                <span class="sl-set">{setLine(entry)}</span>
                             </span>
                             <span class="sl-speed">
                                 {entry.speed}
@@ -251,7 +260,9 @@ export function SpeedLadderView({
 
             <p class="sl-foot">
                 Speed decides order only among moves of the same priority.
-                {tailwind ? " Tailwind buttons recalculate with the same sets." : ""}
+                {tailwind
+                    ? " A Tailwind button runs the same request again with that one change; anything the request left out is filled in from usage statistics again."
+                    : ""}
             </p>
             {data.assumptions.length > 0 && (
                 <details class="sl-assumptions">
