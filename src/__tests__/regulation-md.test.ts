@@ -20,7 +20,7 @@ import {
     usageRegulationFor,
 } from "../connector/formats.js";
 import { calculateDamage, loadCalc, usageSource } from "../connector/matchup.js";
-import { validateMoveset } from "../connector/pokemon.js";
+import { lookupPokemon, resolvePokemon, validateMoveset } from "../connector/pokemon.js";
 import { validateTeam } from "../connector/team.js";
 import { getFullLearnset, toID } from "../data-loader.js";
 import { getLatestStatsRegulation, getRegulation } from "../regulations/registry.js";
@@ -82,7 +82,7 @@ describe("Regulation M-D registration", () => {
         assert.deepEqual(heatran?.postMegaTypes, ["Fire", "Steel"]);
         assert.equal(heatran?.postMegaBaseStats?.spa, 175);
         const droopy = REGMD.megaForms.find((m) => m.megaName === "Tatsugiri-Droopy-Mega");
-        assert.equal(droopy?.basePokemon, "Tatsugiri-Droopy");
+        assert.equal(droopy?.basePokemon, "Tatsugiri");
         assert.equal(droopy?.megaStone, "Tatsugirinite");
     });
 
@@ -152,6 +152,30 @@ describe("default formats", () => {
             label: REGMC.shortLabel,
             note: "",
         });
+    });
+});
+
+describe("Mega Tatsugiri", () => {
+    const forms = ["Tatsugiri-Curly-Mega", "Tatsugiri-Droopy-Mega", "Tatsugiri-Stretchy-Mega"];
+
+    it("resolves and looks up every form", () => {
+        for (const name of forms) {
+            assert.equal(resolvePokemon(name)?.mega?.megaName, name);
+            assert.equal(lookupPokemon({ pokemon: name }).ok, true, name);
+        }
+    });
+
+    it("validates every form under M-D", async () => {
+        const env = envWithLegality(REGMD, ["Tatsugiri", "Tatsugiri-Droopy", "Tatsugiri-Stretchy"]);
+        for (const name of forms) {
+            const outcome = await validateTeam(
+                { team: [{ pokemon: name }], format: "champions-regmd" },
+                env,
+            );
+            assert.equal(outcome.ok, true, name);
+            if (outcome.ok)
+                assert.equal(outcome.data.valid, true, `${name}: ${outcome.data.errors}`);
+        }
     });
 });
 
@@ -275,6 +299,37 @@ describe("calculator data for Regulation M-D", () => {
             assert.match(outcome.text, /Heatran Magma Storm vs\. .*Dondozo/);
             assert.match(outcome.text, /Choice Specs's 1\.5× Special Attack is not included/);
         }
+    });
+
+    it("does not make Mega Heatran immune to Fire", async () => {
+        const outcome = await calculateDamage(
+            {
+                attacker: { pokemon: "Charizard", nature: "Modest", statPoints: { spa: 32 } },
+                defender: { pokemon: "Heatran-Mega" },
+                move: "Flamethrower",
+                format: "champions-regmd",
+            },
+            {} as Env,
+        );
+        if (!outcome.ok) assert.fail((outcome as { message: string }).message);
+        else {
+            assert.doesNotMatch(outcome.text, /: 0-0 \(0 - 0%\)/);
+            assert.match(outcome.text, /Water Compaction/);
+        }
+    });
+
+    it("says when an ability's effect is left out", async () => {
+        const outcome = await calculateDamage(
+            {
+                attacker: { pokemon: "Regieleki", ability: "Transistor", nature: "Timid" },
+                defender: { pokemon: "Dondozo" },
+                move: "Thunderbolt",
+                format: "champions-regmd",
+            },
+            {} as Env,
+        );
+        if (!outcome.ok) assert.fail((outcome as { message: string }).message);
+        else assert.match(outcome.text, /Transistor's effect .* is not included/);
     });
 
     it("still rejects a Pokémon no regulation allows", async () => {

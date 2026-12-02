@@ -23,7 +23,11 @@
 import { BoundedTtlCache } from "../bounded-cache.js";
 import type { RegulationSet } from "../regulations/types.js";
 import { getFormatIndex, getPokemonStats, type PokemonStats } from "../stats.js";
-import { CALC_UNAPPLIED_ITEMS, championsGeneration } from "./champions-calc.js";
+import {
+    CALC_UNAPPLIED_ABILITIES,
+    CALC_UNAPPLIED_ITEMS,
+    championsGeneration,
+} from "./champions-calc.js";
 import { formatFields, resolveRegulation, usageRegulationFor } from "./formats.js";
 import { pokemonNotFound, resolvePokemon } from "./pokemon.js";
 import { type Failure, fail, ok, round2, type ToolOutcome } from "./types.js";
@@ -397,6 +401,14 @@ export async function resolveSet(
             item
                 ? `${species.name}: ${item} (${from}; no item was given)`
                 : `${species.name}: no item (none was given)`,
+        );
+    }
+
+    const unappliedAbility = ability ? CALC_UNAPPLIED_ABILITIES[toId(ability)] : undefined;
+    if (unappliedAbility) {
+        assumptions.push(
+            `${species.name}: ${ability}'s effect (${unappliedAbility}) is not included; the ` +
+                "calculator does not apply it in Pokémon Champions yet",
         );
     }
 

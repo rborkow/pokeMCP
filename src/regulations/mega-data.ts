@@ -310,10 +310,13 @@ const REGMD_NEW_MEGAS_PENDING: MegaForm[] = [
         postMegaBaseStats: { hp: 91, atk: 120, def: 106, spa: 175, spd: 141, spe: 67 },
         championsExclusive: true,
     },
-    ...(["Tatsugiri", "Tatsugiri-Droopy", "Tatsugiri-Stretchy"] as const).map(
-        (base): MegaForm => ({
-            basePokemon: base,
-            megaName: `${base === "Tatsugiri" ? "Tatsugiri-Curly" : base}-Mega`,
+    // Each form Mega Evolves from its own Tatsugiri, but the dex stores Droopy
+    // and Stretchy as cosmetic forms the name lookup rejects. The form changes
+    // nothing in battle, so all three validate as Tatsugiri holding the stone.
+    ...(["Curly", "Droopy", "Stretchy"] as const).map(
+        (form): MegaForm => ({
+            basePokemon: "Tatsugiri",
+            megaName: `Tatsugiri-${form}-Mega`,
             megaStone: "Tatsugirinite",
             postMegaTypes: ["Dragon", "Water"],
             postMegaBaseStats: { hp: 68, atk: 65, def: 90, spa: 135, spd: 125, spe: 92 },

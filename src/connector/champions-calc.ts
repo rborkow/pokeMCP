@@ -69,6 +69,29 @@ export const CALC_ITEM_ADDITIONS: readonly string[] = [
 ];
 
 /**
+ * Where the calculator's Gen 9 data is wrong for Champions. Mega Heatran:
+ * the calculator gives it Flash Fire, which makes it immune to Fire; Pokémon
+ * Showdown has Water Compaction, and the 2 December 2026 balance notes say a
+ * Flash Fire boost now survives Mega Evolution, i.e. the Mega loses Flash Fire.
+ * (Mega Tatsugiri keeps the calculator's Commander, which changes no damage;
+ * Showdown's Special Order is unknown to the calculator.)
+ */
+const SPECIES_OVERRIDES: Readonly<Record<string, { abilities: Record<string, string> }>> = {
+    heatranmega: { abilities: { 0: "Water Compaction" } },
+};
+
+/**
+ * Abilities of M-D's new Pokémon that change damage but that the calculator's
+ * Champions mechanics do not apply. A result for a Pokémon with one says so.
+ */
+export const CALC_UNAPPLIED_ABILITIES: Readonly<Record<string, string>> = {
+    battlebond: "+1 Attack, Special Attack and Speed after a knockout",
+    dragonsmaw: "1.5× Attack and Special Attack for Dragon moves",
+    slowstart: "halved Attack for its first five turns",
+    transistor: "1.3× Attack and Special Attack for Electric moves",
+};
+
+/**
  * Items new to Champions in Regulation M-D whose stat boost the calculator's
  * Champions mechanics do not apply (they were banned until M-D, so it never
  * modelled them). A result for a Pokémon holding one says the boost is left out.
@@ -81,6 +104,18 @@ export const CALC_UNAPPLIED_ITEMS: Readonly<Record<string, string>> = {
 };
 
 let cached: { calc: Calc; generation: Calc } | null = null;
+
+/** A species table with `SPECIES_OVERRIDES` applied, leaving the calculator's records untouched. */
+function withOverrides(table: Calc): Calc {
+    return {
+        get(id: string) {
+            const data = table.get(id);
+            const override = SPECIES_OVERRIDES[id];
+            if (!data || !override) return data;
+            return Object.assign(Object.create(Object.getPrototypeOf(data)), data, override);
+        },
+    };
+}
 
 /**
  * The Champions generation (`Generations.get(0)`) with the additions above.
@@ -97,8 +132,9 @@ export function championsGeneration(calc: Calc): Calc {
     const items = new Set(CALC_ITEM_ADDITIONS.map(toID));
     const abilities = new Set<string>();
     const moves = new Set<string>();
+    const speciesTable = withOverrides(gen9.species);
     for (const id of species) {
-        const data = gen9.species.get(id);
+        const data = speciesTable.get(id);
         for (const ability of Object.values(data?.abilities ?? {})) {
             abilities.add(toID(String(ability)));
         }
@@ -122,7 +158,7 @@ export function championsGeneration(calc: Calc): Calc {
         num: champions.num,
         natures: champions.natures,
         types: champions.types,
-        species: withFallback(champions.species, gen9.species, species),
+        species: withFallback(champions.species, speciesTable, species),
         items: withFallback(champions.items, gen9.items, items),
         abilities: withFallback(champions.abilities, gen9.abilities, abilities),
         moves: withFallback(champions.moves, gen9.moves, moves),
