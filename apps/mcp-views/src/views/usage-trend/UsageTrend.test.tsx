@@ -8,7 +8,7 @@ import {
     USAGE_TREND_REGMA_FIXTURE,
 } from "./fixture.js";
 import { isUsageTrendData } from "./types.js";
-import { headline, UsageTrend } from "./UsageTrend.js";
+import { axisScale, headline, UsageTrend } from "./UsageTrend.js";
 
 const FIXTURES = [
     USAGE_TREND_FIXTURE,
@@ -63,6 +63,11 @@ describe("isUsageTrendData", () => {
         expect(isUsageTrendData(withPoints([last, first]))).toBe(false);
         expect(isUsageTrendData(withPoints([first, first]))).toBe(false);
 
+        expect(isUsageTrendData(withPoints([first, { ...last, usagePercent: 131.83 }]))).toBe(
+            false,
+        );
+        expect(isUsageTrendData({ ...USAGE_TREND_FIXTURE, from: "2026-11" })).toBe(false);
+        expect(isUsageTrendData({ ...USAGE_TREND_FIXTURE, format: 3 })).toBe(false);
         expect(isUsageTrendData({ ...USAGE_TREND_FIXTURE, peak: null })).toBe(false);
         expect(isUsageTrendData({ ...USAGE_TREND_FIXTURE, peak: { month: "2026-10" } })).toBe(
             false,
@@ -83,13 +88,17 @@ describe("headline", () => {
         );
     });
 
-    it("calls a change that rounds to nothing unchanged, never up or down 0.0", () => {
+    it("never says up or down 0.0: a flat series is unchanged, a tiny change gets two decimals", () => {
         expect(headline(syntheticTrend([30.67, 30.67], "2026-09"))).toContain(
             "unchanged since September",
         );
-        const tiny = headline(syntheticTrend([30.67, 30.63], "2026-09"));
-        expect(tiny).toContain("unchanged since September");
-        expect(tiny).not.toContain("0.0");
+        expect(headline(syntheticTrend([30.67, 30.63], "2026-09"))).toContain(
+            "down 0.04 points since September",
+        );
+        expect(headline(syntheticTrend([0.01, 0.02], "2026-09"))).toBe(
+            "Incineroar: 0.02% of teams in October, up 0.01 points since September, rank 40",
+        );
+        expect(headline(syntheticTrend([30.6, 30.67], "2026-09"))).toContain("up 0.1 points");
     });
 
     it("names the years when the series crosses one", () => {
@@ -196,10 +205,59 @@ describe("UsageTrend", () => {
         };
         const html = render(<UsageTrend data={gapped} />);
         expect(html).toContain('class="line gap"');
-        expect(html).toContain("No usage was recorded for 1 of these 3 months");
+        expect(html).toContain(
+            "No usage was recorded for May 2026. The dashed line bridges the gap.",
+        );
         // The missing month keeps its place on the axis.
         expect(html).toContain(">May<");
         expect(render(<UsageTrend data={USAGE_TREND_REGMA_FIXTURE} />)).not.toContain("line gap");
+    });
+
+    it("shows the range the tool reports and names end months that have no usage", () => {
+        // Recorded only in October of a September-to-November range.
+        const [september, october] = USAGE_TREND_FIXTURE.points;
+        const wide = { ...USAGE_TREND_FIXTURE, from: "2026-08", to: "2026-11" };
+        const html = render(<UsageTrend data={wide} />);
+        expect(html).toContain("Regulation M-C · August to November 2026");
+        expect(html).toContain("No usage was recorded for August or November 2026.");
+        expect(html).not.toContain("dashed line");
+        // The empty months keep their place on the axis.
+        for (const tick of [">Aug 2026<", ">Sep<", ">Oct<", ">Nov<"]) expect(html).toContain(tick);
+        // The change is still measured between the months that have data.
+        expect(html).toContain("up 1.2 points since September");
+
+        const only = render(<UsageTrend data={{ ...wide, from: "2026-09", points: [october] }} />);
+        expect(only).toContain("Regulation M-C · September to November 2026");
+        expect(only).toContain("Only October has recorded usage in this range");
+        expect(only).not.toContain("<svg");
+
+        const across = render(
+            <UsageTrend
+                data={{ ...wide, from: "2025-12", to: "2026-10", points: [september, october] }}
+            />,
+        );
+        expect(across).toContain("December 2025 to October 2026");
+        expect(across).toContain("No usage was recorded for 9 of the 11 months in this range.");
+    });
+
+    it("never rounds a usage above zero to 0.0%", () => {
+        const tiny = { ...syntheticTrend([0.01], "2026-10"), pokemon: "Luvdisc" };
+        expect(headline(tiny)).toContain("Luvdisc: 0.01% of teams in October");
+        expect(render(<UsageTrend data={tiny} />)).toContain("<dd>0.01%</dd>");
+        expect(
+            pointLabels(render(<UsageTrend data={syntheticTrend([0.01, 0.04], "2026-09")} />)),
+        ).toEqual([
+            ["0.04%", "Peak · #40"],
+            ["0.01%", "#40"],
+        ]);
+        expect(headline(syntheticTrend([0, 0.004], "2026-09"))).toContain("<0.01% of teams");
+        expect(headline(syntheticTrend([1, 0], "2026-09"))).toContain("0.0% of teams");
+    });
+
+    it("gives a tiny series distinct y-axis labels", () => {
+        const html = render(<UsageTrend data={syntheticTrend([0.01, 0.01], "2026-09")} />);
+        const ticks = [...html.matchAll(/text-anchor="end">([^<]*)</g)].map((m) => m[1]);
+        expect(ticks).toEqual(["0.00%", "0.01%", "0.02%", "0.03%", "0.04%"]);
     });
 
     it("gives every month's exact numbers in a table", () => {
@@ -238,5 +296,26 @@ describe("UsageTrend", () => {
         );
         expect(quoted).not.toContain("<script>");
         expect(quoted).toMatch(/aria-label="&quot;>&lt;script>/);
+    });
+});
+
+describe("axisScale", () => {
+    it("starts at 0, ends at or above the value and never has more than six ticks", () => {
+        for (const max of [
+            0, 1e-300, 1e-9, 0.004, 0.01, 0.04, 0.3, 1, 2.5, 7, 12, 31.83, 99.9, 100,
+        ]) {
+            const { ticks, top, decimals } = axisScale(max);
+            expect(ticks[0]).toBe(0);
+            expect(top).toBeGreaterThanOrEqual(max);
+            expect(ticks.length).toBeGreaterThanOrEqual(2);
+            expect(ticks.length).toBeLessThanOrEqual(6);
+            const labels = ticks.map((tick) => tick.toFixed(decimals));
+            expect(new Set(labels).size).toBe(labels.length);
+        }
+        expect(axisScale(31.83).ticks).toEqual([0, 10, 20, 30, 40]);
+        expect(axisScale(100).ticks).toEqual([0, 20, 40, 60, 80, 100]);
+        expect(axisScale(7).ticks).toEqual([0, 2, 4, 6, 8]);
+        expect(axisScale(12).ticks).toEqual([0, 2.5, 5, 7.5, 10, 12.5]);
+        expect(axisScale(Number.NaN).ticks.length).toBeLessThanOrEqual(6);
     });
 });
