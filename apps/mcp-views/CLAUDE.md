@@ -44,3 +44,21 @@ build.ts             builds every view to one HTML file and writes src/connector
    `view: "<name>"` on the tool in `src/connector/tools.ts`.
 3. `bun run build`, then `bun run test` at the repo root (`mcp-http.test.ts` covers the wiring).
 4. Try it in a real host against staging, where `MCP_APPS` is "on".
+
+## Turning views on in production
+
+Production serves no views until `MCP_APPS` is "on" in the production env of `wrangler.jsonc`.
+Before flipping it:
+
+1. Claude's directory review of the current listing is finished. Views change what reviewers see.
+2. Each of the five views has been tried against staging (`MCP_APPS` is "on" there) in Claude
+   (web or desktop), ChatGPT and VS Code: it renders inline in both themes, the text answer is
+   still complete, and in the Speed ladder and damage calculator a change recalculates and the
+   model's next reply quotes the new numbers. Where a host can't call tools, the interactive
+   views should show read-only, not broken. Note any host that diverges.
+3. Flip the variable in a PR (a sensitive path, so the usual reviews), merge, and confirm with an
+   MCP client that `tools/list` carries `_meta.ui` and `resources/read` returns each view.
+4. Update the directory listings (Claude, ChatGPT, MCP Registry `server.json` version) and the
+   review video if they describe the connector as text-only.
+
+Turning the flag off again doesn't remove views a host has already cached (see `src/CLAUDE.md`).

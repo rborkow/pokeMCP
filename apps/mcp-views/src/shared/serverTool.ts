@@ -64,7 +64,8 @@ export function makeRecalculate<T>(
  * must stand on its own.
  */
 export function makeTellModel(app: App): TellModel {
-    if (!app.getHostCapabilities()?.updateModelContext) return () => {};
+    // The host lists the content types it accepts; these notes are text.
+    if (!app.getHostCapabilities()?.updateModelContext?.text) return () => {};
     return (summary) => {
         app.updateModelContext({ content: [{ type: "text", text: summary }] }).catch((error) =>
             console.error(error),
