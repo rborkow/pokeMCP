@@ -1,5 +1,6 @@
 /** Matchup planning from one cached matrix; scores are heuristics, never win rates. */
 import { toID } from "../data-loader.js";
+import { championsGeneration } from "./champions-calc.js";
 import { incomingKoHits, likelyKoHits, verdict } from "./counters.js";
 import { formatFields, resolveRegulation } from "./formats.js";
 import {
@@ -12,6 +13,7 @@ import {
     loadTypical,
     resolveSet,
     type SetInput,
+    usageSource,
 } from "./matchup.js";
 import { fail, ok } from "./types.js";
 
@@ -206,7 +208,7 @@ export async function planMatchup(
             "invalid_input",
         );
     const { calc, getFinalSpeed } = await loadCalc();
-    const gen = calc.Generations.get(0);
+    const gen = championsGeneration(calc);
     const regulation = resolveRegulation(args.format);
     const assumptions = [
         PLAN_FORMULA,
@@ -219,6 +221,8 @@ export async function planMatchup(
         "Base cost is at most 288 move calculations (36 pairs × four moves × two directions). Intimidate adds at most 288 cached calculations (both directions, since a lower Attack also weakens moves like Foul Play); subsets and leads never recalculate damage.",
         "Missing nature/stat points are filled independently from the usage spread, preserving supplied fields; missing usage falls back to resolveSet defaults. Usage components may not co-occur. Missing moves use the four most-used moves, including status moves.",
     ];
+    const source = usageSource(regulation);
+    if (source.note) assumptions.push(`Usage sets come from ${source.label}${source.note}.`);
     async function prepare(raw: Member | string, side: string, slot: number) {
         const input: Member = typeof raw === "string" ? { pokemon: raw } : { ...raw };
         const typical = await loadTypical(input.pokemon, regulation, env);

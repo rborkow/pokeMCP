@@ -14,18 +14,21 @@ import { Client } from "@modelcontextprotocol/client";
 import { InMemoryTransport, McpServer } from "@modelcontextprotocol/server";
 
 import { likelyKoHits, verdict } from "../connector/counters.js";
-import { getDefaultRegulation } from "../connector/formats.js";
+import { getCurrentRegulation, usageRegulationFor } from "../connector/formats.js";
 import type { Hit } from "../connector/matchup.js";
 import { type ConnectorCallInfo, registerConnectorTools } from "../connector/register.js";
 import { CONNECTOR_INFO } from "../connector/tools.js";
-import { listRegulationIds } from "../regulations/registry.js";
+import { getRegulation, listRegulationIds } from "../regulations/registry.js";
 
-// Usage data lives under the default regulation. A second regulation is left
-// empty for the "no usage data" cases: the usage cache is shared across the
-// file, so those cases must not reuse a format that has data.
-const REG = getDefaultRegulation();
-const STATS_FORMAT = REG.showdownFormatId as string;
-const EMPTY_FORMAT = listRegulationIds().find((id) => id !== REG.id) as string;
+// Usage data lives where the default regulation reads it: its own statistics,
+// or an earlier regulation's while it has none. A regulation with neither is
+// left empty for the "no usage data" cases: the usage cache is shared across
+// the file, so those cases must not reuse a format that has data.
+const REG = getCurrentRegulation();
+const STATS_FORMAT = usageRegulationFor(REG)?.showdownFormatId as string;
+const EMPTY_FORMAT = listRegulationIds().find(
+    (id) => id !== REG.id && getRegulation(id)?.showdownFormatId !== STATS_FORMAT,
+) as string;
 
 const USAGE: Record<string, Record<string, unknown>> = {
     kingambit: {

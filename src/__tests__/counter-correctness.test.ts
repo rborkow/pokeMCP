@@ -1,7 +1,7 @@
 import { strict as assert } from "node:assert";
 import { it } from "node:test";
 import { findCounters, likelyKoHits } from "../connector/counters.js";
-import { getDefaultRegulation } from "../connector/formats.js";
+import { getCurrentRegulation } from "../connector/formats.js";
 import * as matchup from "../connector/matchup.js";
 
 const plain = (pokemon: string, moves: string[]) => ({
@@ -48,7 +48,7 @@ it("computes likely hits for a possible 7HKO with unknown probability", async ()
 });
 
 it("evaluates alternate forms before deduplicating suggestions", async () => {
-    const reg = getDefaultRegulation();
+    const reg = getCurrentRegulation();
     const usage = (ability: string, move: string) => ({
         displayName: "Gardevoir",
         Abilities: { [ability]: 100 },

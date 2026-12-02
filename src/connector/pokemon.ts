@@ -2,6 +2,8 @@
  * Connector tools backed only by the bundled Pokémon Showdown data: Pokémon
  * lookup, moveset legality and defensive type analysis. No bindings needed.
  */
+
+import { CHAMPIONS_LEARN_SOURCE } from "../champions-learnsets.js";
 import {
     getAllPokemonNames,
     getFullLearnset,
@@ -252,6 +254,7 @@ const LEARN_METHODS: Record<string, string> = {
 
 /** Describe the most recent way a move is learned, e.g. "TM (Gen 9)". */
 function describeSource(sources: string[]): string {
+    if (sources.includes(CHAMPIONS_LEARN_SOURCE)) return "a Pokémon Champions balance update";
     const best = [...sources].sort((a, b) => Number.parseInt(b, 10) - Number.parseInt(a, 10))[0];
     const generation = Number.parseInt(best, 10);
     const method = LEARN_METHODS[best[String(generation).length]] ?? "other";

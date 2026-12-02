@@ -132,8 +132,8 @@ export function validateTeamForRegulation(
             );
         }
 
-        // Move legality (Showdown learnset fallback — Phase 4 may overlay
-        // Champions-specific move adjustments). The full learnset includes
+        // Move legality: Showdown learnsets plus the moves Champions' balance
+        // updates added (src/champions-learnsets.ts). The full learnset includes
         // pre-evolution and base-forme moves; a species' own entry alone
         // rejects about a third of the moves actually used on the ladder.
         if (member.moves) {

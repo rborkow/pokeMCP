@@ -6,7 +6,12 @@ import { toID } from "../data-loader.js";
 import { REGULATIONS } from "../regulations/registry.js";
 import { validateTeamForRegulationId } from "../regulations/validator.js";
 import type { TeamPokemon } from "../types.js";
-import { formatFields, getDefaultRegulation, resolveRegulation } from "./formats.js";
+import {
+    formatFields,
+    getCurrentRegulation,
+    getDefaultUsageRegulation,
+    resolveRegulation,
+} from "./formats.js";
 import { resolvePokemon } from "./pokemon.js";
 import { fail, ok, type ToolOutcome } from "./types.js";
 
@@ -29,7 +34,8 @@ function regulationStatus(
  *   start and end can be tested on either side of those dates.
  */
 export function listFormats(today = new Date().toISOString().slice(0, 10)): ToolOutcome {
-    const defaultFormat = getDefaultRegulation().id;
+    const defaultFormat = getCurrentRegulation(today).id;
+    const defaultUsageFormat = getDefaultUsageRegulation().id;
     const formats = [...REGULATIONS]
         .sort((a, b) => b.startDate.localeCompare(a.startDate))
         .map((r) => ({
@@ -48,7 +54,10 @@ export function listFormats(today = new Date().toISOString().slice(0, 10)): Tool
         }));
 
     const text = [
-        `**Supported formats** (default: ${defaultFormat})`,
+        defaultUsageFormat === defaultFormat
+            ? `**Supported formats** (default: ${defaultFormat})`
+            : `**Supported formats** (default: ${defaultFormat}; usage statistics default to ` +
+              `${defaultUsageFormat}, the newest with published statistics)`,
         "",
         ...formats.map(
             (f) =>
@@ -60,7 +69,7 @@ export function listFormats(today = new Date().toISOString().slice(0, 10)): Tool
                 `usage statistics ${f.usageStats ? "available" : "not published yet"}.`,
         ),
     ].join("\n");
-    return ok({ defaultFormat, formats }, text);
+    return ok({ defaultFormat, defaultUsageFormat, formats }, text);
 }
 
 // --- validate_team ---

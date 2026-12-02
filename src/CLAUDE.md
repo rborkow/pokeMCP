@@ -26,7 +26,7 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
 │                         meta-history.ts computations)
 ├── connector/matchup.ts  calculate_damage, compare_speed, check_team_threats
 │                         (@smogon/calc in Champions mode + KV usage for default sets)
-├── connector/formats.ts  `format` = a regulation id; default = newest regulation with stats
+├── connector/formats.ts  `format` = a regulation id; defaults: regulation in effect / newest with stats
 └── connector/views/      MCP Apps views: `ui://` resources + `_meta.ui` on tools that have one
                           (view-html.ts is generated from apps/mcp-views)
 ```
@@ -75,7 +75,15 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
 - Momentum needs three monthly snapshots. Regulations last about three months, so a higher
   minimum makes the tool unusable for the regulation being played.
 - Do not hard-code a regulation as "current". `list_formats` derives each one's status from
-  its dates, and defaults follow the newest regulation with published statistics.
+  its dates. Legality and calculation tools default to the regulation in effect
+  (`getCurrentRegulation`); usage tools default to the newest regulation with published
+  statistics (`getDefaultUsageRegulation`). While the regulation in effect has no statistics,
+  calculations take unstated sets from the newest earlier regulation's (`usageSource` in
+  `connector/matchup.ts`) and say so in their assumptions.
+- `@smogon/calc` releases lag new regulations. `connector/champions-calc.ts` lets the
+  Champions data fall back to its Gen 9 data for listed Pokémon and items, and lists items
+  whose boost its Champions mechanics leave out. Moves a balance update adds go in
+  `src/champions-learnsets.ts`. Tests fail when an entry in either becomes redundant.
 - Matchup tools are single calculations, never a played-out battle. Every result lists what
   it assumed, above all any part of a set that was filled in from usage data because the
   caller left it out, and that spread moves are taken at their reduced doubles damage. Keep

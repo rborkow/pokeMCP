@@ -85,6 +85,12 @@ export function normalizeChampionsFormName(displayName: string): string {
         if (inner === "(Low Key Form)") return `${base}-Low-Key`;
     }
 
+    // Reg M-D: Battle Bond Greninja is its own Showdown forme, and Curly is
+    // Tatsugiri's base form.
+    if (base === "Greninja" && inner === "(Battle Bond)") return "Greninja-Bond";
+    const tatsugiri = base === "Tatsugiri" && inner.match(/^\((Curly|Droopy|Stretchy) Form\)$/);
+    if (tatsugiri) return tatsugiri[1] === "Curly" ? base : `${base}-${tatsugiri[1]}`;
+
     throw new Error(
         `Unrecognized Champions form name "${displayName}". Add a mapping in ` +
             "normalizeChampionsFormName (src/regulations/champions-html-parser.ts).",

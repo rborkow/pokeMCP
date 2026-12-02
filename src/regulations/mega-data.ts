@@ -288,3 +288,49 @@ export const CHAMPIONS_REGMC_MEGAS: MegaForm[] = (() => {
         (a, b) => a.megaName.localeCompare(b.megaName),
     );
 })();
+
+/**
+ * Reg M-D (2026-12-02): every M-C Mega plus Latias-Mega and Latios-Mega (in
+ * the dex snapshot) and Heatran-Mega and the three Tatsugiri Megas (not in it).
+ */
+const REGMD_MEGA_EXCLUDED_BASE = new Set(["Diancie", "Mewtwo", "Zygarde"].map(toID));
+/**
+ * Megas new with M-D that the dex snapshot does not model. Types and base
+ * stats agree between Pokémon Showdown master and @smogon/calc (2026-12-02);
+ * Mega Tatsugiri's ability is Special Order (+1 Special Attack on entry).
+ * Mega Heatran's is unconfirmed (Showdown: Water Compaction; the calculator:
+ * Flash Fire), so it stays pending until M-D ladder data shows it. All three
+ * Tatsugiri Megas use one stone.
+ */
+const REGMD_NEW_MEGAS_PENDING: MegaForm[] = [
+    {
+        basePokemon: "Heatran",
+        megaName: "Heatran-Mega",
+        megaStone: "Heatranite",
+        postMegaTypes: ["Fire", "Steel"],
+        postMegaBaseStats: { hp: 91, atk: 120, def: 106, spa: 175, spd: 141, spe: 67 },
+        championsExclusive: true,
+    },
+    // Each form Mega Evolves from its own Tatsugiri, but the dex stores Droopy
+    // and Stretchy as cosmetic forms the name lookup rejects. The form changes
+    // nothing in battle, so all three validate as Tatsugiri holding the stone.
+    ...(["Curly", "Droopy", "Stretchy"] as const).map(
+        (form): MegaForm => ({
+            basePokemon: "Tatsugiri",
+            megaName: `Tatsugiri-${form}-Mega`,
+            megaStone: "Tatsugirinite",
+            postMegaAbility: "Special Order",
+            postMegaTypes: ["Dragon", "Water"],
+            postMegaBaseStats: { hp: 68, atk: 65, def: 90, spa: 135, spd: 125, spe: 92 },
+            championsExclusive: true,
+        }),
+    ),
+];
+export const CHAMPIONS_REGMD_MEGAS: MegaForm[] = (() => {
+    const fromDex = buildChampionsMegas(REGMD_MEGA_EXCLUDED_BASE);
+    const known = new Set(fromDex.map((m) => m.megaName));
+    const pending = [...REGMC_NEW_MEGAS_PENDING, ...REGMD_NEW_MEGAS_PENDING];
+    return [...fromDex, ...pending.filter((m) => !known.has(m.megaName))].sort((a, b) =>
+        a.megaName.localeCompare(b.megaName),
+    );
+})();

@@ -1,4 +1,5 @@
 // Direct imports for Cloudflare Workers (no filesystem access)
+import { CHAMPIONS_LEARN_SOURCE, CHAMPIONS_LEARNSET_ADDITIONS } from "./champions-learnsets.js";
 
 import { Abilities } from "./data/abilities.js";
 import { FormatsData } from "./data/formats-data.js";
@@ -95,6 +96,9 @@ function learnsetParent(species: PokemonSpecies, hasOwnLearnset: boolean) {
  * pre-evolution moves (Incineroar's Fake Out, Kingambit's Sucker Punch) and is
  * empty for most formes. Use this for legality checks.
  *
+ * Moves Pokémon Champions added (`CHAMPIONS_LEARNSET_ADDITIONS`) are merged in
+ * with the source "champions".
+ *
  * Returns undefined when the Pokémon is unknown or no learnset data exists.
  */
 export function getFullLearnset(name: string): Record<string, string[]> | undefined {
@@ -110,6 +114,11 @@ export function getFullLearnset(name: string): Record<string, string[]> | undefi
             for (const [moveId, sources] of Object.entries(own)) {
                 merged[moveId] = merged[moveId] ? [...merged[moveId], ...sources] : [...sources];
             }
+        }
+        const added = CHAMPIONS_LEARNSET_ADDITIONS[toID(species.name)];
+        for (const moveId of added ?? []) {
+            found = true;
+            merged[moveId] = [...(merged[moveId] ?? []), CHAMPIONS_LEARN_SOURCE];
         }
         species = learnsetParent(species, Boolean(own));
     }
