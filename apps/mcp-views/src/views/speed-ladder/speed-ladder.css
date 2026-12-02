@@ -1,0 +1,296 @@
+/* Every selector is scoped under .speed-ladder or prefixed sl-: the preview page loads all views' CSS. */
+
+.speed-ladder {
+    font-variant-numeric: tabular-nums;
+}
+
+.speed-ladder .view-title {
+    font-size: 16px;
+    letter-spacing: -0.01em;
+}
+
+.speed-ladder .view-subtitle {
+    margin-bottom: 10px;
+    font-size: var(--font-text-xs-size);
+}
+
+.sl-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* --- Toolbar --- */
+
+.sl-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.sl-switch {
+    display: flex;
+    flex: none;
+}
+
+.sl-switch button {
+    border-radius: 0;
+    white-space: nowrap;
+}
+
+.sl-switch button:first-child {
+    border-radius: var(--border-radius-sm) 0 0 var(--border-radius-sm);
+}
+
+.sl-switch button:last-child {
+    margin-left: -1px;
+    border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+}
+
+.sl-switch button[aria-pressed="true"] {
+    position: relative;
+    font-weight: 600;
+}
+
+.sl-toolbar-note {
+    margin: 0;
+    font-size: var(--font-text-xs-size);
+    color: var(--color-text-secondary);
+}
+
+.speed-ladder button:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--color-text-info);
+    outline-offset: 1px;
+}
+
+/* --- Recalculation status --- */
+
+.sl-status,
+.sl-error {
+    margin: 0 0 8px;
+    padding: 5px 9px;
+    font-size: var(--font-text-xs-size);
+    border-radius: var(--border-radius-sm);
+}
+
+.sl-status {
+    background: var(--color-background-info);
+    color: var(--color-text-info);
+}
+
+.sl-status:empty {
+    display: none;
+}
+
+.sl-error {
+    background: var(--color-background-danger);
+    color: var(--color-text-danger);
+}
+
+/* --- The ladder --- */
+
+.sl-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+}
+
+.sl-rows[aria-busy="true"] {
+    opacity: 0.6;
+}
+
+.sl-row {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr) 40px minmax(0, 1.15fr);
+    column-gap: 10px;
+    align-items: start;
+    padding: 8px 10px 8px 7px;
+    border-left: 3px solid transparent;
+}
+
+.sl-row-toggle {
+    grid-template-columns: 62px minmax(0, 1.5fr) 40px minmax(0, 1fr) 88px;
+}
+
+.sl-row + .sl-row {
+    border-top: 1px solid var(--color-border-secondary);
+}
+
+.sl-row-tied {
+    border-left-color: var(--color-text-secondary);
+    background: var(--color-background-secondary);
+}
+
+.sl-rank {
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.sl-was {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}
+
+.sl-name {
+    display: block;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.sl-set,
+.sl-why {
+    display: block;
+    font-size: var(--font-text-xs-size);
+    color: var(--color-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.sl-speed {
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: right;
+}
+
+.sl-bar {
+    display: block;
+    position: relative;
+    height: 10px;
+    margin-top: 4px;
+    border-radius: 3px;
+    background: var(--color-background-secondary);
+    box-shadow: inset 0 0 0 1px var(--color-border-secondary);
+    overflow: hidden;
+}
+
+.sl-row-tied .sl-bar {
+    background: var(--color-background-primary);
+}
+
+.sl-bar-stat,
+.sl-bar-gain,
+.sl-bar-loss {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+}
+
+.sl-bar-stat {
+    left: 0;
+    background: var(--color-text-info);
+}
+
+/* Speed added by modifiers: striped. Speed lost to them: an empty outline. */
+.sl-bar-gain {
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--color-text-info) 0 2px,
+        transparent 2px 5px
+    );
+    box-shadow: inset 0 0 0 1px var(--color-text-info);
+}
+
+.sl-bar-loss {
+    border: 1px dashed var(--color-text-secondary);
+    border-left: 0;
+}
+
+.sl-why {
+    margin-top: 3px;
+}
+
+.speed-ladder button.sl-tailwind {
+    padding: 3px 0;
+    font-size: var(--font-text-xs-size);
+    white-space: nowrap;
+    background: var(--color-background-primary);
+}
+
+.speed-ladder button.sl-tailwind[aria-pressed="true"] {
+    font-weight: 600;
+    background: var(--color-background-info);
+}
+
+.sl-tie {
+    grid-column: 2 / -1;
+    margin-top: 4px;
+    font-size: var(--font-text-xs-size);
+}
+
+/* --- Notes --- */
+
+.sl-foot {
+    margin: 8px 0 0;
+    font-size: var(--font-text-xs-size);
+    color: var(--color-text-secondary);
+}
+
+.sl-assumptions {
+    margin-top: 8px;
+    font-size: var(--font-text-xs-size);
+}
+
+.sl-assumptions summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    width: fit-content;
+    border-radius: 3px;
+}
+
+.sl-assumptions summary:focus-visible {
+    outline: 2px solid var(--color-text-info);
+    outline-offset: 2px;
+}
+
+.sl-assumptions ul {
+    margin: 6px 0 0;
+    padding-left: 16px;
+    color: var(--color-text-secondary);
+}
+
+/* --- Narrow columns: the bar drops under the name --- */
+
+@media (max-width: 520px) {
+    .sl-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .sl-row {
+        grid-template-columns: 60px minmax(0, 1fr) 40px;
+        row-gap: 2px;
+    }
+
+    .sl-row-toggle {
+        grid-template-columns: 60px minmax(0, 1fr) 40px 88px;
+    }
+
+    .sl-meter {
+        grid-column: 2 / -1;
+        grid-row: 2;
+    }
+
+    .sl-tie {
+        grid-row: 3;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sl-rows {
+        transition: opacity 150ms;
+    }
+}
