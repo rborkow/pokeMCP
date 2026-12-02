@@ -109,13 +109,64 @@ export function describeLadder(order: SpeedEntry[], trickRoom: boolean): string 
     );
 }
 
+/** Abilities that can change Speed; the row names them. */
+const SPEED_ABILITIES = new Set([
+    "swiftswim",
+    "chlorophyll",
+    "sandrush",
+    "slushrush",
+    "unburden",
+    "quickfeet",
+    "surgesurfer",
+    "protosynthesis",
+    "quarkdrive",
+    "slowstart",
+]);
+export const affectsSpeed = (ability: string) =>
+    SPEED_ABILITIES.has(ability.toLowerCase().replace(/[^a-z0-9]/g, ""));
+
+/** The part of a set the ladder shows, in words. */
+export function setLine(entry: SpeedEntry): string {
+    return [
+        entry.nature,
+        `${entry.speedStatPoints} Speed ${entry.speedStatPoints === 1 ? "point" : "points"}`,
+        entry.item ?? "no item",
+        ...(affectsSpeed(entry.ability) ? [entry.ability] : []),
+    ].join(" · ");
+}
+
+/**
+ * Rows whose set differs between two results. A recalculation sends the same
+ * request, and whatever the request left out is filled in from usage
+ * statistics again, so a set can change under the user.
+ */
+export function changedSets(before: SpeedEntry[], after: SpeedEntry[]): SpeedEntry[] {
+    const old = new Map(before.map((entry) => [entry.slot, entry]));
+    return after
+        .filter((entry) => {
+            const was = old.get(entry.slot);
+            return (
+                was !== undefined &&
+                (was.nature !== entry.nature ||
+                    was.speedStatPoints !== entry.speedStatPoints ||
+                    was.item !== entry.item ||
+                    was.ability !== entry.ability)
+            );
+        })
+        .sort((a, b) => a.slot - b.slot);
+}
+
 /** compare_speed arguments the view can change one Pokémon's Tailwind in. */
 export type LadderInput = Record<string, unknown> & { pokemon: Record<string, unknown>[] };
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
     typeof value === "object" && value !== null && !Array.isArray(value);
 
-/** Whether the call's arguments line up with the result, slot for slot. */
+/**
+ * Whether the call's arguments line up with the result, slot for slot. Names
+ * are not compared: the server normalises them ("lando-t" comes back as
+ * "Landorus-Therian").
+ */
 export function isLadderInput(
     input: Record<string, unknown> | null | undefined,
     data: SpeedLadderData,
@@ -124,7 +175,7 @@ export function isLadderInput(
     const pokemon: unknown[] = input.pokemon;
     return (
         pokemon.length === data.order.length &&
-        pokemon.every(isObject) &&
+        pokemon.every((entry) => isObject(entry) && typeof entry.pokemon === "string") &&
         data.order.every((entry) => entry.slot < pokemon.length)
     );
 }
@@ -149,6 +200,8 @@ export interface LadderState {
     pending: string | null;
     /** Why the last recalculation failed, or null. */
     error: string | null;
+    /** Sets the last recalculation filled in differently, in words, or null. */
+    notice: string | null;
 }
 
 export interface LadderStore {
@@ -156,6 +209,12 @@ export interface LadderStore {
     subscribe(listener: () => void): () => void;
     setTrickRoom(on: boolean): void;
     toggleTailwind(slot: number): Promise<void>;
+    /**
+     * Retire the store: it stops changing, drops in-flight responses and
+     * never tells the model again. Call it when the view replaces the store
+     * or unmounts, so an old request can't report an order nobody sees.
+     */
+    dispose(): void;
 }
 
 /**
@@ -181,6 +240,7 @@ export function createLadderStore(options: {
     let committed = interactive ? (options.input as LadderInput) : null;
     let wanted = committed;
     let latest = 0;
+    let disposed = false;
     const flags = (input: LadderInput | null) =>
         input ? input.pokemon.map((entry) => Boolean(entry.tailwind)) : null;
 
@@ -190,6 +250,7 @@ export function createLadderStore(options: {
         tailwind: flags(wanted),
         pending: null,
         error: null,
+        notice: null,
     };
     const listeners = new Set<() => void>();
     const set = (patch: Partial<LadderState>) => {
@@ -199,7 +260,8 @@ export function createLadderStore(options: {
     const tell = (change: string) =>
         tellModel?.(
             `In the Speed ladder view the user ${change}: ` +
-                describeLadder(moveOrder(state.data.order, state.trickRoom), state.trickRoom),
+                describeLadder(moveOrder(state.data.order, state.trickRoom), state.trickRoom) +
+                (state.notice ? ` ${state.notice}` : ""),
         );
 
     return {
@@ -208,13 +270,17 @@ export function createLadderStore(options: {
             listeners.add(listener);
             return () => listeners.delete(listener);
         },
+        dispose() {
+            disposed = true;
+            listeners.clear();
+        },
         setTrickRoom(on) {
-            if (on === state.trickRoom) return;
+            if (disposed || on === state.trickRoom) return;
             set({ trickRoom: on });
             tell(`switched Trick Room ${on ? "on" : "off"}`);
         },
         async toggleTailwind(slot) {
-            if (!recalculate || !wanted || !wanted.pokemon[slot]) return;
+            if (disposed || !recalculate || !wanted || !wanted.pokemon[slot]) return;
             const sent = withTailwindToggled(wanted, slot);
             wanted = sent;
             const request = ++latest;
@@ -225,13 +291,15 @@ export function createLadderStore(options: {
                 tailwind: flags(sent),
                 pending: `Recalculating with Tailwind ${on ? "on" : "off"} for ${name}…`,
                 error: null,
+                notice: null,
             });
             const result = await recalculate(sent).catch(() => ({
                 ok: false as const,
                 message: "That recalculation failed.",
             }));
             // A newer toggle is in flight; its request carries this change too.
-            if (request !== latest) return;
+            // A retired store shows nothing, so it has nothing to report either.
+            if (disposed || request !== latest) return;
             const matches = result.ok && isLadderInput(sent, result.data);
             if (!result.ok || !matches) {
                 wanted = committed;
@@ -243,7 +311,18 @@ export function createLadderStore(options: {
                 return;
             }
             committed = sent;
-            set({ data: result.data, pending: null, error: null });
+            const labels = slotLabels(result.data.order);
+            const refilled = changedSets(state.data.order, result.data.order).map(
+                (entry) => `${labels.get(entry.slot) ?? entry.pokemon} (now ${setLine(entry).replaceAll(" · ", ", ")})`,
+            );
+            set({
+                data: result.data,
+                pending: null,
+                error: null,
+                notice: refilled.length
+                    ? `The recalculation filled in a different set for ${listed(refilled)}, from current usage statistics.`
+                    : null,
+            });
             tell(`turned ${on ? "on" : "off"} Tailwind for ${name}`);
         },
     };

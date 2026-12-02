@@ -56,6 +56,9 @@ export function isSpeedLadderData(value: unknown): value is SpeedLadderData {
     if (!Array.isArray(order) || order.length === 0 || !order.every(isEntry)) return false;
     if (new Set(order.map((entry) => entry.slot)).size !== order.length) return false;
     return (
+        // Optional, but rendered when present.
+        (value.format === undefined || typeof value.format === "string") &&
+        (value.formatName === undefined || typeof value.formatName === "string") &&
         typeof value.trickRoom === "boolean" &&
         Array.isArray(ties) &&
         ties.every(isStrings) &&
