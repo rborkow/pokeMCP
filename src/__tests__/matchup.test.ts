@@ -355,6 +355,11 @@ describe("compare_speed", () => {
                 ["Garchomp", 84],
             ],
         );
+        // slot is each entry's index in the request, whatever the sort did.
+        assert.deepEqual(
+            data.order.map((entry: { slot: number }) => entry.slot),
+            [5, 2, 1, 4, 0, 3],
+        );
         assert.equal(data.order[0].speedStat, 189);
         assert.deepEqual(data.order[0].conditions, ["Unburden active"]);
         assert.deepEqual(data.order[1].conditions, ["Tailwind"]);
@@ -374,6 +379,11 @@ describe("compare_speed", () => {
         assert.deepEqual(
             data.order.map((entry: { speed: number }) => entry.speed),
             [63, 63, 169],
+        );
+        // Ties keep request order (a stable sort), which the Speed ladder view relies on.
+        assert.deepEqual(
+            data.order.map((entry: { slot: number }) => entry.slot),
+            [1, 2, 0],
         );
         assert.deepEqual(data.ties, [["Kingambit", "Kingambit"]]);
         assert.equal(data.trickRoom, true);

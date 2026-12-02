@@ -770,6 +770,7 @@ export async function compareSpeed(
             ...(input.abilityActive ? [`${echo.ability} active`] : []),
         ];
         return {
+            slot: index,
             pokemon: echo.pokemon,
             speed,
             speedStat: echo.stats.spe,

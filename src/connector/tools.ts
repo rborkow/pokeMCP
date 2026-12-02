@@ -638,6 +638,7 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
                 .describe("Last month's usage minus the first's, in percentage points"),
             peak: z.object({ month: z.string(), usagePercent: z.number() }),
         },
+        view: "usage-trend",
         run: (args, env) => getUsageTrend(args, env),
     },
     {
@@ -778,6 +779,7 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             conditions: z.array(z.string()),
             assumptions: assumptionsOutput,
         },
+        view: "damage-calc",
         run: (args, env) => calculateDamage(args, env),
     },
     {
@@ -825,6 +827,11 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             order: z
                 .array(
                     z.object({
+                        slot: z
+                            .number()
+                            .describe(
+                                "Position of this entry in the request's `pokemon` list, from 0",
+                            ),
                         pokemon: z.string(),
                         speed: z.number().describe("Speed after every modifier"),
                         speedStat: z.number().describe("Speed stat before modifiers"),
@@ -840,6 +847,7 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             conditions: z.array(z.string()),
             assumptions: assumptionsOutput,
         },
+        view: "speed-ladder",
         run: (args, env) => compareSpeed(args, env),
     },
     {

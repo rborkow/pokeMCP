@@ -1,0 +1,422 @@
+/* Every selector is scoped under .damage-calc: the preview page loads all views' CSS. */
+
+.damage-calc {
+    font-variant-numeric: tabular-nums;
+    max-width: 760px;
+}
+
+.damage-calc .view-title {
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+}
+
+.damage-calc .dc-vs {
+    font-weight: 400;
+    color: var(--color-text-secondary);
+}
+
+.damage-calc h2 {
+    margin: 0;
+    font-size: var(--font-text-xs-size);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.damage-calc p {
+    margin: 0;
+}
+
+/* --- Result: the verdict, then the defender's HP bar --- */
+
+.dc-result {
+    padding: 12px 0 14px;
+    border-top: 1px solid var(--color-border-secondary);
+}
+
+.dc-result.dc-stale {
+    opacity: 0.55;
+}
+
+.dc-headline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+}
+
+.dc-verdict {
+    font-size: 24px;
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+}
+
+.dc-percent {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.dc-percent span {
+    font-size: var(--font-text-sm-size);
+    font-weight: 400;
+    color: var(--color-text-secondary);
+}
+
+.dc-reason {
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.dc-hp {
+    margin-top: 10px;
+}
+
+.dc-bar {
+    position: relative;
+    display: flex;
+    height: 18px;
+    overflow: hidden;
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--border-radius-sm);
+    background: var(--color-background-secondary);
+}
+
+.dc-seg {
+    display: block;
+    height: 100%;
+}
+
+.dc-seg-left {
+    background: var(--color-text-success);
+}
+
+.dc-seg-roll {
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--color-text-success) 0 3px,
+        var(--color-background-danger) 3px 6px
+    );
+}
+
+.dc-seg-lost {
+    background: var(--color-background-danger);
+}
+
+.dc-tick {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--color-background-primary);
+    opacity: 0.7;
+}
+
+.dc-hp-text {
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+.dc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin: 5px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-text-xs-size);
+    color: var(--color-text-secondary);
+}
+
+.dc-legend li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dc-key {
+    display: inline-block;
+    width: 12px;
+    height: 10px;
+    border: 1px solid var(--color-border-primary);
+    border-radius: 2px;
+}
+
+/* --- Controls --- */
+
+.dc-controls {
+    display: grid;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+    border: 1px solid var(--color-border-secondary);
+    border-radius: var(--border-radius-md);
+    background: var(--color-background-secondary);
+}
+
+.dc-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 12px;
+    align-items: end;
+}
+
+.dc-picker {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.dc-picker span,
+.dc-stepper-label {
+    font-size: var(--font-text-xs-size);
+    color: var(--color-text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dc-stepper-label b {
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.damage-calc select {
+    width: 100%;
+    height: 28px;
+    font: inherit;
+    color: var(--color-text-primary);
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--border-radius-sm);
+    padding: 0 6px;
+}
+
+.damage-calc select:focus-visible {
+    outline: 2px solid var(--color-text-info);
+    outline-offset: 1px;
+}
+
+.damage-calc button {
+    min-height: 28px;
+    background: var(--color-background-primary);
+}
+
+.damage-calc button[aria-pressed="true"] {
+    background: var(--color-background-info);
+    font-weight: 600;
+}
+
+.damage-calc button:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
+
+.dc-stepper {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 28px;
+    gap: 3px 4px;
+    align-items: center;
+    min-width: 0;
+}
+
+.dc-stepper-label {
+    grid-column: 1 / -1;
+}
+
+.dc-stepper button {
+    padding: 0;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.dc-stepper output {
+    text-align: center;
+    font-weight: 600;
+}
+
+.dc-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.dc-toggles button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px 3px 6px;
+}
+
+.dc-check {
+    display: inline-block;
+    width: 12px;
+    text-align: center;
+}
+
+.dc-hint {
+    font-size: var(--font-text-xs-size);
+    color: var(--color-text-secondary);
+    max-width: 70ch;
+}
+
+.dc-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border-secondary);
+}
+
+.dc-status p {
+    flex: 1 1 240px;
+    overflow-wrap: anywhere;
+}
+
+.dc-error {
+    padding: 7px 10px;
+    border-radius: var(--border-radius-sm);
+    background: var(--color-background-danger);
+    color: var(--color-text-danger);
+    overflow-wrap: anywhere;
+}
+
+.dc-notice {
+    margin-bottom: 14px !important;
+    padding: 7px 10px;
+    border-radius: var(--border-radius-sm);
+    background: var(--color-background-info);
+    color: var(--color-text-info);
+    overflow-wrap: anywhere;
+}
+
+.dc-readonly {
+    margin-bottom: 14px !important;
+    font-size: var(--font-text-xs-size);
+    color: var(--color-text-secondary);
+}
+
+/* --- Sets and the calculation --- */
+
+.dc-sets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    padding: 12px 0;
+    border-top: 1px solid var(--color-border-secondary);
+}
+
+.dc-controls + .dc-sets {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.dc-set-name {
+    margin: 1px 0 5px !important;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.damage-calc dl {
+    margin: 0;
+    display: grid;
+    gap: 3px;
+}
+
+.damage-calc dl > div {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 8px;
+}
+
+.damage-calc dt {
+    font-size: var(--font-text-xs-size);
+    color: var(--color-text-secondary);
+    padding-top: 1px;
+}
+
+.damage-calc dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.dc-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    font-size: var(--font-text-xs-size);
+    color: var(--color-text-secondary);
+}
+
+.dc-stats span {
+    white-space: nowrap;
+}
+
+.dc-stats .dc-stat-used {
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.dc-facts {
+    padding: 10px 0;
+    border-top: 1px solid var(--color-border-secondary);
+}
+
+.dc-desc {
+    font-family: var(--font-mono);
+    font-size: var(--font-text-xs-size);
+}
+
+.dc-assumptions {
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border-secondary);
+}
+
+.dc-assumptions summary {
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: var(--border-radius-sm);
+}
+
+.dc-assumptions summary span {
+    font-weight: 400;
+    color: var(--color-text-secondary);
+}
+
+.dc-assumptions summary:focus-visible {
+    outline: 2px solid var(--color-text-info);
+    outline-offset: 2px;
+}
+
+.dc-assumptions ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 3px;
+    color: var(--color-text-secondary);
+}
+
+.dc-assumptions li {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+    .dc-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dc-sets {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dc-result {
+        transition: opacity 120ms ease-out;
+    }
+}

@@ -1,0 +1,188 @@
+.usage-trend .view-subtitle {
+    margin-bottom: 8px;
+}
+
+.trend-figure {
+    margin: 0;
+}
+
+/* The SVG is drawn at this element's measured width (see Chart). */
+.trend-plot {
+    width: 100%;
+    overflow: hidden;
+}
+
+.trend-chart {
+    display: block;
+    font-variant-numeric: tabular-nums;
+}
+
+.trend-chart .grid {
+    stroke: var(--color-border-secondary);
+    stroke-width: 1;
+}
+
+.trend-chart .axis {
+    stroke: var(--color-border-primary);
+    stroke-width: 1;
+}
+
+.trend-chart .tick {
+    fill: var(--color-text-secondary);
+    font-size: var(--font-text-xs-size);
+}
+
+.trend-chart .area {
+    fill: var(--color-background-info);
+    opacity: 0.6;
+}
+
+.trend-chart .line {
+    fill: none;
+    stroke: var(--color-text-info);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.trend-chart .line.gap {
+    stroke-dasharray: 2 5;
+}
+
+.trend-chart .point {
+    fill: var(--color-text-info);
+    stroke: var(--color-background-primary);
+    stroke-width: 1.5;
+}
+
+.trend-chart .peak-ring {
+    fill: none;
+    stroke: var(--color-text-info);
+    stroke-width: 1.5;
+}
+
+.trend-chart .guide {
+    stroke: var(--color-border-primary);
+    stroke-width: 1;
+}
+
+.trend-chart .hit {
+    fill: transparent;
+}
+
+/* A background-coloured outline keeps a label readable where the line or the
+   shaded area passes behind it. */
+.trend-chart .point-label text {
+    paint-order: stroke;
+    stroke: var(--color-background-primary);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+.trend-chart .value {
+    fill: var(--color-text-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.trend-chart .rank {
+    fill: var(--color-text-secondary);
+    font-size: var(--font-text-xs-size);
+}
+
+.trend-caption,
+.trend-note,
+.trend-footnote {
+    margin: 6px 0 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-text-xs-size);
+}
+
+/* Hovering a point swaps this text; hold two lines so nothing below moves. */
+.trend-caption.hoverable {
+    min-height: 2.8em;
+}
+
+.trend-note {
+    font-size: var(--font-text-sm-size);
+}
+
+.trend-footnote {
+    margin-top: 10px;
+}
+
+.trend-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 4px 0 0;
+}
+
+.trend-stats > div {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-secondary);
+    border-radius: var(--border-radius-md);
+}
+
+.trend-stats dt {
+    color: var(--color-text-secondary);
+    font-size: var(--font-text-xs-size);
+}
+
+.trend-stats dd {
+    margin: 2px 0 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.trend-table {
+    margin-top: 8px;
+}
+
+.trend-table summary {
+    width: fit-content;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    border-radius: var(--border-radius-sm);
+}
+
+.trend-table summary:focus-visible {
+    outline: 2px solid var(--color-text-info);
+    outline-offset: 2px;
+}
+
+.trend-table table {
+    margin-top: 6px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.trend-table th,
+.trend-table td {
+    padding: 4px 16px 4px 0;
+    border-bottom: 1px solid var(--color-border-secondary);
+    text-align: left;
+    font-weight: 400;
+}
+
+.trend-table thead th {
+    font-weight: 600;
+    border-bottom-color: var(--color-border-primary);
+}
+
+.trend-table td {
+    text-align: right;
+}
+
+.trend-table thead th:not(:first-child) {
+    text-align: right;
+}
+
+.peak-tag {
+    color: var(--color-text-secondary);
+}

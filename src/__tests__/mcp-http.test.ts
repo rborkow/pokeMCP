@@ -463,6 +463,9 @@ describe("MCP Apps views", () => {
     const VIEWS: Record<string, string> = {
         analyze_team_types: "type-chart",
         plan_matchup: "matchup",
+        compare_speed: "speed-ladder",
+        calculate_damage: "damage-calc",
+        get_usage_trend: "usage-trend",
     };
     const viewUriPattern = (view: string) =>
         new RegExp(`^ui://vgc-teambuilder/${view}-[0-9a-f]{12}\\.html$`);

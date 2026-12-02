@@ -88,8 +88,12 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
 ### MCP Apps views (`connector/views/`)
 
 Hosts that support the MCP Apps extension (`io.modelcontextprotocol/ui`) render a view beside a
-tool's result. Two tools have one: `analyze_team_types` → `type-chart` and `plan_matchup` →
-`matchup`.
+tool's result. Five tools have one: `analyze_team_types` → `type-chart`, `plan_matchup` →
+`matchup`, `compare_speed` → `speed-ladder`, `calculate_damage` → `damage-calc` and
+`get_usage_trend` → `usage-trend`. The Speed ladder and the damage calculator are interactive:
+they call their own tool again through the host (`app.callServerTool`) with one input changed,
+and report what the user now sees with `updateModelContext`. `compare_speed`'s `order[].slot`
+exists so the ladder can map a row back to its entry in the request.
 
 - Gated by the `MCP_APPS` Worker variable: "on" in development and staging, "off" in production
   until the views have been checked in Claude, ChatGPT and VS Code. Off, the server offers no
