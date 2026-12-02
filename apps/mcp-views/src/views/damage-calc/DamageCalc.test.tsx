@@ -1,14 +1,24 @@
 import { render } from "preact-render-to-string";
 import { describe, expect, it } from "vitest";
 import type { RecalcResult } from "../../shared/serverTool.js";
-import { buildArguments, type Controls, deviations, percent, readControls, summarize } from "./controls.js";
+import {
+    buildArguments,
+    type Controls,
+    deviations,
+    percent,
+    readControls,
+    setDifferences,
+    stagedStats,
+    summarize,
+} from "./controls.js";
 import { DamageCalc, DamageCard } from "./DamageCalc.js";
 import { DAMAGE_CALC_FIXTURE, DAMAGE_CALC_IMMUNE_FIXTURE, DAMAGE_CALC_INPUT } from "./fixture.js";
 import { CalcSession } from "./session.js";
 import { type DamageCalcData, isDamageCalcData } from "./types.js";
 
+const EARTHQUAKE = { name: "Earthquake", category: "Physical" };
 const clone = (): DamageCalcData => structuredClone(DAMAGE_CALC_FIXTURE);
-const original = () => readControls(DAMAGE_CALC_INPUT, "Physical") as Controls;
+const original = () => readControls(DAMAGE_CALC_INPUT, EARTHQUAKE) as Controls;
 const withToggle = (controls: Controls, key: keyof Controls["toggles"], on = true): Controls => ({
     ...controls,
     toggles: { ...controls.toggles, [key]: on },
@@ -109,6 +119,18 @@ describe("isDamageCalcData", () => {
                 d.conditions = "Sand weather";
             },
             (d) => {
+                d.formatName = { name: "Reg M-C" };
+            },
+            (d) => {
+                d.format = 3;
+            },
+            (d) => {
+                d.attacker.status = ["burn"];
+            },
+            (d) => {
+                d.move.name = null;
+            },
+            (d) => {
                 d.assumptions = [null];
             },
             (d) => {
@@ -146,7 +168,7 @@ describe("the card", () => {
         expect(html).toMatch(/dc-seg-lost" style="width:\s?57\.97%/);
         expect(html).toContain("120–144 of 207 HP");
         expect(html).toContain("Kingambit is left with 63–87 HP from full.");
-        expect(html).toContain("One hit takes 120–144 of 207 HP (57.9–69.5%). Kingambit is left");
+        expect(html).toContain("One use of the move takes 120–144 of 207 HP (57.9–69.5%). Kingambit is left");
         expect(html).toContain("Depends on the damage roll");
     });
 
@@ -255,7 +277,7 @@ describe("read-only and interactive", () => {
     });
 
     it("offers the special stats for a special move and no stages for a status move", () => {
-        expect(readControls({ attacker: { boosts: { atk: 1, spa: 3 } }, defender: { boosts: { spd: -2 } }, move: "x" }, "Special")).toMatchObject({ attackStage: 3, defenceStage: -2 });
+        expect(readControls({ attacker: { boosts: { atk: 1, spa: 3 } }, defender: { boosts: { spd: -2 } }, move: "x" }, { name: "Flamethrower", category: "Special" })).toMatchObject({ attackStage: 3, defenceStage: -2 });
         const tool = fakeTool();
         const data = clone();
         data.move = { name: "Flamethrower", type: "Fire", category: "Special", basePower: 90 };
@@ -277,6 +299,7 @@ describe("read-only and interactive", () => {
             data: DAMAGE_CALC_FIXTURE,
             controls: withToggle(original(), "reflect"),
             changes: ["Reflect on"],
+            setNotes: [],
             pending: false,
             error: null,
             onChange: () => {},
@@ -314,7 +337,7 @@ describe("recalculation arguments", () => {
             format: "champions-regmb",
             field: { terrain: "grassy", helpingHand: true, friendGuard: false },
         };
-        const start = readControls(input, "Physical") as Controls;
+        const start = readControls(input, EARTHQUAKE) as Controls;
         expect(start).toMatchObject({ weather: null, terrain: "grassy", attackStage: 0, defenceStage: 1 });
         const next: Controls = {
             ...withToggle(withToggle(start, "helpingHand", false), "singleTarget"),
@@ -323,7 +346,7 @@ describe("recalculation arguments", () => {
             attackStage: 2,
             defenceStage: 0,
         };
-        expect(buildArguments(input, next, "Physical")).toEqual({
+        expect(buildArguments(input, next, EARTHQUAKE)).toEqual({
             attacker: { pokemon: "Garchomp", nature: "Jolly", item: "none", boosts: { spe: 1, atk: 2 } },
             defender: { pokemon: "Kingambit", status: "burn", boosts: { spd: 2 } },
             move: "Earthquake",
@@ -331,7 +354,7 @@ describe("recalculation arguments", () => {
             field: { weather: "rain", singleTarget: true },
         });
         // Nothing the strict schemas would reject: an option that is off is left out.
-        const sent = buildArguments(input, next, "Physical");
+        const sent = buildArguments(input, next, EARTHQUAKE);
         expect(JSON.stringify([sent.field, sent.attacker, sent.defender])).not.toMatch(
             /null|false|"terrain"|"helpingHand"|"def"/,
         );
@@ -340,9 +363,9 @@ describe("recalculation arguments", () => {
     it("leaves out `field` and `boosts` when nothing is set, and never edits the input", () => {
         const input = { attacker: { pokemon: "Garchomp" }, defender: { pokemon: "Kingambit" }, move: "Earthquake" };
         const frozen = structuredClone(input);
-        const start = readControls(input, "Physical") as Controls;
-        expect(buildArguments(input, start, "Physical")).toEqual(input);
-        expect(buildArguments(input, { ...start, defenceStage: -6 }, "Physical")).toEqual({
+        const start = readControls(input, EARTHQUAKE) as Controls;
+        expect(buildArguments(input, start, EARTHQUAKE)).toEqual(input);
+        expect(buildArguments(input, { ...start, defenceStage: -6 }, EARTHQUAKE)).toEqual({
             ...input,
             defender: { pokemon: "Kingambit", boosts: { def: -6 } },
         });
@@ -511,7 +534,7 @@ describe("words", () => {
 
     it("words a change back towards an original that had the option on", () => {
         const input = { ...DAMAGE_CALC_INPUT, field: { weather: "sand", reflect: true } };
-        const start = readControls(input, "Physical") as Controls;
+        const start = readControls(input, EARTHQUAKE) as Controls;
         const now = { ...withToggle(start, "reflect", false), weather: "rain" as const };
         expect(deviations(start, now, DAMAGE_CALC_FIXTURE)).toEqual([
             "weather set to rain (was sand)",
@@ -554,6 +577,7 @@ describe("hostile text", () => {
         const interactive = {
             controls,
             changes: deviations(controls, { ...controls, attackStage: 1, defenceStage: -1 }, data),
+            setNotes: [`${img}${quote}`],
             pending: false,
             error: `${script}${quote}`,
             onChange: () => {},
@@ -576,5 +600,217 @@ describe("hostile text", () => {
         // The names reach the control labels (attributes) and the changed line too.
         expect(outputs[2]).toContain(`aria-label="Lower &lt;img src=x onerror=alert(1)>'s Atk stage"`);
         expect(outputs[2]).toContain("&lt;script>x&lt;/script>&quot;>&lt;svg onload=alert(1)>");
+    });
+});
+
+
+describe("moves that read unusual stats (from review)", () => {
+    const input = (attacker = {}, defender = {}, move = "Body Press") => ({
+        attacker: { pokemon: "Garchomp", ...attacker },
+        defender: { pokemon: "Kingambit", ...defender },
+        move,
+    });
+    const card = (name: string, category: string, args: Record<string, unknown>) => {
+        const data = clone();
+        data.move = { name, type: "Fighting", category, basePower: 80 };
+        return render(<DamageCalc data={data} input={args} recalculate={fakeTool().recalculate} />);
+    };
+
+    it("Body Press attacks with the user's Defense", () => {
+        const move = { name: "Body Press", category: "Physical" };
+        const args = input({ boosts: { atk: 2, def: 1 } });
+        const start = readControls(args, move) as Controls;
+        // The Attack stage in the call is not what the stepper shows or changes.
+        expect(start).toMatchObject({ attackStage: 1, defenceStage: 0 });
+        expect(buildArguments(args, { ...start, attackStage: 3, defenceStage: -1 }, move)).toEqual({
+            attacker: { pokemon: "Garchomp", boosts: { atk: 2, def: 3 } },
+            defender: { pokemon: "Kingambit", boosts: { def: -1 } },
+            move: "Body Press",
+        });
+        const html = card("Body Press", "Physical", args);
+        expect(html).toContain(`aria-label="Garchomp's Def stage: +1"`);
+        expect(html).toContain(`aria-label="Kingambit's Def stage: +0"`);
+        expect(html).not.toContain("Atk stage");
+        // The set cards mark the stats that were read: the attacker's Def, not its Atk.
+        expect(html).toContain('<span class="dc-stat-used">Def 115</span>');
+        expect(html).not.toContain('<span class="dc-stat-used">Atk 200</span>');
+    });
+
+    it("Foul Play attacks with the target's Attack, so both stages go to the defender", () => {
+        const move = { name: "Foul Play", category: "Physical" };
+        const args = input({ boosts: { atk: 2 } }, { boosts: { atk: 1, spe: -1 } }, "Foul Play");
+        const start = readControls(args, move) as Controls;
+        expect(start).toMatchObject({ attackStage: 1, defenceStage: 0 });
+        const next = { ...start, attackStage: -1, defenceStage: 2 };
+        expect(buildArguments(args, next, move)).toEqual({
+            attacker: { pokemon: "Garchomp", boosts: { atk: 2 } },
+            defender: { pokemon: "Kingambit", boosts: { atk: -1, spe: -1, def: 2 } },
+            move: "Foul Play",
+        });
+        const data = clone();
+        data.move = { name: "Foul Play", type: "Dark", category: "Physical", basePower: 95 };
+        expect(deviations(start, next, data)).toEqual([
+            "Kingambit at -1 Atk (was +1)",
+            "Kingambit at +2 Def (was +0)",
+        ]);
+        const html = card("Foul Play", "Physical", args);
+        expect(html).toContain(`aria-label="Kingambit's Atk stage: +1"`);
+        expect(html).toContain(`aria-label="Kingambit's Def stage: +0"`);
+        expect(html).not.toContain("Garchomp's Atk stage");
+        expect(html).toContain('<span class="dc-stat-used">Atk 205</span>');
+        expect(html).not.toContain('<span class="dc-stat-used">Atk 200</span>');
+    });
+
+    it("Psyshock, Psystrike and Secret Sword are special but hit Defense", () => {
+        for (const name of ["Psyshock", "Psystrike", "Secret Sword", "secret-sword"]) {
+            expect(stagedStats({ name, category: "Special" })).toEqual({
+                attack: { side: "attacker", stat: "spa" },
+                defence: "def",
+            });
+        }
+        const move = { name: "Psyshock", category: "Special" };
+        const args = input({}, { boosts: { spd: 2 } }, "Psyshock");
+        const start = readControls(args, move) as Controls;
+        expect(start.defenceStage).toBe(0);
+        expect(buildArguments(args, { ...start, attackStage: 1, defenceStage: 1 }, move)).toEqual({
+            attacker: { pokemon: "Garchomp", boosts: { spa: 1 } },
+            defender: { pokemon: "Kingambit", boosts: { spd: 2, def: 1 } },
+            move: "Psyshock",
+        });
+        const html = card("Psyshock", "Special", args);
+        expect(html).toContain("Garchomp's SpA stage");
+        expect(html).toContain("Kingambit's Def stage");
+        expect(html).toContain('<span class="dc-stat-used">Def 140</span>');
+    });
+
+    it("moves that pick their stats in the calculation get their category's usual pair", () => {
+        expect(stagedStats({ name: "Photon Geyser", category: "Special" })).toEqual({
+            attack: { side: "attacker", stat: "spa" },
+            defence: "spd",
+        });
+        expect(stagedStats({ name: "Shell Side Arm", category: "Special" })?.defence).toBe("spd");
+        expect(stagedStats({ name: "Earthquake", category: "Physical" })).toEqual({
+            attack: { side: "attacker", stat: "atk" },
+            defence: "def",
+        });
+        expect(stagedStats({ name: "Protect", category: "Status" })).toBeNull();
+    });
+});
+
+describe("wording that holds for multi-hit moves (from review)", () => {
+    it("speaks of one use of the move, never one hit", () => {
+        const data = clone();
+        data.move = { name: "Population Bomb", type: "Normal", category: "Physical", basePower: 20 };
+        data.damage = { min: 100, max: 130, minPercent: 48.31, maxPercent: 62.8, defenderHp: 207 };
+        const html = render(<DamageCalc data={data} />);
+        expect(html).toContain("One use of the move takes <strong>100–130 of 207 HP</strong>");
+        expect(html).toContain("HP after one use of the move. One use of the move takes 100–130 of 207 HP");
+        expect(html).not.toMatch(/one hit/i);
+        expect(render(<DamageCalc data={DAMAGE_CALC_IMMUNE_FIXTURE} />)).not.toMatch(/one hit/i);
+    });
+});
+
+describe("the move's type and power as calculated (from review)", () => {
+    const subtitle = (data: DamageCalcData) =>
+        /class="view-subtitle">([^<]*)</.exec(render(<DamageCalc data={data} />))?.[1];
+    const weatherBall = () => {
+        const data = clone();
+        data.move = { name: "Weather Ball", type: "Normal", category: "Special", basePower: 50 };
+        delete data.formatName;
+        return data;
+    };
+
+    it("shows the type and power the description says were used", () => {
+        const data = weatherBall();
+        data.description =
+            "32+ SpA Pelipper Weather Ball (100 BP Water) vs. 32 HP / 0 SpD Kingambit in Rain: 120-144 (57.9 - 69.5%) -- guaranteed 2HKO";
+        expect(subtitle(data)).toBe("Water type in this calculation · Special · 100 base power");
+    });
+
+    it("shows a changed power alone", () => {
+        const data = clone();
+        delete data.formatName;
+        data.move = { name: "Facade", type: "Normal", category: "Physical", basePower: 70 };
+        data.description = "32+ Atk Guts Ursaluna Facade (140 BP) vs. 32 HP / 0 Def Kingambit: 120-144";
+        expect(subtitle(data)).toBe("Normal type · Physical · 140 base power in this calculation");
+    });
+
+    it("keeps the result's own values otherwise", () => {
+        const data = weatherBall();
+        data.description = "32+ SpA Pelipper Weather Ball vs. 32 HP / 0 SpD Kingambit: 60-72";
+        expect(subtitle(data)).toBe("Normal type · Special · 50 base power");
+        // A bracket elsewhere in the line, or one that is not a power, is not the move's.
+        data.description = "32+ SpA Pelipper Weather Ball vs. Kingambit (100 BP Water): 60-72";
+        expect(subtitle(data)).toBe("Normal type · Special · 50 base power");
+        data.description = "Pelipper Weather Ball (<img src=x> BP) vs. Kingambit: 60-72";
+        expect(subtitle(data)).toBe("Normal type · Special · 50 base power");
+        // A base power the description repeats unchanged gets no note.
+        data.description = "Pelipper Weather Ball (50 BP) vs. Kingambit: 60-72";
+        expect(subtitle(data)).toBe("Normal type · Special · 50 base power");
+        expect(subtitle(DAMAGE_CALC_FIXTURE)).toContain("Ground type · Physical · 100 base power");
+    });
+});
+
+describe("sets filled in differently by a recalculation (from review)", () => {
+    const refilled = () => {
+        const data = recalculated(38.65, 46.38, "guaranteed 3HKO");
+        data.defender.item = "Leftovers";
+        return data;
+    };
+
+    it("finds nothing when the sets match", () => {
+        const same = recalculated(38.65, 46.38, "guaranteed 3HKO");
+        same.attacker.boosts = { atk: 1 };
+        expect(setDifferences(DAMAGE_CALC_FIXTURE, same)).toEqual([]);
+    });
+
+    it("says which set changed and how", () => {
+        expect(setDifferences(DAMAGE_CALC_FIXTURE, refilled())).toEqual([
+            "Kingambit's set was filled in differently this time: Leftovers instead of Chople Berry",
+        ]);
+        const data = refilled();
+        data.attacker.nature = "Jolly";
+        data.attacker.statPoints = { hp: 0, atk: 32, def: 0, spa: 0, spd: 2, spe: 32 };
+        data.attacker.ability = "Sand Veil";
+        data.defender.item = null;
+        expect(setDifferences(DAMAGE_CALC_FIXTURE, data)).toEqual([
+            "Garchomp's set was filled in differently this time: Jolly, 32 Atk / 2 SpD / 32 Spe " +
+                "instead of Adamant, 2 HP / 32 Atk / 32 Spe; Sand Veil instead of Rough Skin",
+            "Kingambit's set was filled in differently this time: no item instead of Chople Berry",
+        ]);
+    });
+
+    it("tells the model instead of claiming the rest is unchanged, and shows it on the card", async () => {
+        const { calc, calls, told } = session();
+        calc.change(withToggle(original(), "reflect"));
+        calls[0].resolve({ ok: true, data: refilled() });
+        await settled();
+        expect(told).toEqual([
+            "In the damage calculator the user changed the conditions (Reflect on): Garchomp's " +
+                "Earthquake now does 38.6–46.3% to Kingambit (guaranteed 3HKO). Kingambit's set was " +
+                "filled in differently this time: Leftovers instead of Chople Berry. Nothing else " +
+                "differs from the original call.",
+        ]);
+        expect(told[0]).not.toContain("Everything else is unchanged");
+        expect(calc.state.setNotes).toHaveLength(1);
+        const html = render(<DamageCard {...calc.state} onChange={() => {}} onReset={() => {}} />);
+        expect(html).toMatch(
+            /class="dc-notice">.*Kingambit's set was filled in differently this time: Leftovers instead of Chople Berry\./,
+        );
+        // Back at the original result, the notice goes.
+        calc.reset();
+        expect(calc.state.setNotes).toEqual([]);
+        expect(
+            render(<DamageCard {...calc.state} onChange={() => {}} onReset={() => {}} />),
+        ).not.toContain("dc-notice");
+    });
+
+    it("keeps the claim when the sets match", async () => {
+        const { calc, calls, told } = session();
+        calc.change(withToggle(original(), "reflect"));
+        calls[0].resolve({ ok: true, data: recalculated(38.65, 46.38, "guaranteed 3HKO") });
+        await settled();
+        expect(told[0]).toContain("Everything else is unchanged from the original call.");
+        expect(calc.state.setNotes).toEqual([]);
     });
 });

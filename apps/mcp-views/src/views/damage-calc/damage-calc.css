@@ -285,6 +285,15 @@
     overflow-wrap: anywhere;
 }
 
+.dc-notice {
+    margin-bottom: 14px !important;
+    padding: 7px 10px;
+    border-radius: var(--border-radius-sm);
+    background: var(--color-background-info);
+    color: var(--color-text-info);
+    overflow-wrap: anywhere;
+}
+
 .dc-readonly {
     margin-bottom: 14px !important;
     font-size: var(--font-text-xs-size);

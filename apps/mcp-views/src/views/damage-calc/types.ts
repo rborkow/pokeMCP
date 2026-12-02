@@ -89,6 +89,7 @@ export function isDamageCalcData(value: unknown): value is DamageCalcData {
                 isNullableNumber(knockOut.hits) &&
                 isNullableNumber(knockOut.chancePercent))) &&
         isOptional(value.noDamageReason, "string") &&
+        isOptional(value.format, "string") &&
         isOptional(value.formatName, "string") &&
         typeof value.description === "string" &&
         isStrings(value.conditions) &&

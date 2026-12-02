@@ -15,6 +15,7 @@ import {
     deviations,
     readControls,
     sameControls,
+    setDifferences,
     summarize,
     type ToolArguments,
 } from "./controls.js";
@@ -27,6 +28,8 @@ export interface SessionState {
     controls: Controls | null;
     /** How `controls` differ from the original call, in words. */
     changes: string[];
+    /** Where the recalculated sets differ from the original result's, in words. */
+    setNotes: string[];
     pending: boolean;
     /** Why the last recalculation failed, until the next change. */
     error: string | null;
@@ -52,9 +55,9 @@ export class CalcSession {
         const { data, input, recalculate } = options;
         // Interactive only with both a way to call the tool and the original
         // arguments to call it with.
-        this.original = recalculate && input ? readControls(input, data.move.category) : null;
+        this.original = recalculate && input ? readControls(input, data.move) : null;
         this.applied = this.original;
-        this.state = { data, controls: this.original, changes: [], pending: false, error: null };
+        this.state = { data, controls: this.original, changes: [], setNotes: [], pending: false, error: null };
     }
 
     /** Call `listener` after each state change; returns the unsubscribe, which also retires the session. */
@@ -87,7 +90,7 @@ export class CalcSession {
 
     private settle(data: DamageCalcData, controls: Controls): void {
         this.applied = controls;
-        this.state = { ...this.state, data };
+        this.state = { ...this.state, data, setNotes: setDifferences(this.options.data, data) };
     }
 
     private update(patch: Partial<SessionState>): void {
@@ -117,7 +120,7 @@ export class CalcSession {
                 !sameControls(this.state.controls, this.applied)
             ) {
                 const target = this.state.controls;
-                const args = buildArguments(input, target, this.options.data.move.category);
+                const args = buildArguments(input, target, this.options.data.move);
                 const result = await recalculate(args).catch(
                     (): RecalcResult<DamageCalcData> => ({
                         ok: false,
@@ -130,7 +133,7 @@ export class CalcSession {
                 if (result.ok) {
                     this.settle(result.data, target);
                     this.update({});
-                    tellModel?.(summarize(result.data, this.state.changes));
+                    tellModel?.(summarize(result.data, this.state.changes, this.state.setNotes));
                 } else {
                     this.update({ controls: this.applied, error: result.message });
                 }
