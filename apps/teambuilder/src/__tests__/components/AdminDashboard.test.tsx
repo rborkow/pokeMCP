@@ -4,6 +4,12 @@ import { render, screen, waitFor } from "../test-utils";
 
 // What the worker's admin API returns. Analytics Engine sends some numbers as
 // strings, so the fixtures mix both.
+/** An Analytics Engine bucket ("YYYY-MM-DD HH:00:00", UTC) `hours` before now. */
+function hoursAgoBucket(hours: number): string {
+    const date = new Date(Date.now() - hours * 3_600_000);
+    return `${date.toISOString().slice(0, 13).replace("T", " ")}:00:00`;
+}
+
 const RESPONSES: Record<string, unknown> = {
     overview: {
         toolCalls: { total: "240", successes: "228", avg_response_ms: 92.4 },
@@ -17,7 +23,9 @@ const RESPONSES: Record<string, unknown> = {
             p95_ms: 410,
         },
     },
-    usage: { data: [{ bucket: "2026-11-12 20:00:00", event_type: "tool_call", count: "12" }] },
+    // An hour ago, so it stays inside the chart's window whenever the test runs
+    // (a fixed date fell out of it once it was older than the chart's slot limit).
+    usage: { data: [{ bucket: hoursAgoBucket(1), event_type: "tool_call", count: "12" }] },
     tools: {
         tools: [{ tool_name: "get_pokemon_usage", calls: 90, successes: 88, avg_response_ms: 75 }],
         formats: [{ format: "champions-regmc", calls: 200 }],
