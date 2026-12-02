@@ -32,10 +32,26 @@ const VIEW_INFO: Record<ViewName, { title: string; description: string }> = {
             "Grid of each of your six against each of theirs, with the four to bring and the " +
             "two to lead marked, from plan_matchup.",
     },
+    "damage-calc": {
+        title: "Damage calculation",
+        description:
+            "One move's damage against one Pokémon as an HP bar with the knock-out chance, " +
+            "with battle conditions the user can change, from calculate_damage.",
+    },
+    "speed-ladder": {
+        title: "Speed ladder",
+        description:
+            "Turn order ranked by final Speed, with Trick Room and Tailwind switches, " +
+            "from compare_speed.",
+    },
     "type-chart": {
         title: "Defensive type chart",
         description:
             "Chart of how each attacking type hits each team member, from analyze_team_types.",
+    },
+    "usage-trend": {
+        title: "Usage trend",
+        description: "Chart of one Pokémon's monthly usage and rank, from get_usage_trend.",
     },
 };
 
