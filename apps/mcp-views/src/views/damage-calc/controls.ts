@@ -236,7 +236,9 @@ function outcome(data: DamageCalcData, verb: string): string {
         const reason = data.noDamageReason ? ` (${data.noDamageReason.replace(/\.$/, "")})` : "";
         return `${subject} ${verb} no damage to ${defender.pokemon}${reason}`;
     }
-    const range = `${percent(damage.minPercent)}–${percent(damage.maxPercent)}%`;
+    // The tool's own text gives the model two-decimal percentages; use the
+    // same figures so the note and that text never disagree.
+    const range = `${damage.minPercent}–${damage.maxPercent}%`;
     return `${subject} ${verb} ${range} to ${defender.pokemon}${knockOut ? ` (${knockOut.text})` : ""}`;
 }
 

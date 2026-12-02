@@ -383,7 +383,7 @@ describe("the session", () => {
         expect(calc.state.data.knockOut?.text).toBe("guaranteed 3HKO");
         expect(told).toEqual([
             "In the damage calculator the user changed the conditions (Reflect on): Garchomp's " +
-                "Earthquake now does 38.6–46.3% to Kingambit (guaranteed 3HKO). Everything else is " +
+                "Earthquake now does 38.65–46.38% to Kingambit (guaranteed 3HKO). Everything else is " +
                 "unchanged from the original call.",
         ]);
     });
@@ -484,7 +484,7 @@ describe("the session", () => {
         expect(calc.state.controls).toEqual(original());
         expect(told[1]).toBe(
             "In the damage calculator the user undid their changes, so it shows the original call " +
-                "again: Garchomp's Earthquake does 57.9–69.5% to Kingambit (guaranteed 2HKO).",
+                "again: Garchomp's Earthquake does 57.97–69.57% to Kingambit (guaranteed 2HKO).",
         );
     });
 
@@ -787,7 +787,7 @@ describe("sets filled in differently by a recalculation (from review)", () => {
         await settled();
         expect(told).toEqual([
             "In the damage calculator the user changed the conditions (Reflect on): Garchomp's " +
-                "Earthquake now does 38.6–46.3% to Kingambit (guaranteed 3HKO). Kingambit's set was " +
+                "Earthquake now does 38.65–46.38% to Kingambit (guaranteed 3HKO). Kingambit's set was " +
                 "filled in differently this time: Leftovers instead of Chople Berry. Nothing else " +
                 "differs from the original call.",
         ]);

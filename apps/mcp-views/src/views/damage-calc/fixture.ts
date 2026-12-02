@@ -99,28 +99,34 @@ export const DAMAGE_CALC_FIXTURE: DamageCalcData = {
 };
 
 /**
- * The no-damage shape (`knockOut` absent, `noDamageReason` set), derived from
- * the fixture with the wording calculateDamage uses for an immunity:
- * Earthquake into a Flying type.
+ * The no-damage shape (`knockOut` absent, `noDamageReason` set): a real
+ * production result for Earthquake into Corviknight (2026-12-01).
  */
-export const DAMAGE_CALC_IMMUNE_FIXTURE: DamageCalcData = (() => {
-    const { knockOut: _knockOut, ...rest } = DAMAGE_CALC_FIXTURE;
-    return {
-        ...rest,
-        defender: {
-            pokemon: "Corviknight",
-            nature: "Impish",
-            statPoints: { hp: 32, atk: 0, def: 32, spa: 0, spd: 2, spe: 0 },
-            ability: "Mirror Armor",
-            item: "Leftovers",
-            stats: { hp: 205, atk: 107, def: 172, spa: 65, spd: 106, spe: 87 },
-        },
-        damage: { min: 0, max: 0, minPercent: 0, maxPercent: 0, defenderHp: 205 },
-        noDamageReason: "Corviknight is immune to Ground-type moves.",
-        description: "Garchomp Earthquake vs. Corviknight: no damage",
-        assumptions: [
-            ...rest.assumptions.filter((line) => !line.startsWith("Kingambit")),
-            "Corviknight: Impish, 32 HP / 32 Def / 2 SpD (most common in Champions Reg M-C usage; no spread was given)",
-        ],
-    };
-})();
+export const DAMAGE_CALC_IMMUNE_FIXTURE: DamageCalcData = {
+    format: "champions-regmc",
+    formatName: "Pokémon Champions — Regulation M-C",
+    attacker: DAMAGE_CALC_FIXTURE.attacker,
+    defender: {
+        pokemon: "Corviknight",
+        nature: "Careful",
+        statPoints: { hp: 32, atk: 1, def: 1, spa: 0, spd: 15, spe: 17 },
+        ability: "Mirror Armor",
+        item: "Psychic Seed",
+        stats: { hp: 205, atk: 108, def: 126, spa: 65, spd: 132, spe: 104 },
+    },
+    move: { name: "Earthquake", type: "Ground", category: "Physical", basePower: 100 },
+    damage: { min: 0, max: 0, minPercent: 0, maxPercent: 0, defenderHp: 205 },
+    noDamageReason: "Corviknight is immune to Ground-type moves.",
+    description: "Garchomp Earthquake vs. Corviknight: no damage",
+    conditions: [],
+    assumptions: [
+        "level 50, doubles battle",
+        "spread move hitting both opponents (75% damage); set singleTarget when one target is left",
+        "Garchomp: Adamant, 2 HP / 32 Atk / 32 Spe (most common in Champions Reg M-C usage; no spread was given)",
+        "Garchomp: Rough Skin (most common in Champions Reg M-C usage; no ability was given)",
+        "Garchomp: Choice Scarf (most common in Champions Reg M-C usage; no item was given)",
+        "Corviknight: Careful, 32 HP / 1 Atk / 1 Def / 15 SpD / 17 Spe (most common in Champions Reg M-C usage; no spread was given)",
+        "Corviknight: Mirror Armor (most common in Champions Reg M-C usage; no ability was given)",
+        "Corviknight: Psychic Seed (most common in Champions Reg M-C usage; no item was given)",
+    ],
+};
