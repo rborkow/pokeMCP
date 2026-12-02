@@ -1,6 +1,7 @@
 /**
  * Preview states for the Speed ladder: ?view=speed-ladder, plus &tr=1 for
- * Trick Room, &tie=1 for a three-way Speed tie, &interactive=1 for Tailwind
+ * Trick Room, &tie=1 for a three-way Speed tie, &slow=1 for a paralysed
+ * Whimsicott, &interactive=1 for Tailwind
  * buttons backed by a fake recalculation, and &fail=1 to make that fake fail.
  */
 import type { Recalculate } from "../../shared/serverTool.js";
@@ -52,7 +53,16 @@ export function preview(params: URLSearchParams) {
                           : entry,
                   ),
               }
-            : SPEED_LADDER_FIXTURE;
+            : params.get("slow") === "1"
+              ? {
+                    ...SPEED_LADDER_FIXTURE,
+                    order: SPEED_LADDER_FIXTURE.order.map((entry) =>
+                        entry.slot === 5
+                            ? { ...entry, speed: 92, conditions: ["paralysis"] }
+                            : entry,
+                    ),
+                }
+              : SPEED_LADDER_FIXTURE;
     return (
         <SpeedLadder
             data={data}
