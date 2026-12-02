@@ -4,7 +4,8 @@
  * Every view follows the same lifecycle: register handlers, connect over
  * postMessage, then render from the tool's `structuredContent`. Views never
  * fetch data on load; the host pushes the result the model's tool call
- * produced.
+ * produced. Interactive views also get the call's arguments, so they can
+ * call the same tool again with one input changed (see serverTool.ts).
  */
 import {
     App,
@@ -15,10 +16,12 @@ import {
 } from "@modelcontextprotocol/ext-apps";
 import { useEffect, useState } from "preact/hooks";
 
+export type ToolArguments = Record<string, unknown>;
+
 export type ViewState<T> =
     | { status: "connecting" }
     | { status: "waiting"; app: App }
-    | { status: "ready"; app: App; data: T }
+    | { status: "ready"; app: App; data: T; input: ToolArguments | null }
     | { status: "error"; message: string };
 
 function applyContext(context: McpUiHostContext | undefined): void {
@@ -37,19 +40,26 @@ export function useMcpApp<T>(name: string): ViewState<T> {
 
     useEffect(() => {
         const app = new App({ name, version: "1.0.0" });
+        // The host sends the arguments before the result. Hosts that don't
+        // send them leave this null, and interactive views stay read-only.
+        let input: ToolArguments | null = null;
 
         // Handlers go on before connect(), or the first notification is lost.
+        app.ontoolinput = (params) => {
+            input = (params.arguments as ToolArguments | undefined) ?? null;
+            setState((prev) => (prev.status === "ready" ? { ...prev, input } : prev));
+        };
         app.ontoolresult = (result) => {
             if (result.isError || !result.structuredContent) {
                 // The model sees the tool's own error text; the view only
                 // needs to stop waiting.
                 setState({
                     status: "error",
-                    message: "This result has nothing to chart. The text answer has the details.",
+                    message: "This result has nothing to show. The text answer has the details.",
                 });
                 return;
             }
-            setState({ status: "ready", app, data: result.structuredContent as T });
+            setState({ status: "ready", app, data: result.structuredContent as T, input });
         };
         app.onhostcontextchanged = (context) => applyContext(context);
         app.onerror = (error) => console.error(error);

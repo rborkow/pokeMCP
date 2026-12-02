@@ -825,6 +825,11 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             order: z
                 .array(
                     z.object({
+                        slot: z
+                            .number()
+                            .describe(
+                                "Position of this entry in the request's `pokemon` list, from 0",
+                            ),
                         pokemon: z.string(),
                         speed: z.number().describe("Speed after every modifier"),
                         speedStat: z.number().describe("Speed stat before modifiers"),
