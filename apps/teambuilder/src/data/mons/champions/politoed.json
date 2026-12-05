@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,190 +17,172 @@
    "usage": 0.0730958,
    "rank": 24,
    "raw": 226620
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0515761,
+   "rank": 33,
+   "raw": 108405
   }
  ],
  "abilities": [
   [
    "Drizzle",
-   99.8330851056721
+   99.8343892693099
   ],
   [
    "Water Absorb",
-   0.1623015190575135
+   0.16528050881250983
   ],
   [
    "Damp",
-   0.00461337527037492
+   0.0003302218776031252
   ]
  ],
  "items": [
   [
    "Sitrus Berry",
-   40.72270739776281
-  ],
-  [
-   "Choice Scarf",
-   21.3491966500133
+   44.504294656505024
   ],
   [
    "Mystic Water",
-   20.261300242268497
+   22.25974083900047
   ],
   [
    "Life Orb",
-   11.96149291771649
+   18.610958044255447
+  ],
+  [
+   "Choice Scarf",
+   4.442356825472743
   ],
   [
    "Leftovers",
-   1.3408143484535502
+   2.457548688698452
   ],
   [
    "Damp Rock",
-   0.8705057025101045
+   2.4173627991365607
+  ],
+  [
+   "Mental Herb",
+   1.399757037677177
   ],
   [
    "Rindo Berry",
-   0.7976257320268039
-  ],
-  [
-   "Wacan Berry",
-   0.5851468903317502
+   1.218888440375387
   ]
  ],
  "moves": [
   [
-   "Weather Ball",
-   20.10301015214269
+   "Protect",
+   23.310554142079788
   ],
   [
-   "Protect",
-   18.725940651928724
+   "Weather Ball",
+   18.263703115022693
   ],
   [
    "Muddy Water",
-   17.59938659340741
+   14.321596702433004
   ],
   [
    "Ice Beam",
-   16.321697204525716
+   13.961984862941499
   ],
   [
    "Perish Song",
-   7.100915412023641
+   10.289461248143091
   ],
   [
    "Encore",
-   5.302644313382207
-  ],
-  [
-   "Icy Wind",
-   4.318334253682311
+   4.992441058310969
   ],
   [
    "Rain Dance",
-   3.9939448183924053
+   3.7799213643002663
   ],
   [
-   "Psych Up",
-   3.603287198774352
+   "Hypnosis",
+   2.8622305777737727
+  ],
+  [
+   "Icy Wind",
+   2.390470451653629
   ],
   [
    "Helping Hand",
-   1.2560860519742911
+   1.9429869282908532
   ]
  ],
  "spreads": [
   [
-   "Timid:2/0/0/32/0/32",
-   20.51093472187044
+   "Quiet:12/0/30/24/0/0",
+   11.202003570592547
   ],
   [
    "Modest:7/0/0/32/0/27",
-   5.577083183810746
+   7.127622083765699
   ],
   [
-   "Modest:32/0/0/30/0/4",
-   5.025364806382018
+   "Timid:2/0/0/32/0/32",
+   3.711429722978807
   ],
   [
    "Calm:31/0/23/0/12/0",
-   3.7826737152780865
+   3.5655996889640433
   ],
   [
-   "Calm:32/0/15/4/10/5",
-   3.781312319730197
+   "Relaxed:31/0/25/0/10/0",
+   3.299849770816659
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Archaludon",
-   16.16770999304423
-  ],
-  [
-   "Rillaboom",
-   7.44404499285764
+   16.43738562396006
   ],
   [
    "Incineroar",
-   7.078733761003245
+   10.290826342317942
   ],
   [
-   "Golisopod-Mega",
-   7.060392888563991
-  ],
-  [
-   "Charizard-Mega-Y",
-   6.041115908017977
+   "Rillaboom",
+   9.53073625993456
   ],
   [
    "Gengar-Mega",
-   5.535641702343968
+   7.387473612442877
+  ],
+  [
+   "Charizard-Mega-Y",
+   4.999021297116007
   ],
   [
    "Farigiraf",
-   5.290200202530191
+   3.851612841924998
   ],
   [
-   "Raichu-Mega-X",
-   3.635333444583956
-  ],
-  [
-   "Espathra",
-   3.431402803705667
+   "Golisopod-Mega",
+   3.8228737317326296
   ],
   [
    "Grimmsnarl",
-   3.194009964768156
+   3.36512771530135
+  ],
+  [
+   "Swampert-Mega",
+   2.835207674863647
+  ],
+  [
+   "Gengar",
+   2.451667051402367
   ]
  ],
  "counters": [
   {
-   "name": "Indeedee-F",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Gardevoir-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Salamence-Mega",
+   "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -212,36 +194,43 @@
    "switchPct": 0
   },
   {
-   "name": "Archaludon",
+   "name": "Kommo-o",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Swampert-Mega",
+   "name": "Raichu-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Indeedee-F",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Sinistcha",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Charizard-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Whimsicott",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   }
  ],
  "builds": [
-  {
-   "item": "Sitrus Berry",
-   "ability": "Drizzle",
-   "moves": [
-    "Weather Ball",
-    "Encore",
-    "Perish Song",
-    "Protect"
-   ],
-   "count": 9,
-   "bestPlacing": 1,
-   "bestPlayer": "JoMcCloud23",
-   "eventName": "GLORY OF CHAMPIONS #2 - REGULATION M-C",
-   "eventSlug": "2026-10-28-glory-of-champions-2-regulation-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad923ae115c12b73a5a941c",
-   "nature": "Calm"
-  },
   {
    "item": "Mystic Water",
    "ability": "Drizzle",
@@ -251,29 +240,46 @@
     "Ice Beam",
     "Protect"
    ],
-   "count": 8,
+   "count": 3,
    "bestPlacing": 1,
-   "bestPlayer": "Z2R Carretta",
-   "eventName": "Intimidators Champions Challenge #50 REG M-C",
-   "eventSlug": "2026-10-12-intimidators-champions-challenge-50-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6accfc7d115c12b73a5a2049",
+   "bestPlayer": "Simoeldiablo",
+   "eventName": "Friday Fight Night 82! $50 Prize & Team Report",
+   "eventSlug": "2026-11-20-friday-fight-night-82-50-prize-team-report",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af7f53cb2fccaf0272d1cb8",
    "nature": "Modest"
   },
   {
    "item": "Life Orb",
    "ability": "Drizzle",
    "moves": [
+    "Protect",
     "Weather Ball",
-    "Muddy Water",
     "Ice Beam",
+    "Muddy Water"
+   ],
+   "count": 2,
+   "bestPlacing": 2,
+   "bestPlayer": "Bebzun",
+   "eventName": "Amyverse VGC Champions Arena #20 ❤️ Cash Prize!",
+   "eventSlug": "2026-11-23-amyverse-vgc-champions-arena-20-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afba7bfb2fccaf0272d46ea",
+   "nature": "Modest"
+  },
+  {
+   "item": "Sitrus Berry",
+   "ability": "Drizzle",
+   "moves": [
+    "Weather Ball",
+    "Icy Wind",
+    "Helping Hand",
     "Protect"
    ],
    "count": 2,
-   "bestPlacing": 3,
-   "bestPlayer": "Saret",
-   "eventName": "Trinity Tournament 18 (Double Format)",
-   "eventSlug": "2026-11-08-trinity-tournament-18-double-format",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae35ea122fd412b92a4f526",
+   "bestPlacing": 7,
+   "bestPlayer": "lucardrgs",
+   "eventName": "Intimidators Champions Challenge #55 REG M-C",
+   "eventSlug": "2026-11-16-intimidators-champions-challenge-55-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afb3ba6b2fccaf0272d40a9",
    "nature": "Modest"
   }
  ]

@@ -1,6 +1,28 @@
 [
     {
         "slug": "champions",
+        "month": "2026-12",
+        "title": "Pokémon Champions — Regulation M-C Meta Report — December 2026",
+        "description": "Sneasler leads Pokémon Champions — Regulation M-C with 41.41% usage in November 2026. Full usage table, month-over-month risers and fallers, and data-grounded analysis.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "dataThrough": "2026-11",
+        "formatId": "gen9championsvgc2026regmc",
+        "formatName": "Pokémon Champions — Regulation M-C",
+        "sources": [
+            {
+                "label": "Smogon usage stats — gen9championsvgc2026regmc, November 2026",
+                "url": "https://www.smogon.com/stats/2026-11/gen9championsvgc2026regmc-0.txt"
+            },
+            {
+                "label": "Smogon usage stats — gen9championsvgc2026regmc, October 2026",
+                "url": "https://www.smogon.com/stats/2026-10/gen9championsvgc2026regmc-0.txt"
+            }
+        ],
+        "generated": true
+    },
+    {
+        "slug": "champions",
         "month": "2026-11",
         "title": "Pokémon Champions — Regulation M-C Meta Report — November 2026",
         "description": "Sneasler leads Pokémon Champions — Regulation M-C with 35.63% usage in October 2026. Full usage table, month-over-month risers and fallers, and data-grounded analysis.",
@@ -59,6 +81,28 @@
                 "url": "https://www.smogon.com/stats/2026-04/gen9championsvgc2026regma-0.txt"
             }
         ]
+    },
+    {
+        "slug": "ou",
+        "month": "2026-12",
+        "title": "Smogon Gen 9 OU Meta Report — December 2026",
+        "description": "Great Tusk leads Smogon Gen 9 OU with 30.49% usage in November 2026. Full usage table, month-over-month risers and fallers, and data-grounded analysis.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "dataThrough": "2026-11",
+        "formatId": "gen9ou",
+        "formatName": "Smogon Gen 9 OU",
+        "sources": [
+            {
+                "label": "Smogon usage stats — gen9ou, November 2026",
+                "url": "https://www.smogon.com/stats/2026-11/gen9ou-0.txt"
+            },
+            {
+                "label": "Smogon usage stats — gen9ou, October 2026",
+                "url": "https://www.smogon.com/stats/2026-10/gen9ou-0.txt"
+            }
+        ],
+        "generated": true
     },
     {
         "slug": "ou",

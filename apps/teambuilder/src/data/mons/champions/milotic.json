@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,161 +17,167 @@
    "usage": 0.0711073,
    "rank": 27,
    "raw": 324241
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0974152,
+   "rank": 18,
+   "raw": 233371
   }
  ],
  "abilities": [
   [
    "Competitive",
-   99.39534118998478
+   99.49091579864793
   ],
   [
    "Marvel Scale",
-   0.5909252020927549
+   0.50353471573313
   ],
   [
    "Cute Charm",
-   0.013733607922464312
+   0.005549485618931924
   ]
  ],
  "items": [
   [
    "Leftovers",
-   49.195551652623905
+   51.79525199001299
   ],
   [
    "Sitrus Berry",
-   33.07852938050473
+   35.30278365640716
   ],
   [
    "Psychic Seed",
-   8.493314968966423
-  ],
-  [
-   "Grassy Seed",
-   3.471464620745335
+   5.781803498174824
   ],
   [
    "Rindo Berry",
-   1.3823504613789614
+   2.0615575977746534
+  ],
+  [
+   "Wide Lens",
+   0.98287943740079
+  ],
+  [
+   "Grassy Seed",
+   0.9138437953169691
   ],
   [
    "Electric Seed",
-   1.2915823308766075
+   0.7196952274458489
   ],
   [
-   "Choice Scarf",
-   0.6832934888991343
-  ],
-  [
-   "Mystic Water",
-   0.536567698451226
+   "Zoom Lens",
+   0.6772716835910438
   ]
  ],
  "moves": [
   [
    "Protect",
-   17.179672648588394
+   18.088183300031343
   ],
   [
    "Scald",
-   13.875833411181432
+   13.28619917306616
   ],
   [
    "Ice Beam",
-   12.569656888547021
-  ],
-  [
-   "Icy Wind",
-   11.424475407639797
+   13.244200684357043
   ],
   [
    "Muddy Water",
-   11.170354875868432
+   11.842554040255404
+  ],
+  [
+   "Icy Wind",
+   11.647063830850565
   ],
   [
    "Coil",
-   10.487171658032294
+   10.78005008560201
   ],
   [
    "Hypnosis",
-   9.770496962359369
+   10.439936888799261
   ],
   [
    "Recover",
-   5.823060044649198
+   5.803025425490553
   ],
   [
    "Life Dew",
-   3.2928295155017486
+   1.8648145656476989
   ],
   [
-   "Haze",
-   1.0272249731468088
+   "Helping Hand",
+   0.9722883934625984
   ]
  ],
  "spreads": [
   [
-   "Calm:32/0/29/0/5/0",
-   5.096145714550124
-  ],
-  [
    "Calm:32/0/17/8/5/4",
-   3.3685333326368756
+   11.762274198413214
   ],
   [
-   "Calm:32/0/27/0/5/2",
-   2.1894639684934334
+   "Modest:32/0/12/10/0/12",
+   3.8223568871553564
   ],
   [
-   "Calm:31/0/15/0/12/8",
-   1.7688231919300306
+   "Calm:30/0/11/0/25/0",
+   3.8081354909754457
   ],
   [
-   "Modest:32/0/14/20/0/0",
-   1.6673818780811485
+   "Calm:32/0/29/0/5/0",
+   3.433972986265151
+  ],
+  [
+   "Calm:32/0/10/17/5/2",
+   2.5842735139827706
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Rillaboom",
-   8.671093146923063
+   9.144445217172885
   ],
   [
    "Gholdengo",
-   7.173636233831079
-  ],
-  [
-   "Sneasler",
-   5.537982356599457
-  ],
-  [
-   "Tyranitar-Mega",
-   4.721477427764674
-  ],
-  [
-   "Salamence-Mega",
-   4.654723391592197
+   7.910089017189827
   ],
   [
    "Staraptor-Mega",
-   4.558054479038456
-  ],
-  [
-   "Excadrill",
-   4.427976872829213
-  ],
-  [
-   "Incineroar",
-   4.405908956701097
+   6.973779805313709
   ],
   [
    "Raichu-Mega-Y",
-   4.221259083914245
+   5.929152391098749
   ],
   [
-   "Indeedee-F",
-   3.473972418466562
+   "Tyranitar-Mega",
+   5.838572388261735
+  ],
+  [
+   "Excadrill",
+   5.546232245948928
+  ],
+  [
+   "Sneasler",
+   5.500103943742682
+  ],
+  [
+   "Incineroar",
+   4.801187903535343
+  ],
+  [
+   "Sinistcha",
+   4.731101638127598
+  ],
+  [
+   "Salamence-Mega",
+   4.104671663881669
   ]
  ],
  "counters": [
@@ -182,25 +188,13 @@
    "switchPct": 0
   },
   {
-   "name": "Whimsicott",
+   "name": "Garchomp-Mega-Z",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Volcarona",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Indeedee-F",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -212,13 +206,25 @@
    "switchPct": 0
   },
   {
-   "name": "Armarouge",
+   "name": "Farigiraf",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Arcanine-Hisui",
+   "name": "Gholdengo",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Volcarona",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -230,50 +236,50 @@
    "ability": "Competitive",
    "moves": [
     "Scald",
+    "Protect",
     "Ice Beam",
-    "Icy Wind",
-    "Protect"
+    "Icy Wind"
    ],
-   "count": 18,
+   "count": 35,
    "bestPlacing": 1,
-   "bestPlayer": "Gioc1902",
-   "eventName": "Friday Fight Night 79! $50 Prize & Team Report",
-   "eventSlug": "2026-10-30-friday-fight-night-79-50-prize-team-report",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adc561191617679e849fa45",
+   "bestPlayer": "syl",
+   "eventName": "ValkrixVGC Champions League #11 |Shiny tatsugiri |",
+   "eventSlug": "2026-11-29-valkrixvgc-champions-league-11-shiny-tatsugiri",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af1f1b4c931f53978d972ec",
    "nature": "Calm"
   },
   {
    "item": "Leftovers",
    "ability": "Competitive",
    "moves": [
-    "Coil",
     "Muddy Water",
     "Hypnosis",
+    "Coil",
     "Protect"
    ],
-   "count": 6,
-   "bestPlacing": 2,
-   "bestPlayer": "vedantff12345",
-   "eventName": "⛩️$30 VGC Champions Tournament Ep 33!⛩️",
-   "eventSlug": "2026-10-16-30-vgc-champions-tournament-ep-33",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac9235f8a8383117e3e7ca4",
+   "count": 14,
+   "bestPlacing": 1,
+   "bestPlayer": "Andrea Sasso",
+   "eventName": "⚔️Torre Lotta Cup #4⚔️ 🏆50€ Amazon Gift Cards🏆",
+   "eventSlug": "2026-11-21-torre-lotta-cup-4-50-amazon-gift-cards",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af0acfdc931f53978d967ee",
    "nature": "Calm"
   },
   {
-   "item": "Sitrus Berry",
+   "item": "Leftovers",
    "ability": "Competitive",
    "moves": [
     "Muddy Water",
+    "Recover",
     "Coil",
-    "Ice Beam",
     "Hypnosis"
    ],
-   "count": 4,
-   "bestPlacing": 3,
-   "bestPlayer": "Leonardo Rinaldi",
-   "eventName": "HeroicTitan’s VGC Battle Arena",
-   "eventSlug": "2026-10-14-heroictitan-s-vgc-battle-arena",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6acd742e115c12b73a5a29a0",
+   "count": 6,
+   "bestPlacing": 1,
+   "bestPlayer": "Spindaa",
+   "eventName": "Alpensee Tour (Reg M-C) #84",
+   "eventSlug": "2026-11-18-alpensee-tour-reg-m-c-84",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8f12b8a8383117e3f0c26",
    "nature": "Calm"
   }
  ]

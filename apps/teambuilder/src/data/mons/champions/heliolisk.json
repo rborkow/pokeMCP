@@ -1,0 +1,252 @@
+{
+ "id": "heliolisk",
+ "name": "Heliolisk",
+ "slug": "champions",
+ "formatId": "gen9championsvgc2026regmc",
+ "formatLabel": "Pokémon Champions — Regulation M-C",
+ "dataThrough": "2026-11",
+ "history": [
+  {
+   "month": "2026-09",
+   "usage": 0.0013647000000000002,
+   "rank": 174,
+   "raw": 18755
+  },
+  {
+   "month": "2026-10",
+   "usage": 0.0020003,
+   "rank": 137,
+   "raw": 19269
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.006603599999999999,
+   "rank": 87,
+   "raw": 15558
+  }
+ ],
+ "abilities": [
+  [
+   "Solar Power",
+   90.59129682407008
+  ],
+  [
+   "Dry Skin",
+   8.93734172850777
+  ],
+  [
+   "Sand Veil",
+   0.4713614474221442
+  ]
+ ],
+ "items": [
+  [
+   "Choice Scarf",
+   90.54472868333279
+  ],
+  [
+   "Life Orb",
+   4.187906458278197
+  ],
+  [
+   "Focus Sash",
+   2.6680747103117652
+  ],
+  [
+   "Air Balloon",
+   0.931847545168739
+  ],
+  [
+   "Magnet",
+   0.6249277850560427
+  ],
+  [
+   "Sitrus Berry",
+   0.5577656960725154
+  ],
+  [
+   "Bright Powder",
+   0.1918104765229381
+  ],
+  [
+   "Leftovers",
+   0.09414925983960641
+  ]
+ ],
+ "moves": [
+  [
+   "Hyper Voice",
+   22.92964934117663
+  ],
+  [
+   "Electroweb",
+   22.829778790143305
+  ],
+  [
+   "Shed Tail",
+   22.096874875911823
+  ],
+  [
+   "Dark Pulse",
+   21.372995778029182
+  ],
+  [
+   "Thunderbolt",
+   2.1612194953669794
+  ],
+  [
+   "Protect",
+   1.6290553213219574
+  ],
+  [
+   "Volt Switch",
+   1.555987043412446
+  ],
+  [
+   "Weather Ball",
+   1.268753661063368
+  ],
+  [
+   "Discharge",
+   0.6512521391096098
+  ],
+  [
+   "Dragon Pulse",
+   0.5260870880814444
+  ]
+ ],
+ "spreads": [
+  [
+   "Modest:2/0/0/32/0/32",
+   87.17104512688097
+  ],
+  [
+   "Timid:2/0/0/32/0/32",
+   7.923319113650122
+  ],
+  [
+   "Modest:6/0/7/32/0/21",
+   1.1847962454446577
+  ],
+  [
+   "Timid:3/0/0/31/0/32",
+   0.5124589901529512
+  ],
+  [
+   "Timid:1/0/0/32/1/32",
+   0.30717232166491865
+  ]
+ ],
+ "teraTypes": [],
+ "teammates": [
+  [
+   "Sneasler",
+   17.842360189679898
+  ],
+  [
+   "Indeedee-F",
+   17.744301689733305
+  ],
+  [
+   "Charizard-Mega-Y",
+   17.51495159371876
+  ],
+  [
+   "Whimsicott",
+   6.3275835453138125
+  ],
+  [
+   "Rhyperior",
+   6.118375862662395
+  ],
+  [
+   "Gardevoir",
+   6.094178607065395
+  ],
+  [
+   "Krookodile",
+   5.2078006377085915
+  ],
+  [
+   "Gengar",
+   4.806567316759286
+  ],
+  [
+   "Garchomp",
+   4.263354394865626
+  ],
+  [
+   "Archaludon",
+   0.9030316928096204
+  ]
+ ],
+ "counters": [
+  {
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Kingambit",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Basculegion",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Sneasler",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Garchomp",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Salamence-Mega",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Raichu-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  }
+ ],
+ "builds": [
+  {
+   "item": "Focus Sash",
+   "ability": "Dry Skin",
+   "moves": [
+    "Thunderbolt",
+    "Hyper Voice",
+    "Ally Switch",
+    "Protect"
+   ],
+   "count": 1,
+   "bestPlacing": 4,
+   "bestPlayer": "tenki",
+   "eventName": "Alpensee Tour (Reg M-D) #86",
+   "eventSlug": "2026-12-02-alpensee-tour-reg-m-d-86",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8f1978a8383117e3f0c28",
+   "nature": "Timid"
+  }
+ ]
+}

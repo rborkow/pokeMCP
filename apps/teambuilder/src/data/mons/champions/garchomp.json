@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,192 +17,168 @@
    "usage": 0.1954456,
    "rank": 7,
    "raw": 451757
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.1727748,
+   "rank": 7,
+   "raw": 309751
   }
  ],
  "abilities": [
   [
    "Rough Skin",
-   98.21218419438786
+   98.39555180805226
   ],
   [
    "Sand Veil",
-   1.7878158056121374
+   1.604448191947737
   ]
  ],
  "items": [
   [
    "Choice Scarf",
-   59.80257845972753
+   48.98153490453584
   ],
   [
    "Life Orb",
-   27.39323635266847
+   40.82040170952951
   ],
   [
    "Sitrus Berry",
-   3.9291895628894244
+   3.1479984681009765
   ],
   [
    "Haban Berry",
-   2.703834011390353
+   1.6571698839101736
   ],
   [
-   "Soft Sand",
-   1.6950414816706634
+   "White Herb",
+   0.8919256553642883
   ],
   [
-   "Roseli Berry",
-   0.9909297447003104
+   "Leftovers",
+   0.8063960778220466
   ],
   [
    "Rocky Helmet",
-   0.8055146076354072
+   0.7872029099294497
   ],
   [
-   "Lum Berry",
-   0.5059190983090437
+   "Roseli Berry",
+   0.6297517615681132
   ]
  ],
  "moves": [
   [
    "Dragon Claw",
-   22.43340406805552
+   23.132181088265387
   ],
   [
    "Rock Slide",
-   21.211358140525913
+   21.622900899319802
   ],
   [
    "Earthquake",
-   20.035733950467346
+   20.513456110817792
   ],
   [
    "Stomping Tantrum",
-   19.81208640044238
+   17.45531094560597
   ],
   [
    "Protect",
-   9.183472885060633
+   12.241125437729233
   ],
   [
    "Rock Tomb",
-   1.9677693819306241
+   1.3260020404887827
   ],
   [
    "Poison Jab",
-   0.9755743384273793
-  ],
-  [
-   "Dragon Tail",
-   0.5819068687820825
+   1.0710062723986615
   ],
   [
    "Swords Dance",
-   0.5034300281680654
+   0.4407608670504753
+  ],
+  [
+   "Dragon Tail",
+   0.3492647918700334
   ],
   [
    "Dragon Rush",
-   0.4941354013803557
+   0.29301385708527755
   ]
  ],
  "spreads": [
   [
    "Adamant:2/32/0/0/0/32",
-   26.919384013847903
+   24.639376530780424
   ],
   [
    "Jolly:2/32/0/0/0/32",
-   16.855487816400387
-  ],
-  [
-   "Adamant:10/20/4/0/0/32",
-   4.626687545812266
-  ],
-  [
-   "Adamant:6/32/0/0/0/28",
-   3.0031624785028597
+   17.50986401780009
   ],
   [
    "Jolly:6/28/0/0/0/32",
-   2.5959035881439276
+   6.474978163545842
+  ],
+  [
+   "Jolly:6/27/1/0/0/32",
+   4.235288376533383
+  ],
+  [
+   "Adamant:0/32/0/0/2/32",
+   1.9098330228981295
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Charizard-Mega-Y",
-   12.11007467453791
+   12.458053288417217
   ],
   [
    "Kingambit",
-   7.601024207335705
-  ],
-  [
-   "Incineroar",
-   6.84536365893068
-  ],
-  [
-   "Sneasler",
-   5.474959236170469
+   9.853881907644064
   ],
   [
    "Whimsicott",
-   5.358437822719455
+   7.826716037172968
   ],
   [
-   "Sylveon",
-   5.188380358798199
+   "Sneasler",
+   6.114734995962237
   ],
   [
    "Basculegion",
-   4.5976383466592825
+   5.489525214290912
   ],
   [
-   "Venusaur",
-   4.052564269892785
+   "Incineroar",
+   4.6976633142472135
+  ],
+  [
+   "Floette-Mega",
+   3.7465717319057497
+  ],
+  [
+   "Sylveon",
+   3.415679567170532
   ],
   [
    "Farigiraf",
-   3.7101763140287707
+   2.9464002507320997
   ],
   [
    "Rillaboom",
-   3.1660640212358313
+   2.4999802251039096
   ]
  ],
  "counters": [
   {
-   "name": "Whimsicott",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sylveon",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Dragapult",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Torkoal",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
+   "name": "Ninetales-Alola",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -214,7 +190,37 @@
    "switchPct": 0
   },
   {
-   "name": "Gholdengo",
+   "name": "Sneasler",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Blaziken-Mega",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Glimmora",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Armarouge",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Venusaur",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Charizard-Mega-Y",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -225,35 +231,18 @@
    "item": "Choice Scarf",
    "ability": "Rough Skin",
    "moves": [
-    "Dragon Claw",
     "Earthquake",
-    "Stomping Tantrum",
-    "Rock Slide"
+    "Rock Slide",
+    "Dragon Claw",
+    "Stomping Tantrum"
    ],
    "count": 44,
    "bestPlacing": 1,
-   "bestPlayer": "Centiskorch18",
-   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#81",
-   "eventSlug": "2026-11-04-sitrus-series-champions-mc-81",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac02d2b85920e4d2536238f",
+   "bestPlayer": "1 to 4 Prime",
+   "eventName": "Sky Pillar Weekly Competition - SS9 - W8",
+   "eventSlug": "2026-11-06-sky-pillar-weekly-competition-ss9-w8",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae810bcae67092a40741102",
    "nature": "Adamant"
-  },
-  {
-   "item": "Garchompite Z",
-   "ability": "Rough Skin",
-   "moves": [
-    "Dragon Pulse",
-    "Power Gem",
-    "Earth Power",
-    "Protect"
-   ],
-   "count": 35,
-   "bestPlacing": 1,
-   "bestPlayer": "MonkeyT",
-   "eventName": "Sketch Academy Sunday Regulation M-C Tournament",
-   "eventSlug": "2026-10-19-sketch-academy-sunday-regulation-m-c-tournament",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aba1756880ed327106de55f",
-   "nature": "Modest"
   },
   {
    "item": "Garchompite Z",
@@ -264,13 +253,30 @@
     "Earth Power",
     "Protect"
    ],
-   "count": 27,
-   "bestPlacing": 1,
-   "bestPlayer": "Gus_0Z",
-   "eventName": "MetaVGC Arena #1 - Reg MC - Prizes: R$ 50 + Shiny",
-   "eventSlug": "2026-10-17-metavgc-arena-1-reg-mc-prizes-r-50-shiny",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad0f6c68a8383117e3ec545",
+   "count": 17,
+   "bestPlacing": 2,
+   "bestPlayer": "Bebzun",
+   "eventName": "Amyverse VGC Champions Arena #20 ❤️ Cash Prize!",
+   "eventSlug": "2026-11-23-amyverse-vgc-champions-arena-20-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afba7bfb2fccaf0272d46ea",
    "nature": "Modest"
+  },
+  {
+   "item": "Life Orb",
+   "ability": "Rough Skin",
+   "moves": [
+    "Stomping Tantrum",
+    "Rock Slide",
+    "Dragon Claw",
+    "Protect"
+   ],
+   "count": 15,
+   "bestPlacing": 1,
+   "bestPlayer": "KimDokja100",
+   "eventName": "Sky Pillar Weekly Competition - SS9 - W9",
+   "eventSlug": "2026-11-13-sky-pillar-weekly-competition-ss9-w9",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af2e0a8e99f3235a75e59d2",
+   "nature": "Jolly"
   }
  ]
 }

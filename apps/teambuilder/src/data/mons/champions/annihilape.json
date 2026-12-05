@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,172 +17,184 @@
    "usage": 0.0449944,
    "rank": 41,
    "raw": 135991
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.034464299999999996,
+   "rank": 46,
+   "raw": 84026
   }
  ],
  "abilities": [
   [
    "Defiant",
-   99.11023057669279
+   99.7536308043229
   ],
   [
    "Vital Spirit",
-   0.8029563268757419
+   0.2032987101601571
   ],
   [
    "Inner Focus",
-   0.08681309643147683
+   0.04307048551693504
   ]
  ],
  "items": [
   [
    "Choice Scarf",
-   47.2315391670793
-  ],
-  [
-   "Sitrus Berry",
-   15.856985135328012
-  ],
-  [
-   "Life Orb",
-   10.53071165431068
+   51.45623969345814
   ],
   [
    "Leftovers",
-   10.470832891816674
+   13.665044839320084
   ],
   [
    "Focus Sash",
-   7.577426694279088
+   6.151729792891084
+  ],
+  [
+   "Sitrus Berry",
+   5.491381072323352
+  ],
+  [
+   "Wide Lens",
+   5.28567463236742
+  ],
+  [
+   "Spell Tag",
+   4.153337124005771
+  ],
+  [
+   "Life Orb",
+   3.4531575451081666
   ],
   [
    "Psychic Seed",
-   3.0193687228316355
-  ],
-  [
-   "Muscle Band",
-   1.0811769085145972
-  ],
-  [
-   "Coba Berry",
-   0.7925806586189965
+   2.7274273075807978
   ]
  ],
  "moves": [
   [
    "Close Combat",
-   16.800056246696567
-  ],
-  [
-   "Protect",
-   10.646458350716163
+   14.956418382941852
   ],
   [
    "Rage Fist",
-   10.394500724525708
+   10.07324292137345
+  ],
+  [
+   "Protect",
+   9.10456024389283
   ],
   [
    "Ice Punch",
-   9.462667707272434
-  ],
-  [
-   "Phantom Force",
-   8.217816535154315
+   8.656188743566982
   ],
   [
    "Drain Punch",
-   7.790489678740138
-  ],
-  [
-   "Bulk Up",
-   7.200499299363717
+   7.8516269446846305
   ],
   [
    "Shadow Claw",
-   7.016885130088439
+   7.608256264204524
   ],
   [
    "Rock Slide",
-   5.69280921295148
+   6.476313349716172
+  ],
+  [
+   "Phantom Force",
+   6.309187646964082
+  ],
+  [
+   "Bulk Up",
+   5.814978572197145
   ],
   [
    "U-turn",
-   4.850426595527057
+   5.748872044583084
   ]
  ],
  "spreads": [
   [
    "Jolly:2/32/0/0/0/32",
-   19.414457978662842
+   16.183328871873854
   ],
   [
    "Adamant:2/32/0/0/0/32",
-   13.565802440868104
+   15.781643783848216
   ],
   [
-   "Careful:32/0/2/0/32/0",
-   13.37164483395044
-  ],
-  [
-   "Jolly:0/32/2/0/0/32",
-   4.107648418270433
+   "Jolly:10/32/2/0/1/21",
+   5.8225205970228195
   ],
   [
    "Adamant:0/32/2/0/0/32",
-   3.1549564452210417
+   4.320905518627435
+  ],
+  [
+   "Jolly:3/32/0/0/0/31",
+   4.301369891461702
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Rillaboom",
-   8.051538869699186
-  ],
-  [
-   "Archaludon",
-   5.968315218335515
-  ],
-  [
-   "Politoed",
-   3.9972723081306927
-  ],
-  [
-   "Incineroar",
-   3.9511316610905554
-  ],
-  [
-   "Golisopod-Mega",
-   3.935537373005122
-  ],
-  [
-   "Charizard-Mega-Y",
-   3.8093728135444294
-  ],
-  [
    "Indeedee-F",
-   3.763832443717164
-  ],
-  [
-   "Dragapult",
-   3.6477839768537295
+   5.261898837414403
   ],
   [
    "Farigiraf",
-   2.9820815082768104
+   4.900222005099075
   ],
   [
-   "Salamence-Mega",
-   2.833024395390663
+   "Charizard-Mega-Y",
+   4.4965767306509585
+  ],
+  [
+   "Rillaboom",
+   4.459149077850262
+  ],
+  [
+   "Incineroar",
+   3.9689839061819603
+  ],
+  [
+   "Tyranitar",
+   3.7106078177116366
+  ],
+  [
+   "Whimsicott",
+   3.5757289019542884
+  ],
+  [
+   "Metagross-Mega",
+   2.920244895417747
+  ],
+  [
+   "Archaludon",
+   2.661909412601302
+  ],
+  [
+   "Lycanroc",
+   2.529031666643711
   ]
  ],
  "counters": [
   {
-   "name": "Indeedee-F",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Volcarona",
+   "name": "Salamence-Mega",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Charizard-Mega-Y",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -194,31 +206,25 @@
    "switchPct": 0
   },
   {
-   "name": "Tyranitar-Mega",
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Kingambit",
+   "name": "Farigiraf",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Golisopod-Mega",
+   "name": "Raichu-Mega-Y",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Grimmsnarl",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sylveon",
+   "name": "Gholdengo",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -234,29 +240,12 @@
     "Ice Punch",
     "Rock Tomb"
    ],
-   "count": 8,
+   "count": 6,
    "bestPlacing": 1,
    "bestPlayer": "Altkyle",
-   "eventName": "THE DOJO CHAMPIONS TOURNAMENT",
-   "eventSlug": "2026-11-10-the-dojo-champions-tournament",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aee2dd4e99f3235a75e25d1",
-   "nature": "Adamant"
-  },
-  {
-   "item": "Leftovers",
-   "ability": "Defiant",
-   "moves": [
-    "Rage Fist",
-    "Drain Punch",
-    "Protect",
-    "Bulk Up"
-   ],
-   "count": 3,
-   "bestPlacing": 1,
-   "bestPlayer": "Wb_vg",
-   "eventName": "Spooky Cup - $500 PRIZE POOL",
-   "eventSlug": "2026-10-26-spooky-cup-500-prize-pool",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adf94b780a8f79408d1eb2f",
+   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#83",
+   "eventSlug": "2026-11-18-sitrus-series-champions-mc-83",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aec7ff70c463890f304bd58",
    "nature": "Adamant"
   },
   {
@@ -264,16 +253,33 @@
    "ability": "Defiant",
    "moves": [
     "Close Combat",
+    "Phantom Force",
     "Ice Punch",
-    "Shadow Claw",
-    "Phantom Force"
+    "Rock Tomb"
    ],
-   "count": 3,
+   "count": 4,
    "bestPlacing": 1,
-   "bestPlayer": "CCManny",
-   "eventName": "CHAMPIONS REG. M-C |👑CROWN FIGHT Bo3 TOUR #89👑",
-   "eventSlug": "2026-10-09-champions-reg-m-c-crown-fight-bo3-tour-89",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6a99564fa4272c53be64592f",
+   "bestPlayer": "Tricki",
+   "eventName": "Beaniest Path to Stuttgart! #5 M-C Shiny Prizes",
+   "eventSlug": "2026-11-24-beaniest-path-to-stuttgart-5-m-c-shiny-prizes",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afcb24bee43ef78914773e1",
+   "nature": "Jolly"
+  },
+  {
+   "item": "Choice Scarf",
+   "ability": "Defiant",
+   "moves": [
+    "Close Combat",
+    "Shadow Claw",
+    "Bulldoze",
+    "Ice Punch"
+   ],
+   "count": 4,
+   "bestPlacing": 1,
+   "bestPlayer": "Testing444",
+   "eventName": "VGC Gemeinde Stuttgart Prep 🇩🇪",
+   "eventSlug": "2026-11-22-vgc-gemeinde-stuttgart-prep",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ab2b78bf127b1b52c27fa42",
    "nature": "Jolly"
   }
  ]

@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,166 +17,172 @@
    "usage": 0.0061463,
    "rank": 87,
    "raw": 24825
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.017983700000000002,
+   "rank": 52,
+   "raw": 35131
   }
  ],
  "abilities": [
   [
    "Cloud Nine",
-   98.08253164203919
+   98.81982752000695
   ],
   [
    "Berserk",
-   1.904514992236908
+   1.1801367894777657
   ],
   [
    "Sap Sipper",
-   0.012953365723903258
+   0.000035690515274508465
   ]
  ],
  "items": [
   [
    "Life Orb",
-   37.19365955305306
-  ],
-  [
-   "Sitrus Berry",
-   24.840206209380927
+   62.92658243229475
   ],
   [
    "Expert Belt",
-   14.962993679714032
-  ],
-  [
-   "Leftovers",
-   7.138247093049534
+   17.052310216864633
   ],
   [
    "Haban Berry",
-   5.7363786495704945
+   9.363293561253732
   ],
   [
-   "Psychic Seed",
-   2.275995890982613
+   "Sitrus Berry",
+   6.213834715829754
   ],
   [
-   "Bright Powder",
-   1.816714591688431
+   "Leftovers",
+   1.7556608569698793
   ],
   [
-   "Focus Sash",
-   1.5180035916410757
+   "White Herb",
+   0.8041927747728445
+  ],
+  [
+   "Chople Berry",
+   0.41567779849928066
+  ],
+  [
+   "Quick Claw",
+   0.21867028728204857
   ]
  ],
  "moves": [
   [
    "Protect",
-   18.51056439427671
+   19.44071034722556
   ],
   [
    "Flamethrower",
-   17.10652069216716
-  ],
-  [
-   "Earth Power",
-   13.18146741574526
-  ],
-  [
-   "Hyper Voice",
-   9.686527645689631
-  ],
-  [
-   "Thunderbolt",
-   9.313479520214528
+   18.82362663140677
   ],
   [
    "Dragon Pulse",
-   8.321234729610067
+   18.23003018910677
+  ],
+  [
+   "Earth Power",
+   14.92254022486815
+  ],
+  [
+   "Thunderbolt",
+   12.72591618277947
+  ],
+  [
+   "Hyper Voice",
+   4.425103246899594
   ],
   [
    "Draco Meteor",
-   7.580947870111316
+   3.9499166498671308
   ],
   [
    "Heat Wave",
-   5.35812805892752
+   2.835774261266088
   ],
   [
    "Energy Ball",
-   3.8996937209554208
+   1.7094469805095653
   ],
   [
-   "Snarl",
-   2.8013630766314015
+   "Grass Knot",
+   0.8420038418627127
   ]
  ],
  "spreads": [
   [
+   "Modest:26/0/0/32/0/8",
+   17.696350561154656
+  ],
+  [
    "Quiet:32/0/2/32/0/0",
-   34.708428400402994
+   15.88721788763278
+  ],
+  [
+   "Quiet:32/0/0/32/2/0",
+   14.83865919276122
   ],
   [
    "Modest:32/0/0/32/2/0",
-   10.051051525841375
+   8.611074453958818
   ],
   [
-   "Calm:32/0/0/11/17/6",
-   9.042794837299754
-  ],
-  [
-   "Modest:24/0/17/25/0/0",
-   5.946208251094438
-  ],
-  [
-   "Quiet:32/0/1/32/1/0",
-   5.54436442725291
+   "Modest:32/0/0/25/0/9",
+   7.771459652494229
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Kingambit",
-   8.29345593708265
-  ],
-  [
    "Indeedee-F",
-   8.10747107247685
+   10.600258821898313
   ],
   [
    "Armarouge",
-   5.512226238738767
-  ],
-  [
-   "Metagross-Mega",
-   3.9731629524699414
-  ],
-  [
-   "Glimmora",
-   3.887900573315897
+   8.307182848721895
   ],
   [
    "Sneasler",
-   3.433069204198637
+   7.361170378155791
   ],
   [
-   "Whimsicott",
-   3.355072663296823
+   "Metagross-Mega",
+   7.236509963590105
   ],
   [
-   "Kommo-o",
-   3.3388546442957487
+   "Incineroar",
+   5.314928790778312
   ],
   [
-   "Absol-Mega-Z",
-   3.2616917122914333
+   "Farigiraf",
+   5.300400762324796
   ],
   [
-   "Rillaboom",
-   3.2177038364116304
+   "Blastoise-Mega",
+   4.406200485911483
+  ],
+  [
+   "Glimmora",
+   3.7557903075646952
+  ],
+  [
+   "Kingambit",
+   3.7020739924865125
+  ],
+  [
+   "Staraptor-Mega",
+   3.218621790573538
   ]
  ],
  "counters": [
   {
-   "name": "Charizard-Mega-Y",
+   "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -188,7 +194,19 @@
    "switchPct": 0
   },
   {
+   "name": "Indeedee-F",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
    "name": "Sneasler",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Archaludon",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -206,25 +224,30 @@
    "switchPct": 0
   },
   {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Politoed",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Archaludon",
+   "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   }
  ],
  "builds": [
+  {
+   "item": "Drampanite",
+   "ability": "Cloud Nine",
+   "moves": [
+    "Hyper Voice",
+    "Dragon Pulse",
+    "Earth Power",
+    "Protect"
+   ],
+   "count": 2,
+   "bestPlacing": 1,
+   "bestPlayer": "PokeMachoLives",
+   "eventName": "Amyverse VGC Champions Arena #19 ❤️ Cash Prize!",
+   "eventSlug": "2026-11-16-amyverse-vgc-champions-arena-19-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af28d46e99f3235a75e5895",
+   "nature": "Quiet"
+  },
   {
    "item": "Life Orb",
    "ability": "Cloud Nine",
@@ -234,7 +257,7 @@
     "Flamethrower",
     "Protect"
    ],
-   "count": 1,
+   "count": 2,
    "bestPlacing": 2,
    "bestPlayer": "kaori_uy",
    "eventName": "🍋Sitrus-Series🍋|Champions-MC|#82",
@@ -243,38 +266,21 @@
    "nature": "Modest"
   },
   {
-   "item": "Drampanite",
+   "item": "Expert Belt",
    "ability": "Cloud Nine",
    "moves": [
-    "Hyper Voice",
-    "Earth Power",
+    "Energy Ball",
     "Ice Beam",
-    "Protect"
-   ],
-   "count": 1,
-   "bestPlacing": 4,
-   "bestPlayer": "TheParasectKing",
-   "eventName": "Sketch Academy Sunday Regulation M-C Tournament",
-   "eventSlug": "2026-10-12-sketch-academy-sunday-regulation-m-c-tournament",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aba172d783097f8dcb725fc",
-   "nature": "Modest"
-  },
-  {
-   "item": "Haban Berry",
-   "ability": "Cloud Nine",
-   "moves": [
-    "Protect",
     "Flamethrower",
-    "Dragon Pulse",
-    "Energy Ball"
+    "Earth Power"
    ],
    "count": 1,
-   "bestPlacing": 5,
-   "bestPlayer": "Mentalsyndrome",
-   "eventName": "VGC UmbreNews 27.10.2026 #37 - Champion",
-   "eventSlug": "2026-10-27-vgc-umbrenews-27-10-2026-37-champion",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ada09eb115c12b73a5a9904",
-   "nature": "Modest"
+   "bestPlacing": 3,
+   "bestPlayer": "Mallekoenig",
+   "eventName": "VGC Gemeinde Stuttgart Prep 🇩🇪",
+   "eventSlug": "2026-11-22-vgc-gemeinde-stuttgart-prep",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ab2b78bf127b1b52c27fa42",
+   "nature": "Quiet"
   }
  ]
 }

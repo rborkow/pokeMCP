@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,168 +17,180 @@
    "usage": 0.015318700000000001,
    "rank": 58,
    "raw": 92770
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.014260600000000002,
+   "rank": 59,
+   "raw": 62600
   }
  ],
  "abilities": [
   [
    "Gale Wings",
-   98.55324757830981
+   99.33788878323953
   ],
   [
    "Flame Body",
-   1.4467524216901928
+   0.6621112167604728
   ]
  ],
  "items": [
   [
    "Sharp Beak",
-   26.286508729624895
+   30.699453600171207
   ],
   [
-   "Expert Belt",
-   16.743351916957792
-  ],
-  [
-   "Charcoal",
-   15.198553914476868
-  ],
-  [
-   "Life Orb",
-   11.018821097982594
+   "White Herb",
+   14.640413348540454
   ],
   [
    "Focus Sash",
-   10.483161799673681
+   12.736339678046201
+  ],
+  [
+   "Charcoal",
+   9.275999488379945
+  ],
+  [
+   "Life Orb",
+   8.958080133288393
   ],
   [
    "nothing",
-   5.0357869733449485
+   8.240391872114847
   ],
   [
-   "Passho Berry",
-   4.008960099982302
+   "Expert Belt",
+   6.982188609581617
   ],
   [
    "Mental Herb",
-   3.1195866698315777
+   1.941673824591295
   ]
  ],
  "moves": [
   [
    "Tailwind",
-   24.679322055796955
-  ],
-  [
-   "Protect",
-   16.53903078833176
-  ],
-  [
-   "Brave Bird",
-   12.845952261809668
+   24.769858554211048
   ],
   [
    "Flare Blitz",
-   12.46646849139636
+   15.265734786596102
   ],
   [
-   "Quick Guard",
-   7.615698963252811
+   "Protect",
+   13.812185321778694
   ],
   [
-   "Overheat",
-   6.046457849628971
+   "Brave Bird",
+   13.05309549196981
   ],
   [
    "Dual Wingbeat",
-   4.8791955093741395
+   5.922847886335812
   ],
   [
-   "Air Slash",
-   2.7329262631693307
+   "Quick Guard",
+   5.5050078920146905
+  ],
+  [
+   "Sunny Day",
+   3.5962260192123807
   ],
   [
    "Taunt",
-   2.54045924018514
+   3.1473564134368073
   ],
   [
    "Will-O-Wisp",
-   2.295533000641987
+   3.117194387749686
+  ],
+  [
+   "Overheat",
+   2.999177231525361
   ]
  ],
  "spreads": [
   [
    "Jolly:2/32/0/0/0/32",
-   37.69050041503876
+   49.33321923424456
   ],
   [
    "Timid:2/0/0/32/0/32",
-   11.057080693126595
+   7.322244032448613
+  ],
+  [
+   "Jolly:7/32/0/0/0/27",
+   7.054467814314293
   ],
   [
    "Adamant:2/32/0/0/0/32",
-   6.161311134751329
+   5.569486878633347
   ],
   [
-   "Jolly:16/14/7/0/1/28",
-   3.8843417549686143
-  ],
-  [
-   "Jolly:1/31/1/0/1/32",
-   3.442808465527853
+   "Jolly:6/32/0/0/0/28",
+   4.383231301774656
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Sneasler",
-   5.840278829964269
-  ],
-  [
-   "Gardevoir-Mega",
-   5.229412284578584
-  ],
-  [
-   "Indeedee-F",
-   4.9736902981680755
-  ],
-  [
-   "Kommo-o",
-   4.797328184674137
-  ],
-  [
-   "Rillaboom",
-   4.6366053430672824
+   "Garchomp",
+   5.623000657313858
   ],
   [
    "Kingambit",
-   4.499307624015054
+   5.323571393205475
   ],
   [
-   "Basculegion",
-   4.243833147323139
+   "Sneasler",
+   5.063984376730023
   ],
   [
-   "Garchomp",
-   3.933777648024465
+   "Farigiraf",
+   3.9774190076214055
   ],
   [
-   "Floette-Mega",
-   3.829317946951169
+   "Gardevoir-Mega",
+   3.5871053994316155
   ],
   [
-   "Armarouge",
-   3.1154932062339795
+   "Indeedee-F",
+   3.4851903548453347
+  ],
+  [
+   "Rillaboom",
+   3.429267222176704
+  ],
+  [
+   "Annihilape",
+   3.2765462904746316
+  ],
+  [
+   "Hydreigon",
+   2.964728992487519
+  ],
+  [
+   "Gengar-Mega",
+   2.9123603574448604
   ]
  ],
  "counters": [
   {
-   "name": "Farigiraf",
+   "name": "Whimsicott",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Gholdengo",
+   "name": "Sneasler",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -196,25 +208,19 @@
    "switchPct": 0
   },
   {
-   "name": "Garchomp",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
    "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Pelipper",
+   "name": "Kingambit",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -227,32 +233,49 @@
    "moves": [
     "Brave Bird",
     "Tailwind",
-    "Taunt",
-    "Quick Guard"
+    "Quick Guard",
+    "Flare Blitz"
    ],
    "count": 1,
-   "bestPlacing": 7,
-   "bestPlayer": "Sir_Aaron",
-   "eventName": "Champions League VGC October (Prize: Shiny Gengar)",
-   "eventSlug": "2026-10-17-champions-league-vgc-october-prize-shiny-gengar",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6a7c50af2b308b6067b51ef4",
+   "bestPlacing": 1,
+   "bestPlayer": "KimDokja100",
+   "eventName": "Sky Pillar Weekly Competition - SS9 - W9",
+   "eventSlug": "2026-11-13-sky-pillar-weekly-competition-ss9-w9",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af2e0a8e99f3235a75e59d2",
    "nature": "Jolly"
   },
   {
-   "item": "Life Orb",
+   "item": "Charcoal",
    "ability": "Gale Wings",
    "moves": [
-    "Protect",
     "Brave Bird",
     "Flare Blitz",
-    "Tailwind"
+    "Tailwind",
+    "Protect"
    ],
    "count": 1,
-   "bestPlacing": 7,
-   "bestPlayer": "Gus_0Z",
-   "eventName": "Off Meta Fight Club #7 (NEW Rules)",
-   "eventSlug": "2026-10-15-off-meta-fight-club-7-new-rules",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aca6fc6115c12b73a5a0b4c",
+   "bestPlacing": 8,
+   "bestPlayer": "Matyel",
+   "eventName": "Friday Fight Night 81! $50 Prize & Team Report",
+   "eventSlug": "2026-11-13-friday-fight-night-81-50-prize-team-report",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aef3ca2c931f53978d95882",
+   "nature": "Jolly"
+  },
+  {
+   "item": "Expert Belt",
+   "ability": "Gale Wings",
+   "moves": [
+    "Flare Blitz",
+    "Dual Wingbeat",
+    "Tailwind",
+    "Protect"
+   ],
+   "count": 1,
+   "bestPlacing": 8,
+   "bestPlayer": "Katiclus",
+   "eventName": "NEW SEASON START❗|👑CROWN FIGHT Bo3 TOUR #91👑",
+   "eventSlug": "2026-11-13-new-season-start-crown-fight-bo3-tour-91",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac96979115c12b73a5a0104",
    "nature": "Jolly"
   }
  ]

@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,160 +17,184 @@
    "usage": 0.35522489999999995,
    "rank": 2,
    "raw": 1173979
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.3492213,
+   "rank": 2,
+   "raw": 671913
   }
  ],
  "abilities": [
   [
    "Grassy Surge",
-   99.86905483496304
+   99.83528191799938
   ],
   [
    "Overgrow",
-   0.13094516503695527
+   0.16471808200062088
   ]
  ],
  "items": [
   [
    "Miracle Seed",
-   74.5168215112889
+   64.30686439747676
   ],
   [
    "Life Orb",
-   9.528686209986452
-  ],
-  [
-   "Eject Button",
-   5.182219726377802
-  ],
-  [
-   "Sitrus Berry",
-   3.9086672077760785
+   19.99298696718333
   ],
   [
    "Occa Berry",
-   2.9290541560535637
+   7.123424286459638
+  ],
+  [
+   "Eject Button",
+   3.1759636455965996
+  ],
+  [
+   "Sitrus Berry",
+   2.498596708778658
   ],
   [
    "Grassy Seed",
-   1.0206728215033571
+   1.0279069765814293
   ],
   [
    "Leftovers",
-   0.7499726065524158
+   0.5614469670408031
   ],
   [
-   "Expert Belt",
-   0.5295447079705202
+   "Coba Berry",
+   0.19779411031817679
   ]
  ],
  "moves": [
   [
    "Fake Out",
-   24.772896555487655
+   24.82117305940998
   ],
   [
    "Grassy Glide",
-   24.761136610669
+   24.588535966938892
   ],
   [
    "Wood Hammer",
-   21.863719931262494
+   21.57283935386112
   ],
   [
    "High Horsepower",
-   12.11635577819625
+   13.47997011678149
   ],
   [
    "U-turn",
-   11.561847712538023
+   10.12022153989305
   ],
   [
    "Protect",
-   3.103626295698409
+   3.783835001896687
   ],
   [
    "Superpower",
-   0.4432638050615757
+   0.4177904995222493
   ],
   [
    "Drum Beating",
-   0.2919046017596306
+   0.30871558698639795
   ],
   [
    "Knock Off",
-   0.22385202277711178
+   0.16794850065539785
   ],
   [
-   "Low Kick",
-   0.16140538736183435
+   "Brick Break",
+   0.16359889468344724
   ]
  ],
  "spreads": [
   [
+   "Adamant:24/32/1/0/1/8",
+   3.550785107272716
+  ],
+  [
    "Adamant:32/32/0/0/0/2",
-   5.648026716008937
+   3.385539299389461
   ],
   [
    "Adamant:32/32/0/0/2/0",
-   3.4988105407334222
+   3.200792026364216
   ],
   [
-   "Adamant:2/32/0/0/0/32",
-   3.423954552954041
+   "Adamant:32/25/5/0/3/1",
+   2.5115115340175165
   ],
   [
-   "Adamant:26/30/1/0/4/5",
-   2.1839987406792085
-  ],
-  [
-   "Adamant:32/15/0/0/19/0",
-   1.9590142182597703
+   "Brave:32/32/0/0/2/0",
+   2.3935688445628354
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Incineroar",
-   10.102076814296812
-  ],
-  [
-   "Raichu-Mega-Y",
-   5.875577798991256
+   11.119437683323596
   ],
   [
    "Sneasler",
-   5.851747352643042
+   7.263576236126977
   ],
   [
-   "Gholdengo",
-   5.127085627473166
+   "Raichu-Mega-Y",
+   6.084362215108918
   ],
   [
    "Kingambit",
-   4.915243822108049
-  ],
-  [
-   "Volcarona",
-   4.489577779785208
-  ],
-  [
-   "Basculegion",
-   4.34676403725568
-  ],
-  [
-   "Floette-Mega",
-   4.26373755584141
+   5.849147616643665
   ],
   [
    "Salamence-Mega",
-   3.7314249166252282
+   4.53585187704828
   ],
   [
-   "Garchomp-Mega-Z",
-   3.5563792311382696
+   "Floette-Mega",
+   4.512228010642157
+  ],
+  [
+   "Basculegion",
+   4.111805344139496
+  ],
+  [
+   "Gholdengo",
+   3.463140257942655
+  ],
+  [
+   "Volcarona",
+   3.231807261474017
+  ],
+  [
+   "Gengar-Mega",
+   3.117823985869362
   ]
  ],
  "counters": [
+  {
+   "name": "Pelipper",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Indeedee-F",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Gallade",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
   {
    "name": "Incineroar",
    "score": 0,
@@ -178,43 +202,25 @@
    "switchPct": 0
   },
   {
-   "name": "Excadrill",
+   "name": "Golisopod-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Archaludon",
+   "name": "Tyranitar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Sneasler",
+   "name": "Lucario-Mega-Z",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Milotic",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Salamence-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Indeedee",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Raichu-Mega-Y",
+   "name": "Raichu-Mega-X",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -225,17 +231,17 @@
    "item": "Miracle Seed",
    "ability": "Grassy Surge",
    "moves": [
-    "Fake Out",
-    "Wood Hammer",
     "Grassy Glide",
-    "High Horsepower"
+    "Wood Hammer",
+    "High Horsepower",
+    "Fake Out"
    ],
-   "count": 109,
+   "count": 84,
    "bestPlacing": 1,
-   "bestPlayer": "Altkyle",
-   "eventName": "THE DOJO CHAMPIONS TOURNAMENT",
-   "eventSlug": "2026-11-10-the-dojo-champions-tournament",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aee2dd4e99f3235a75e25d1",
+   "bestPlayer": "Andrea Sasso",
+   "eventName": "⚔️Torre Lotta Cup #4⚔️ 🏆50€ Amazon Gift Cards🏆",
+   "eventSlug": "2026-11-21-torre-lotta-cup-4-50-amazon-gift-cards",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af0acfdc931f53978d967ee",
    "nature": "Adamant"
   },
   {
@@ -244,33 +250,33 @@
    "moves": [
     "Grassy Glide",
     "Wood Hammer",
-    "Fake Out",
-    "U-turn"
+    "U-turn",
+    "Fake Out"
    ],
-   "count": 62,
+   "count": 29,
    "bestPlacing": 1,
-   "bestPlayer": "MonkeyT",
-   "eventName": "Sketch Academy Sunday Regulation M-C Tournament",
-   "eventSlug": "2026-10-19-sketch-academy-sunday-regulation-m-c-tournament",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aba1756880ed327106de55f",
+   "bestPlayer": "Zehref",
+   "eventName": "Friday Fight Night 83! $50 Prize & Team Report",
+   "eventSlug": "2026-11-27-friday-fight-night-83-50-prize-team-report",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b013e66e0b5cca158bba495",
    "nature": "Adamant"
   },
   {
-   "item": "Eject Button",
+   "item": "Life Orb",
    "ability": "Grassy Surge",
    "moves": [
     "Fake Out",
-    "U-turn",
-    "Grassy Glide",
-    "Protect"
+    "High Horsepower",
+    "Wood Hammer",
+    "Grassy Glide"
    ],
-   "count": 12,
+   "count": 28,
    "bestPlacing": 1,
-   "bestPlayer": "JoMcCloud23",
-   "eventName": "GLORY OF CHAMPIONS #2 - REGULATION M-C",
-   "eventSlug": "2026-10-28-glory-of-champions-2-regulation-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad923ae115c12b73a5a941c",
-   "nature": "Careful"
+   "bestPlayer": "Aus29",
+   "eventName": "⛩️Chadweezy95 VGC Champions Tournament Ep 41!⛩️",
+   "eventSlug": "2026-11-27-chadweezy95-vgc-champions-tournament-ep-41",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b0505fcada8eea1c94d192f",
+   "nature": "Adamant"
   }
  ]
 }

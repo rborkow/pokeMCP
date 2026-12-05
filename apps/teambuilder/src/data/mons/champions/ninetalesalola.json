@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,168 +17,186 @@
    "usage": 0.0266566,
    "rank": 47,
    "raw": 124578
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.015534300000000001,
+   "rank": 57,
+   "raw": 68864
   }
  ],
  "abilities": [
   [
    "Snow Warning",
-   99.54578169114579
+   99.14271926927609
   ],
   [
    "Snow Cloak",
-   0.45421830885420506
+   0.8572807307239123
   ]
  ],
  "items": [
   [
-   "Never-Melt Ice",
-   30.435103034325838
+   "Focus Sash",
+   25.597924147345168
   ],
   [
    "Choice Scarf",
-   25.072968064854052
+   24.90672241211214
   ],
   [
    "Light Clay",
-   21.207223190629897
+   24.25819950266139
   ],
   [
-   "Focus Sash",
-   20.539847254827055
+   "Never-Melt Ice",
+   22.16197673847706
   ],
   [
    "Life Orb",
-   0.9938941873674414
-  ],
-  [
-   "Wise Glasses",
-   0.3173032338807585
+   1.2303738185932214
   ],
   [
    "Icy Rock",
-   0.27981679940548077
+   0.4700109597895719
   ],
   [
    "Babiri Berry",
-   0.17658006737628515
+   0.22305714998867593
+  ],
+  [
+   "Mental Herb",
+   0.17586109443733075
   ]
  ],
  "moves": [
   [
    "Blizzard",
-   23.42866163789561
+   22.17325491236605
   ],
   [
    "Freeze-Dry",
-   18.636641767046612
+   17.774359892806952
   ],
   [
    "Protect",
-   13.884969811203113
+   15.907696080316121
   ],
   [
    "Aurora Veil",
-   11.97021001154222
+   11.567166549426089
   ],
   [
    "Encore",
-   10.202781175197357
+   9.994429584843118
   ],
   [
    "Moonblast",
-   7.055814085481607
+   9.104100730478134
   ],
   [
    "Icy Wind",
-   6.518648336093764
-  ],
-  [
-   "Rain Dance",
-   2.4010900435579923
+   6.7642212705064635
   ],
   [
    "Disable",
-   1.2739358862101176
+   2.3089830092701358
   ],
   [
-   "Charm",
-   0.6502577256577255
+   "Dazzling Gleam",
+   0.9567207047137596
+  ],
+  [
+   "Fake Tears",
+   0.6205311387140091
   ]
  ],
  "spreads": [
   [
    "Timid:2/0/0/32/0/32",
-   26.24989699794366
+   27.804001114573566
   ],
   [
    "Timid:1/0/0/32/1/32",
-   11.238664332411705
+   11.685178648911414
   ],
   [
    "Timid:1/0/1/32/0/32",
-   9.04519473695888
-  ],
-  [
-   "Timid:9/0/11/19/0/27",
-   9.003906977054237
+   8.11558927794135
   ],
   [
    "Modest:2/0/0/32/0/32",
-   3.904656887288564
+   4.417294484996597
+  ],
+  [
+   "Modest:9/0/0/29/0/28",
+   2.226500585582556
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Kingambit",
-   7.844537657549992
-  ],
-  [
    "Rillaboom",
-   6.716723557672707
+   7.461602786968867
   ],
   [
    "Incineroar",
-   6.65239674326161
-  ],
-  [
-   "Basculegion",
-   6.625200817092902
+   6.975626775890302
   ],
   [
    "Sneasler",
-   6.204095544583857
+   5.336293054395988
   ],
   [
-   "Farigiraf",
-   3.6375971836998486
+   "Basculegion",
+   4.934136019683452
   ],
   [
-   "Raichu-Mega-Y",
-   3.5072112660113044
-  ],
-  [
-   "Ceruledge",
-   3.236941827429448
+   "Kingambit",
+   4.551032699099681
   ],
   [
    "Gengar-Mega",
-   2.9858900897297604
+   3.5780079580994237
   ],
   [
-   "Lopunny-Mega",
-   2.6671651692614864
+   "Ceruledge",
+   3.366515961461578
+  ],
+  [
+   "Milotic",
+   2.9963112087804484
+  ],
+  [
+   "Raichu-Mega-Y",
+   2.940444541216356
+  ],
+  [
+   "Golisopod-Mega",
+   2.826686615133658
   ]
  ],
  "counters": [
   {
-   "name": "Golisopod-Mega",
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Garchomp",
+   "name": "Rillaboom",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -190,31 +208,19 @@
    "switchPct": 0
   },
   {
-   "name": "Whimsicott",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Farigiraf",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Volcarona",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
    "name": "Pelipper",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Raichu-Mega-Y",
+   "name": "Sneasler",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Indeedee-F",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

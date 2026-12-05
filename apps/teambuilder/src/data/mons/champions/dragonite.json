@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,180 +17,168 @@
    "usage": 0.0079793,
    "rank": 73,
    "raw": 45928
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0074605,
+   "rank": 83,
+   "raw": 29751
   }
  ],
  "abilities": [
   [
    "Inner Focus",
-   78.87106208526478
+   79.71068590901979
   ],
   [
    "Multiscale",
-   21.128937914735225
+   20.28931409098022
   ]
  ],
  "items": [
   [
    "Life Orb",
-   66.88386117555729
-  ],
-  [
-   "Dragon Fang",
-   5.189766775524248
-  ],
-  [
-   "Leftovers",
-   3.9250289535754157
+   71.55502433004696
   ],
   [
    "Lum Berry",
-   3.7948446300969487
+   5.65351896936127
   ],
   [
-   "Rocky Helmet",
-   2.851601062925414
+   "Dragon Fang",
+   4.752339232746537
   ],
   [
-   "Electric Seed",
-   2.303999392131486
+   "Leftovers",
+   2.761516398800856
+  ],
+  [
+   "Choice Scarf",
+   2.7142972281898756
   ],
   [
    "Expert Belt",
-   2.2258227385145744
+   2.356882007909358
   ],
   [
-   "Sharp Beak",
-   2.0303626218949793
+   "Sitrus Berry",
+   2.0854765920419562
+  ],
+  [
+   "White Herb",
+   1.4121856055983733
   ]
  ],
  "moves": [
   [
-   "Extreme Speed",
-   14.777549247072267
+   "Protect",
+   19.925362047301576
   ],
   [
    "Dragon Claw",
-   14.141761610229919
+   19.29822528323438
   ],
   [
-   "Protect",
-   12.794982276983912
-  ],
-  [
-   "Rock Slide",
-   7.8959150804860005
-  ],
-  [
-   "Dragon Dance",
-   7.0313144412892745
-  ],
-  [
-   "Tailwind",
-   6.706171957749177
-  ],
-  [
-   "Scale Shot",
-   6.333168115615886
-  ],
-  [
-   "Stomping Tantrum",
-   5.957664021347601
+   "Extreme Speed",
+   18.65587315223135
   ],
   [
    "Low Kick",
-   5.0019027229805015
+   10.783431547194104
   ],
   [
    "Superpower",
-   4.447433958722733
+   5.9490839583124275
+  ],
+  [
+   "Tailwind",
+   3.5595330092253663
+  ],
+  [
+   "Stomping Tantrum",
+   3.008360837505049
+  ],
+  [
+   "Dragon Dance",
+   2.9633315080750933
+  ],
+  [
+   "Rock Slide",
+   2.5890410149858
+  ],
+  [
+   "Ice Spinner",
+   2.0614274894325364
   ]
  ],
  "spreads": [
   [
-   "Adamant:7/32/0/0/0/27",
-   12.283314296824974
+   "Adamant:29/32/0/0/0/5",
+   28.837388569531957
+  ],
+  [
+   "Adamant:31/32/0/0/0/3",
+   11.248111332271685
   ],
   [
    "Adamant:2/32/0/0/0/32",
-   6.504516257896466
+   7.520156451692131
   ],
   [
-   "Jolly:2/32/0/0/0/32",
-   5.762010246548441
+   "Adamant:1/32/0/0/1/32",
+   3.7514009679046563
   ],
   [
-   "Jolly:3/32/0/0/0/31",
-   5.555989232629291
-  ],
-  [
-   "Adamant:32/32/0/0/2/0",
-   3.7718242009274525
+   "Adamant:7/32/0/0/0/27",
+   3.409308454772552
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Sneasler",
-   7.249804851022184
-  ],
-  [
    "Rillaboom",
-   7.131109148463128
+   10.941255201954077
   ],
   [
    "Incineroar",
-   6.053350290801535
-  ],
-  [
-   "Indeedee-F",
-   5.303805865669123
-  ],
-  [
-   "Lopunny-Mega",
-   4.287882919645627
-  ],
-  [
-   "Kingambit",
-   4.101592667043286
-  ],
-  [
-   "Floette-Mega",
-   3.781477520065439
+   10.879301892910222
   ],
   [
    "Gengar-Mega",
-   3.153525432065897
+   8.587773167774495
   ],
   [
-   "Froslass-Mega",
-   2.719240291944238
+   "Snorlax",
+   5.971244448633864
+  ],
+  [
+   "Scrafty",
+   4.904547641788811
+  ],
+  [
+   "Sneasler",
+   3.674920177148459
+  ],
+  [
+   "Basculegion",
+   3.214175722918596
   ],
   [
    "Gardevoir-Mega",
-   2.687482247188426
+   3.213141369240305
+  ],
+  [
+   "Lucario-Mega-Z",
+   2.824225066486134
+  ],
+  [
+   "Kingambit",
+   2.5535908670230647
   ]
  ],
  "counters": [
   {
-   "name": "Sylveon",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Basculegion",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Charizard-Mega-Y",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -202,13 +190,7 @@
    "switchPct": 0
   },
   {
-   "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Farigiraf",
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -225,17 +207,17 @@
    "item": "Dragoninite",
    "ability": "Inner Focus",
    "moves": [
-    "Protect",
     "Dragon Pulse",
-    "Heat Wave",
-    "Tailwind"
+    "Flamethrower",
+    "Tailwind",
+    "Protect"
    ],
-   "count": 21,
+   "count": 10,
    "bestPlacing": 1,
-   "bestPlayer": "NewAdi6",
-   "eventName": "VGC UmbreNews 27.10.2026 #37 - Champion",
-   "eventSlug": "2026-10-27-vgc-umbrenews-27-10-2026-37-champion",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ada09eb115c12b73a5a9904",
+   "bestPlayer": "Altkyle",
+   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#83",
+   "eventSlug": "2026-11-18-sitrus-series-champions-mc-83",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aec7ff70c463890f304bd58",
    "nature": "Modest"
   },
   {
@@ -243,34 +225,34 @@
    "ability": "Inner Focus",
    "moves": [
     "Dragon Pulse",
-    "Flamethrower",
+    "Heat Wave",
     "Tailwind",
     "Protect"
    ],
-   "count": 8,
+   "count": 9,
    "bestPlacing": 1,
-   "bestPlayer": "Altkyle",
-   "eventName": "THE DOJO CHAMPIONS TOURNAMENT",
-   "eventSlug": "2026-11-10-the-dojo-champions-tournament",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aee2dd4e99f3235a75e25d1",
+   "bestPlayer": "Sir_Aaron",
+   "eventName": "Champions League VGC November",
+   "eventSlug": "2026-11-21-champions-league-vgc-november",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6a7c52512b308b6067b51ef7",
    "nature": "Modest"
   },
   {
-   "item": "Dragoninite",
-   "ability": "Multiscale",
+   "item": "Life Orb",
+   "ability": "Inner Focus",
    "moves": [
-    "Protect",
-    "Heat Wave",
-    "Dragon Pulse",
-    "Tailwind"
+    "Dragon Claw",
+    "Extreme Speed",
+    "Tailwind",
+    "Superpower"
    ],
-   "count": 8,
+   "count": 2,
    "bestPlacing": 1,
-   "bestPlayer": "Asteriio",
-   "eventName": "Friday Fight Night 77! $50 Prize & Team Report",
-   "eventSlug": "2026-10-16-friday-fight-night-77-50-prize-team-report",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6acdb7b7115c12b73a5a2cd5",
-   "nature": "Modest"
+   "bestPlayer": "1 to 4 Prime",
+   "eventName": "Sky Pillar Weekly Competition - SS9 - W8",
+   "eventSlug": "2026-11-06-sky-pillar-weekly-competition-ss9-w8",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae810bcae67092a40741102",
+   "nature": "Adamant"
   }
  ]
 }

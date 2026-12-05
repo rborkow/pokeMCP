@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.0794356,
    "rank": 22,
    "raw": 232410
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.06259350000000001,
+   "rank": 28,
+   "raw": 124047
   }
  ],
  "abilities": [
@@ -34,143 +40,113 @@
  "moves": [
   [
    "Hyper Voice",
-   24.839430709790463
+   24.883603153160426
   ],
   [
    "Protect",
-   23.62038319731439
+   24.47914931734848
   ],
   [
    "Expanding Force",
-   20.366982142617424
-  ],
-  [
-   "Calm Mind",
-   5.35110557157632
-  ],
-  [
-   "Trick Room",
-   4.543129808852331
-  ],
-  [
-   "Psychic",
-   3.978013657381508
+   20.201434473742015
   ],
   [
    "Thunderbolt",
-   3.887268194807023
+   5.760682104599264
+  ],
+  [
+   "Trick Room",
+   4.632474475737245
+  ],
+  [
+   "Psychic",
+   3.7011104086829048
   ],
   [
    "Mystical Fire",
-   3.130758722962802
+   3.1393130056619007
   ],
   [
    "Shadow Ball",
-   3.0514841298938618
+   3.08411726222222
   ],
   [
-   "Vacuum Wave",
-   1.8376328190553566
+   "Calm Mind",
+   2.776661664697672
+  ],
+  [
+   "Moonblast",
+   2.0884253270856763
   ]
  ],
  "spreads": [
   [
    "Timid:2/0/0/32/0/32",
-   11.492164538413252
+   21.83669267846873
   ],
   [
    "Modest:0/0/2/32/0/32",
-   9.873199814342973
+   11.018336069827866
   ],
   [
    "Modest:2/0/0/32/0/32",
-   8.26380668856506
+   7.29952392024701
   ],
   [
-   "Modest:32/0/17/15/0/2",
-   4.07785737883165
+   "Modest:32/0/2/32/0/0",
+   4.011456194972084
   ],
   [
-   "Quiet:16/0/18/32/0/0",
-   3.9378213895273255
+   "Modest:21/0/0/32/0/13",
+   2.345649313860704
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Indeedee-F",
-   16.42885787946186
+   17.721172650364267
   ],
   [
    "Sneasler",
-   11.854223927250697
-  ],
-  [
-   "Basculegion",
-   4.565541498713457
+   11.45508255664706
   ],
   [
    "Armarouge",
-   4.5247685644439715
-  ],
-  [
-   "Kingambit",
-   4.428103327794413
+   6.74163159578542
   ],
   [
    "Kommo-o",
-   4.305018925791843
+   5.005935299966801
+  ],
+  [
+   "Basculegion",
+   4.933144164081378
   ],
   [
    "Charizard-Mega-Y",
-   4.186416148848795
+   3.6308588062724163
   ],
   [
    "Whimsicott",
-   3.196754320247688
+   3.385987777454232
+  ],
+  [
+   "Kingambit",
+   3.3188873385046196
+  ],
+  [
+   "Garchomp",
+   2.509579910868885
   ],
   [
    "Incineroar",
-   2.471110546167369
-  ],
-  [
-   "Volcarona",
-   2.2442232487163
+   2.4669880834426046
   ]
  ],
  "counters": [
   {
-   "name": "Kingambit",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Raichu-Mega-X",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Espathra",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Politoed",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Golisopod-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Floette-Mega",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -183,6 +159,36 @@
   },
   {
    "name": "Sneasler",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Basculegion",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Dragonite-Mega",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Excadrill",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Grimmsnarl",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

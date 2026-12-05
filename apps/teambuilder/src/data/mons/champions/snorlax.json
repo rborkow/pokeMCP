@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,161 +17,167 @@
    "usage": 0.006669199999999999,
    "rank": 81,
    "raw": 28071
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0085504,
+   "rank": 80,
+   "raw": 26691
   }
  ],
  "abilities": [
   [
    "Thick Fat",
-   98.34921569836192
+   98.74994923215219
   ],
   [
    "Gluttony",
-   0.833778773152951
+   0.7477208310491564
   ],
   [
    "Immunity",
-   0.8170055284851387
+   0.5023299367986611
   ]
  ],
  "items": [
   [
    "Leftovers",
-   68.6750184900203
+   64.40765941847883
   ],
   [
    "Sitrus Berry",
-   20.53775434027666
-  ],
-  [
-   "Normal Gem",
-   3.203412244836802
-  ],
-  [
-   "Psychic Seed",
-   2.2230303298156167
-  ],
-  [
-   "Chople Berry",
-   1.683174747555418
-  ],
-  [
-   "Silk Scarf",
-   1.1526671875299372
+   29.719502765242588
   ],
   [
    "Life Orb",
-   0.7943398929484112
+   2.732547426353585
   ],
   [
-   "Shell Bell",
-   0.7640724357107415
+   "Silk Scarf",
+   1.4561509219103197
+  ],
+  [
+   "Normal Gem",
+   0.7211676780649147
+  ],
+  [
+   "Chople Berry",
+   0.32977757244048306
+  ],
+  [
+   "nothing",
+   0.15799510780099082
+  ],
+  [
+   "Chesto Berry",
+   0.13464646982938966
   ]
  ],
  "moves": [
   [
    "Protect",
-   21.70399001631969
+   20.848502004627715
   ],
   [
    "Fissure",
-   13.833513703936628
-  ],
-  [
-   "Stockpile",
-   12.832998454438577
-  ],
-  [
-   "Smack Down",
-   6.652063346196075
-  ],
-  [
-   "Body Press",
-   5.853008358827048
-  ],
-  [
-   "High Horsepower",
-   5.822564944848567
+   15.181472442881994
   ],
   [
    "Yawn",
-   5.0898803424157615
+   8.736192760229775
+  ],
+  [
+   "Stockpile",
+   7.749905081170291
   ],
   [
    "Belly Drum",
-   5.059185502364538
+   7.417777813960087
+  ],
+  [
+   "Double-Edge",
+   7.233707933580967
   ],
   [
    "Body Slam",
-   3.619189387850553
+   6.894458663951072
   ],
   [
-   "Heavy Slam",
-   3.5832021235366733
+   "Smack Down",
+   5.109210323359263
+  ],
+  [
+   "High Horsepower",
+   4.636818913119605
+  ],
+  [
+   "Heat Crash",
+   3.6587754108717516
   ]
  ],
  "spreads": [
   [
+   "Relaxed:21/0/30/0/15/0",
+   18.365543356255852
+  ],
+  [
+   "Brave:25/10/31/0/0/0",
+   13.96182910851757
+  ],
+  [
    "Relaxed:6/0/30/0/30/0",
-   15.72390594832139
+   11.133259810744267
   ],
   [
-   "Relaxed:26/4/32/0/4/0",
-   12.288640113229878
+   "Sassy:25/0/31/0/10/0",
+   6.275934565693135
   ],
   [
-   "Brave:21/32/13/0/0/0",
-   5.148411959956965
-  ],
-  [
-   "Brave:32/32/2/0/0/0",
-   4.820664562297707
-  ],
-  [
-   "Impish:32/0/32/0/2/0",
-   4.592449661897769
+   "Relaxed:21/0/31/0/14/0",
+   6.04988337448941
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Incineroar",
-   8.878563796670711
-  ],
-  [
-   "Hawlucha-Mega",
-   8.116750700626305
+   13.2572730040342
   ],
   [
    "Rillaboom",
-   5.727903572239045
-  ],
-  [
-   "Basculegion",
-   4.806062754881908
-  ],
-  [
-   "Sneasler",
-   4.243857285940137
-  ],
-  [
-   "Sinistcha",
-   4.067258540284508
-  ],
-  [
-   "Froslass-Mega",
-   3.6956987900077154
-  ],
-  [
-   "Kingambit",
-   3.6430449794409734
-  ],
-  [
-   "Indeedee-F",
-   3.380701289370486
+   10.560849840121058
   ],
   [
    "Gengar-Mega",
-   3.1684718897023916
+   10.110283812623761
+  ],
+  [
+   "Sinistcha",
+   7.064078222499773
+  ],
+  [
+   "Hawlucha-Mega",
+   6.016188649202298
+  ],
+  [
+   "Dragonite",
+   5.2100707564221445
+  ],
+  [
+   "Scrafty",
+   5.050089795910844
+  ],
+  [
+   "Indeedee-F",
+   3.691683566780407
+  ],
+  [
+   "Kingambit",
+   3.6247413372552097
+  ],
+  [
+   "Farigiraf",
+   3.3168307536854775
   ]
  ],
  "counters": [
@@ -182,31 +188,7 @@
    "switchPct": 0
   },
   {
-   "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Archaludon",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Farigiraf",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Garchomp",
+   "name": "Indeedee-F",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -218,7 +200,13 @@
    "switchPct": 0
   },
   {
-   "name": "Charizard-Mega-Y",
+   "name": "Sneasler",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -234,47 +222,13 @@
     "Protect",
     "Smack Down"
    ],
-   "count": 2,
-   "bestPlacing": 5,
+   "count": 3,
+   "bestPlacing": 3,
    "bestPlayer": "Silverland",
-   "eventName": "Amyverse VGC Champions Arena #16 ❤️ Cash Prize!",
-   "eventSlug": "2026-10-26-amyverse-vgc-champions-arena-16-cash-prize",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad75a2d8a8383117e3eff78",
+   "eventName": "GLORY OF CHAMPIONS #3 - REGULATION M-C",
+   "eventSlug": "2026-11-18-glory-of-champions-3-regulation-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af4bdeb00d53a11f5b91548",
    "nature": "Relaxed"
-  },
-  {
-   "item": "Leftovers",
-   "ability": "Thick Fat",
-   "moves": [
-    "Yawn",
-    "Encore",
-    "Fissure",
-    "Protect"
-   ],
-   "count": 1,
-   "bestPlacing": 1,
-   "bestPlayer": "M_rada",
-   "eventName": "VGC Indigo League #2 (Prize: Eternal Floette)",
-   "eventSlug": "2026-10-10-vgc-indigo-league-2-prize-eternal-floette",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ab50a9bf127b1b52c281081",
-   "nature": "Relaxed"
-  },
-  {
-   "item": "Leftovers",
-   "ability": "Thick Fat",
-   "moves": [
-    "Yawn",
-    "Double-Edge",
-    "High Horsepower",
-    "Protect"
-   ],
-   "count": 1,
-   "bestPlacing": 4,
-   "bestPlayer": "Diamsword",
-   "eventName": "Pado's Dojo Reg M-C Pratice #4 🍥",
-   "eventSlug": "2026-10-14-pado-s-dojo-reg-m-c-pratice-4",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6accb8138a8383117e3ea179",
-   "nature": "Impish"
   }
  ]
 }

@@ -1,0 +1,278 @@
+{
+ "id": "gengar",
+ "name": "Gengar",
+ "slug": "champions",
+ "formatId": "gen9championsvgc2026regmc",
+ "formatLabel": "Pokémon Champions — Regulation M-C",
+ "dataThrough": "2026-11",
+ "history": [
+  {
+   "month": "2026-09",
+   "usage": 0.00328,
+   "rank": 116,
+   "raw": 10697
+  },
+  {
+   "month": "2026-10",
+   "usage": 0.0043392,
+   "rank": 104,
+   "raw": 13090
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0136795,
+   "rank": 61,
+   "raw": 11085
+  }
+ ],
+ "abilities": [
+  [
+   "Cursed Body",
+   100
+  ]
+ ],
+ "items": [
+  [
+   "Focus Sash",
+   98.86793259825058
+  ],
+  [
+   "Life Orb",
+   0.5485196937503992
+  ],
+  [
+   "Choice Scarf",
+   0.333973238332691
+  ],
+  [
+   "Air Balloon",
+   0.08945687429998019
+  ],
+  [
+   "nothing",
+   0.060458613817822936
+  ],
+  [
+   "Poison Barb",
+   0.023301967977628634
+  ],
+  [
+   "Expert Belt",
+   0.021260276629797837
+  ],
+  [
+   "Bright Powder",
+   0.020203349581439326
+  ]
+ ],
+ "moves": [
+  [
+   "Trick Room",
+   22.89471685923605
+  ],
+  [
+   "Shadow Ball",
+   21.854851212069327
+  ],
+  [
+   "Sludge Bomb",
+   20.98632843491984
+  ],
+  [
+   "Destiny Bond",
+   11.848444039002013
+  ],
+  [
+   "Taunt",
+   8.29350460732727
+  ],
+  [
+   "Icy Wind",
+   4.089944807908434
+  ],
+  [
+   "Imprison",
+   3.07406304000192
+  ],
+  [
+   "Dark Pulse",
+   3.0613722334957747
+  ],
+  [
+   "Protect",
+   1.8277256162406397
+  ],
+  [
+   "Sludge Wave",
+   0.6386082005778758
+  ]
+ ],
+ "spreads": [
+  [
+   "Quiet:32/0/2/32/0/0",
+   76.23428902127141
+  ],
+  [
+   "Timid:0/0/0/32/2/32",
+   12.24121510825414
+  ],
+  [
+   "Timid:2/0/0/32/0/32",
+   4.251618159493009
+  ],
+  [
+   "Modest:2/0/0/32/0/32",
+   3.4274118585097586
+  ],
+  [
+   "Quiet:32/0/0/32/2/0",
+   2.2063016445612087
+  ]
+ ],
+ "teraTypes": [],
+ "teammates": [
+  [
+   "Rillaboom",
+   16.154007110363093
+  ],
+  [
+   "Archaludon",
+   15.649855242385035
+  ],
+  [
+   "Blastoise-Mega",
+   15.380116849068582
+  ],
+  [
+   "Incineroar",
+   9.58567542439805
+  ],
+  [
+   "Politoed",
+   9.243595878185182
+  ],
+  [
+   "Pelipper",
+   6.656000342034297
+  ],
+  [
+   "Sylveon",
+   6.634687538779498
+  ],
+  [
+   "Charizard-Mega-Y",
+   3.003551753095716
+  ],
+  [
+   "Sneasler",
+   2.4530736490112606
+  ],
+  [
+   "Indeedee-F",
+   2.36305483785381
+  ]
+ ],
+ "counters": [
+  {
+   "name": "Indeedee-F",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Basculegion",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Farigiraf",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Raichu-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Floette-Mega",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Sneasler",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  }
+ ],
+ "builds": [
+  {
+   "item": "Gengarite",
+   "ability": "Cursed Body",
+   "moves": [
+    "Shadow Ball",
+    "Perish Song",
+    "Protect",
+    "Sludge Bomb"
+   ],
+   "count": 11,
+   "bestPlacing": 3,
+   "bestPlayer": "Juan R",
+   "eventName": "Friday Fight Night 82! $50 Prize & Team Report",
+   "eventSlug": "2026-11-20-friday-fight-night-82-50-prize-team-report",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af7f53cb2fccaf0272d1cb8",
+   "nature": "Modest"
+  },
+  {
+   "item": "Gengarite",
+   "ability": "Cursed Body",
+   "moves": [
+    "Protect",
+    "Substitute",
+    "Shadow Ball",
+    "Perish Song"
+   ],
+   "count": 3,
+   "bestPlacing": 2,
+   "bestPlayer": "DDee",
+   "eventName": "Beaniest Path to Stuttgart! #5 M-C Shiny Prizes",
+   "eventSlug": "2026-11-24-beaniest-path-to-stuttgart-5-m-c-shiny-prizes",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afcb24bee43ef78914773e1",
+   "nature": "Modest"
+  },
+  {
+   "item": "Gengarite",
+   "ability": "Cursed Body",
+   "moves": [
+    "Shadow Ball",
+    "Protect",
+    "Disable",
+    "Perish Song"
+   ],
+   "count": 2,
+   "bestPlacing": 3,
+   "bestPlayer": "ALVIN Rambano",
+   "eventName": "Team Philippines @ VRWC 2026: Tryouts #1 🇵🇭 ONLY",
+   "eventSlug": "2026-11-15-team-philippines-vrwc-2026-tryouts-1-only",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aef2c0cc931f53978d957f8",
+   "nature": "Timid"
+  }
+ ]
+}

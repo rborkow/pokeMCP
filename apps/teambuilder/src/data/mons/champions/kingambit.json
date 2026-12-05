@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,184 +17,172 @@
    "usage": 0.2663085,
    "rank": 4,
    "raw": 625098
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.33455959999999996,
+   "rank": 3,
+   "raw": 443520
   }
  ],
  "abilities": [
   [
    "Defiant",
-   98.46885115360077
+   99.71035590673992
   ],
   [
    "Supreme Overlord",
-   1.5284221462591887
+   0.28720775034435
   ],
   [
    "Pressure",
-   0.002726700140039938
+   0.0024363429157215548
   ]
  ],
  "items": [
   [
    "Chople Berry",
-   42.47532613575483
+   42.7776219318511
   ],
   [
    "Life Orb",
-   22.259068404282225
+   28.993809594379933
   ],
   [
    "Black Glasses",
-   14.566797826990353
+   13.530165120099308
   ],
   [
    "Focus Sash",
-   14.307822886098812
+   10.145578134336786
   ],
   [
    "Occa Berry",
-   5.32996049899515
+   3.7746525218891214
   ],
   [
    "Expert Belt",
-   0.2809402862223154
+   0.26792877729205516
   ],
   [
-   "Lum Berry",
-   0.1915166506073683
+   "Black Belt",
+   0.08114133976163847
   ],
   [
    "Air Balloon",
-   0.09067173330593453
+   0.08021803853995498
   ]
  ],
  "moves": [
   [
    "Kowtow Cleave",
-   24.800417539406094
+   24.870418782786043
   ],
   [
    "Sucker Punch",
-   24.77178888988987
+   24.86712021586733
   ],
   [
    "Iron Head",
-   17.788471423011647
+   16.51740054586494
   ],
   [
    "Protect",
-   15.021239657889424
+   14.621659910149912
   ],
   [
    "Low Kick",
-   11.762942751110009
+   11.424934014142515
   ],
   [
    "Swords Dance",
-   5.452767160633573
+   7.319395537958588
   ],
   [
    "Brick Break",
-   0.22847866888745547
+   0.21114297485815753
   ],
   [
    "Assurance",
-   0.034546707105152376
+   0.03581228261585649
   ],
   [
-   "Night Slash",
-   0.02324972226110505
+   "Taunt",
+   0.02168370758302622
   ],
   [
-   "Stone Edge",
-   0.01810755730710543
+   "Throat Chop",
+   0.016456674416528923
   ]
  ],
  "spreads": [
   [
    "Adamant:32/32/0/0/2/0",
-   12.014493264137611
+   10.651100665464156
+  ],
+  [
+   "Adamant:30/32/0/0/0/4",
+   6.050086589949355
   ],
   [
    "Adamant:2/32/0/0/0/32",
-   7.850214484606428
+   5.956074034371258
   ],
   [
    "Brave:32/32/0/0/2/0",
-   7.38193683696103
+   5.1095709785433225
   ],
   [
-   "Adamant:32/32/2/0/0/0",
-   3.9401286055130913
-  ],
-  [
-   "Adamant:32/32/0/0/1/1",
-   3.567961129955182
+   "Adamant:32/20/11/0/2/1",
+   4.17069869257651
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Sneasler",
-   10.841102458175705
+   12.565587869187219
   ],
   [
    "Basculegion",
-   7.090084018188894
+   7.939714214504008
   ],
   [
    "Rillaboom",
-   6.556371168206191
-  ],
-  [
-   "Garchomp",
-   5.578442615267743
+   6.105478840326821
   ],
   [
    "Charizard-Mega-Y",
-   4.6001828535530604
+   5.807983086464709
   ],
   [
    "Salamence-Mega",
-   4.215308068771225
+   5.3968593211918465
   ],
   [
    "Floette-Mega",
-   4.06868704355869
+   5.10697783799973
   ],
   [
-   "Farigiraf",
-   3.8217411293204036
-  ],
-  [
-   "Incineroar",
-   3.7144723798519497
+   "Garchomp",
+   5.088785832533742
   ],
   [
    "Whimsicott",
-   3.1366943557155698
+   5.064240075543322
+  ],
+  [
+   "Incineroar",
+   4.7350308544580155
+  ],
+  [
+   "Froslass-Mega",
+   3.1787903549811007
   ]
  ],
  "counters": [
   {
-   "name": "Whimsicott",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Floette-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Basculegion",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Excadrill",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -206,19 +194,37 @@
    "switchPct": 0
   },
   {
-   "name": "Camerupt-Mega",
+   "name": "Excadrill",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Gardevoir-Mega",
+   "name": "Farigiraf",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Politoed",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
    "name": "Indeedee-F",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Glimmora",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -229,51 +235,51 @@
    "item": "Life Orb",
    "ability": "Defiant",
    "moves": [
-    "Protect",
     "Kowtow Cleave",
     "Sucker Punch",
-    "Swords Dance"
+    "Swords Dance",
+    "Protect"
    ],
-   "count": 51,
+   "count": 55,
    "bestPlacing": 1,
-   "bestPlayer": "FinnzVGC",
-   "eventName": "Tenki's Cart Weekly #124 - Reg M-C",
-   "eventSlug": "2026-10-29-tenki-s-cart-weekly-124-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adc804297e21d82e5c6dffc",
+   "bestPlayer": "AGGOAT",
+   "eventName": "Amyverse VGC Champions Arena #20 ❤️ Cash Prize!",
+   "eventSlug": "2026-11-23-amyverse-vgc-champions-arena-20-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afba7bfb2fccaf0272d46ea",
    "nature": "Adamant"
   },
   {
    "item": "Chople Berry",
    "ability": "Defiant",
    "moves": [
-    "Sucker Punch",
-    "Iron Head",
     "Kowtow Cleave",
+    "Iron Head",
+    "Sucker Punch",
     "Low Kick"
    ],
    "count": 49,
    "bestPlacing": 1,
-   "bestPlayer": "MakeItRain",
-   "eventName": "Alpensee Tour (Reg M-C) #83",
-   "eventSlug": "2026-11-11-alpensee-tour-reg-m-c-83",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8f0ae8a8383117e3f0c23",
+   "bestPlayer": "Thiago López",
+   "eventName": "⛩️Chadweezy95 $20 VGC Champions Tourney Ep 38!⛩️",
+   "eventSlug": "2026-11-20-chadweezy95-20-vgc-champions-tourney-ep-38",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aff98019c256f7bbd240527",
    "nature": "Adamant"
   },
   {
-   "item": "Chople Berry",
+   "item": "Black Glasses",
    "ability": "Defiant",
    "moves": [
     "Sucker Punch",
-    "Iron Head",
     "Kowtow Cleave",
-    "Protect"
+    "Protect",
+    "Swords Dance"
    ],
-   "count": 17,
+   "count": 14,
    "bestPlacing": 1,
-   "bestPlayer": "xubaca",
-   "eventName": "Amyverse VGC Champions Arena #17 ❤️ Cash Prize!",
-   "eventSlug": "2026-11-02-amyverse-vgc-champions-arena-17-cash-prize",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adff5e180a8f79408d1f34d",
+   "bestPlayer": "LeonMagela",
+   "eventName": "Intimidators Champions Challenge #55 REG M-C",
+   "eventSlug": "2026-11-16-intimidators-champions-challenge-55-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afb3ba6b2fccaf0272d40a9",
    "nature": "Adamant"
   }
  ]

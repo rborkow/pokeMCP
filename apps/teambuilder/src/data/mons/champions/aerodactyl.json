@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,176 +17,170 @@
    "usage": 0.007640200000000001,
    "rank": 75,
    "raw": 56493
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0074114,
+   "rank": 84,
+   "raw": 41241
   }
  ],
  "abilities": [
   [
    "Unnerve",
-   93.15191705304717
+   92.03443618131314
   ],
   [
    "Rock Head",
-   5.728683561882251
+   5.5108842085503085
   ],
   [
    "Pressure",
-   1.119399385070571
+   2.4546796101365547
   ]
  ],
  "items": [
   [
    "Focus Sash",
-   90.75020062254704
-  ],
-  [
-   "Wide Lens",
-   2.0264017146120334
+   88.77473457765393
   ],
   [
    "Hard Stone",
-   1.6421193207741276
-  ],
-  [
-   "Life Orb",
-   1.2330400915601576
-  ],
-  [
-   "Charti Berry",
-   0.6098909555780405
-  ],
-  [
-   "White Herb",
-   0.606225163154905
-  ],
-  [
-   "Lum Berry",
-   0.6001616125656201
+   2.4028121505524904
   ],
   [
    "Sitrus Berry",
-   0.5056623660957181
+   1.9666913718947119
+  ],
+  [
+   "Life Orb",
+   1.5964055313143752
+  ],
+  [
+   "Wide Lens",
+   1.0054659170480817
+  ],
+  [
+   "White Herb",
+   0.8375268718069309
+  ],
+  [
+   "Lum Berry",
+   0.6118274343939144
+  ],
+  [
+   "Charti Berry",
+   0.6093353020783024
   ]
  ],
  "moves": [
   [
    "Rock Slide",
-   24.903645019756738
+   24.638523590373758
   ],
   [
    "Tailwind",
-   23.93174887903741
+   23.55677494997131
   ],
   [
    "Dual Wingbeat",
-   18.358170675469935
-  ],
-  [
-   "Protect",
-   14.08350458704428
+   17.541734776394694
   ],
   [
    "Wide Guard",
-   13.995606038201885
+   14.16800502477197
+  ],
+  [
+   "Protect",
+   14.036059780949584
   ],
   [
    "Taunt",
-   1.6487915810890992
-  ],
-  [
-   "Sunny Day",
-   0.8853734654542965
-  ],
-  [
-   "Whirlwind",
-   0.37957579309643197
-  ],
-  [
-   "Ice Fang",
-   0.361375657851484
+   1.5380060175789418
   ],
   [
    "Psychic Fangs",
-   0.23802943581197636
+   0.8289490062332294
+  ],
+  [
+   "Earthquake",
+   0.744007454066208
+  ],
+  [
+   "Ice Fang",
+   0.7288001545908084
+  ],
+  [
+   "Roar",
+   0.6347597547933498
   ]
  ],
  "spreads": [
   [
    "Jolly:2/32/0/0/0/32",
-   82.38334503393138
-  ],
-  [
-   "Jolly:32/2/0/0/0/32",
-   2.4731270394974487
+   77.31487766818651
   ],
   [
    "Jolly:0/32/2/0/0/32",
-   2.2488772997944695
-  ],
-  [
-   "Jolly:12/12/9/0/1/32",
-   1.8132787729176911
+   3.469228176479375
   ],
   [
    "Adamant:2/32/0/0/0/32",
-   1.7534777521827118
+   2.653382332726253
+  ],
+  [
+   "Jolly:0/32/0/0/0/32",
+   2.6285468142122053
+  ],
+  [
+   "Jolly:32/2/0/0/0/32",
+   2.5945874837849936
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Charizard-Mega-Y",
-   7.63393225690895
+   "Garchomp",
+   8.591896485548364
   ],
   [
-   "Sylveon",
-   5.85192309124388
+   "Charizard-Mega-Y",
+   7.79453010791043
   ],
   [
    "Kingambit",
-   5.740733122976985
-  ],
-  [
-   "Incineroar",
-   5.707057009070231
-  ],
-  [
-   "Garchomp",
-   5.49867729103479
+   6.508523863881114
   ],
   [
    "Sneasler",
-   5.4378186899587595
+   4.7522080856750435
+  ],
+  [
+   "Incineroar",
+   4.711048315647157
   ],
   [
    "Farigiraf",
-   4.894816574939866
+   4.586194433005135
   ],
   [
-   "Rillaboom",
-   4.727421524121714
+   "Sylveon",
+   3.5451768799225616
   ],
   [
    "Floette-Mega",
-   4.130396452960517
+   3.3470014419243315
   ],
   [
    "Indeedee-F",
-   2.911229237504836
+   3.0517548301231683
+  ],
+  [
+   "Rillaboom",
+   2.846485595270544
   ]
  ],
  "counters": [
-  {
-   "name": "Archaludon",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
   {
    "name": "Incineroar",
    "score": 0,
@@ -198,30 +192,6 @@
    "score": 0,
    "koPct": 0,
    "switchPct": 0
-  },
-  {
-   "name": "Garchomp",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Indeedee-F",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Kingambit",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Basculegion",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
   }
  ],
  "builds": [
@@ -229,34 +199,17 @@
    "item": "Aerodactylite",
    "ability": "Unnerve",
    "moves": [
-    "Rock Slide",
     "Dual Wingbeat",
+    "Rock Slide",
     "Tailwind",
     "Protect"
    ],
-   "count": 7,
+   "count": 5,
    "bestPlacing": 1,
-   "bestPlayer": "Robin_VGC",
-   "eventName": "EXTRA LIFE - CHILDRENS HOSPITAL CHARITY TOURNAMENT",
-   "eventSlug": "2026-11-07-extra-life-childrens-hospital-charity-tournament",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aeabf35e94eae0f94746e72",
-   "nature": "Jolly"
-  },
-  {
-   "item": "Aerodactylite",
-   "ability": "Unnerve",
-   "moves": [
-    "Tailwind",
-    "Dual Wingbeat",
-    "Rock Slide",
-    "Wide Guard"
-   ],
-   "count": 2,
-   "bestPlacing": 1,
-   "bestPlayer": "Abnaa",
-   "eventName": "VGC Indigo League #6 (Prize: Eternal Floette)",
-   "eventSlug": "2026-11-06-vgc-indigo-league-6-prize-eternal-floette",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac9e84b115c12b73a5a05a9",
+   "bestPlayer": "Sela133VII",
+   "eventName": "Alpensee Tour (Reg M-C) #85",
+   "eventSlug": "2026-11-25-alpensee-tour-reg-m-c-85",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8f15d115c12b73a5a907e",
    "nature": "Jolly"
   },
   {
@@ -265,15 +218,32 @@
    "moves": [
     "Rock Slide",
     "Dual Wingbeat",
+    "Wide Guard",
+    "Tailwind"
+   ],
+   "count": 3,
+   "bestPlacing": 1,
+   "bestPlayer": "PokeMachoLives",
+   "eventName": "Amyverse VGC Champions Arena #19 ❤️ Cash Prize!",
+   "eventSlug": "2026-11-16-amyverse-vgc-champions-arena-19-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af28d46e99f3235a75e5895",
+   "nature": "Jolly"
+  },
+  {
+   "item": "Aerodactylite",
+   "ability": "Unnerve",
+   "moves": [
+    "Rock Slide",
+    "Dual Wingbeat",
     "Tailwind",
     "Wide Guard"
    ],
-   "count": 2,
+   "count": 3,
    "bestPlacing": 1,
-   "bestPlayer": "Navarri",
-   "eventName": "Wolfey Patreon Tournament - Spooky Cup!",
-   "eventSlug": "2026-10-25-wolfey-patreon-tournament-spooky-cup",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6acf6032115c12b73a5a39fe",
+   "bestPlayer": "jiholee32",
+   "eventName": "⛩️Chadweezy95 $60 VGC Champions Tourny Ep 37!⛩️",
+   "eventSlug": "2026-11-14-chadweezy95-60-vgc-champions-tourny-ep-37",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af743b9ee43ef7891473645",
    "nature": "Jolly"
   }
  ]

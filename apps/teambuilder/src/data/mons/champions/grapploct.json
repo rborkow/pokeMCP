@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,191 +17,166 @@
    "usage": 0.0062345,
    "rank": 84,
    "raw": 56071
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0055674,
+   "rank": 91,
+   "raw": 32852
   }
  ],
  "abilities": [
   [
    "Technician",
-   99.62607862299629
+   99.06393119611829
   ],
   [
    "Limber",
-   0.3739213770037017
+   0.9360688038817039
   ]
  ],
  "items": [
   [
-   "Life Orb",
-   52.367378571939184
-  ],
-  [
    "Black Belt",
-   31.209095971500446
+   56.06913219753533
   ],
   [
-   "Expert Belt",
-   4.565535450649659
+   "Life Orb",
+   24.68695994727544
   ],
   [
    "Focus Sash",
-   4.151178308301866
+   6.855690880116233
+  ],
+  [
+   "Expert Belt",
+   4.186364780931731
   ],
   [
    "Sitrus Berry",
-   2.497091829938416
+   3.3312402106028975
   ],
   [
    "Psychic Seed",
-   1.725918932276502
+   1.4854057634264994
   ],
   [
-   "Roseli Berry",
-   0.8071646254322057
+   "Muscle Band",
+   0.866696060410837
   ],
   [
-   "Leftovers",
-   0.6917647338625937
+   "Quick Claw",
+   0.6789726026684844
   ]
  ],
  "moves": [
   [
    "Storm Throw",
-   24.53190439642503
+   24.61994258334541
   ],
   [
    "Mach Punch",
-   19.51280079763522
+   20.71909846839645
   ],
   [
    "Detect",
-   17.22197934263617
-  ],
-  [
-   "Stomping Tantrum",
-   8.270218627240613
+   18.610387190534297
   ],
   [
    "Payback",
-   5.176445822138264
-  ],
-  [
-   "Feint",
-   4.997873959641739
-  ],
-  [
-   "Protect",
-   4.828161015506714
+   7.3550481555689595
   ],
   [
    "Sucker Punch",
-   3.2730137403340054
+   6.732539131523952
   ],
   [
-   "Ice Punch",
-   2.183934003749994
+   "Feint",
+   4.994224758126278
+  ],
+  [
+   "Protect",
+   4.298677141413974
   ],
   [
    "Octolock",
-   2.015288839129218
+   2.6690210807403925
+  ],
+  [
+   "Stomping Tantrum",
+   2.4600990254954507
+  ],
+  [
+   "Ice Punch",
+   1.8833788500932782
   ]
  ],
  "spreads": [
   [
    "Brave:32/32/0/0/2/0",
-   36.71623907774081
+   51.60673734908797
   ],
   [
    "Adamant:32/32/0/0/2/0",
-   25.57238400322105
+   16.68719396939489
   ],
   [
-   "Adamant:24/32/0/0/10/0",
-   9.874153050116009
+   "Brave:32/32/1/0/1/0",
+   4.661926576294312
   ],
   [
    "Brave:32/32/2/0/0/0",
-   4.147604138292986
+   4.565004097617966
   ],
   [
-   "Jolly:2/32/0/0/0/32",
-   2.0854964085236776
+   "Adamant:2/32/0/0/0/32",
+   1.8974095154965016
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Farigiraf",
-   11.262887785179599
-  ],
-  [
    "Indeedee-F",
-   6.948468312286662
+   10.18353605585697
   ],
   [
-   "Pelipper",
-   6.381827235101321
+   "Farigiraf",
+   5.35217802256894
   ],
   [
-   "Archaludon",
-   6.078846687269152
+   "Slowking",
+   5.212919619490459
   ],
   [
-   "Mawile-Mega",
-   5.732645308036495
-  ],
-  [
-   "Kangaskhan-Mega",
-   5.457124883692113
-  ],
-  [
-   "Golisopod-Mega",
-   4.251026689713112
-  ],
-  [
-   "Incineroar",
-   3.6256724379341403
+   "Drampa-Mega",
+   4.854146151891139
   ],
   [
    "Kingambit",
-   3.1307886057596996
+   4.56274227904628
+  ],
+  [
+   "Camerupt-Mega",
+   3.2133550053207975
+  ],
+  [
+   "Metagross-Mega",
+   3.1492714589604858
+  ],
+  [
+   "Golisopod-Mega",
+   2.776947458688849
+  ],
+  [
+   "Incineroar",
+   2.6711874469277594
   ],
   [
    "Torkoal",
-   2.7919676041296486
+   2.562159421559105
   ]
  ],
- "counters": [
-  {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Kingambit",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Pelipper",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Archaludon",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  }
- ],
+ "counters": [],
  "builds": [
   {
    "item": "Expert Belt",
@@ -218,6 +193,23 @@
    "eventName": "Amyverse VGC Champions Arena #17 ❤️ Cash Prize!",
    "eventSlug": "2026-11-02-amyverse-vgc-champions-arena-17-cash-prize",
    "sourceUrl": "https://play.limitlesstcg.com/tournament/6adff5e180a8f79408d1f34d",
+   "nature": "Brave"
+  },
+  {
+   "item": "Life Orb",
+   "ability": "Technician",
+   "moves": [
+    "Detect",
+    "Mach Punch",
+    "Storm Throw",
+    "Topsy-Turvy"
+   ],
+   "count": 1,
+   "bestPlacing": 8,
+   "bestPlayer": "yosuke",
+   "eventName": "Off Meta Fight Club #12",
+   "eventSlug": "2026-11-26-off-meta-fight-club-12",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6affb0bd9c256f7bbd24067e",
    "nature": "Brave"
   }
  ]

@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,172 +17,178 @@
    "usage": 0.0178095,
    "rank": 56,
    "raw": 61394
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0127902,
+   "rank": 63,
+   "raw": 40590
   }
  ],
  "abilities": [
   [
    "Compound Eyes",
-   97.7823535716666
+   97.89477326233245
   ],
   [
    "Friend Guard",
-   1.2244336438935495
+   1.0687617593801613
   ],
   [
    "Shield Dust",
-   0.9932127844398403
+   1.0364649782873947
   ]
  ],
  "items": [
   [
    "Focus Sash",
-   95.18825835275605
+   94.72958328949566
   ],
   [
    "Choice Scarf",
-   4.410972021841299
+   4.874958747738952
   ],
   [
    "Wide Lens",
-   0.08459358709061673
+   0.10990557193539893
+  ],
+  [
+   "Expert Belt",
+   0.06347808819625765
   ],
   [
    "Charti Berry",
-   0.07062443544435287
-  ],
-  [
-   "Life Orb",
-   0.06923893609886936
-  ],
-  [
-   "Mental Herb",
-   0.0657904704201995
-  ],
-  [
-   "Bright Powder",
-   0.029764150066421805
+   0.048141591695986995
   ],
   [
    "Sitrus Berry",
-   0.029161141144254523
+   0.045987835773651405
+  ],
+  [
+   "Eject Button",
+   0.03192331709684319
+  ],
+  [
+   "Bright Powder",
+   0.023204569240359216
   ]
  ],
  "moves": [
   [
    "Sleep Powder",
-   24.76706656178993
+   24.719884103394076
   ],
   [
    "Rage Powder",
-   23.057024460025882
+   21.96596727655435
   ],
   [
    "Protect",
-   22.978782636815478
+   21.907200078268744
   ],
   [
    "Hurricane",
-   21.826126313144485
+   19.07519413901979
   ],
   [
    "Pollen Puff",
-   3.240334864079444
+   6.485184848242984
   ],
   [
    "Tailwind",
-   2.5573455831044316
+   4.345821498429101
   ],
   [
    "Struggle Bug",
-   0.4616807035184042
+   0.4351859297966557
   ],
   [
    "Rain Dance",
-   0.37628674507220083
+   0.2855667976290553
   ],
   [
-   "U-turn",
-   0.20147481223528252
+   "Bug Buzz",
+   0.20388426052473504
   ],
   [
-   "Sunny Day",
-   0.106942677105828
+   "Air Slash",
+   0.16050273470911172
   ]
  ],
  "spreads": [
   [
    "Timid:2/0/0/32/0/32",
-   55.933827093842346
-  ],
-  [
-   "Timid:0/0/2/32/0/32",
-   15.316896656953533
-  ],
-  [
-   "Timid:0/0/1/32/1/32",
-   7.6924352871130806
-  ],
-  [
-   "Timid:32/0/0/2/0/32",
-   4.252825067436829
+   60.76649934885467
   ],
   [
    "Timid:0/0/10/24/0/32",
-   2.5038043319118986
+   7.942553973028741
+  ],
+  [
+   "Timid:32/0/0/2/0/32",
+   6.766063046712478
+  ],
+  [
+   "Timid:0/0/2/32/0/32",
+   6.508113245280082
+  ],
+  [
+   "Timid:0/0/0/32/2/32",
+   3.865817894445283
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Incineroar",
-   15.792428734577582
-  ],
-  [
-   "Rillaboom",
-   13.711462550159201
+   14.11421554936561
   ],
   [
    "Gengar-Mega",
-   13.23248724848538
+   12.721826679317202
+  ],
+  [
+   "Rillaboom",
+   12.620353324052399
   ],
   [
    "Politoed",
-   5.919668134696156
-  ],
-  [
-   "Archaludon",
-   4.8848499595635415
+   5.144652176674269
   ],
   [
    "Kommo-o",
-   4.515419953086832
+   4.839617979961348
+  ],
+  [
+   "Archaludon",
+   4.353257593066887
   ],
   [
    "Primarina",
-   4.478561216068426
+   3.3248313208673803
   ],
   [
    "Garchomp-Mega-Z",
-   4.082384974968566
+   3.2185114444623104
   ],
   [
    "Delphox-Mega",
-   2.4100414057036526
+   2.9395217170146704
   ],
   [
-   "Garchomp",
-   1.8415389720620094
+   "Farigiraf",
+   2.707477424289456
   ]
  ],
  "counters": [
   {
-   "name": "Kingambit",
+   "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Raichu-Mega-Y",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -200,25 +206,13 @@
    "switchPct": 0
   },
   {
-   "name": "Basculegion",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Venusaur",
+   "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
    "name": "Farigiraf",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sinistcha",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -229,17 +223,17 @@
    "item": "Focus Sash",
    "ability": "Compound Eyes",
    "moves": [
-    "Hurricane",
     "Sleep Powder",
+    "Hurricane",
     "Rage Powder",
     "Protect"
    ],
-   "count": 11,
+   "count": 5,
    "bestPlacing": 1,
-   "bestPlayer": "Eduardo Cunha",
-   "eventName": "Battle Cruise VGC",
-   "eventSlug": "2026-10-26-battle-cruise-vgc",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8ee598a8383117e3f0bb4",
+   "bestPlayer": "shaikhvgc786",
+   "eventName": "Off Meta Fight Club #12",
+   "eventSlug": "2026-11-26-off-meta-fight-club-12",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6affb0bd9c256f7bbd24067e",
    "nature": "Timid"
   },
   {
@@ -251,29 +245,12 @@
     "Rage Powder",
     "Protect"
    ],
-   "count": 3,
+   "count": 2,
    "bestPlacing": 4,
    "bestPlayer": "ali_en",
    "eventName": "Alpensee Tour (Reg M-C) #83",
    "eventSlug": "2026-11-11-alpensee-tour-reg-m-c-83",
    "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8f0ae8a8383117e3f0c23",
-   "nature": "Timid"
-  },
-  {
-   "item": "Choice Scarf",
-   "ability": "Compound Eyes",
-   "moves": [
-    "Hurricane",
-    "Sleep Powder",
-    "Rage Powder",
-    "Pollen Puff"
-   ],
-   "count": 2,
-   "bestPlacing": 7,
-   "bestPlayer": "Person7",
-   "eventName": "GLORY OF CHAMPIONS #2 - REGULATION M-C",
-   "eventSlug": "2026-10-28-glory-of-champions-2-regulation-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad923ae115c12b73a5a941c",
    "nature": "Timid"
   }
  ]

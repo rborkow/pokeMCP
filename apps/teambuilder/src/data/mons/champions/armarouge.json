@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,198 +17,204 @@
    "usage": 0.0514378,
    "rank": 38,
    "raw": 164878
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.057685700000000006,
+   "rank": 29,
+   "raw": 104649
   }
  ],
  "abilities": [
   [
    "Flash Fire",
-   65.03518407522336
+   54.69247800062508
   ],
   [
    "Weak Armor",
-   34.96481592477664
+   45.307521999374906
   ]
  ],
  "items": [
   [
    "Focus Sash",
-   55.318056402985526
+   62.883975178741295
   ],
   [
    "Life Orb",
-   24.745445311294905
-  ],
-  [
-   "Colbur Berry",
-   4.2409565343640665
-  ],
-  [
-   "Sitrus Berry",
-   4.067667885716934
+   21.98165373087776
   ],
   [
    "Twisted Spoon",
-   3.365291897071274
+   4.589417896974408
   ],
   [
-   "Choice Scarf",
-   2.9561011731022697
+   "Sitrus Berry",
+   3.5772080162032016
   ],
   [
    "Psychic Seed",
-   1.3383006749931028
+   2.1296466909693166
   ],
   [
-   "Leftovers",
-   0.8241829362243608
+   "Colbur Berry",
+   1.733338298761891
+  ],
+  [
+   "Grassy Seed",
+   0.45236069251338284
+  ],
+  [
+   "Shuca Berry",
+   0.38716238422624694
   ]
  ],
  "moves": [
   [
    "Expanding Force",
-   23.4359993237194
+   23.69715864730349
   ],
   [
    "Armor Cannon",
-   22.077338114142275
+   23.167360179626233
   ],
   [
    "Wide Guard",
-   16.641112778424894
+   19.426711685627374
   ],
   [
    "Protect",
-   16.42683392792888
+   16.84378906687785
   ],
   [
    "Trick Room",
-   7.477021476103658
+   6.233490336398945
   ],
   [
    "Heat Wave",
-   4.219143957105655
+   2.861235743320187
   ],
   [
    "Aura Sphere",
-   3.012187071982596
-  ],
-  [
-   "Psyshock",
-   1.642888025140131
-  ],
-  [
-   "Calm Mind",
-   0.8740506453536125
+   2.6794222981597926
   ],
   [
    "Endure",
-   0.7594586082912568
+   1.0119925707565602
+  ],
+  [
+   "Psyshock",
+   1.001360251492857
+  ],
+  [
+   "Ally Switch",
+   0.8565374728787194
   ]
  ],
  "spreads": [
   [
    "Modest:2/0/0/32/0/32",
-   18.705286894181043
+   23.70527823497241
   ],
   [
    "Modest:0/0/0/32/2/32",
-   17.571502686655975
+   13.130210150575081
   ],
   [
    "Modest:1/0/0/32/1/32",
-   5.546293329108963
+   8.549498510839454
   ],
   [
    "Timid:2/0/0/32/0/32",
-   4.550414060461497
+   6.317934867539677
   ],
   [
-   "Quiet:32/0/0/32/2/0",
-   4.475670671857838
+   "Quiet:32/0/2/32/0/0",
+   3.5431370600182555
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Indeedee-F",
-   17.324072176035965
+   17.51185201413899
   ],
   [
    "Sneasler",
-   10.70349555183434
+   12.017954632174597
   ],
   [
    "Gardevoir-Mega",
-   6.987622825682049
-  ],
-  [
-   "Kingambit",
-   4.667137175829135
+   7.315197095576254
   ],
   [
    "Kommo-o",
-   4.417327792248297
+   4.646832357838566
+  ],
+  [
+   "Kingambit",
+   4.597264215279802
   ],
   [
    "Staraptor-Mega",
-   3.305756191402464
+   3.448236269115813
+  ],
+  [
+   "Metagross-Mega",
+   2.651824862753548
+  ],
+  [
+   "Drampa",
+   2.589787533886367
   ],
   [
    "Charizard-Mega-Y",
-   2.8472468649041023
-  ],
-  [
-   "Salamence-Mega",
-   2.704985788486199
-  ],
-  [
-   "Raichu-Mega-Y",
-   2.2022462297783156
+   2.5658788448308996
   ],
   [
    "Milotic",
-   2.1149488599571256
+   2.557625171110555
   ]
  ],
  "counters": [
   {
-   "name": "Milotic",
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Staraptor-Mega",
+   "name": "Golisopod-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Farigiraf",
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Maushold",
+   "name": "Pelipper",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Gardevoir-Mega",
+   "name": "Basculegion-F",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Garchomp-Mega-Z",
+   "name": "Metagross-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Indeedee-F",
+   "name": "Charizard-Mega-Y",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -223,53 +229,53 @@
  "builds": [
   {
    "item": "Focus Sash",
-   "ability": "Flash Fire",
+   "ability": "Weak Armor",
    "moves": [
     "Armor Cannon",
     "Expanding Force",
     "Wide Guard",
     "Protect"
    ],
-   "count": 6,
+   "count": 7,
    "bestPlacing": 1,
-   "bestPlayer": "Zephyr0811",
-   "eventName": "M-C|LAST SEASON 2 TOUR👑CROWN FIGHT Bo3 TOUR #90👑",
-   "eventSlug": "2026-10-16-m-c-last-season-2-tour-crown-fight-bo3-tour-90",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6a9956a8ab080c8c957f8984",
-   "nature": "Timid"
-  },
-  {
-   "item": "Life Orb",
-   "ability": "Flash Fire",
-   "moves": [
-    "Armor Cannon",
-    "Expanding Force",
-    "Wide Guard",
-    "Protect"
-   ],
-   "count": 5,
-   "bestPlacing": 2,
-   "bestPlayer": "JayWarwick",
-   "eventName": "London Corviknights VGC Weekly Tour 17!",
-   "eventSlug": "2026-10-15-london-corviknights-vgc-weekly-tour-17",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aa95de5f1243e65f98020c6",
+   "bestPlayer": "TrevorIsMaiWaifu",
+   "eventName": "Trinity Tournament 18 (Double Format)",
+   "eventSlug": "2026-11-08-trinity-tournament-18-double-format",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae35ea122fd412b92a4f526",
    "nature": "Modest"
   },
   {
    "item": "Focus Sash",
    "ability": "Weak Armor",
    "moves": [
-    "Protect",
-    "Wide Guard",
     "Armor Cannon",
-    "Expanding Force"
+    "Expanding Force",
+    "Trick Room",
+    "Protect"
    ],
    "count": 3,
+   "bestPlacing": 2,
+   "bestPlayer": "paillion",
+   "eventName": "Intimidators Champions Challenge #55 REG M-C",
+   "eventSlug": "2026-11-16-intimidators-champions-challenge-55-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afb3ba6b2fccaf0272d40a9",
+   "nature": "Modest"
+  },
+  {
+   "item": "Focus Sash",
+   "ability": "Weak Armor",
+   "moves": [
+    "Armor Cannon",
+    "Expanding Force",
+    "Wide Guard",
+    "Endure"
+   ],
+   "count": 2,
    "bestPlacing": 1,
-   "bestPlayer": "TrevorIsMaiWaifu",
-   "eventName": "Trinity Tournament 18 (Double Format)",
-   "eventSlug": "2026-11-08-trinity-tournament-18-double-format",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae35ea122fd412b92a4f526",
+   "bestPlayer": "[VdS] Doper",
+   "eventName": "Intimidators Champions Challenge #57 REG M-C",
+   "eventSlug": "2026-11-30-intimidators-champions-challenge-57-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b0d5f67ada8eea1c94d5f55",
    "nature": "Modest"
   }
  ]
