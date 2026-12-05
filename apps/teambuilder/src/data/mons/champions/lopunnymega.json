@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.0085967,
    "rank": 72,
    "raw": 41559
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.005117699999999999,
+   "rank": 94,
+   "raw": 21664
   }
  ],
  "abilities": [
@@ -33,156 +39,114 @@
  ],
  "moves": [
   [
-   "Close Combat",
-   24.811134109313983
+   "Fake Out",
+   24.49527230219355
   ],
   [
-   "Fake Out",
-   23.997283182541647
+   "Close Combat",
+   24.187674690005448
   ],
   [
    "Triple Axel",
-   21.261870939454468
-  ],
-  [
-   "Mach Punch",
-   10.214492001943725
+   19.78277887788666
   ],
   [
    "Protect",
-   5.314952478920049
+   9.240961445160714
+  ],
+  [
+   "Mach Punch",
+   8.01438617331744
   ],
   [
    "Encore",
-   4.14418474927371
+   3.8207771339032885
   ],
   [
    "U-turn",
-   3.861522005452136
-  ],
-  [
-   "Thunder Punch",
-   3.2806819707228483
-  ],
-  [
-   "Ice Punch",
-   0.9932084118582957
+   1.8123055499959795
   ],
   [
    "After You",
-   0.8187233438356845
+   1.7220020152988853
+  ],
+  [
+   "Thunder Punch",
+   1.6544262148698128
+  ],
+  [
+   "Ice Punch",
+   1.6492763025477988
   ]
  ],
  "spreads": [
   [
    "Jolly:2/32/0/0/0/32",
-   85.8051478670089
-  ],
-  [
-   "Jolly:1/32/1/0/0/32",
-   2.413795926765064
+   73.66221100416138
   ],
   [
    "Jolly:4/30/0/0/0/32",
-   1.9049180391330984
+   7.491565846076659
   ],
   [
    "Jolly:6/32/0/0/0/28",
-   1.5633945432343694
+   4.482539832721848
   ],
   [
-   "Jolly:0/32/0/0/2/32",
-   0.9109517834368536
+   "Adamant:2/32/0/0/0/32",
+   4.3433768195630575
+  ],
+  [
+   "Jolly:1/32/1/0/0/32",
+   2.559007297801315
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Ceruledge",
-   11.28391255310014
+   8.7278824291679
   ],
   [
    "Basculegion",
-   9.333333976537842
+   8.542834964211401
   ],
   [
    "Farigiraf",
-   9.069661456227614
-  ],
-  [
-   "Ninetales-Alola",
-   8.270359524308617
-  ],
-  [
-   "Kingambit",
-   6.549664498788825
-  ],
-  [
-   "Indeedee-F",
-   4.9138469613000195
-  ],
-  [
-   "Sneasler",
-   4.0691465160350715
-  ],
-  [
-   "Dragonite",
-   3.979977209186033
+   7.792541946714635
   ],
   [
    "Golisopod-Mega",
-   3.5296481093064593
+   6.5904349460502845
+  ],
+  [
+   "Ninetales-Alola",
+   6.277678292013376
   ],
   [
    "Rillaboom",
-   3.1879835102711835
+   5.671163697414084
+  ],
+  [
+   "Incineroar",
+   3.9814519752678503
+  ],
+  [
+   "Indeedee-F",
+   3.2745663431741323
+  ],
+  [
+   "Gholdengo",
+   2.925257864241342
+  ],
+  [
+   "Kingambit",
+   2.3091452152782908
   ]
  ],
  "counters": [
   {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
    "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Pelipper",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Kingambit",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Charizard-Mega-Y",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Garchomp",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Basculegion",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

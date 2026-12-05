@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,172 +17,172 @@
    "usage": 0.018906,
    "rank": 54,
    "raw": 117361
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.011718200000000002,
+   "rank": 68,
+   "raw": 56217
   }
  ],
  "abilities": [
   [
    "Mirror Armor",
-   98.33052057739363
+   97.75559185390165
   ],
   [
    "Pressure",
-   1.1724770554717927
+   1.3909599575181617
   ],
   [
    "Unnerve",
-   0.4970023671345895
+   0.8534481885801924
   ]
  ],
  "items": [
   [
    "Psychic Seed",
-   49.41987362889276
+   31.568300176710146
   ],
   [
    "Leftovers",
-   20.009607501766585
-  ],
-  [
-   "Sharp Beak",
-   10.230473358029817
+   30.739621462905642
   ],
   [
    "Sitrus Berry",
-   6.623995037165026
-  ],
-  [
-   "Rocky Helmet",
-   5.0044386841636435
+   15.922697924863694
   ],
   [
    "Occa Berry",
-   3.647683775170982
+   6.283901396416161
+  ],
+  [
+   "Rocky Helmet",
+   5.516912576256318
   ],
   [
    "Lum Berry",
-   1.3427390735581575
+   2.8473685507988904
   ],
   [
    "Life Orb",
-   1.3066829731528729
+   2.2585151901332523
+  ],
+  [
+   "Sharp Beak",
+   2.1110049856978477
   ]
  ],
  "moves": [
   [
    "Brave Bird",
-   21.775967822598147
+   21.24405011547841
   ],
   [
    "Roost",
-   19.986477819358868
+   15.829634765429985
   ],
   [
    "Bulk Up",
-   19.01262403944795
-  ],
-  [
-   "Power Trip",
-   12.016315972512594
+   14.546258374148579
   ],
   [
    "Tailwind",
-   8.864979376884303
+   12.921564484609691
   ],
   [
    "Body Press",
-   5.730340036551922
+   9.222110585773951
   ],
   [
    "Iron Head",
-   5.200255261771053
+   7.805030361620237
   ],
   [
    "Protect",
-   3.473859081088048
+   7.143336003940734
+  ],
+  [
+   "Power Trip",
+   6.902992373029919
   ],
   [
    "Iron Defense",
-   1.947685188418512
+   2.1950876396355676
   ],
   [
    "Taunt",
-   1.0037991857725728
+   1.275657439836378
   ]
  ],
  "spreads": [
   [
    "Careful:32/1/1/0/15/17",
-   12.580163756181587
+   9.675647515271969
   ],
   [
-   "Adamant:30/13/1/0/0/22",
-   9.927603264978526
-  ],
-  [
-   "Careful:32/18/2/0/5/9",
-   7.577517156774322
+   "Impish:31/14/5/0/1/15",
+   7.6063032268689446
   ],
   [
    "Careful:32/0/2/0/32/0",
-   5.568695061202201
+   4.429354543649619
   ],
   [
    "Careful:32/2/0/0/32/0",
-   5.283516061918114
+   3.7671962508105166
+  ],
+  [
+   "Impish:32/0/32/0/2/0",
+   2.746629834314067
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Tyranitar-Mega",
-   12.616887314470244
+   8.845525862784227
   ],
   [
    "Excadrill",
-   10.858607388120896
+   7.776284828780337
   ],
   [
    "Sneasler",
-   9.557259167642322
+   6.71699255441172
   ],
   [
    "Indeedee",
-   9.1289675120684
-  ],
-  [
-   "Salamence-Mega",
-   7.720179402067955
-  ],
-  [
-   "Indeedee-F",
-   4.5593658290468495
-  ],
-  [
-   "Gardevoir-Mega",
-   3.131965279327351
-  ],
-  [
-   "Incineroar",
-   2.290036671993941
+   5.725848010402037
   ],
   [
    "Garchomp",
-   2.069126112602757
+   5.269334714065526
+  ],
+  [
+   "Salamence-Mega",
+   4.643018669382118
+  ],
+  [
+   "Indeedee-F",
+   3.0863914391810585
   ],
   [
    "Sinistcha",
-   1.8585123426093073
+   2.9675334943252705
+  ],
+  [
+   "Incineroar",
+   2.892998510090402
+  ],
+  [
+   "Charizard-Mega-Y",
+   2.448537899180584
   ]
  ],
  "counters": [
   {
    "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Raichu-Mega-Y",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -198,30 +198,6 @@
    "score": 0,
    "koPct": 0,
    "switchPct": 0
-  },
-  {
-   "name": "Archaludon",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Golisopod-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Kingambit",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Indeedee-F",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
   }
  ],
  "builds": [
@@ -230,33 +206,16 @@
    "ability": "Mirror Armor",
    "moves": [
     "Brave Bird",
-    "Bulk Up",
     "Roost",
+    "Bulk Up",
     "Tailwind"
    ],
-   "count": 6,
+   "count": 2,
    "bestPlacing": 1,
    "bestPlayer": "JurassicJoints",
-   "eventName": "London Corviknights VGC Weekly Tour 17!",
-   "eventSlug": "2026-10-15-london-corviknights-vgc-weekly-tour-17",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aa95de5f1243e65f98020c6",
-   "nature": "Careful"
-  },
-  {
-   "item": "Leftovers",
-   "ability": "Mirror Armor",
-   "moves": [
-    "Brave Bird",
-    "Body Press",
-    "Tailwind",
-    "Bulk Up"
-   ],
-   "count": 4,
-   "bestPlacing": 2,
-   "bestPlayer": "THJester16",
-   "eventName": "Spooky Cup - $500 PRIZE POOL",
-   "eventSlug": "2026-10-26-spooky-cup-500-prize-pool",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adf94b780a8f79408d1eb2f",
+   "eventName": "Talon's FIGHT CLUB #111 POKEMON CHAMPIONS REG M-C",
+   "eventSlug": "2026-11-20-talon-s-fight-club-111-pokemon-champions-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8eb068a8383117e3f0b99",
    "nature": "Careful"
   },
   {
@@ -275,6 +234,23 @@
    "eventSlug": "2026-11-11-sitrus-series-champions-mc-82",
    "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae69d2eae67092a40740695",
    "nature": "Careful"
+  },
+  {
+   "item": "Leftovers",
+   "ability": "Mirror Armor",
+   "moves": [
+    "Protect",
+    "Iron Head",
+    "Brave Bird",
+    "Tailwind"
+   ],
+   "count": 1,
+   "bestPlacing": 5,
+   "bestPlayer": "ZigiStardust",
+   "eventName": "Tenki's Cart Weekly #126 - Reg M-C",
+   "eventSlug": "2026-11-12-tenki-s-cart-weekly-126-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af0960cc931f53978d96717",
+   "nature": "Adamant"
   }
  ]
 }

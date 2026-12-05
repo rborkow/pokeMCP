@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,161 +17,167 @@
    "usage": 0.0050848,
    "rank": 95,
    "raw": 34140
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0072302,
+   "rank": 86,
+   "raw": 29188
   }
  ],
  "abilities": [
   [
    "Oblivious",
-   96.2653715186469
+   94.62281144838403
   ],
   [
    "Thick Fat",
-   2.837975775535613
+   4.197277528125726
   ],
   [
    "Snow Cloak",
-   0.8966527058174754
+   1.1799110234902497
   ]
  ],
  "items": [
   [
    "Focus Sash",
-   62.041008680808396
-  ],
-  [
-   "Life Orb",
-   18.938359984304718
+   39.02538709185865
   ],
   [
    "Choice Scarf",
-   13.78096357786854
+   27.26989227352995
   ],
   [
-   "Never-Melt Ice",
-   1.2281371250691933
-  ],
-  [
-   "Chople Berry",
-   1.1871060021900264
+   "Life Orb",
+   25.341917059058233
   ],
   [
    "Expert Belt",
-   0.8746440166711784
+   2.778127208604663
+  ],
+  [
+   "Chople Berry",
+   2.018218042246387
+  ],
+  [
+   "Never-Melt Ice",
+   1.946980710746685
   ],
   [
    "Leftovers",
-   0.2934170077446019
+   0.42875479158894453
   ],
   [
-   "Rindo Berry",
-   0.25578932141418376
+   "Babiri Berry",
+   0.30860674432521085
   ]
  ],
  "moves": [
   [
-   "High Horsepower",
-   22.025399545116024
-  ],
-  [
    "Icicle Crash",
-   21.48445734432467
+   21.65741315178871
   ],
   [
-   "Protect",
-   20.897015980333002
+   "High Horsepower",
+   19.689967550764706
   ],
   [
    "Ice Shard",
-   20.186593771525548
+   19.28445280839154
+  ],
+  [
+   "Protect",
+   17.404624648429863
   ],
   [
    "Earthquake",
-   6.5521613060578865
+   10.505764291464201
   ],
   [
    "Rock Slide",
-   5.569471823641512
+   6.014372375764198
   ],
   [
-   "Rock Tomb",
-   0.6158608418277602
+   "Stone Edge",
+   2.5000184863167183
+  ],
+  [
+   "Roar",
+   0.5616196688122481
+  ],
+  [
+   "Bulldoze",
+   0.4819321384427383
   ],
   [
    "Icicle Spear",
-   0.5614874862633806
-  ],
-  [
-   "Endeavor",
-   0.36639803949031297
-  ],
-  [
-   "Stomping Tantrum",
-   0.2785649913813524
+   0.4772129137091337
   ]
  ],
  "spreads": [
   [
    "Adamant:2/32/0/0/0/32",
-   48.45896067566508
+   40.18454412708547
   ],
   [
    "Jolly:2/32/0/0/0/32",
-   13.385067374067026
-  ],
-  [
-   "Adamant:0/32/0/0/2/32",
-   7.128549500034791
+   30.27803034918508
   ],
   [
    "Adamant:0/32/2/0/0/32",
-   4.809064462681444
+   4.8153824320919565
   ],
   [
-   "Adamant:0/32/1/0/1/32",
-   3.637752266513916
+   "Adamant:0/32/0/0/2/32",
+   3.3634340201553794
+  ],
+  [
+   "Adamant:3/32/0/0/0/31",
+   2.268816979056633
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Incineroar",
-   5.482971159022462
-  ],
-  [
-   "Rillaboom",
-   5.333302857366684
-  ],
-  [
    "Sneasler",
-   5.061243777511578
-  ],
-  [
-   "Salamence-Mega",
-   4.15874018133338
-  ],
-  [
-   "Kingambit",
-   3.490238310680586
-  ],
-  [
-   "Gholdengo",
-   3.4578136973437283
-  ],
-  [
-   "Indeedee-F",
-   3.400978255505027
-  ],
-  [
-   "Farigiraf",
-   3.3678462613554774
+   7.449462144423265
   ],
   [
    "Charizard-Mega-Y",
-   2.5409686496269126
+   6.616634188457089
   ],
   [
-   "Floette-Mega",
-   2.1496411693383766
+   "Farigiraf",
+   5.233198267293967
+  ],
+  [
+   "Rillaboom",
+   5.043621640232023
+  ],
+  [
+   "Whimsicott",
+   4.445592913597012
+  ],
+  [
+   "Incineroar",
+   4.360810032705001
+  ],
+  [
+   "Hydreigon",
+   4.213604366815102
+  ],
+  [
+   "Raichu-Mega-Y",
+   2.845272123415156
+  ],
+  [
+   "Gholdengo",
+   2.7844132614489197
+  ],
+  [
+   "Indeedee",
+   2.606675786398355
   ]
  ],
  "counters": [
@@ -182,7 +188,7 @@
    "switchPct": 0
   },
   {
-   "name": "Charizard-Mega-Y",
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -200,17 +206,29 @@
    "switchPct": 0
   },
   {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
    "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   }
  ],
- "builds": []
+ "builds": [
+  {
+   "item": "Focus Sash",
+   "ability": "Oblivious",
+   "moves": [
+    "Icicle Crash",
+    "Ice Shard",
+    "Protect",
+    "High Horsepower"
+   ],
+   "count": 2,
+   "bestPlacing": 1,
+   "bestPlayer": "P4bloL",
+   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#84",
+   "eventSlug": "2026-11-25-sitrus-series-champions-mc-84",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af5b1c900d53a11f5b91f07",
+   "nature": "Adamant"
+  }
+ ]
 }

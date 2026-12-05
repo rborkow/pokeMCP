@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.0550661,
    "rank": 35,
    "raw": 181421
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0428013,
+   "rank": 40,
+   "raw": 98028
   }
  ],
  "abilities": [
@@ -34,123 +40,111 @@
  "moves": [
   [
    "Fake Out",
-   24.61493978650245
+   24.824532864590882
   ],
   [
    "Volt Tackle",
-   19.908665299026367
+   22.67903210485364
   ],
   [
    "Volt Switch",
-   18.86420904393296
+   20.684827733510165
   ],
   [
    "Feint",
-   12.227797893352491
+   16.24667202427442
   ],
   [
    "Protect",
-   6.451468709600105
-  ],
-  [
-   "Rising Voltage",
-   4.5945098820913985
-  ],
-  [
-   "Light Screen",
-   3.8066252447424973
-  ],
-  [
-   "Reflect",
-   2.813862803364668
+   4.287812523050319
   ],
   [
    "Encore",
-   2.258004756457862
+   2.2543071086382995
   ],
   [
-   "Nuzzle",
-   0.5536510423811403
+   "Rising Voltage",
+   1.944706913130118
+  ],
+  [
+   "Light Screen",
+   1.920451394285821
+  ],
+  [
+   "Reflect",
+   1.2343022548109717
+  ],
+  [
+   "Charm",
+   0.9294748194243622
   ]
  ],
  "spreads": [
   [
    "Jolly:30/0/4/0/0/32",
-   13.069490487115997
+   18.953585451018576
   ],
   [
    "Jolly:24/1/10/0/3/28",
-   10.184590039618355
+   13.623271596257352
   ],
   [
    "Jolly:2/32/0/0/0/32",
-   9.785120997763737
+   7.8122908993957285
   ],
   [
    "Jolly:32/2/0/0/0/32",
-   4.6874040870217915
+   6.96708683167461
   ],
   [
-   "Timid:18/0/0/16/0/32",
-   4.103579491862693
+   "Jolly:32/0/2/0/0/32",
+   5.634222684328329
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Archaludon",
-   14.586181882598993
+   13.935833291751859
   ],
   [
    "Sneasler",
-   10.991251989682555
+   13.48437145108269
   ],
   [
    "Pelipper",
-   9.949105746115324
+   12.409626388689874
   ],
   [
    "Basculegion-F",
-   8.814815919358853
+   10.462728868279983
   ],
   [
    "Golisopod-Mega",
-   8.307246739337046
-  ],
-  [
-   "Politoed",
-   4.825610581713682
-  ],
-  [
-   "Charizard-Mega-Y",
-   4.375615781545887
-  ],
-  [
-   "Espathra",
-   4.110441836372248
+   10.372256917888961
   ],
   [
    "Kingambit",
-   2.1292553248294714
+   3.298851856010369
+  ],
+  [
+   "Charizard-Mega-Y",
+   2.5536515549204557
+  ],
+  [
+   "Politoed",
+   1.8775690019521631
+  ],
+  [
+   "Espathra",
+   1.8129483550637038
   ],
   [
    "Garchomp",
-   1.831076983225295
+   1.5125881746150984
   ]
  ],
  "counters": [
-  {
-   "name": "Gardevoir-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
   {
    "name": "Garchomp-Mega-Z",
    "score": 0,
@@ -158,13 +152,19 @@
    "switchPct": 0
   },
   {
-   "name": "Excadrill",
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Indeedee",
+   "name": "Volcarona",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -176,13 +176,19 @@
    "switchPct": 0
   },
   {
-   "name": "Pelipper",
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Garchomp",
+   "name": "Farigiraf",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Raichu-Mega-Y",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

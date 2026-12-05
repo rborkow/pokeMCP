@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,160 +17,184 @@
    "usage": 0.0185266,
    "rank": 55,
    "raw": 73774
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0209065,
+   "rank": 50,
+   "raw": 49472
   }
  ],
  "abilities": [
   [
    "Sand Stream",
-   99.83682149161174
+   99.92042219587995
   ],
   [
    "Unnerve",
-   0.1631785083882585
+   0.07957780412004536
   ]
  ],
  "items": [
   [
-   "Chople Berry",
-   37.112168000887394
-  ],
-  [
-   "Choice Scarf",
-   21.367442656524616
-  ],
-  [
    "Shuca Berry",
-   12.53120206320103
+   39.079811810061294
   ],
   [
-   "Passho Berry",
-   8.623164528968093
+   "Chople Berry",
+   17.47800752986313
   ],
   [
    "Focus Sash",
-   7.373163102256681
+   10.243409803969708
   ],
   [
    "Life Orb",
-   2.679076747695609
+   9.121713584376783
   ],
   [
-   "White Herb",
-   1.9625445026219417
+   "Choice Scarf",
+   8.050775114904818
   ],
   [
-   "Muscle Band",
-   1.029554441237393
+   "Air Balloon",
+   6.475907820712424
+  ],
+  [
+   "Passho Berry",
+   3.715849748705555
+  ],
+  [
+   "Black Glasses",
+   0.9467603338936812
   ]
  ],
  "moves": [
   [
    "Rock Slide",
-   24.33947541015925
+   24.579207405933456
   ],
   [
    "Knock Off",
-   23.574408504471496
+   24.494025601898418
   ],
   [
    "Protect",
-   18.74682510215353
-  ],
-  [
-   "Low Kick",
-   11.428513218448785
+   21.57576655518128
   ],
   [
    "Ice Punch",
-   10.693899200206989
+   14.066650634925296
+  ],
+  [
+   "Low Kick",
+   9.014107078074165
   ],
   [
    "High Horsepower",
-   1.7027064942938623
-  ],
-  [
-   "Fire Punch",
-   1.240520337731068
+   1.640642840328093
   ],
   [
    "Dragon Dance",
-   1.1883560494116414
+   1.5454660086251408
   ],
   [
-   "Superpower",
-   0.8909047879146681
+   "Crunch",
+   0.27944145627601524
   ],
   [
-   "Assurance",
-   0.7505429472839432
+   "Stone Edge",
+   0.2588858396612382
+  ],
+  [
+   "Thunder Punch",
+   0.24793592420139965
   ]
  ],
  "spreads": [
   [
    "Jolly:2/32/0/0/0/32",
-   19.388272147108264
+   18.86134161353481
   ],
   [
-   "Adamant:30/21/10/0/1/4",
-   8.88027284211649
+   "Adamant:32/20/10/0/0/4",
+   12.606074130638573
+  ],
+  [
+   "Adamant:30/22/10/0/0/4",
+   9.656138175299542
+  ],
+  [
+   "Adamant:32/24/7/0/2/1",
+   6.9091501806361695
   ],
   [
    "Adamant:2/32/0/0/0/32",
-   5.6075479245366
-  ],
-  [
-   "Adamant:30/22/10/0/4/0",
-   5.041014917370502
-  ],
-  [
-   "Adamant:32/32/0/0/2/0",
-   4.14617724933808
+   5.698529763290895
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Indeedee-F",
-   7.620724705155101
-  ],
-  [
-   "Sneasler",
-   7.023886385345612
-  ],
-  [
-   "Excadrill",
-   6.220043861370039
+   10.21769344679079
   ],
   [
    "Lycanroc",
-   5.962164544978382
+   8.292584404478966
   ],
   [
-   "Gardevoir-Mega",
-   4.871442362842396
+   "Annihilape",
+   6.116926741398166
   ],
   [
-   "Gholdengo",
-   4.388283716781901
+   "Whimsicott",
+   5.64842112015919
+  ],
+  [
+   "Pyroar-Mega",
+   5.153003091066457
+  ],
+  [
+   "Excadrill",
+   4.8701032340242945
+  ],
+  [
+   "Metagross-Mega",
+   4.109791223474621
+  ],
+  [
+   "Sneasler",
+   3.5317356532901467
+  ],
+  [
+   "Farigiraf",
+   3.129873270151689
   ],
   [
    "Salamence-Mega",
-   3.942877195220302
-  ],
-  [
-   "Sinistcha",
-   3.871387361865134
-  ],
-  [
-   "Staraptor-Mega",
-   3.388943659370189
-  ],
-  [
-   "Garchomp-Mega-Z",
-   3.2151337262486916
+   2.9585188314978956
   ]
  ],
  "counters": [
+  {
+   "name": "Pelipper",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Farigiraf",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
   {
    "name": "Raichu-Mega-Y",
    "score": 0,
@@ -178,43 +202,25 @@
    "switchPct": 0
   },
   {
-   "name": "Sneasler",
+   "name": "Gholdengo",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Garchomp-Mega-Z",
+   "name": "Staraptor-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Whimsicott",
+   "name": "Sylveon",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Milotic",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Grimmsnarl",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Farigiraf",
+   "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -227,49 +233,49 @@
    "moves": [
     "Rock Slide",
     "Knock Off",
-    "Dragon Dance",
-    "Protect"
+    "Protect",
+    "Dragon Dance"
    ],
-   "count": 28,
+   "count": 36,
    "bestPlacing": 1,
-   "bestPlayer": "Gioc1902",
-   "eventName": "Friday Fight Night 79! $50 Prize & Team Report",
-   "eventSlug": "2026-10-30-friday-fight-night-79-50-prize-team-report",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adc561191617679e849fa45",
+   "bestPlayer": "syl",
+   "eventName": "ValkrixVGC Champions League #11 |Shiny tatsugiri |",
+   "eventSlug": "2026-11-29-valkrixvgc-champions-league-11-shiny-tatsugiri",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af1f1b4c931f53978d972ec",
    "nature": "Jolly"
   },
   {
    "item": "Tyranitarite",
    "ability": "Sand Stream",
    "moves": [
-    "Rock Slide",
     "Knock Off",
-    "Low Kick",
-    "Protect"
+    "Rock Slide",
+    "Protect",
+    "Low Kick"
    ],
-   "count": 16,
+   "count": 13,
    "bestPlacing": 1,
-   "bestPlayer": "JackG",
-   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#82",
-   "eventSlug": "2026-11-11-sitrus-series-champions-mc-82",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae69d2eae67092a40740695",
+   "bestPlayer": "JurassicJoints",
+   "eventName": "Talon's FIGHT CLUB #111 POKEMON CHAMPIONS REG M-C",
+   "eventSlug": "2026-11-20-talon-s-fight-club-111-pokemon-champions-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8eb068a8383117e3f0b99",
    "nature": "Jolly"
   },
   {
    "item": "Chople Berry",
    "ability": "Sand Stream",
    "moves": [
-    "Rock Slide",
     "Knock Off",
-    "Protect",
-    "Low Kick"
+    "Rock Slide",
+    "Low Kick",
+    "Protect"
    ],
-   "count": 3,
-   "bestPlacing": 3,
-   "bestPlayer": "Eric12",
-   "eventName": "Wolfey Patreon Tournament - Spooky Cup!",
-   "eventSlug": "2026-10-25-wolfey-patreon-tournament-spooky-cup",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6acf6032115c12b73a5a39fe",
+   "count": 2,
+   "bestPlacing": 6,
+   "bestPlayer": "Jdv1",
+   "eventName": "Tenki's Cart Weekly #128 - Reg M-C",
+   "eventSlug": "2026-11-26-tenki-s-cart-weekly-128-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b007216ada8eea1c94cebc1",
    "nature": "Adamant"
   }
  ]

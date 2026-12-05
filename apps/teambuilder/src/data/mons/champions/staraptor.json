@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,197 +17,166 @@
    "usage": 0.0059282,
    "rank": 89,
    "raw": 25667
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0055301,
+   "rank": 92,
+   "raw": 17315
   }
  ],
  "abilities": [
   [
    "Intimidate",
-   86.52452946263264
+   87.9907105883165
   ],
   [
    "Reckless",
-   13.475470537367363
+   12.009289411683497
   ]
  ],
  "items": [
   [
    "Choice Scarf",
-   96.68098349264237
+   98.53425256146043
   ],
   [
    "Sharp Beak",
-   2.0459970220354635
+   0.4474947688060147
   ],
   [
    "Life Orb",
-   0.6571629022671414
-  ],
-  [
-   "Focus Sash",
-   0.1683075149717036
-  ],
-  [
-   "Sitrus Berry",
-   0.147459914484591
-  ],
-  [
-   "Expert Belt",
-   0.06809209970048115
+   0.28666236610469287
   ],
   [
    "nothing",
-   0.06154186399827357
+   0.21482888769850783
+  ],
+  [
+   "Expert Belt",
+   0.11266121406156726
   ],
   [
    "Wacan Berry",
-   0.03335299931071225
+   0.09208739027768724
+  ],
+  [
+   "Focus Sash",
+   0.06657864084672169
+  ],
+  [
+   "Black Belt",
+   0.061617000728531914
   ]
  ],
  "moves": [
   [
    "Final Gambit",
-   24.61996581227582
-  ],
-  [
-   "U-turn",
-   22.00411098068043
+   24.286285283151244
   ],
   [
    "Close Combat",
-   20.822437939465807
+   22.691555802707757
+  ],
+  [
+   "U-turn",
+   18.50486471389691
   ],
   [
    "Brave Bird",
-   15.19034680024298
+   15.547788992396535
   ],
   [
    "Dual Wingbeat",
-   9.776999803882395
-  ],
-  [
-   "Tailwind",
-   4.202969916577257
+   11.134579556902466
   ],
   [
    "Double-Edge",
-   1.2955005424011625
+   2.977019608719695
+  ],
+  [
+   "Tailwind",
+   2.2508692717314935
+  ],
+  [
+   "Rain Dance",
+   0.42685825556349616
   ],
   [
    "Whirlwind",
-   0.5433618489052313
+   0.35380962094510193
   ],
   [
-   "Sunny Day",
-   0.41249890022612035
-  ],
-  [
-   "Protect",
-   0.35495086771790135
+   "Endeavor",
+   0.3455710150814911
   ]
  ],
  "spreads": [
   [
-   "Jolly:32/17/0/0/0/17",
-   29.015520168553188
-  ],
-  [
    "Jolly:32/2/0/0/0/32",
-   25.803668656829192
+   33.57047961773142
   ],
   [
-   "Adamant:32/2/0/0/0/32",
-   8.411170002521349
+   "Jolly:32/17/0/0/0/17",
+   25.740070185875435
   ],
   [
    "Adamant:32/4/0/0/0/30",
-   8.307935857049502
+   6.334471417878855
   ],
   [
-   "Jolly:32/6/0/0/0/28",
-   5.710688418770019
+   "Jolly:32/4/0/0/0/30",
+   5.264061532489066
+  ],
+  [
+   "Jolly:32/11/0/0/1/22",
+   5.0358544119712825
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Farigiraf",
-   14.647722531895393
+   11.896469004718279
   ],
   [
    "Kingambit",
-   9.91435879819867
+   9.12934411201401
   ],
   [
    "Golisopod-Mega",
-   8.6635023666589
-  ],
-  [
-   "Politoed",
-   7.44674791474335
-  ],
-  [
-   "Pawmot",
-   7.06807556893475
+   6.578948995210056
   ],
   [
    "Camerupt-Mega",
-   3.7663850789166404
+   6.3918958458307475
+  ],
+  [
+   "Pawmot",
+   6.146581715048081
+  ],
+  [
+   "Politoed",
+   5.899593633182746
   ],
   [
    "Torkoal",
-   3.281021707374686
+   5.253194819556092
   ],
   [
-   "Charizard-Mega-Y",
-   2.5756077129606316
+   "Indeedee-F",
+   4.161771279980949
   ],
   [
-   "Whimsicott",
-   2.4281384928788294
+   "Oranguru",
+   3.3131813085051456
   ],
   [
-   "Rillaboom",
-   2.225994422953677
+   "Sylveon",
+   3.2392110995546237
   ]
  ],
- "counters": [
-  {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Indeedee-F",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Charizard-Mega-Y",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Basculegion",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  }
- ],
+ "counters": [],
  "builds": [
   {
    "item": "Staraptite",
@@ -218,46 +187,46 @@
     "Tailwind",
     "Protect"
    ],
-   "count": 47,
+   "count": 71,
    "bestPlacing": 1,
-   "bestPlayer": "Evan M",
-   "eventName": "Friday Fight Night 80! $50 Prize & Team Report",
-   "eventSlug": "2026-11-06-friday-fight-night-80-50-prize-team-report",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae575670d00101b48bf316a",
+   "bestPlayer": "syl",
+   "eventName": "ValkrixVGC Champions League #11 |Shiny tatsugiri |",
+   "eventSlug": "2026-11-29-valkrixvgc-champions-league-11-shiny-tatsugiri",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af1f1b4c931f53978d972ec",
    "nature": "Jolly"
   },
   {
    "item": "Staraptite",
    "ability": "Intimidate",
    "moves": [
-    "Brave Bird",
     "Close Combat",
+    "Brave Bird",
     "Roost",
     "Protect"
    ],
    "count": 11,
-   "bestPlacing": 1,
-   "bestPlayer": "jonen",
-   "eventName": "Alpensee Tour (Reg M-C) #81",
-   "eventSlug": "2026-10-28-alpensee-tour-reg-m-c-81",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6abaa2a5880ed327106dea23",
+   "bestPlacing": 2,
+   "bestPlayer": "Quiijii",
+   "eventName": "Talon's FIGHT CLUB #109 POKEMON CHAMPIONS REG M-C",
+   "eventSlug": "2026-11-06-talon-s-fight-club-109-pokemon-champions-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8eacb115c12b73a5a9034",
    "nature": "Jolly"
   },
   {
    "item": "Staraptite",
-   "ability": "Intimidate",
+   "ability": "Contrary",
    "moves": [
     "Protect",
-    "Close Combat",
-    "Dual Wingbeat",
-    "Roost"
+    "Roost",
+    "Brave Bird",
+    "Close Combat"
    ],
-   "count": 1,
-   "bestPlacing": 4,
-   "bestPlayer": "butterducks",
-   "eventName": "Talon's FIGHT CLUB #107 POKEMON CHAMPIONS REG M-C",
-   "eventSlug": "2026-10-22-talon-s-fight-club-107-pokemon-champions-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aab46f538886b36383c21d7",
+   "count": 2,
+   "bestPlacing": 7,
+   "bestPlayer": "iDark",
+   "eventName": "Tenki's Cart Weekly #128 - Reg M-C",
+   "eventSlug": "2026-11-26-tenki-s-cart-weekly-128-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b007216ada8eea1c94cebc1",
    "nature": "Jolly"
   }
  ]

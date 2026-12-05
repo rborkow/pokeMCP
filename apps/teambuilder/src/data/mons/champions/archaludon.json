@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,170 +17,170 @@
    "usage": 0.20469400000000001,
    "rank": 6,
    "raw": 572347
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.15037330000000002,
+   "rank": 13,
+   "raw": 302301
   }
  ],
  "abilities": [
   [
    "Stamina",
-   93.8978772147234
+   89.50453291235189
   ],
   [
    "Sturdy",
-   5.152445973259614
+   8.733472938847378
   ],
   [
    "Stalwart",
-   0.9496768120169964
+   1.7619941488007198
   ]
  ],
  "items": [
   [
    "Leftovers",
-   91.47339337430618
+   86.50296317761232
   ],
   [
    "Choice Scarf",
-   1.8565765684279474
-  ],
-  [
-   "Sitrus Berry",
-   1.5863540869238464
-  ],
-  [
-   "Dragon Fang",
-   0.9483794620864415
-  ],
-  [
-   "Psychic Seed",
-   0.6128255505338803
+   5.736326798796153
   ],
   [
    "Chople Berry",
-   0.612012725963495
+   1.8121512251489853
   ],
   [
    "Magnet",
-   0.4728365678366862
+   1.805312075653992
   ],
   [
-   "Rocky Helmet",
-   0.44928893016475074
+   "Sitrus Berry",
+   0.6791154282075819
+  ],
+  [
+   "Air Balloon",
+   0.6049586214725784
+  ],
+  [
+   "Grassy Seed",
+   0.5029400081431459
+  ],
+  [
+   "Expert Belt",
+   0.39724714394654786
   ]
  ],
  "moves": [
   [
    "Electro Shot",
-   24.46410939055467
+   24.315954903838367
   ],
   [
    "Protect",
-   24.303634670835724
+   22.932313462055497
   ],
   [
    "Dragon Pulse",
-   21.709780431657503
+   21.289176407810153
   ],
   [
    "Flash Cannon",
-   12.314206412641678
+   12.21809083199068
   ],
   [
    "Snarl",
-   9.270809453541231
+   11.33100570158216
   ],
   [
    "Aura Sphere",
-   4.4376087715127435
+   3.8467903188456423
   ],
   [
    "Draco Meteor",
-   2.669444782536938
+   3.124197982216703
   ],
   [
    "Thunderbolt",
-   0.3663857325264878
+   0.3474295392671893
+  ],
+  [
+   "Substitute",
+   0.13011505358205372
   ],
   [
    "Steel Beam",
-   0.20479231548446455
-  ],
-  [
-   "Roar",
-   0.07108581490356936
+   0.11398306904410399
   ]
  ],
  "spreads": [
   [
-   "Bold:30/0/1/1/19/15",
-   4.849084277492068
-  ],
-  [
-   "Calm:32/0/2/0/32/0",
-   4.8171059221061725
-  ],
-  [
-   "Calm:32/0/8/1/25/0",
-   3.4643336564701275
-  ],
-  [
-   "Timid:2/0/0/32/0/32",
-   3.2043835065653266
+   "Modest:2/0/0/32/0/32",
+   6.372799377519921
   ],
   [
    "Calm:32/0/1/1/21/11",
-   3.016960608523057
+   5.299755420011134
+  ],
+  [
+   "Modest:32/0/2/5/27/0",
+   3.750494834658663
+  ],
+  [
+   "Timid:2/0/0/32/0/32",
+   2.863431516190109
+  ],
+  [
+   "Calm:32/0/8/1/25/0",
+   2.8402741116215027
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Pelipper",
-   13.400193649684653
+   13.299363508363435
   ],
   [
    "Golisopod-Mega",
-   8.109365170471179
-  ],
-  [
-   "Charizard-Mega-Y",
-   5.888569372259661
+   7.0813647197962
   ],
   [
    "Sneasler",
-   5.808541949503621
+   5.9728743594398805
   ],
   [
    "Politoed",
-   5.773451848261295
-  ],
-  [
-   "Grimmsnarl",
-   4.962079993155147
+   5.6378101347550365
   ],
   [
    "Basculegion-F",
-   4.730285640161975
-  ],
-  [
-   "Raichu-Mega-X",
-   3.9239244953988823
-  ],
-  [
-   "Swampert-Mega",
-   3.6063584032313543
+   4.977743035250672
   ],
   [
    "Rillaboom",
-   3.5114265744314617
+   4.424674103915013
+  ],
+  [
+   "Grimmsnarl",
+   4.305650830772619
+  ],
+  [
+   "Charizard-Mega-Y",
+   4.263911673671926
+  ],
+  [
+   "Raichu-Mega-X",
+   3.966601374453681
+  ],
+  [
+   "Incineroar",
+   3.9555907921394975
   ]
  ],
  "counters": [
-  {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
   {
    "name": "Incineroar",
    "score": 0,
@@ -188,7 +188,19 @@
    "switchPct": 0
   },
   {
-   "name": "Aerodactyl",
+   "name": "Kommo-o",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Raichu-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -200,25 +212,19 @@
    "switchPct": 0
   },
   {
-   "name": "Grimmsnarl",
+   "name": "Whimsicott",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Salamence-Mega",
+   "name": "Camerupt-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Corviknight",
+   "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -229,52 +235,52 @@
    "item": "Leftovers",
    "ability": "Stamina",
    "moves": [
-    "Electro Shot",
-    "Dragon Pulse",
+    "Protect",
     "Snarl",
-    "Protect"
+    "Dragon Pulse",
+    "Electro Shot"
    ],
-   "count": 48,
+   "count": 33,
    "bestPlacing": 1,
-   "bestPlayer": "Tobi_Hope",
-   "eventName": "VGC Indigo League #4 (Prize: Eternal Floette)",
-   "eventSlug": "2026-10-23-vgc-indigo-league-4-prize-eternal-floette",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6abb9694783097f8dcb73471",
+   "bestPlayer": "Testing444",
+   "eventName": "VGC Gemeinde Stuttgart Prep 🇩🇪",
+   "eventSlug": "2026-11-22-vgc-gemeinde-stuttgart-prep",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ab2b78bf127b1b52c27fa42",
    "nature": "Calm"
   },
   {
    "item": "Leftovers",
    "ability": "Stamina",
    "moves": [
+    "Dragon Pulse",
+    "Flash Cannon",
     "Electro Shot",
+    "Protect"
+   ],
+   "count": 23,
+   "bestPlacing": 1,
+   "bestPlayer": "Joseph Rodriguez",
+   "eventName": "Amyverse VGC Champions Arena #21 ❤️ Cash Prize!",
+   "eventSlug": "2026-11-30-amyverse-vgc-champions-arena-21-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b050886ada8eea1c94d1935",
+   "nature": "Calm"
+  },
+  {
+   "item": "Leftovers",
+   "ability": "Stamina",
+   "moves": [
+    "Aura Sphere",
     "Dragon Pulse",
     "Protect",
-    "Flash Cannon"
+    "Electro Shot"
    ],
-   "count": 39,
-   "bestPlacing": 1,
-   "bestPlayer": "Koalelu",
-   "eventName": "Amyverse VGC Champions Arena #18 ❤️ Cash Prize!",
-   "eventSlug": "2026-11-09-amyverse-vgc-champions-arena-18-cash-prize",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae8e279e94eae0f94745a97",
-   "nature": "Calm"
-  },
-  {
-   "item": "Leftovers",
-   "ability": "Stamina",
-   "moves": [
-    "Dragon Pulse",
-    "Aura Sphere",
-    "Electro Shot",
-    "Protect"
-   ],
-   "count": 13,
-   "bestPlacing": 1,
-   "bestPlayer": "JoMcCloud23",
-   "eventName": "GLORY OF CHAMPIONS #2 - REGULATION M-C",
-   "eventSlug": "2026-10-28-glory-of-champions-2-regulation-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad923ae115c12b73a5a941c",
-   "nature": "Bold"
+   "count": 6,
+   "bestPlacing": 2,
+   "bestPlayer": "Hakdog",
+   "eventName": "Lychee Day Care - Sports Fest #1",
+   "eventSlug": "2026-11-17-lychee-day-care-sports-fest-1",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afaaf37b2fccaf0272d3d12",
+   "nature": "Modest"
   }
  ]
 }

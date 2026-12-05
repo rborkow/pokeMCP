@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,182 +17,170 @@
    "usage": 0.0485983,
    "rank": 40,
    "raw": 209715
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0513894,
+   "rank": 34,
+   "raw": 134877
   }
  ],
  "abilities": [
   [
    "Sand Rush",
-   98.21311885928796
+   98.29371466488126
   ],
   [
    "Mold Breaker",
-   1.3455252180769042
+   1.1702661511320605
   ],
   [
    "Sand Force",
-   0.4413559226351436
+   0.5360191839866785
   ]
  ],
  "items": [
   [
    "Focus Sash",
-   91.71353479278032
+   93.52313519045103
   ],
   [
    "Life Orb",
-   4.727555464223178
-  ],
-  [
-   "Chople Berry",
-   1.6346554259975672
-  ],
-  [
-   "Choice Scarf",
-   0.8076908047434698
+   3.700388882668964
   ],
   [
    "Expert Belt",
-   0.22975028045793205
+   0.9932252048164206
+  ],
+  [
+   "Choice Scarf",
+   0.7864107920057104
+  ],
+  [
+   "Chople Berry",
+   0.42295064594594844
   ],
   [
    "Soft Sand",
-   0.21968718837385706
+   0.15795046509525618
   ],
   [
-   "Sitrus Berry",
-   0.13275054941413947
+   "Red Card",
+   0.08426727195516
   ],
   [
    "Air Balloon",
-   0.11492609292269715
+   0.08111574966688483
   ]
  ],
  "moves": [
   [
-   "Iron Head",
-   24.746207386695104
+   "Protect",
+   24.646823963895333
   ],
   [
-   "Protect",
-   24.62233420701396
+   "Iron Head",
+   24.556066669693998
   ],
   [
    "High Horsepower",
-   23.783807327187127
+   23.565935010288865
   ],
   [
    "Rock Slide",
-   19.604204131634294
+   21.427820560366225
   ],
   [
    "Earthquake",
-   4.988387135446969
-  ],
-  [
-   "Swords Dance",
-   0.846467587528287
+   3.4930376716145157
   ],
   [
    "Rock Tomb",
-   0.6600123232158043
+   0.7581850167857457
   ],
   [
-   "Stomping Tantrum",
-   0.2140279030341028
+   "Swords Dance",
+   0.7031981182799218
   ],
   [
    "Megahorn",
-   0.11658554771674318
+   0.17391668214138248
   ],
   [
-   "Drill Run",
-   0.08652623755673781
+   "Stomping Tantrum",
+   0.15126470207795903
+  ],
+  [
+   "X-Scissor",
+   0.0914540972445904
   ]
  ],
  "spreads": [
   [
    "Adamant:2/32/0/0/0/32",
-   46.60229074372325
-  ],
-  [
-   "Jolly:2/32/0/0/0/32",
-   23.22014426435436
-  ],
-  [
-   "Adamant:0/32/2/0/0/32",
-   9.834627178948777
+   47.91400432247333
   ],
   [
    "Adamant:0/32/1/0/1/32",
-   4.8168576877972065
+   17.156116196113228
+  ],
+  [
+   "Jolly:2/32/0/0/0/32",
+   10.732820622951092
+  ],
+  [
+   "Adamant:0/32/2/0/0/32",
+   6.577843209826123
   ],
   [
    "Jolly:0/32/2/0/0/32",
-   4.378089355923933
+   5.021614219787125
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Tyranitar-Mega",
-   16.7879325786772
-  ],
-  [
-   "Salamence-Mega",
-   8.859005178552176
-  ],
-  [
-   "Sneasler",
-   7.326712719825701
-  ],
-  [
-   "Gholdengo",
-   6.786821880849107
+   17.311269973526244
   ],
   [
    "Milotic",
-   6.478854187366176
-  ],
-  [
-   "Indeedee",
-   4.983743994329456
-  ],
-  [
-   "Rillaboom",
-   4.60935661235172
-  ],
-  [
-   "Corviknight",
-   4.224272341604623
-  ],
-  [
-   "Staraptor-Mega",
-   3.957275849328009
+   10.51358555401634
   ],
   [
    "Sinistcha",
-   3.604565579594348
+   9.327176756184187
+  ],
+  [
+   "Gholdengo",
+   9.295418211405018
+  ],
+  [
+   "Staraptor-Mega",
+   8.635426472986223
+  ],
+  [
+   "Salamence-Mega",
+   5.633403669829072
+  ],
+  [
+   "Sneasler",
+   4.926815729371409
+  ],
+  [
+   "Rillaboom",
+   3.0994011329743807
+  ],
+  [
+   "Indeedee",
+   2.431161647842968
+  ],
+  [
+   "Indeedee-F",
+   2.3443769330315876
   ]
  ],
  "counters": [
-  {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Arcanine-Hisui",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Volcarona",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
   {
    "name": "Kingambit",
    "score": 0,
@@ -200,25 +188,43 @@
    "switchPct": 0
   },
   {
-   "name": "Sinistcha",
+   "name": "Whimsicott",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Basculegion",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Charizard-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Sneasler",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Farigiraf",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Milotic",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
    "name": "Indeedee-F",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Raichu-Mega-Y",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Salamence-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -230,24 +236,24 @@
    "ability": "Sand Rush",
    "moves": [
     "High Horsepower",
-    "Iron Head",
     "Rock Slide",
-    "Protect"
+    "Protect",
+    "Iron Head"
    ],
-   "count": 32,
+   "count": 42,
    "bestPlacing": 1,
-   "bestPlayer": "Gioc1902",
-   "eventName": "Friday Fight Night 79! $50 Prize & Team Report",
-   "eventSlug": "2026-10-30-friday-fight-night-79-50-prize-team-report",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adc561191617679e849fa45",
+   "bestPlayer": "syl",
+   "eventName": "ValkrixVGC Champions League #11 |Shiny tatsugiri |",
+   "eventSlug": "2026-11-29-valkrixvgc-champions-league-11-shiny-tatsugiri",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af1f1b4c931f53978d972ec",
    "nature": "Adamant"
   },
   {
    "item": "Focus Sash",
    "ability": "Sand Rush",
    "moves": [
-    "Iron Head",
     "High Horsepower",
+    "Iron Head",
     "Rock Tomb",
     "Protect"
    ],
@@ -264,17 +270,17 @@
    "ability": "Sand Rush",
    "moves": [
     "Earthquake",
-    "High Horsepower",
-    "Iron Head",
-    "Protect"
+    "Protect",
+    "Rock Slide",
+    "Iron Head"
    ],
    "count": 1,
-   "bestPlacing": 2,
-   "bestPlayer": "Doc_MrMega",
-   "eventName": "M-C|LAST SEASON 2 TOUR👑CROWN FIGHT Bo3 TOUR #90👑",
-   "eventSlug": "2026-10-16-m-c-last-season-2-tour-crown-fight-bo3-tour-90",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6a9956a8ab080c8c957f8984",
-   "nature": "Adamant"
+   "bestPlacing": 3,
+   "bestPlayer": "BlazingSolVGC",
+   "eventName": "Veteran's Cup - S1",
+   "eventSlug": "2026-11-28-veteran-s-cup-s1",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afacae4b2fccaf0272d3d4a",
+   "nature": "Jolly"
   }
  ]
 }

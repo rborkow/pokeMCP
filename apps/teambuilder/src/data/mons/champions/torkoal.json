@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,178 +17,178 @@
    "usage": 0.0443378,
    "rank": 42,
    "raw": 202987
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0417943,
+   "rank": 42,
+   "raw": 138158
   }
  ],
  "abilities": [
   [
    "Drought",
-   99.87474146948053
+   99.78075309936784
   ],
   [
    "White Smoke",
-   0.11081440260642982
+   0.2107247826852462
   ],
   [
    "Shell Armor",
-   0.014444127913046313
+   0.008522117946905536
   ]
  ],
  "items": [
   [
    "Charcoal",
-   82.46568833098289
+   86.90077810169257
   ],
   [
    "Sitrus Berry",
-   7.885827531414161
-  ],
-  [
-   "Leftovers",
-   3.574940267070458
+   5.414856400420547
   ],
   [
    "Life Orb",
-   2.837255395118446
+   3.1886822506884225
   ],
   [
    "Quick Claw",
-   0.8955861908327784
+   1.2273921203883058
+  ],
+  [
+   "Leftovers",
+   1.0906998171830697
   ],
   [
    "Heat Rock",
-   0.6005707638078945
+   0.8853219605179887
   ],
   [
    "Eject Button",
-   0.49056717940269357
+   0.5861672294947434
   ],
   [
    "Rocky Helmet",
-   0.258215506076639
+   0.1597261427393615
   ]
  ],
  "moves": [
   [
    "Eruption",
-   23.207985919893012
+   23.49657173006735
   ],
   [
    "Protect",
-   22.56026473481861
+   22.370564952891815
   ],
   [
    "Weather Ball",
-   18.71820564557438
-  ],
-  [
-   "Earth Power",
-   12.291555125094376
+   18.624413641919116
   ],
   [
    "Heat Wave",
-   7.319989876664401
+   10.317199310504147
+  ],
+  [
+   "Earth Power",
+   8.947498056851975
   ],
   [
    "Helping Hand",
-   5.988040958367843
+   6.350461465485129
   ],
   [
    "Yawn",
-   3.5576935073626457
+   2.593121938884503
   ],
   [
    "Solar Beam",
-   2.7568915996442738
+   2.3678978822718255
   ],
   [
    "Flamethrower",
-   0.793848494680551
+   1.1207231579354906
   ],
   [
    "Overheat",
-   0.69849198158425
+   1.0351448453258378
   ]
  ],
  "spreads": [
   [
    "Quiet:32/0/0/32/2/0",
-   50.111422195557495
+   52.13524454459636
   ],
   [
    "Quiet:32/0/2/32/0/0",
-   7.945116322806099
+   7.428546463662164
   ],
   [
    "Quiet:32/0/1/32/1/0",
-   6.7655157994590835
+   7.154831362096495
   ],
   [
    "Modest:32/0/0/32/2/0",
-   6.079532243993613
+   5.804633141049199
   ],
   [
    "Quiet:30/0/0/32/4/0",
-   5.527060532568666
+   3.072294790097299
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Farigiraf",
-   10.917499618437269
-  ],
-  [
-   "Sneasler",
-   7.83766872484143
+   10.210256822687223
   ],
   [
    "Indeedee-F",
-   6.940477929397022
+   8.004551882109153
   ],
   [
    "Kingambit",
-   6.0404630042462
+   7.375218710777139
   ],
   [
-   "Incineroar",
-   4.422069720875903
-  ],
-  [
-   "Garchomp-Mega-Z",
-   4.102858386417293
-  ],
-  [
-   "Sylveon",
-   3.7566720479670224
-  ],
-  [
-   "Gardevoir-Mega",
-   2.9385394691825573
-  ],
-  [
-   "Rillaboom",
-   2.5406134398615947
+   "Sneasler",
+   6.033310720888552
   ],
   [
    "Venusaur",
-   2.455937712902751
+   4.608272244414361
+  ],
+  [
+   "Garchomp-Mega-Z",
+   4.373483014356168
+  ],
+  [
+   "Delphox-Mega",
+   4.021007103873023
+  ],
+  [
+   "Armarouge",
+   2.6312480287752673
+  ],
+  [
+   "Incineroar",
+   2.5641734982368685
+  ],
+  [
+   "Rillaboom",
+   2.4167964253218583
   ]
  ],
  "counters": [
   {
-   "name": "Pelipper",
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Charizard-Mega-Y",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Floette-Mega",
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -200,13 +200,19 @@
    "switchPct": 0
   },
   {
-   "name": "Camerupt-Mega",
+   "name": "Pelipper",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Indeedee-F",
+   "name": "Gholdengo",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Salamence-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -218,7 +224,7 @@
    "switchPct": 0
   },
   {
-   "name": "Gardevoir-Mega",
+   "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -229,34 +235,34 @@
    "item": "Charcoal",
    "ability": "Drought",
    "moves": [
-    "Protect",
-    "Earth Power",
     "Eruption",
-    "Weather Ball"
+    "Weather Ball",
+    "Earth Power",
+    "Protect"
    ],
-   "count": 8,
-   "bestPlacing": 4,
-   "bestPlayer": "linnman Kit",
-   "eventName": "VGC Trainer School; champions M/C #5",
-   "eventSlug": "2026-10-18-vgc-trainer-school-champions-m-c-5",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac91bfb8a8383117e3e7c3d",
+   "count": 4,
+   "bestPlacing": 1,
+   "bestPlayer": "CptAuroOG",
+   "eventName": "London Corviknights VGC Weekly Tour 23!",
+   "eventSlug": "2026-11-26-london-corviknights-vgc-weekly-tour-23",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad74367115c12b73a5a83b3",
    "nature": "Quiet"
   },
   {
    "item": "Charcoal",
    "ability": "Drought",
    "moves": [
-    "Eruption",
+    "Protect",
+    "Weather Ball",
     "Heat Wave",
-    "Earth Power",
-    "Protect"
+    "Eruption"
    ],
-   "count": 6,
+   "count": 4,
    "bestPlacing": 2,
-   "bestPlayer": "Syncher",
-   "eventName": "Off Meta Fight Club #9",
-   "eventSlug": "2026-11-05-off-meta-fight-club-9",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae3dd6680a8f79408d21452",
+   "bestPlayer": "MonkeyT",
+   "eventName": "Sketch Academy Sunday Regulation M-C Tournament",
+   "eventSlug": "2026-11-30-sketch-academy-sunday-regulation-m-c-tournament",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af17730c931f53978d9707c",
    "nature": "Quiet"
   },
   {
@@ -270,10 +276,10 @@
    ],
    "count": 3,
    "bestPlacing": 2,
-   "bestPlayer": "ZUKY187",
-   "eventName": "Amyverse VGC Champions Arena #18 ❤️ Cash Prize!",
-   "eventSlug": "2026-11-09-amyverse-vgc-champions-arena-18-cash-prize",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae8e279e94eae0f94745a97",
+   "bestPlayer": "maumachan",
+   "eventName": "Friday Fight Night 81! $50 Prize & Team Report",
+   "eventSlug": "2026-11-13-friday-fight-night-81-50-prize-team-report",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aef3ca2c931f53978d95882",
    "nature": "Quiet"
   }
  ]

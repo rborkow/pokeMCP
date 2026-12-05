@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,164 +17,188 @@
    "usage": 0.1936387,
    "rank": 8,
    "raw": 431738
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.2209309,
+   "rank": 5,
+   "raw": 304443
   }
  ],
  "abilities": [
   [
    "Adaptability",
-   96.62597844600813
+   96.47441521785257
   ],
   [
    "Swift Swim",
-   3.361631792457518
+   3.4893822182167273
   ],
   [
    "Mold Breaker",
-   0.012389761534351585
+   0.03620256393072128
   ]
  ],
  "items": [
   [
-   "Choice Scarf",
-   39.327653002988264
+   "Life Orb",
+   28.35031402104885
   ],
   [
-   "Life Orb",
-   22.092738479754352
+   "Choice Scarf",
+   27.534655473299818
   ],
   [
    "Focus Sash",
-   12.723983919448441
+   17.043441222714346
   ],
   [
    "Mystic Water",
-   11.174808734010556
+   13.208396601703775
   ],
   [
    "Colbur Berry",
-   5.75681661181064
-  ],
-  [
-   "Sitrus Berry",
-   5.011707715118088
-  ],
-  [
-   "Spell Tag",
-   1.73253919154161
+   8.287564423056429
   ],
   [
    "Rindo Berry",
-   1.1866472862510027
+   2.5635184834448
+  ],
+  [
+   "Sitrus Berry",
+   2.4803650889988575
+  ],
+  [
+   "Kasib Berry",
+   0.23164730117562982
   ]
  ],
  "moves": [
   [
    "Last Respects",
-   24.97735642247768
+   24.985779283827167
   ],
   [
    "Aqua Jet",
-   22.3939447858824
+   23.60655897317745
   ],
   [
    "Wave Crash",
-   21.94533330221127
+   20.841773278313493
   ],
   [
    "Protect",
-   14.568033451175868
+   17.953536584945777
   ],
   [
    "Flip Turn",
-   9.824634890152856
+   6.8494064573153945
   ],
   [
    "Liquidation",
-   2.9205911315255846
+   4.124884844203012
   ],
   [
    "Soak",
-   1.7944409450006416
-  ],
-  [
-   "Phantom Force",
-   0.5157800682296846
+   0.8381460826517008
   ],
   [
    "Icy Wind",
-   0.27777754399447174
+   0.16751642389972932
   ],
   [
-   "Psychic Fangs",
-   0.1674560592194235
+   "Ice Fang",
+   0.11843842276891667
+  ],
+  [
+   "Phantom Force",
+   0.11031364932298975
   ]
  ],
  "spreads": [
   [
    "Jolly:2/32/0/0/0/32",
-   17.762424701529262
+   13.753852091547303
   ],
   [
    "Adamant:2/32/0/0/0/32",
-   11.999918439713737
+   13.634656832183992
+  ],
+  [
+   "Jolly:1/20/13/0/0/32",
+   6.181100328969425
   ],
   [
    "Jolly:0/32/2/0/0/32",
-   5.437777566570796
+   5.9799424582064065
   ],
   [
    "Adamant:0/32/2/0/0/32",
-   4.970820749573658
-  ],
-  [
-   "Jolly:0/20/14/0/0/32",
-   2.9567353591001213
+   4.965887525000942
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Kingambit",
-   9.750888029513186
+   12.023253678423785
   ],
   [
    "Sneasler",
-   9.41958326370095
-  ],
-  [
-   "Rillaboom",
-   7.974019967935446
-  ],
-  [
-   "Floette-Mega",
-   5.540513040416909
-  ],
-  [
-   "Incineroar",
-   5.238733804998803
-  ],
-  [
-   "Garchomp",
-   4.640539229563699
+   11.884438311052472
   ],
   [
    "Whimsicott",
-   4.260706857525851
+   6.984413201320525
   ],
   [
    "Salamence-Mega",
-   3.7898950603022765
+   6.882501631677114
+  ],
+  [
+   "Floette-Mega",
+   6.6186857959459156
+  ],
+  [
+   "Rillaboom",
+   6.499453411370064
   ],
   [
    "Charizard-Mega-Y",
-   3.7235350552607405
+   5.964323830008104
   ],
   [
-   "Volcarona",
-   3.127125256728961
+   "Incineroar",
+   4.374349823311671
+  ],
+  [
+   "Garchomp",
+   4.292978804792563
+  ],
+  [
+   "Dragonite-Mega",
+   2.737528531806113
   ]
  ],
  "counters": [
+  {
+   "name": "Sylveon",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Venusaur",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
   {
    "name": "Kingambit",
    "score": 0,
@@ -182,13 +206,19 @@
    "switchPct": 0
   },
   {
-   "name": "Sneasler",
+   "name": "Torkoal",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Raichu-Mega-Y",
+   "name": "Excadrill",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Milotic",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -198,33 +228,26 @@
    "score": 0,
    "koPct": 0,
    "switchPct": 0
-  },
-  {
-   "name": "Froslass-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Ceruledge",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Golisopod-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Volcarona",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
   }
  ],
  "builds": [
+  {
+   "item": "Mystic Water",
+   "ability": "Adaptability",
+   "moves": [
+    "Wave Crash",
+    "Last Respects",
+    "Aqua Jet",
+    "Protect"
+   ],
+   "count": 34,
+   "bestPlacing": 1,
+   "bestPlayer": "AGGOAT",
+   "eventName": "Amyverse VGC Champions Arena #20 ❤️ Cash Prize!",
+   "eventSlug": "2026-11-23-amyverse-vgc-champions-arena-20-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afba7bfb2fccaf0272d46ea",
+   "nature": "Adamant"
+  },
   {
    "item": "Life Orb",
    "ability": "Adaptability",
@@ -234,46 +257,29 @@
     "Aqua Jet",
     "Protect"
    ],
-   "count": 31,
+   "count": 33,
    "bestPlacing": 1,
-   "bestPlayer": "Florian Schäfer",
-   "eventName": "⚔️Torre Lotta Cup #3⚔️ 🏆50€ Amazon Gift Cards🏆",
-   "eventSlug": "2026-11-07-torre-lotta-cup-3-50-amazon-gift-cards",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aea24ef0c463890f304a725",
-   "nature": "Adamant"
-  },
-  {
-   "item": "Choice Scarf",
-   "ability": "Adaptability",
-   "moves": [
-    "Last Respects",
-    "Wave Crash",
-    "Aqua Jet",
-    "Flip Turn"
-   ],
-   "count": 29,
-   "bestPlacing": 1,
-   "bestPlayer": "nar9le",
-   "eventName": "⛩️Chadweezy95 VGC Champions👻Halloween Cup!⛩️",
-   "eventSlug": "2026-10-24-chadweezy95-vgc-champions-halloween-cup",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adad3b491617679e849eb19",
+   "bestPlayer": "LeonMagela",
+   "eventName": "Intimidators Champions Challenge #55 REG M-C",
+   "eventSlug": "2026-11-16-intimidators-champions-challenge-55-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afb3ba6b2fccaf0272d40a9",
    "nature": "Jolly"
   },
   {
-   "item": "Mystic Water",
+   "item": "Focus Sash",
    "ability": "Adaptability",
    "moves": [
-    "Protect",
-    "Wave Crash",
     "Last Respects",
-    "Aqua Jet"
+    "Liquidation",
+    "Aqua Jet",
+    "Protect"
    ],
-   "count": 29,
+   "count": 20,
    "bestPlacing": 1,
-   "bestPlayer": "Tachyon112358",
-   "eventName": "Tuesday Throwdowns #3 (Top Cut, $50 for 1st)",
-   "eventSlug": "2026-11-11-tuesday-throwdowns-3-top-cut-50-for-1st",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae18daf80a8f79408d1ff13",
+   "bestPlayer": "Comedier",
+   "eventName": "Off Meta Fight Club #13 (No restrictions) M-D",
+   "eventSlug": "2026-12-03-off-meta-fight-club-13-no-restrictions-m-d",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b0ccc55ada8eea1c94d5c33",
    "nature": "Adamant"
   }
  ]

@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,178 +17,190 @@
    "usage": 0.3562844,
    "rank": 1,
    "raw": 1077841
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.41407499999999997,
+   "rank": 1,
+   "raw": 693541
   }
  ],
  "abilities": [
   [
    "Unburden",
-   82.36859025909565
+   81.81350366760499
   ],
   [
    "Poison Touch",
-   17.34467241435619
+   17.96699407188139
   ],
   [
    "Pressure",
-   0.2867373265481523
+   0.21950226051360666
   ]
  ],
  "items": [
   [
    "White Herb",
-   38.52674576256223
-  ],
-  [
-   "Psychic Seed",
-   21.157767919062355
+   42.97851528490208
   ],
   [
    "Focus Sash",
-   18.901404149704646
+   20.09171697074298
+  ],
+  [
+   "Psychic Seed",
+   19.57852943287685
   ],
   [
    "Grassy Seed",
-   9.677208057145407
+   9.4655646724269
   ],
   [
    "Electric Seed",
-   7.550601119361867
-  ],
-  [
-   "Iron Ball",
-   2.3055295820604154
+   6.091970095033083
   ],
   [
    "Life Orb",
-   1.3148220186376918
+   0.7815999099356864
   ],
   [
-   "Normal Gem",
-   0.11268974094048195
+   "Iron Ball",
+   0.31422576677914543
+  ],
+  [
+   "Lum Berry",
+   0.2483615173014239
   ]
  ],
  "moves": [
   [
    "Close Combat",
-   24.92355334914715
-  ],
-  [
-   "Dire Claw",
-   20.279727411696165
+   24.970331697772842
   ],
   [
    "Protect",
-   18.064453245177457
+   18.211354414884266
+  ],
+  [
+   "Dire Claw",
+   18.09114072077603
   ],
   [
    "Fake Out",
-   11.808301805721245
+   12.193027675697115
   ],
   [
    "Rock Slide",
-   6.51750122553655
+   7.119670371407816
   ],
   [
    "Poison Jab",
-   3.1040103069153036
+   3.5695407735222133
+  ],
+  [
+   "Gunk Shot",
+   3.0957879250571576
   ],
   [
    "Rock Tomb",
-   2.852297509280101
+   2.3011067692886154
   ],
   [
    "Throat Chop",
-   2.5029198577154936
+   2.1104626772736603
   ],
   [
    "Swords Dance",
-   2.3874781578133057
-  ],
-  [
-   "Coaching",
-   1.9428275572262625
+   2.0852803944971066
   ]
  ],
  "spreads": [
   [
    "Adamant:2/32/0/0/0/32",
-   25.367781927026435
+   26.096236503922498
   ],
   [
    "Jolly:2/32/0/0/0/32",
-   17.33046567995812
-  ],
-  [
-   "Adamant:0/32/2/0/0/32",
-   4.8552212449035075
-  ],
-  [
-   "Adamant:16/20/0/0/0/30",
-   3.406663020536006
+   16.338507325548797
   ],
   [
    "Jolly:0/32/2/0/0/32",
-   3.038437431667544
+   6.352606611400151
+  ],
+  [
+   "Adamant:0/32/2/0/0/32",
+   3.0783399855868567
+  ],
+  [
+   "Adamant:32/2/6/0/4/22",
+   2.939755539886591
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Kingambit",
-   8.103294336667764
-  ],
-  [
-   "Rillaboom",
-   5.834346233420954
+   10.15260145863322
   ],
   [
    "Basculegion",
-   5.11949433556424
+   6.340975097515251
   ],
   [
-   "Incineroar",
-   4.2737201833426015
-  ],
-  [
-   "Floette-Mega",
-   3.8714891494993937
-  ],
-  [
-   "Indeedee-F",
-   3.859196998938777
+   "Rillaboom",
+   6.125932038734226
   ],
   [
    "Salamence-Mega",
-   3.8067069819565686
+   5.633285143312965
   ],
   [
-   "Archaludon",
-   3.3371477973609545
+   "Incineroar",
+   5.580766370333034
   ],
   [
-   "Pelipper",
-   3.3161453113885098
+   "Floette-Mega",
+   4.672040134734384
   ],
   [
    "Charizard-Mega-Y",
-   3.1496328821371264
+   4.238105488241181
+  ],
+  [
+   "Indeedee-F",
+   3.8718842465953105
+  ],
+  [
+   "Whimsicott",
+   3.127008189160948
+  ],
+  [
+   "Froslass-Mega",
+   2.5715721193896957
   ]
  ],
  "counters": [
   {
-   "name": "Sneasler",
+   "name": "Venusaur-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Rillaboom",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Corviknight",
+   "name": "Golisopod-Mega",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -200,25 +212,19 @@
    "switchPct": 0
   },
   {
-   "name": "Volcarona",
+   "name": "Torkoal",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Basculegion",
+   "name": "Armarouge",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Indeedee",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Raichu-Mega-Y",
+   "name": "Primarina",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -229,17 +235,17 @@
    "item": "White Herb",
    "ability": "Unburden",
    "moves": [
-    "Close Combat",
     "Dire Claw",
+    "Close Combat",
     "Fake Out",
     "Protect"
    ],
-   "count": 23,
+   "count": 35,
    "bestPlacing": 1,
-   "bestPlayer": "JackG",
-   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#82",
-   "eventSlug": "2026-11-11-sitrus-series-champions-mc-82",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae69d2eae67092a40740695",
+   "bestPlayer": "PokeReplay",
+   "eventName": "VGC Indigo League #8 (Prize: Eternal Floette)",
+   "eventSlug": "2026-11-27-vgc-indigo-league-8-prize-eternal-floette",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af0ac12c931f53978d967ec",
    "nature": "Adamant"
   },
   {
@@ -247,33 +253,33 @@
    "ability": "Unburden",
    "moves": [
     "Close Combat",
-    "Dire Claw",
-    "Rock Tomb",
+    "Gunk Shot",
+    "Rock Slide",
     "Protect"
    ],
-   "count": 19,
+   "count": 21,
    "bestPlacing": 1,
-   "bestPlayer": "MakeItRain",
-   "eventName": "Alpensee Tour (Reg M-C) #83",
-   "eventSlug": "2026-11-11-alpensee-tour-reg-m-c-83",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8f0ae8a8383117e3f0c23",
+   "bestPlayer": "Florian Schäfer",
+   "eventName": "⚔️Torre Lotta Cup #3⚔️ 🏆50€ Amazon Gift Cards🏆",
+   "eventSlug": "2026-11-07-torre-lotta-cup-3-50-amazon-gift-cards",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aea24ef0c463890f304a725",
    "nature": "Adamant"
   },
   {
-   "item": "Psychic Seed",
+   "item": "White Herb",
    "ability": "Unburden",
    "moves": [
-    "Protect",
+    "Fake Out",
     "Close Combat",
-    "Dire Claw",
-    "Rock Slide"
+    "Gunk Shot",
+    "Protect"
    ],
-   "count": 16,
+   "count": 13,
    "bestPlacing": 1,
-   "bestPlayer": "TrevorIsMaiWaifu",
-   "eventName": "Trinity Tournament 18 (Double Format)",
-   "eventSlug": "2026-11-08-trinity-tournament-18-double-format",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae35ea122fd412b92a4f526",
+   "bestPlayer": "Louie John Valencia",
+   "eventName": "Team Philippines @ VRWC 2026: Tryouts #1 🇵🇭 ONLY",
+   "eventSlug": "2026-11-15-team-philippines-vrwc-2026-tryouts-1-only",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aef2c0cc931f53978d957f8",
    "nature": "Adamant"
   }
  ]
