@@ -167,7 +167,9 @@ describe("refreshTournamentNewsroom", () => {
     const TEAM_A = ["Charizard", "Rillaboom", "Incineroar", "Kingambit"];
     const TEAM_B = ["Charizard", "Sneasler", "Garchomp", "Hisuian Arcanine"];
 
-    function stubLimitless(options: { rateLimitOn?: string } = {}) {
+    function stubLimitless(
+        options: { rateLimitOn?: string; events?: ApiTournamentSummary[] } = {},
+    ) {
         const requested: string[] = [];
         globalThis.fetch = (async (input: RequestInfo | URL) => {
             const url = String(input);
@@ -178,15 +180,20 @@ describe("refreshTournamentNewsroom", () => {
                     headers: { "content-type": "application/json" },
                 });
             if (url.includes("/tournaments?")) {
-                return json([
-                    event("new-mc", { date: new Date(Date.now() - 3_600_000).toISOString() }),
-                    event("new-md", {
-                        format: "M-D",
-                        date: new Date(Date.now() - 7_200_000).toISOString(),
-                    }),
-                    event("custom", { format: "CUSTOM" }),
-                    event("tiny", { players: 12 }),
-                ]);
+                return json(
+                    options.events ?? [
+                        event("new-mc", {
+                            name: "Sitrus Series Reg M-C",
+                            date: new Date(Date.now() - 3_600_000).toISOString(),
+                        }),
+                        event("new-md", {
+                            format: "M-D",
+                            date: new Date(Date.now() - 7_200_000).toISOString(),
+                        }),
+                        event("custom", { format: "CUSTOM" }),
+                        event("tiny", { players: 12 }),
+                    ],
+                );
             }
             if (options.rateLimitOn && url.includes(`/${options.rateLimitOn}/`)) {
                 return json({ error: "slow down" }, 429);
@@ -269,6 +276,37 @@ describe("refreshTournamentNewsroom", () => {
         const job = lastStatement(db);
         assert.match(job?.sql ?? "", /status = 'success'/);
         assert.equal(job?.args[1], 2);
+    });
+
+    it("keeps teams but refuses the old ladder when the badge conflicts", async () => {
+        const date = new Date(Date.now() - 3_600_000).toISOString();
+        stubLimitless({
+            events: [
+                event("6b0cca30ada8eea1c94d5c1d", { name: "VGC Trainer School M/D #1", date }),
+                event("unverified", { name: "Another Reg M-D event", date }),
+            ],
+        });
+        const db = makeDb();
+        const result = await refreshTournamentNewsroom(makeEnv(db));
+
+        assert.equal(result.fetchedCount, 2);
+        const events = db.statements
+            .filter((s) => s.sql.includes("INSERT INTO tournament_event"))
+            .map((s) => JSON.parse(s.args[8] as string));
+        assert.equal(events[0].format, "M-D");
+        assert.equal(events[0].sourceFormat, "M-C");
+        assert.equal(events[0].regulationId, "champions-regmd");
+        // No speculative relabeling from a title alone.
+        assert.equal(events[1].format, "M-C");
+        for (const stored of events) {
+            assert.equal(stored.ladderRegulationId, null);
+            assert.equal(stored.topCut.length, 4);
+            assert.ok(
+                stored.usageComparison.every(
+                    (row: { ladderUsage: null }) => row.ladderUsage === null,
+                ),
+            );
+        }
     });
 
     it("skips events that are already stored", async () => {

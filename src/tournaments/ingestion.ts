@@ -10,6 +10,7 @@
  */
 import { toID } from "../data-loader.js";
 import { REGULATIONS } from "../regulations/registry.js";
+import { resolveEventRegulation } from "./event-regulation.js";
 
 const API_BASE = "https://play.limitlesstcg.com/api";
 /** Smaller events rarely publish a meaningful top cut. */
@@ -249,6 +250,7 @@ async function fetchEvent(
     env: TournamentEnv,
     summary: ApiTournamentSummary,
     regulation: EventRegulation,
+    format: string,
     ladder: Map<string, number> | null,
 ) {
     const details = await api<ApiTournamentDetails>(env, `/tournaments/${summary.id}/details`);
@@ -297,7 +299,9 @@ async function fetchEvent(
         name: summary.name,
         date: summary.date,
         players: summary.players,
-        format: summary.format,
+        format,
+        sourceFormat: summary.format,
+        ladderRegulationId: ladder ? regulation.id : null,
         regulationId: regulation.id,
         regulationLabel: regulation.label,
         source: "limitless",
@@ -389,10 +393,11 @@ export async function refreshTournamentNewsroom(env: TournamentEnv) {
         let rateLimited = false;
         for (const summary of candidates) {
             // selectCandidates only returns events with a regulation.
-            const regulation = regulationForFormat(summary.format) as EventRegulation;
+            const { format, comparable } = resolveEventRegulation(summary);
+            const regulation = regulationForFormat(format) as EventRegulation;
             try {
-                const ladder = await ladderFor(regulation.statsFormat);
-                const event = await fetchEvent(env, summary, regulation, ladder);
+                const ladder = await ladderFor(comparable ? regulation.statsFormat : undefined);
+                const event = await fetchEvent(env, summary, regulation, format, ladder);
                 if (!event) continue;
                 await storeEvent(env, event);
                 fetchedCount++;

@@ -1,3 +1,4 @@
+import { resolveEventRegulation } from "../../../../src/tournaments/event-regulation";
 import eventsIndex from "@/data/events/index.json";
 import type { TeamPokemon } from "@/types/pokemon";
 
@@ -33,6 +34,10 @@ export interface EventUsageRow {
 }
 
 export interface EventPageData {
+    id?: string;
+    sourceFormat?: string;
+    /** Absent in legacy records, null if no comparable snapshot was loaded. */
+    ladderRegulationId?: string | null;
     slug: string;
     name: string;
     date: string;
@@ -45,6 +50,32 @@ export interface EventPageData {
     topCut: EventPlacing[];
     topCutUsage: { id: string; name: string; count: number; pct: number }[];
     usageComparison: EventUsageRow[];
+}
+
+/** Correct verified legacy badges and drop precomputed rates from the wrong ladder. */
+export function normalizeEventRegulation(event: EventPageData): EventPageData {
+    const { format, comparable } = resolveEventRegulation({
+        ...event,
+        format: event.sourceFormat ?? event.format,
+    });
+    const corrected = format !== event.format;
+    const expectedRegulationId = `champions-reg${format.replace("-", "").toLowerCase()}`;
+    const ladderMatches =
+        event.ladderRegulationId === undefined
+            ? !corrected
+            : event.ladderRegulationId === expectedRegulationId;
+    if (comparable && ladderMatches && !corrected) return event;
+    return {
+        ...event,
+        format,
+        regulationLabel: corrected
+            ? `Pokémon Champions — Regulation ${format}`
+            : event.regulationLabel,
+        usageComparison:
+            comparable && ladderMatches
+                ? event.usageComparison
+                : event.usageComparison.map((row) => ({ ...row, ladderUsage: null })),
+    };
 }
 
 export interface EventIndexEntry {
@@ -82,7 +113,7 @@ export async function getEventBySlug(eventSlug: string): Promise<EventPageData |
     const category = getEventCategory(eventSlug);
     if (!category) return null;
     const data = await import(`@/data/events/${category}/${eventSlug}.json`);
-    return data.default as EventPageData;
+    return normalizeEventRegulation(data.default as EventPageData);
 }
 
 /** A top-cut placing's published team sheet, in the shape the lineup components take. */
