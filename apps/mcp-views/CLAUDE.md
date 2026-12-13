@@ -47,8 +47,11 @@ build.ts             builds every view to one HTML file and writes src/connector
 
 ## Turning views on in production
 
-Production serves no views until `MCP_APPS` is "on" in the production env of `wrangler.jsonc`.
-Before flipping it:
+Production enabled all five views on December 13, 2026 after automated checks and staging
+smoke tests under an approved release exception. Real host checks and Claude directory review
+were not confirmed by this rollout. Run `node --import tsx scripts/smoke-views.ts <MCP URL>`
+against staging and production to verify both protocol generations and the deployed HTML.
+For future releases:
 
 1. Claude's directory review of the current listing is finished. Views change what reviewers see.
 2. Each of the five views has been tried against staging (`MCP_APPS` is "on" there) in Claude

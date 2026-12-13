@@ -337,6 +337,10 @@ const planSet = counterSetInput.extend({
 });
 const planAnswer = z.object({ member: z.number(), pokemon: z.string(), verdict: counterVerdict });
 
+const snapshotFormatInput = usageFormatInput.describe(
+    `${usageFormatInput.description} If unpublished, returns labeled earlier statistics. Check format and notice.`,
+);
+
 export const CONNECTOR_TOOLS: ConnectorTool[] = [
     {
         name: "list_formats",
@@ -542,9 +546,14 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "on, from the most recent month of usage statistics loaded for that regulation (the " +
             "month itself is not reported; get_usage_trend shows dated history). Use it to see " +
             "what a team should expect to face. Mega Evolutions are ranked as separate entries.",
-        inputSchema: { format: usageFormatInput, limit: limitInput(20, 50) },
+        inputSchema: { format: snapshotFormatInput, limit: limitInput(20, 50) },
         outputSchema: {
             ...formatOutput,
+            requestedFormat: z
+                .string()
+                .optional()
+                .describe("Requested regulation when showing earlier statistics"),
+            notice: z.string().optional().describe("Display this warning with historical results"),
             battles: z.number().describe("Battles in the month's sample"),
             pokemonCount: z.number().describe("Distinct Pokémon recorded"),
             pokemon: z.array(
@@ -565,10 +574,15 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "the most common abilities, items, moves and stat spreads as a share of its recorded " +
             "sets. Spreads use the stat-point scale the ladder records (0–32 per stat in " +
             "Pokémon Champions).",
-        inputSchema: { pokemon: statsPokemonInput, format: usageFormatInput },
+        inputSchema: { pokemon: statsPokemonInput, format: snapshotFormatInput },
         outputSchema: {
             pokemon: z.string(),
             ...formatOutput,
+            requestedFormat: z
+                .string()
+                .optional()
+                .describe("Requested regulation when showing earlier statistics"),
+            notice: z.string().optional().describe("Display this warning with historical results"),
             usagePercent: z.number().describe("Share of teams, 0–100"),
             rank: z.number(),
             abilities: z.array(share),
@@ -598,12 +612,17 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "partners and cores.",
         inputSchema: {
             pokemon: statsPokemonInput,
-            format: usageFormatInput,
+            format: snapshotFormatInput,
             limit: limitInput(10, 30),
         },
         outputSchema: {
             pokemon: z.string(),
             ...formatOutput,
+            requestedFormat: z
+                .string()
+                .optional()
+                .describe("Requested regulation when showing earlier statistics"),
+            notice: z.string().optional().describe("Display this warning with historical results"),
             teammates: z.array(
                 z.object({
                     name: z.string(),
@@ -623,12 +642,17 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "with few recorded matchups have no data.",
         inputSchema: {
             pokemon: statsPokemonInput,
-            format: usageFormatInput,
+            format: snapshotFormatInput,
             limit: limitInput(10, 30),
         },
         outputSchema: {
             pokemon: z.string(),
             ...formatOutput,
+            requestedFormat: z
+                .string()
+                .optional()
+                .describe("Requested regulation when showing earlier statistics"),
+            notice: z.string().optional().describe("Display this warning with historical results"),
             checks: z.array(
                 z.object({
                     name: z.string(),

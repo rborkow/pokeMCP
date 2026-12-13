@@ -111,6 +111,22 @@ const KINGAMBIT = {
 };
 
 describe("calculate_damage", () => {
+    it("suggests only known calculator entries for misspellings", async () => {
+        for (const [field, typo, expected] of [
+            ["move", "Earthquke", "Earthquake"],
+            ["nature", "Joly", "Jolly"],
+            ["item", "Life Orbb", "Life Orb"],
+            ["ability", "Rough Skn", "Rough Skin"],
+        ]) {
+            const { error } = await call("calculate_damage", {
+                attacker: { ...GARCHOMP, ...(field === "move" ? {} : { [field]: typo }) },
+                defender: KINGAMBIT,
+                move: field === "move" ? typo : "Earthquake",
+            });
+            assert.match(error, new RegExp(`Did you mean .*${expected}`));
+        }
+    });
+
     it("matches a result worked out by hand", async () => {
         // Stats (Champions: stat = base + points + 20, HP = base + points + 75):
         //   Garchomp Atk 130 + 32 + 20 = 182 (Jolly leaves Attack alone)

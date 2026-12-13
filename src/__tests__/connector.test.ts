@@ -526,6 +526,43 @@ describe("connector data tools", () => {
         assert.ok(out.suggestedTypes[0].covers.includes("Fighting"));
     });
 
+    it("labels earlier snapshots and keeps historical queries scoped to the requested format", async () => {
+        const format = "champions-regmd";
+        if (getRegulation(format)?.showdownFormatId) return;
+        for (const tool of [
+            "get_top_usage",
+            "get_pokemon_usage",
+            "get_teammates",
+            "get_checks_and_counters",
+        ]) {
+            const result = await call(client, tool, {
+                format,
+                ...(tool === "get_top_usage" ? {} : { pokemon: "Kingambit" }),
+            });
+            assert.equal(result.structuredContent?.format, "champions-regmc");
+            assert.equal(result.structuredContent?.requestedFormat, format);
+            assert.match(result.structuredContent?.notice, /M-D.*champions-regmc/);
+            assert.ok(result.content[0].text.startsWith(result.structuredContent?.notice));
+        }
+        assert.equal(
+            (await data(client, "get_top_usage", { format: "champions-regmc" })).notice,
+            undefined,
+        );
+        assert.match(
+            await errorText(client, "get_usage_trend", { format, pokemon: "Kingambit" }),
+            /M-D/,
+        );
+    });
+
+    it("suggests near matches without substituting a different Pokémon", async () => {
+        for (const tool of ["lookup_pokemon", "get_pokemon_usage"]) {
+            assert.match(
+                await errorText(client, tool, { pokemon: "Garchmp" }),
+                /Did you mean Garchomp/,
+            );
+        }
+    });
+
     it("get_top_usage ranks by usage", async () => {
         const out = await data(client, "get_top_usage", { limit: 3 });
         assert.equal(out.battles, 326464);

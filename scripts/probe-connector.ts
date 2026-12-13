@@ -15,6 +15,7 @@ const BASE = process.argv[2] ?? "https://api.pokemcp.com";
 const ROUNDS = Number(process.argv[3] ?? 12);
 const TIMEOUT_MS = 45_000;
 const HEADERS = {
+    "User-Agent": "pokeMCP-probe/1.0",
     "Content-Type": "application/json",
     Accept: "application/json, text/event-stream",
 };

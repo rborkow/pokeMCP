@@ -12,12 +12,12 @@
  *   tool_call     blob1 tool, blob2 format, blob3 "1"/"0" success,
  *                 blob4 (was a per-session id; always empty now), blob5 "mcp",
  *                 blob6 client family, blob7 failure reason (empty on
- *                 success; see FailReason); double1 duration in ms
+ *                 success; see FailReason), blob8 optional probe tag; double1 duration in ms
  *   session       blob1 "connect", blob2 random id, blob3 "mcp", blob4 "mcp",
  *                 blob5 reported client name, blob6 reported client version,
  *                 blob7 client family, blob8 User-Agent product
  *   mcp_request   blob1 kind of request, blob2 HTTP status, blob3 client
- *                 family; double1 duration in ms
+ *                 family, blob4 rejection category, blob5 optional probe tag; double1 duration in ms
  *
  * Rows written before November 2026 also include `ai_chat` events and
  * `tool_call` rows with other values in blob5; nothing writes those any more.
@@ -47,6 +47,7 @@ export function trackToolCall(
     source?: TrackingSource,
     client?: ClientFamily,
     reason?: FailReason,
+    probe = false,
 ): void {
     dataset(env, "tool_call")?.writeDataPoint({
         indexes: ["tool_call"],
@@ -58,6 +59,7 @@ export function trackToolCall(
             source ?? "",
             client ?? "",
             reason ?? "",
+            ...(probe ? ["probe"] : []),
         ],
         doubles: [responseTimeMs],
     });
@@ -89,11 +91,25 @@ export function trackConnection(
 /** Record one request to the MCP endpoint: what kind, how it ended, how long it took. */
 export function trackMcpRequest(
     env: Env,
-    request: { kind: string; status: number; durationMs: number; client: ClientFamily },
+    request: {
+        kind: string;
+        status: number;
+        durationMs: number;
+        client: ClientFamily;
+        rejection?: string;
+        probe?: boolean;
+    },
 ): void {
     dataset(env, "mcp_request")?.writeDataPoint({
         indexes: ["mcp_request"],
-        blobs: [request.kind, String(request.status), request.client],
+        blobs: [
+            request.kind,
+            String(request.status),
+            request.client,
+            ...(request.rejection || request.probe
+                ? [request.rejection ?? "", request.probe ? "probe" : ""]
+                : []),
+        ],
         doubles: [request.durationMs],
     });
 }

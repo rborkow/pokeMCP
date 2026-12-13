@@ -15,6 +15,7 @@ import {
 import type { MegaForm } from "../regulations/mega-data.js";
 import { REGULATIONS } from "../regulations/registry.js";
 import type { PokemonSpecies } from "../types.js";
+import { closestNames } from "./suggestions.js";
 import { fail, ok, type ToolOutcome } from "./types.js";
 
 // --- Pokémon name resolution ---
@@ -100,7 +101,9 @@ function suggestNames(input: string): string[] {
     const names = getAllPokemonNames();
     const starts = names.filter((n) => toID(n).startsWith(id));
     const contains = names.filter((n) => !toID(n).startsWith(id) && toID(n).includes(id));
-    return [...starts, ...contains].slice(0, 3);
+    return starts.length || contains.length
+        ? [...starts, ...contains].slice(0, 3)
+        : closestNames(input, names);
 }
 
 export function pokemonNotFound(input: string): string {

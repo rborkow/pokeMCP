@@ -103,8 +103,7 @@ they call their own tool again through the host (`app.callServerTool`) with one 
 and report what the user now sees with `updateModelContext`. `compare_speed`'s `order[].slot`
 exists so the ladder can map a row back to its entry in the request.
 
-- Gated by the `MCP_APPS` Worker variable: "on" in development and staging, "off" in production
-  until the views have been checked in Claude, ChatGPT and VS Code. Off, the server offers no
+- Gated by the `MCP_APPS` Worker variable: "on" in all three environments. Off, the server offers no
   resources, no extension and no `_meta.ui`, exactly as before.
 - On, a tool with `view` set in `CONNECTOR_TOOLS` carries `_meta.ui.resourceUri` (and the older
   flat `ui/resourceUri` key), and `resources/read` serves the view's HTML as

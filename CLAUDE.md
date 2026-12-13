@@ -147,9 +147,9 @@ KV namespaces, D1 database, and R2 bucket**. Treat any
 `--remote` dev session or staging deploy as touching production data. Only
 the production env has a cron trigger (the daily tournament refresh).
 
-> ⚠️ Known gap (from the 2026-07 audit): staging is not isolated and fails
-> open on `/admin/*` auth if `CF_ACCESS_TEAM_DOMAIN` is unset. Provision real
-> staging namespaces before using it for anything sensitive.
+Staging serves only the read-only `/mcp` path and records events in
+`pokemcp-analytics-staging`. Use `scripts/smoke-views.ts` for staging checks.
+Keep the other routes disabled until data bindings and admin auth are isolated.
 
 ## Code Style
 
@@ -300,7 +300,7 @@ See [`apps/teambuilder/CLAUDE.md`](apps/teambuilder/CLAUDE.md) for test structur
 **Adding an MCP Apps view to a tool:** follow "Adding a view" in
 [`apps/mcp-views/CLAUDE.md`](apps/mcp-views/CLAUDE.md). Run `bun run build:views` and commit
 `src/connector/views/view-html.ts`. Views are served only where the `MCP_APPS` Worker variable
-is "on" (development and staging today).
+is "on" (development, staging and production).
 
 **Adding a new Champions regulation (e.g. M-D):**
 
