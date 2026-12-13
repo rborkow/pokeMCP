@@ -155,7 +155,12 @@ export function validateTeamForRegulation(
         // Ability legality uses Showdown data. Champions may diverge in the
         // future, but through Reg M-A the ability pools match.
         if (member.ability) {
-            const abilityList = Object.values(species.abilities);
+            // Cosmetic entries such as Tatsugiri-Droopy inherit the base abilities.
+            const base =
+                "isCosmeticForme" in species && species.isCosmeticForme && species.baseSpecies
+                    ? getPokemon(species.baseSpecies)
+                    : undefined;
+            const abilityList = Object.values(species.abilities ?? base?.abilities ?? {});
             const abilityId = toID(member.ability);
             if (!abilityList.some((ability) => toID(ability) === abilityId)) {
                 error(

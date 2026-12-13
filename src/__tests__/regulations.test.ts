@@ -375,3 +375,20 @@ describe("validateTeamForRegulationId (KV-loading entry point)", () => {
         }
     });
 });
+
+it("checks the base abilities of cosmetic Tatsugiri forms without throwing", async () => {
+    const reg = await loadRegulation(
+        "champions-regmd",
+        makeEnvWithLegality(
+            { ...LEGALITY_BLOB, regulationId: "champions-regmd", pokemon: ["Tatsugiri-Droopy"] },
+            "champions-regmd:_legality",
+        ),
+    );
+    const check = (ability: string) =>
+        validateTeamForRegulation(
+            [{ pokemon: "Tatsugiri-Droopy", ability, moves: [] } as TeamPokemon],
+            reg,
+        );
+    assert.equal(check("Commander").ok, true);
+    assert.equal(check("Levitate").issues[0].code, "illegal_ability");
+});
