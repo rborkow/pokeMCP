@@ -1,0 +1,26 @@
+# Coaching quality audit · December 2026
+
+Use the coach to rehearse a specific opening. Treat broad lead advice as a starting point, especially when the opponent could bring different support. No player ratings have been collected yet.
+
+The final hosted-v4 audit simulated 11557 games including 2304 evaluation games. Both runs used the same 32 eligible tournament sheets. Each sheet appeared once on each side in each run, paired across events with a different six. The two rotations used offsets 7 and 8. The tests share teams, assumed stat spreads and simulator code. They measure transfer to a different policy within the simulator. Neither run estimates results against human players.
+
+## What repeated
+
+Each cell counts matchups with a higher / equal / lower score across three new seeds in both seats. Only the rival used the tempo policy. The first two rows include only comparisons where the planner or its challenger had a clear advantage during coaching. The last two rows test a changed first turn against the original bot choice on the drill opening.
+
+| Comparison | First rotation | Second rotation |
+| --- | --- | --- |
+| Selected plan vs alternative on drill opening | 9 / 3 / 2 | 11 / 6 / 0 |
+| Same plans vs rival planner | 8 / 3 / 3 | 6 / 8 / 3 |
+| All changes that improved the four-roll test | 11 / 3 / 1 | 10 / 5 / 1 |
+| Changes passing the stricter checks | 3 / 0 / 0 | 3 / 2 / 0 |
+
+Rival planning changed the lead pair in 56 of 64 cases. Across all 64, including ambiguous results, the starting plan did worse than the alternate in 14 cases against rival planning. Every evaluation pair ran without rejected opening commands or simulator fallback. Both rotations informed changes to the coach, so this is a regression audit. Reserve new tournaments and human evaluations for independent confirmation.
+
+## Findings that changed the coach
+
+- Gholdengo could win after targeting Staraptor with Shadow Ball or attempting Trick into its Mega Stone. The first line depends on a form change. The second can waste a turn. The coach now excludes direct attacks into starting type immunities and checks that an item exchange occurred.
+- A winning Heatran line used Magma Storm against Flash Fire. The coach now requires direct damage from a proposed single-target attack in the example and filters moves that never executed or visibly failed.
+- A small gain on four rolls sometimes reversed against tempo play. The coach now distinguishes uncertain experiments, checks the opponent declining Mega Evolution when relevant and warns if the alternate four scored higher on the drill opening.
+
+See [the audit commands and review procedure](HOSTED.md#repeat-the-quality-audit). The run used pool `46996b7df9fcfe8376a3c7976117caa94ccf66f4af098bee29bb88b16889d6c4`, simulator `7aa073fb2e466ad984fa24619312f87e42543a46` and lab `c09cc57064f107b84f156f72510e05e98fd66430`.

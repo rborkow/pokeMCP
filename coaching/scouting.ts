@@ -23,7 +23,7 @@ export const requestSchema = z
         "Choose one opponent or leave both blank for a field report.",
     );
 export type Submission = z.infer<typeof requestSchema>;
-export const model = { ...provenance, policy: "hosted-v1" };
+export const model = { ...provenance, policy: "hosted-v4" };
 export class InvalidTeam extends Error {}
 async function readTeam(text: string, label: string) {
     try {
@@ -33,18 +33,24 @@ async function readTeam(text: string, label: string) {
         throw new InvalidTeam(`${label}: ${message.slice(0, 400)}`);
     }
 }
-type Style = "balanced" | "pressure";
+type Style = "balanced" | "pressure" | "tempo";
 type Seat = "p1" | "p2";
 type Spread = "supplied" | "fast" | "bulky";
-export function fixed(slots: number[], style: Style): PilotSpec {
+export function fixed(slots: number[], style: Style, holdMega = false): PilotSpec {
     const pilot = heuristicPilot({ persona: style, leadMode: "fixed" });
     return {
-        id: pilot.id,
+        id: holdMega ? `${pilot.id}-no-mega` : pilot.id,
         create(seat) {
             const player = pilot.create(seat);
             return {
-                choose(obs) {
-                    return obs.kind === "preview" ? preview(slots) : player.choose(obs);
+                async choose(obs) {
+                    if (obs.kind === "preview") return preview(slots);
+                    const answer = await player.choose(obs);
+                    if (!holdMega) return answer;
+                    return (typeof answer === "string" ? answer : answer.choice).replace(
+                        / mega\b/g,
+                        "",
+                    );
                 },
             };
         },
@@ -77,7 +83,14 @@ function formations(foe: Team) {
     const order = [...new Set([support ?? byPower[0], ...byPower])];
     return [order.slice(0, 4), [order[2], order[3], order[4], order[5]]];
 }
-type Scenario = { seed: number; style: Style; seat: Seat; spread: Spread; opening: number };
+type Scenario = {
+    holdMega?: boolean;
+    seed: number;
+    style: Style;
+    seat: Seat;
+    spread: Spread;
+    opening: number;
+};
 function scenarios(seed: number, estimated: boolean) {
     const rows: Scenario[] = [];
     for (const spread of (estimated ? ["fast", "bulky"] : ["supplied"]) as Spread[])
@@ -94,8 +107,8 @@ export type Drill = {
     opponent: number[];
     scenario: Scenario;
 };
-type Line = { choice: string; description: string };
-async function play(
+type Line = { choice: string; description: string; moveSlot?: number; directSlot?: number };
+export async function play(
     { mine, foe, slots, opponent, scenario }: Drill,
     opening?: string,
     collect?: Line[],
@@ -127,6 +140,8 @@ async function play(
                                         if (
                                             action === base ||
                                             action === "note" ||
+                                            // Don't ask a player to predict a form change for an immune target.
+                                            / at their .*: x0$/.test(label) ||
                                             action.includes(" -") ||
                                             action === "pass"
                                         )
@@ -143,6 +158,12 @@ async function play(
                                             parts[i];
                                         collect.push({
                                             choice,
+                                            moveSlot: action.startsWith("move ") ? i : undefined,
+                                            directSlot:
+                                                label.includes(" at their ") &&
+                                                label.includes("): x")
+                                                    ? i
+                                                    : undefined,
                                             description: `${actor}: ${label} instead of ${before}${mega && action.startsWith("switch") ? " (delay Mega Evolution)" : ""}`,
                                         });
                                     }
@@ -155,7 +176,7 @@ async function play(
             },
         };
     }
-    const rival = { team: foe, pilot: fixed(opponent, style) };
+    const rival = { team: foe, pilot: fixed(opponent, style, scenario.holdMega) };
     const game = await runPilotGame({
         p1: seat === "p1" ? hero : rival,
         p2: seat === "p2" ? hero : rival,
@@ -176,11 +197,34 @@ async function play(
     let firstLoss: string | undefined;
     let firstOut: string | undefined;
     let lossTurn: number | undefined;
+    const landed = [false, false];
+    const executed = [false, false];
+    const exchanged = [false, false];
+    let actor = -1;
     let enemyLosses = 0;
+    let opposingMega: string | undefined;
     let turn = 0;
     for (const line of lines) {
         const [, kind, who, move, target] = line.split("|");
         if (kind === "turn") turn = Number(who);
+        if (kind === "-mega" && turn === 1 && who.startsWith(other)) opposingMega = who.slice(5);
+        if (turn === 1 && kind === "move") {
+            actor = who.startsWith(seat) ? (who[2] === "a" ? 0 : 1) : -1;
+            if (actor >= 0) executed[actor] = true;
+        }
+        if (turn === 1 && actor >= 0) {
+            if (["-fail", "-miss", "-immune"].includes(kind) && !landed[actor])
+                executed[actor] = false;
+            if (kind === "-item" || kind === "-enditem") exchanged[actor] = true;
+        }
+        if (
+            turn === 1 &&
+            actor >= 0 &&
+            kind === "-damage" &&
+            who.startsWith(other) &&
+            !line.includes("|[from]")
+        )
+            landed[actor] = executed[actor] = true;
         if (kind === "move" && turn === 1)
             firstTurn.push(
                 `${who.slice(5)} used ${move}${target !== who && target?.includes(": ") ? ` on ${target.slice(5)}` : ""}`,
@@ -202,6 +246,10 @@ async function play(
         firstOut,
         lossTurn,
         enemyLosses,
+        opposingMega,
+        landed,
+        executed,
+        exchanged,
         fallbacks: [...game.decisions.p1, ...game.decisions.p2].filter((d) => d.fallback).length,
     };
 }
@@ -273,6 +321,15 @@ async function rehearse(drill: Drill, seed: number) {
             if (!line) continue;
             const game = await play(drill, line.choice);
             count++;
+            // Legal targeting alone misses ability immunities, protection and moves that never execute.
+            if (line.moveSlot !== undefined && !game.executed[line.moveSlot]) continue;
+            if (line.directSlot !== undefined && !game.landed[line.directSlot]) continue;
+            if (
+                line.moveSlot !== undefined &&
+                /: (Trick|Switcheroo) \(/.test(line.description) &&
+                !game.exchanged[line.moveSlot]
+            )
+                continue;
             if (game.accepted && !game.fallbacks) candidates.push({ line, game });
         }
     const best = candidates.sort(
@@ -299,6 +356,7 @@ async function rehearse(drill: Drill, seed: number) {
         experiment: {
             original: baseline.action,
             change: best.line.description,
+            directSlot: best.line.directSlot,
             choice: best.line.choice,
             originalRecord: tally(control),
             trialRecord: tally(test),
@@ -310,6 +368,18 @@ async function rehearse(drill: Drill, seed: number) {
             note: "Same opposing four, style, spread and seat. Four new seeds after screening one-slot changes. A rehearsal, not a prediction.",
         },
     };
+}
+// An exercise can be useful even when it has no reliable advantage.
+export function lineConfidence(
+    gain: number | undefined,
+    stress?: { better: number; worse: number },
+    sensitive = false,
+) {
+    if (gain === undefined) return "unavailable";
+    if (gain <= 0) return "no-gain";
+    if (sensitive || gain < 2 || !stress || stress.worse > 0 || stress.better < 3)
+        return "uncertain";
+    return "supported";
 }
 type Target = { id: string; date?: string; sourceFormat?: string; team: Team };
 async function scout(mine: Team, t: Target, seed: number) {
@@ -405,6 +475,35 @@ async function scout(mine: Team, t: Target, seed: number) {
         return { ...paired(test, control), original: tally(control), trial: tally(test) };
     };
     const stress = await stressTest();
+    // The default rival commits to Mega Evolution whenever possible. Compare
+    // the same actions on the same four rolls when it keeps its original form.
+    async function withoutMega() {
+        if (!experiment || experiment.gain <= 0 || !sample.opposingMega) return;
+        const control: Game[] = [];
+        const test: Game[] = [];
+        for (let i = 0; i < 4; i++) {
+            const setup = {
+                ...exercise,
+                scenario: { ...exercise.scenario, holdMega: true, seed: seed + 3 + i },
+            };
+            const a = await play(setup, experiment.original);
+            const b = await play(setup, experiment.choice);
+            checks += 2;
+            if (
+                !a.accepted ||
+                !b.accepted ||
+                a.fallbacks ||
+                b.fallbacks ||
+                a.opposingMega ||
+                b.opposingMega
+            )
+                return;
+            control.push(a);
+            test.push(b);
+        }
+        return { ...paired(test, control), original: tally(control), trial: tally(test) };
+    }
+    const noMega = await withoutMega();
     const row = selected.slots
         .slice(0, 2)
         .flatMap((i) => exercise.opponent.slice(0, 2).map((j) => matrix[i][j]))
@@ -422,9 +521,9 @@ async function scout(mine: Team, t: Target, seed: number) {
     const chosen = explain(selected);
     const otherPick = explain(change ? baseline : challenger);
     const caution = change
-        ? "The alternate gained ground on fresh seeds."
+        ? "The alternate gained ground against the two sampled openings. Other leads can reverse the result."
         : evidence.signal === "behind"
-          ? "The planner performed better on fresh seeds."
+          ? "The planner performed better against the two sampled openings. Other leads can reverse the result."
           : "The trials do not clearly separate the two. Keep the planner as a starting point.";
     const benchmark = row.takes
         ? `${row.target}’s ${row.takes.move} into ${row.pokemon} is estimated at ${row.takes.minPercent}–${row.takes.maxPercent}%${row.takes.conditions ? ` (${row.takes.conditions})` : ""}.`
@@ -432,14 +531,30 @@ async function scout(mine: Team, t: Target, seed: number) {
     const swap = chosen.lead.every((n) => otherPick.lead.includes(n))
         ? `For comparison, replay the same leads with ${otherPick.back.join(" + ")} in back.`
         : `Compare with ${otherPick.lead.join(" + ")} up front.`;
+    const sensitive = sample.opposingMega && (!noMega || noMega.gain <= 0 || noMega.worse > 0);
+    const confidence = lineConfidence(experiment?.gain, stress, Boolean(sensitive));
+    const caveat = noMega
+        ? ` When ${sample.opposingMega} stayed in its original form, the change scored ${noMega.trial.points}/4 versus ${noMega.original.points}/4.`
+        : "";
+    const comparison = experiment
+        ? `${experiment.change}. This scored ${experiment.trialRecord.points}/4 versus ${experiment.originalRecord.points}/4 on fresh rolls.${caveat}`
+        : "";
+    const check = stress
+        ? ` On one more roll across conditions, it improved ${stress.better} outcomes, worsened ${stress.worse} and tied ${stress.same}.`
+        : "";
     const task =
-        experiment && experiment.gain > 0
-            ? `Test one change. ${experiment.change}. It scored ${experiment.trialRecord.points}/4 versus ${experiment.originalRecord.points}/4 on new rolls. ${stress ? `Across conditions on a separate roll it gained in ${stress.better}, lost ground in ${stress.worse} and tied in ${stress.same}. ${stress.worse || stress.gain <= 0 ? "Keep this specific to the drill." : "Try it against a human opponent."}` : "Only tested in this setup."}`
-            : experiment
-              ? `Changing one action (${experiment.change}) scored ${experiment.trialRecord.points}/4 versus ${experiment.originalRecord.points}/4. ${swap}`
-              : swap;
+        confidence === "supported"
+            ? `Try this line in practice. ${comparison}${check}`
+            : confidence === "uncertain"
+              ? `The advantage is uncertain. ${comparison}${check} Replay both lines before choosing.`
+              : `${experiment ? `The tested change did not improve the score. ${comparison} ` : ""}${swap}`;
     const risk = weakness.points <= weakness.games / 4 ? "Treat this as a difficult matchup. " : "";
-    const prompt = `${risk}Against ${weakness.lead.join(" + ")}, lead ${chosen.lead.join(" + ")}. ${pattern} ${task}`;
+    const openingGap = weakness.alternative.points - weakness.points;
+    const conditional =
+        openingGap > 0
+            ? `The alternate plan scored ${weakness.alternative.points}/${weakness.games} against ${weakness.lead.join(" + ")} versus ${weakness.points}/${weakness.games} for the starting plan. Compare them before committing. `
+            : "";
+    const prompt = `${risk}Practice ${chosen.lead.join(" + ")} against ${weakness.lead.join(" + ")}. ${conditional}${pattern} ${task}`;
     return {
         exercise,
         alternativeExercise: drill(change ? baseline.slots : challenger.slots, sample.scenario),
@@ -449,7 +564,7 @@ async function scout(mine: Team, t: Target, seed: number) {
             date: t.date,
             sourceFormat: t.sourceFormat,
             opponent: foe.map((m) => m.species),
-            advice: `Lead ${chosen.lead.join(" + ")} with ${chosen.back.join(" + ")} in back. ${caution}`,
+            advice: `Start with ${chosen.lead.join(" + ")} and keep ${chosen.back.join(" + ")} in back. ${caution} ${conditional}`.trim(),
             recommended: { ...chosen, confirmation: tally(games) },
             alternative: { ...otherPick, confirmation: tally(reference) },
             screening: screen.map(explain),
@@ -477,6 +592,8 @@ async function scout(mine: Team, t: Target, seed: number) {
             },
             prompt,
             experiment,
+            confidence,
+            noMega,
             stress,
             gameCount:
                 checks +

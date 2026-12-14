@@ -43,3 +43,18 @@ Start with the weakest matchup. Play the original command, look at the field and
 One service process owns one database. Interrupted jobs restart on open if the model still matches. The default limits are two outstanding reports per owner, eight total, one analysis process with a 90-second deadline and 512 MiB V8 old-space limit, and 16 stored reports per owner or 128 total. Practice accepts 64 decisions per path, one simultaneous request per principal and four total. Each replay starts from the recorded seed. The simulator can print a late-close warning when a partial session ends.
 
 Reports expire one hour after submission. Reads enforce expiry and a sweep removes expired rows while the service is running. SQLite stores pending pastes and completed drill sets in plaintext. Use a private directory. Deletion does not cover backups. No external identity provider, public rate limiter, encryption service or deployment is configured. Human-player evaluation, load testing and a data retention decision remain open before public use.
+
+## Repeat the quality audit
+
+```sh
+bun run coach:quality
+bun run coach:quality --confirm
+```
+
+Both commands use the local pool. Each rotates every sheet to a different event and excludes same-roster pairs. The second uses a different rotation and evaluation seeds. Each matchup produces a normal report before evaluation starts. A separate tempo pilot plays both seats on three unused seeds. The audit compares the starting plan with its alternate against the drill opening and against the rival planner's four. It compares the changed move to the original only against the drill opening, since changing targets would change the question. A positive case means the first option earned more points across six paired trials. Failed or fallback trials count as invalid and make the command exit unsuccessfully.
+
+The two commands write baseline and confirm JSON, blind review cards and separate answer keys in the ignored coaching cache. Keep the key hidden for the first pass. For each case have players independently record their plan, predicted opposing response and first turn before revealing the key. Then ask whether the advice was legal, tactically sound and useful, and what would change their choice. A shared bot policy and inferred stats limit the value of repeated simulations.
+
+A turn-one change earns the supported label only if it gains at least two points on four new rolls and improves at least three cross-condition trials without any regression. When the rival Mega Evolves on turn one, the change also needs a positive gain with no regressions when the rival forgoes Mega Evolution. The other labels distinguish an uncertain benefit, no gain and an unavailable experiment. The screening step skips targeted attacks into a starting type immunity and requires observed damage for a proposed single-target attack. This conservative filter can omit valid predictions and attacks that missed on the example roll.
+
+After the confirmation run, `bun run coach:review` builds an offline worksheet at `coaching/.cache/confirm-review.html`. Open it in a browser to pick a plan, write down a first turn, reveal the coach's suggestion and grade it. Use **Export grades** before closing the tab, even for partial reviews. Nothing is transmitted. The key is embedded in the file, so this exercise relies on reviewers waiting for the reveal. The exported audit fingerprint identifies the exact packet. Keep exports from different reviewers separate.
