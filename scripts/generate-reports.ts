@@ -546,7 +546,7 @@ function renderSetChangesTable(
     const lines: string[] = [
         "## Notable set changes",
         "",
-        "How the builds themselves moved — each option's share of that Pokémon's own usage:",
+        "Item percentages measure the share of held items. Move percentages measure the share of all recorded move slots for that Pokémon.",
         "",
         `| Pokémon | Option | ${monthShort(trends.prev.month)} | ${monthShort(trends.latest.month)} | Change |`,
         "|---------|--------|------|------|--------|",
@@ -885,7 +885,8 @@ function extractPredictions(
     reportMonth: string,
 ): { predictions: Prediction[]; narrative: string } {
     const match = rawNarrative.match(/```json\s*([\s\S]*?)```/);
-    if (!match) return { predictions: [], narrative: rawNarrative };
+    // A truncated completion can leave half a prediction ledger on the page.
+    if (!match) return { predictions: [], narrative: rawNarrative.split("```json")[0].trimEnd() };
     const narrative = rawNarrative.replace(match[0], "").trim();
 
     let parsed: unknown;
@@ -1013,6 +1014,7 @@ Write markdown with exactly these sections:
 3. \`## What to prepare for\` — 2–4 actionable takeaways for a team builder.
 4. \`## Common questions\` — 2–3 \`### \` subheadings phrased as questions a player would type into a search engine (e.g. "Is X still good in Y?"), each answered in 2–3 sentences from the data.
 
+Move percentages are shares of recorded move slots. Never describe them as percentages of sets.
 After the last section, output a fenced \`\`\`json code block containing 3–5 falsifiable predictions for next month, as an array of:
 {"pokemonName": string, "direction": "up"|"down", "thresholdPts": number, "confidence": "likely"|"possible", "claim": string, "falsifier": string, "evidence": string}
 Prediction rules:
@@ -1355,7 +1357,7 @@ async function processTarget(target: Target): Promise<void> {
             .reverse()
             .map((s) => ({
                 label: `Smogon usage stats — ${formatId}, ${monthLong(s.month)}`,
-                url: `https://www.smogon.com/stats/${s.month}/${formatId}-0.txt`,
+                url: Statistics.url(s.month, formatId, true, "chaos"),
             })),
         generated: true,
     };
