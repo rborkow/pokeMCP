@@ -16,8 +16,14 @@ async function main() {
         }),
     );
     const confirm = process.argv.includes("--confirm");
-    const offset = rotations[confirm ? 1 : 0];
-    const seeds = confirm ? [5039, 6073, 8093] : [701, 1301, 2903];
+    const challenge = process.argv.includes("--challenge");
+    if (challenge && confirm) throw Error("Choose one rotation");
+    const offset = rotations[challenge ? 2 : confirm ? 1 : 0];
+    const seeds = challenge
+        ? [10007, 12007, 15013]
+        : confirm
+          ? [5039, 6073, 8093]
+          : [701, 1301, 2903];
     const cards: string[] = [];
     const key: string[] = [];
     if (!offset) throw Error("No cross-event rotation");
@@ -109,6 +115,7 @@ ${m.benchmark}
             team: a.id,
             foe: b.id,
             signal: m.evidence.signal,
+            rivalWarning: m.rival.responseRisk,
             games: report.games,
             same: await trial(drill.opponent),
             counter: await trial(counter),
@@ -148,6 +155,14 @@ ${m.benchmark}
         evaluationGames: rows.reduce((n, r) => n + seeds.length * 4 * (r.move ? 3 : 2), 0),
         differentLead: rows.filter((r) => r.differentLead).length,
         same: count(rows, "same"),
+        warned: count(
+            rows.filter((r) => r.rivalWarning),
+            "counter",
+        ),
+        unflagged: count(
+            rows.filter((r) => !r.rivalWarning),
+            "counter",
+        ),
         counter: count(rows, "counter"),
         decisive: count(decisive, "same"),
         decisiveCounter: count(decisive, "counter"),
@@ -158,7 +173,11 @@ ${m.benchmark}
             "move",
         ),
     };
-    const prefix = join(__dirname, ".cache", confirm ? "confirm" : "baseline");
+    const prefix = join(
+        __dirname,
+        ".cache",
+        challenge ? "challenge" : confirm ? "confirm" : "baseline",
+    );
     writeFileSync(
         `${prefix}-cards.md`,
         [

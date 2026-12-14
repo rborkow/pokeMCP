@@ -23,7 +23,7 @@ export const requestSchema = z
         "Choose one opponent or leave both blank for a field report.",
     );
 export type Submission = z.infer<typeof requestSchema>;
-export const model = { ...provenance, policy: "hosted-v4" };
+export const model = { ...provenance, policy: "hosted-v5" };
 export class InvalidTeam extends Error {}
 async function readTeam(text: string, label: string) {
     try {
@@ -395,12 +395,16 @@ async function scout(mine: Team, t: Target, seed: number) {
         [...other, ...brings.filter((i) => !other.includes(i))],
     ];
     const formationsToTest = formations(foe);
-    function drill(slots: number[], scenario: Scenario): Drill {
+    function drill(
+        slots: number[],
+        scenario: Scenario,
+        opponent = formationsToTest[scenario.opening],
+    ): Drill {
         return {
             mine,
             foe: scenario.spread === "bulky" ? bulky(foe) : foe,
             slots,
-            opponent: formationsToTest[scenario.opening],
+            opponent,
             scenario,
         };
     }
@@ -554,17 +558,66 @@ async function scout(mine: Team, t: Target, seed: number) {
         openingGap > 0
             ? `The alternate plan scored ${weakness.alternative.points}/${weakness.games} against ${weakness.lead.join(" + ")} versus ${weakness.points}/${weakness.games} for the starting plan. Compare them before committing. `
             : "";
+    // The rival sees the six, never our chosen four. Freeze both plans before
+    // this independent check and keep its results out of the edit comparison.
+    const response = await plan(foe, mine);
+    const rivalSlots = [...response.lead.indices, ...response.back.indices];
+    const rivalLead = names(foe, rivalSlots.slice(0, 2));
+    const otherSlots = change ? baseline.slots : challenger.slots;
+    const againstRival = (slots: number[], scenario: Scenario) =>
+        drill(slots, { ...scenario, opening: 2 }, rivalSlots);
+    const primary: Game[] = [];
+    const secondary: Game[] = [];
+    for (const roll of [seed + 10, seed + 11]) {
+        for (const scenario of scenarios(roll, estimated)) {
+            if (scenario.opening !== 0) continue;
+            primary.push(await play(againstRival(selected.slots, scenario)));
+            secondary.push(await play(againstRival(otherSlots, scenario)));
+        }
+    }
+    const comparisonVsRival = paired(secondary, primary);
+    const revisit = primary.findIndex((g, i) => g.score < secondary[i].score);
+    const scene = primary[Math.max(0, revisit)].scenario;
+    const responseRisk = comparisonVsRival.signal === "favored";
+    const takeaway = responseRisk
+        ? swap
+        : comparisonVsRival.signal === "behind"
+          ? "The starting plan held up."
+          : "There is no clear edge here.";
+    const rivalAdvice =
+        comparisonVsRival.signal === "fallback"
+            ? "A simulator fallback affected the opponent test. Disregard this comparison."
+            : `If they plan for your six and lead ${rivalLead.join(" + ")}, the starting plan scored ${total(primary)}/${primary.length} and the alternate scored ${total(secondary)}/${secondary.length}. ${takeaway}`;
+    const rival = {
+        lead: rivalLead,
+        back: names(foe, rivalSlots.slice(2)),
+        starting: tally(primary),
+        alternative: tally(secondary),
+        evidence: comparisonVsRival,
+        responseRisk,
+        advice: rivalAdvice,
+    };
     const prompt = `${risk}Practice ${chosen.lead.join(" + ")} against ${weakness.lead.join(" + ")}. ${conditional}${pattern} ${task}`;
     return {
         exercise,
-        alternativeExercise: drill(change ? baseline.slots : challenger.slots, sample.scenario),
+        alternativeExercise: drill(otherSlots, sample.scenario),
+        rivalExercise: againstRival(selected.slots, scene),
+        rivalAlternative: againstRival(otherSlots, scene),
         evaluate: () => trial(selected.slots, [seed + 7, seed + 8]),
         summary: {
             id: t.id,
+            rival,
             date: t.date,
             sourceFormat: t.sourceFormat,
             opponent: foe.map((m) => m.species),
-            advice: `Start with ${chosen.lead.join(" + ")} and keep ${chosen.back.join(" + ")} in back. ${caution} ${conditional}`.trim(),
+            advice: [
+                `Start with ${chosen.lead.join(" + ")} and keep ${chosen.back.join(" + ")} in back.`,
+                caution,
+                conditional.trim(),
+                responseRisk ? rivalAdvice : "",
+            ]
+                .filter(Boolean)
+                .join(" "),
             recommended: { ...chosen, confirmation: tally(games) },
             alternative: { ...otherPick, confirmation: tally(reference) },
             screening: screen.map(explain),
@@ -596,6 +649,8 @@ async function scout(mine: Team, t: Target, seed: number) {
             noMega,
             stress,
             gameCount:
+                primary.length +
+                secondary.length +
                 checks +
                 count +
                 screen.reduce((n, p) => n + p.screen.games, 0) +
@@ -636,6 +691,8 @@ export async function analyze(input: Submission, progress = (_done: number, _cou
     type View = Awaited<ReturnType<typeof scout>>["summary"] & {
         drill: number;
         alternativeDrill: number;
+        rivalDrill: number;
+        rivalAlternativeDrill: number;
     };
     const matchups: { original: View; revision?: View; edit?: Edit }[] = [];
     const changes = [];
@@ -662,6 +719,8 @@ export async function analyze(input: Submission, progress = (_done: number, _cou
             ...r.summary,
             drill: drills.push(r.exercise) - 1,
             alternativeDrill: drills.push(r.alternativeExercise) - 1,
+            rivalDrill: drills.push(r.rivalExercise) - 1,
+            rivalAlternativeDrill: drills.push(r.rivalAlternative) - 1,
         });
         let edit: Edit | undefined;
         if (revision) {
@@ -707,6 +766,7 @@ export async function analyze(input: Submission, progress = (_done: number, _cou
                     : `${assumptions} Also tested moving 30 Speed points into HP.`,
                 "Bot trials only. Scores give half credit for ties. One seed screens three plans. Two fresh seeds compare the planner with the stronger challenger. Both seats, openings and styles are crossed. Repeated scenarios are correlated.",
                 "Damage and speed are single-matchup estimates before partner actions, using the original spread. The simulator resolves the full turn. Estimated points, unknown player choices and planner mechanics can change conclusions.",
+                "The rival planner chooses four from the open sheets. Its lead is a scenario to practice, not a frequency estimate. Two separate seeds compare the frozen plans against it.",
                 "Edit comparisons include replanning and two more unused seeds. A gain means the revision scored higher in the same scenarios.",
             ],
         },

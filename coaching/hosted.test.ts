@@ -104,6 +104,22 @@ test("authenticated reports, revision holdout, exact replay, branches and deleti
     assert.equal(start.page, (await call(practice, { drill, path: [] })).page);
     const alternate = await call(practice, { drill: original.alternativeDrill });
     assert.notEqual(start.page, alternate.page);
+    assert.deepEqual(original.rival, revision.rival);
+    assert.equal(original.rival.starting.games, 16);
+    assert.equal(original.rival.alternative.games, 16);
+    assert.equal(
+        original.rival.evidence.gain,
+        original.rival.alternative.points - original.rival.starting.points,
+    );
+    assert.equal(original.rival.responseRisk, original.rival.evidence.signal === "favored");
+    const rival = await call(practice, { drill: original.rivalDrill });
+    const rivalAlt = await call(practice, { drill: original.rivalAlternativeDrill });
+    assert.notEqual(rival.page, rivalAlt.page);
+    for (const name of original.rival.lead) {
+        assert.ok(rival.page.includes(name));
+        assert.ok(rivalAlt.page.includes(name));
+    }
+    await other(practice, { drill: original.rivalDrill }, 404);
     await call(practice, { drill, path: ["nonsense"] }, 422);
     await call(practice, { drill, path: Array(65).fill("move 1") }, 400);
     const move = original.example.action;

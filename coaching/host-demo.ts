@@ -65,6 +65,7 @@ async function demo() {
         }
         for (const { original: m } of report.matchups) {
             console.log("\n", m.id, m.advice, m.benchmark);
+            if (!m.rival.responseRisk) console.log(m.rival.advice);
             console.log(
                 "Opening to practice:",
                 m.weakness.lead.join(" + "),
@@ -84,17 +85,23 @@ async function demo() {
             let index = 0;
             let revised = false;
             let alternate = false;
+            let rival = false;
             try {
                 while (true) {
                     const answer = (
                         await ui.question(
-                            "Choice, undo, reset, swap plan, next, revision or quit > ",
+                            "Choice, undo, reset, swap plan, rival, next, revision or quit > ",
                         )
                     ).trim();
                     if (answer === "quit") break;
-                    const command = ["undo", "reset", "swap plan", "next", "revision"].includes(
-                        answer,
-                    );
+                    const command = [
+                        "undo",
+                        "reset",
+                        "swap plan",
+                        "rival",
+                        "next",
+                        "revision",
+                    ].includes(answer);
                     if (answer === "undo") choices.pop();
                     else if (command) {
                         if (answer === "revision" && !report.review) {
@@ -104,16 +111,27 @@ async function demo() {
                         choices.length = 0;
                         alternate =
                             answer === "swap plan" ? !alternate : answer === "reset" && alternate;
+                        if (answer === "rival") rival = !rival;
                         if (answer === "next") index = (index + 1) % report.matchups.length;
                         if (answer === "revision") revised = !revised;
                     } else choices.push(answer);
                     const match = report.matchups[index][revised ? "revision" : "original"];
-                    const current = alternate ? match.alternativeDrill : match.drill;
+                    const current = rival
+                        ? alternate
+                            ? match.rivalAlternativeDrill
+                            : match.rivalDrill
+                        : alternate
+                          ? match.alternativeDrill
+                          : match.drill;
                     if (command && !choices.length)
                         console.log(
                             revised ? "Revised team" : "Original team",
                             match.id,
-                            alternate ? "Alternate plan" : match.prompt,
+                            alternate
+                                ? "Alternate plan"
+                                : rival
+                                  ? match.rival.advice
+                                  : match.prompt,
                         );
                     try {
                         const state = await call(`${path}/practice`, {

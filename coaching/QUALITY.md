@@ -24,3 +24,16 @@ Rival planning changed the lead pair in 56 of 64 cases. Across all 64, including
 - A small gain on four rolls sometimes reversed against tempo play. The coach now distinguishes uncertain experiments, checks the opponent declining Mega Evolution when relevant and warns if the alternate four scored higher on the drill opening.
 
 See [the audit commands and review procedure](HOSTED.md#repeat-the-quality-audit). The run used pool `46996b7df9fcfe8376a3c7976117caa94ccf66f4af098bee29bb88b16889d6c4`, simulator `7aa073fb2e466ad984fa24619312f87e42543a46` and lab `c09cc57064f107b84f156f72510e05e98fd66430`.
+
+## Opponent planning follow-up · hosted-v5
+
+The coach now warns when the alternate plan has a consistent advantage against a rival selecting its own four. The original paired comparison and team edit scores are unchanged. The validation question is whether that warning predicts a better alternate under the same lineup with a tempo pilot and fresh rolls.
+
+| Pairing rotation | Warnings | Alternate better / tied / worse after warning | Alternate better without warning |
+| --- | --- | --- | --- |
+| Repeat, offset 8 | 6 of 32 | 5 / 1 / 0 | 4 of 26 |
+| New pairings, offset 9 | 6 of 32 | 5 / 1 / 0 | 3 of 26 |
+
+The two runs included 11,263 coaching games and 2,304 evaluation games. Both used the same 32 sheets. Offset 9 used new pairings and evaluation seeds 10007, 12007 and 15013. There were no invalid evaluation pairs. The rival lineup is held fixed during evaluation. A warning makes a good prompt to rehearse the alternate. Seven missed cases and the absence of player ratings make an automatic switch premature.
+
+Reproduce with `bun run coach:quality --confirm` and `bun run coach:quality --challenge`. The earlier hosted-v4 results above remain the historical reference.
