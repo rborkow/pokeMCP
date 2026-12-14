@@ -5,6 +5,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { resolveEventRegulation } from "../../src/tournaments/event-regulation.js";
 
 export const TOURNAMENT_CACHE_DIR = join(process.cwd(), "src", "cached-tournaments");
 export const LIMITLESS_ATTRIBUTION = "Data via Limitless (play.limitlesstcg.com)";
@@ -71,5 +72,9 @@ export function readCachedTournaments(regulationId: string): CachedTournament[] 
     return readdirSync(dir)
         .filter((file) => file.endsWith(".json"))
         .map((file) => JSON.parse(readFileSync(join(dir, file), "utf-8")) as CachedTournament)
+        .filter((event) => {
+            const resolved = resolveEventRegulation(event);
+            return resolved.comparable && resolved.format === event.format;
+        })
         .sort((a, b) => b.date.localeCompare(a.date));
 }

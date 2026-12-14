@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import HomePage from "@/app/page";
+import { normalizeEventRegulation } from "@/lib/event-pages";
+import { getEventForRequest } from "@/lib/live-events";
 import { render, screen } from "./test-utils";
 
 vi.mock("@/lib/live-events", () => ({
@@ -88,6 +90,39 @@ describe("Home page", () => {
         render(await HomePage());
         expect(screen.getAllByText(/Tournament source/i).length).toBeGreaterThan(0);
         expect(screen.getByText(/Top-cut vs ladder difference/i)).toBeInTheDocument();
+    });
+
+    it("keeps old D1 event teams visible but hides the M-C ladder for verified M-D", async () => {
+        const sample = await getEventForRequest("sample-event");
+        if (!sample) throw new Error("Expected an event fixture");
+        const legacy = {
+            ...sample,
+            id: "6b0cca30ada8eea1c94d5c1d",
+            name: "VGC Trainer School; champions M/D #1",
+            date: "2026-12-06T16:00:00.000Z",
+            format: "M-C",
+            regulationLabel: "Pokémon Champions — Regulation M-C",
+        };
+        const normalized = normalizeEventRegulation(legacy);
+        expect(normalized.regulationLabel).toBe("Pokémon Champions — Regulation M-D");
+        expect(normalizeEventRegulation(sample)).toEqual(sample);
+        vi.mocked(getEventForRequest).mockResolvedValueOnce(normalized);
+
+        render(await HomePage());
+        expect(screen.getByText(/no.*comparable ladder snapshot/i)).toBeInTheDocument();
+        expect(screen.queryByRole("columnheader", { name: "Ladder" })).not.toBeInTheDocument();
+        expect(screen.getByText("TytokiArts")).toBeInTheDocument();
+    });
+
+    it("rejects a mismatched snapshot and a stale uncorroborated badge", async () => {
+        const sample = await getEventForRequest("sample-event");
+        if (!sample) throw new Error("Expected an event fixture");
+        expect(normalizeEventRegulation({
+            ...sample, ladderRegulationId: "champions-regmc",
+        }).usageComparison[0]?.ladderUsage).toBeNull();
+        expect(normalizeEventRegulation({
+            ...sample, date: "2026-12-06T16:00:00Z",
+        }).usageComparison[0]?.ladderUsage).toBeNull();
     });
 
     it("says it is an unofficial fan project", async () => {

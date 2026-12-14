@@ -1,3 +1,4 @@
+import { CHAMPIONS_CALENDAR } from "./champions-calendar.js";
 import { CHAMPIONS_REGMA_MEGAS } from "./mega-data.js";
 import type { RegulationSet } from "./types.js";
 
@@ -17,8 +18,7 @@ export const CHAMPIONS_REGMA: RegulationSet = {
     displayName: "Pokémon Champions — Regulation M-A",
     shortLabel: "Champions Reg M-A",
     platform: "champions",
-    startDate: "2026-04-08",
-    endDate: "2026-06-17",
+    ...CHAMPIONS_CALENDAR["M-A"],
     level: 50,
     teamSize: 6,
     bringCount: 4,

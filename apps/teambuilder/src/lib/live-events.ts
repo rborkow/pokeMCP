@@ -4,6 +4,7 @@ import {
     type EventPageData,
     getEventBySlug,
     getEventsIndex,
+    normalizeEventRegulation,
 } from "@/lib/event-pages";
 
 interface EventRow {
@@ -60,7 +61,9 @@ export async function getNewsroomEvents(): Promise<{
             "SELECT data_json, fetched_at FROM tournament_event ORDER BY event_date DESC LIMIT 12",
         ).all<EventRow>();
         if (rows.results.length) {
-            const data = rows.results.map((row) => JSON.parse(row.data_json) as EventPageData);
+            const data = rows.results.map((row) =>
+                normalizeEventRegulation(JSON.parse(row.data_json) as EventPageData),
+            );
             const newestFetchedAt =
                 rows.results
                     .map((row) => row.fetched_at)
@@ -100,7 +103,7 @@ export async function getEventForRequest(slug: string): Promise<EventPageData | 
         )
             .bind(slug)
             .first<{ data_json: string }>();
-        if (row) return JSON.parse(row.data_json) as EventPageData;
+        if (row) return normalizeEventRegulation(JSON.parse(row.data_json) as EventPageData);
     } catch {
         // Fall back to generated event JSON outside the Cloudflare runtime.
     }
