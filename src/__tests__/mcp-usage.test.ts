@@ -196,6 +196,30 @@ describe("usage recording", () => {
         assert.equal(await reasonFor(["Charizard-Mega-Z"]), "unknown_pokemon");
     });
 
+    it("tags probes and buckets bad protocol headers without retaining their values", async () => {
+        const { env, of } = recorder();
+        const bad = post({ jsonrpc: "2.0", id: 1, method: "tools/list" });
+        bad.headers.set("MCP-Protocol-Version", "private-value");
+        const response = await serveMcp(bad, env);
+        assert.equal(response.status, 400);
+        assert.ok(await response.text());
+        assert.match(of("mcp_request")[0].blobs[3], /^other\/(other|-\d+)$/);
+        await serveMcp(
+            post(
+                {
+                    jsonrpc: "2.0",
+                    id: 2,
+                    method: "tools/call",
+                    params: { name: "list_formats", arguments: {} },
+                },
+                "pokeMCP-probe/1",
+            ),
+            env,
+        );
+        assert.equal(of("tool_call")[0].blobs[7], "probe");
+        assert.equal(of("mcp_request")[1].blobs[4], "probe");
+    });
+
     it("records requests that never reach a tool", async () => {
         const { env, of } = recorder();
         await serveMcp(post("{not json"), env);

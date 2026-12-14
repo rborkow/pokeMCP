@@ -60,7 +60,7 @@ const VIEW_INFO: Record<ViewName, { title: string; description: string }> = {
  * variable is "on", so production can ship the code before the views are
  * turned on (and turn them off again without a deploy of new code).
  */
-export function viewsEnabled(env: Pick<Env, "MCP_APPS"> | undefined): boolean {
+export function viewsEnabled(env: { MCP_APPS?: string } | undefined): boolean {
     return env?.MCP_APPS === "on";
 }
 

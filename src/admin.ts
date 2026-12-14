@@ -234,7 +234,7 @@ async function handleOverview(env: Env, url: URL): Promise<Response> {
             sum(if(blob3 = '1', _sample_interval, 0)) as successes,
             sum(double1 * _sample_interval) / sum(_sample_interval) as avg_response_ms
         FROM ${DATASET}
-        WHERE index1 = 'tool_call'
+        WHERE index1 = 'tool_call' AND blob8 != 'probe'
             AND timestamp > NOW() - INTERVAL ${range}`,
     );
     const sessions = await queryAnalyticsEngine(
@@ -255,7 +255,7 @@ async function handleOverview(env: Env, url: URL): Promise<Response> {
             sum(if(blob2 = '429', _sample_interval, 0)) as rate_limited,
             sum(double1 * _sample_interval) / sum(_sample_interval) as avg_ms
         FROM ${DATASET}
-        WHERE index1 = 'mcp_request'
+        WHERE index1 = 'mcp_request' AND blob5 != 'probe'
             AND timestamp > NOW() - INTERVAL ${range}`,
     );
     const percentiles = await queryOptional(
@@ -264,7 +264,7 @@ async function handleOverview(env: Env, url: URL): Promise<Response> {
             quantileExactWeighted(0.5)(double1, _sample_interval) as p50_ms,
             quantileExactWeighted(0.95)(double1, _sample_interval) as p95_ms
         FROM ${DATASET}
-        WHERE index1 = 'mcp_request'
+        WHERE index1 = 'mcp_request' AND blob5 != 'probe'
             AND blob2 != '429'
             AND timestamp > NOW() - INTERVAL ${range}`,
     );
@@ -293,7 +293,7 @@ async function handleUsage(env: Env, url: URL): Promise<Response> {
             sum(_sample_interval) as count
         FROM ${DATASET}
         WHERE timestamp > NOW() - INTERVAL ${range}
-            AND (index1 = 'tool_call' OR index1 = 'session')
+            AND ((index1 = 'tool_call' AND blob8 != 'probe') OR index1 = 'session')
         GROUP BY bucket, event_type
         ORDER BY bucket ASC`,
     );
@@ -312,7 +312,7 @@ async function handleTools(env: Env, url: URL): Promise<Response> {
             sum(if(blob3 = '1', _sample_interval, 0)) as successes,
             sum(double1 * _sample_interval) / sum(_sample_interval) as avg_response_ms
         FROM ${DATASET}
-        WHERE index1 = 'tool_call'
+        WHERE index1 = 'tool_call' AND blob8 != 'probe'
             AND timestamp > NOW() - INTERVAL ${range}
         GROUP BY tool_name
         ORDER BY calls DESC`,
@@ -323,7 +323,7 @@ async function handleTools(env: Env, url: URL): Promise<Response> {
             blob2 as format,
             sum(_sample_interval) as calls
         FROM ${DATASET}
-        WHERE index1 = 'tool_call'
+        WHERE index1 = 'tool_call' AND blob8 != 'probe'
             AND timestamp > NOW() - INTERVAL ${range}
         GROUP BY format
         ORDER BY calls DESC`,
@@ -338,7 +338,7 @@ async function handleTools(env: Env, url: URL): Promise<Response> {
             blob7 as reason,
             sum(_sample_interval) as failures
         FROM ${DATASET}
-        WHERE index1 = 'tool_call'
+        WHERE index1 = 'tool_call' AND blob8 != 'probe'
             AND blob3 = '0'
             AND timestamp > NOW() - INTERVAL ${range}
         GROUP BY tool_name, reason
@@ -379,7 +379,7 @@ async function handleClients(env: Env, url: URL): Promise<Response> {
             blob6 as client,
             sum(_sample_interval) as calls
         FROM ${DATASET}
-        WHERE index1 = 'tool_call'
+        WHERE index1 = 'tool_call' AND blob8 != 'probe'
             AND timestamp > NOW() - INTERVAL ${range}
         GROUP BY client
         ORDER BY calls DESC`,
@@ -400,7 +400,7 @@ async function handlePerformance(env: Env, url: URL): Promise<Response> {
             sum(if(blob2 != '200' AND blob2 != '202', _sample_interval, 0)) as errors,
             sum(double1 * _sample_interval) / sum(_sample_interval) as avg_ms
         FROM ${DATASET}
-        WHERE index1 = 'mcp_request'
+        WHERE index1 = 'mcp_request' AND blob5 != 'probe'
             AND timestamp > NOW() - INTERVAL ${range}
         GROUP BY kind
         ORDER BY requests DESC`,
@@ -412,7 +412,7 @@ async function handlePerformance(env: Env, url: URL): Promise<Response> {
             quantileExactWeighted(0.5)(double1, _sample_interval) as p50_ms,
             quantileExactWeighted(0.95)(double1, _sample_interval) as p95_ms
         FROM ${DATASET}
-        WHERE index1 = 'mcp_request'
+        WHERE index1 = 'mcp_request' AND blob5 != 'probe'
             AND timestamp > NOW() - INTERVAL ${range}
         GROUP BY kind`,
     );
@@ -422,7 +422,7 @@ async function handlePerformance(env: Env, url: URL): Promise<Response> {
             blob2 as status,
             sum(_sample_interval) as requests
         FROM ${DATASET}
-        WHERE index1 = 'mcp_request'
+        WHERE index1 = 'mcp_request' AND blob5 != 'probe'
             AND timestamp > NOW() - INTERVAL ${range}
         GROUP BY status
         ORDER BY requests DESC`,

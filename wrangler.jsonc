@@ -157,7 +157,7 @@
             "analytics_engine_datasets": [
                 {
                     "binding": "ANALYTICS",
-                    "dataset": "pokemcp-analytics"
+                    "dataset": "pokemcp-analytics-staging"
                 }
             ],
             "d1_databases": [
@@ -174,8 +174,7 @@
             "name": "pokemon-mcp-production",
             "vars": {
                 "ENVIRONMENT": "production",
-                // Off until the views have been checked in Claude, ChatGPT and VS Code.
-                "MCP_APPS": "off"
+                "MCP_APPS": "on"
             },
             "kv_namespaces": [
                 {

@@ -547,7 +547,7 @@ describe("MCP Apps views", () => {
     for (const era of ["2025", "2026"] as const) {
         it(`serves exactly what it served before views when MCP_APPS is off (${era}-era client)`, async () => {
             // The production setting: what directory reviewers see must not change.
-            const off = await connectWith({ MCP_APPS: "off" } as Env, era);
+            const off = await connectWith({ MCP_APPS: "off" } as unknown as Env, era);
             const unset = await connectWith({} as Env, era);
             for (const client of [off, unset]) {
                 const capabilities = client.getServerCapabilities() as Record<string, unknown>;

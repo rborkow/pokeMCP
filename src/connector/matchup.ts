@@ -31,6 +31,7 @@ import {
 } from "./champions-calc.js";
 import { formatFields, resolveRegulation, usageRegulationFor } from "./formats.js";
 import { pokemonNotFound, resolvePokemon } from "./pokemon.js";
+import { correction } from "./suggestions.js";
 import { type Failure, fail, ok, round2, type ToolOutcome } from "./types.js";
 
 // --- The calculator, loaded on first use ---
@@ -336,7 +337,7 @@ export async function resolveSet(
             if (!known) {
                 return {
                     ok: false,
-                    error: `"${input.nature}" is not a nature. Use one such as Adamant, Jolly, Modest, Timid, Bold or Calm.`,
+                    error: `"${input.nature}" is not a nature.${correction(input.nature, gen.natures)} Use one such as Adamant, Jolly, Modest, Timid, Bold or Calm.`,
                     reason: "unknown_name",
                 };
             }
@@ -366,7 +367,7 @@ export async function resolveSet(
         if (!known) {
             return {
                 ok: false,
-                error: `"${input.ability}" is not a known ability.`,
+                error: `"${input.ability}" is not a known ability.${correction(input.ability, gen.abilities)}`,
                 reason: "unknown_name",
             };
         }
@@ -389,7 +390,7 @@ export async function resolveSet(
             if (!known) {
                 return {
                     ok: false,
-                    error: `"${input.item}" is not a known item.`,
+                    error: `"${input.item}" is not a known item.${correction(input.item, gen.items)}`,
                     reason: "unknown_name",
                 };
             }
@@ -608,7 +609,7 @@ function runDamage(
     if (!known) {
         return {
             ok: false,
-            error: `"${moveName}" is not a move in Pokémon Champions. Check the spelling.`,
+            error: `"${moveName}" is not a move in Pokémon Champions. Check the spelling.${correction(moveName, gen.moves)}`,
             reason: "unknown_name",
         };
     }
@@ -1034,7 +1035,7 @@ export async function checkTeamThreats(
                 const known = gen.moves.get(toId(moveName));
                 if (!known) {
                     return fail(
-                        `"${moveName}" is not a move in Pokémon Champions. Check the spelling.`,
+                        `"${moveName}" is not a move in Pokémon Champions. Check the spelling.${correction(moveName, gen.moves)}`,
                         "unknown_name",
                     );
                 }

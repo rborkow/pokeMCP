@@ -13,13 +13,20 @@ import {
     type PokemonStats,
     parseChecksCounters,
 } from "../stats.js";
-import { formatFields, resolveUsageRegulation } from "./formats.js";
-import { isKnownPokemon } from "./pokemon.js";
+import { formatFields, resolveUsageRegulation, usageRegulationFor } from "./formats.js";
+import { isKnownPokemon, pokemonNotFound } from "./pokemon.js";
 import { type Failure, fail, ok, round2, type ToolOutcome, toPercent } from "./types.js";
 
 // --- Loading ---
 
 type Loaded<T> = { regulation: RegulationSet } & (Failure | { ok: true; value: T });
+
+function usageResult(data: { format: string }, text: string, format?: string): ToolOutcome {
+    const requested = resolveUsageRegulation(format);
+    if (requested.id === data.format) return ok(data, text);
+    const notice = `${requested.shortLabel} statistics are not published yet. Showing historical ${data.format} data only. Current usage may differ.`;
+    return ok({ ...data, requestedFormat: requested.id, notice }, `${notice}\n\n${text}`);
+}
 
 function noStatsYet(regulation: RegulationSet): string {
     return (
@@ -36,7 +43,8 @@ function statsUnavailable(regulation: RegulationSet): string {
 }
 
 async function loadIndex(format: string | undefined, env: Env): Promise<Loaded<FormatIndex>> {
-    const regulation = resolveUsageRegulation(format);
+    const requested = resolveUsageRegulation(format);
+    const regulation = usageRegulationFor(requested) ?? requested;
     if (!regulation.showdownFormatId) {
         return { ok: false, regulation, error: noStatsYet(regulation), reason: "data_unavailable" };
     }
@@ -58,7 +66,8 @@ async function loadPokemon(
     format: string | undefined,
     env: Env,
 ): Promise<Loaded<{ stats: PokemonStats; rank: number; weight: number }>> {
-    const regulation = resolveUsageRegulation(format);
+    const requested = resolveUsageRegulation(format);
+    const regulation = usageRegulationFor(requested) ?? requested;
     if (!regulation.showdownFormatId) {
         return { ok: false, regulation, error: noStatsYet(regulation), reason: "data_unavailable" };
     }
@@ -77,16 +86,26 @@ async function loadPokemon(
     }
     if (!stats) {
         const name = getPokemon(pokemon)?.name ?? pokemon;
+        if (Object.keys(index.pokemon).some((key) => toID(key) === toID(pokemon))) {
+            return {
+                ok: false,
+                regulation,
+                reason: "data_unavailable",
+                error: statsUnavailable(regulation),
+            };
+        }
+        if (!isKnownPokemon(pokemon)) {
+            return {
+                ok: false,
+                regulation,
+                reason: "unknown_pokemon",
+                error: pokemonNotFound(pokemon),
+            };
+        }
         return {
             ok: false,
             regulation,
-            // A Pokémon the index ranks but whose record didn't load is a read
-            // failure; otherwise, tell a misspelt name from one nobody uses.
-            reason: Object.keys(index.pokemon).some((key) => toID(key) === toID(pokemon))
-                ? "data_unavailable"
-                : isKnownPokemon(pokemon)
-                  ? "no_usage"
-                  : "unknown_pokemon",
+            reason: "no_usage",
             error:
                 `${name} has no recorded usage in ${regulation.shortLabel}. Check the spelling ` +
                 `(Mega Evolutions are listed separately, for example "Charizard-Mega-Y"), or ` +
@@ -155,7 +174,7 @@ export async function getTopUsage(
         "",
         ...pokemon.map((p) => `${p.rank}. ${p.name} — ${p.usagePercent}%`),
     ].join("\n");
-    return ok(data, text);
+    return usageResult(data, text, args.format);
 }
 
 // --- get_pokemon_usage ---
@@ -208,7 +227,7 @@ export async function getPokemonUsage(
                 )
                 .join(", ") || "no data"),
     ].join("\n");
-    return ok(data, text);
+    return usageResult(data, text, args.format);
 }
 
 // --- get_teammates ---
@@ -237,7 +256,7 @@ export async function getTeammates(
         "",
         ...teammates.map((t) => `- ${t.name}: ${t.percent}%`),
     ].join("\n");
-    return ok(data, text);
+    return usageResult(data, text, args.format);
 }
 
 // --- get_checks_and_counters ---
@@ -280,5 +299,5 @@ export async function getChecksAndCounters(
                 `${c.encounters.toLocaleString("en-US")} encounters`,
         ),
     ].join("\n");
-    return ok(data, text);
+    return usageResult(data, text, args.format);
 }

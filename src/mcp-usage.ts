@@ -11,12 +11,33 @@ import { trackConnection, trackMcpRequest, trackToolCall } from "./analytics.js"
 import { classifyClient, cleanClientLabel, userAgentProduct } from "./connector/client.js";
 import { handleMcpRequest } from "./connector/http.js";
 
+// Classify only SDK error codes and known protocol revisions. Never persist a
+// response body, raw header value, message id, or client-provided error text.
+async function rejectionCategory(request: Request, response: Response): Promise<string> {
+    const version = request.headers.get("mcp-protocol-version");
+    const protocol = !version
+        ? "missing"
+        : ["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25", "2026-07-28"].includes(version)
+          ? version
+          : "other";
+    try {
+        const body = (await response.clone().json()) as { error?: { code?: number } };
+        const code = body?.error?.code;
+        if (code !== undefined && [-32700, -32600, -32602, -32020, -32000, -32021].includes(code))
+            return `${protocol}/${code}`;
+    } catch {
+        // A non-JSON error must still reach the caller unchanged.
+    }
+    return `${protocol}/other`;
+}
+
 export async function serveMcp(request: Request, env: Env): Promise<Response> {
     const started = Date.now();
     const userAgent = request.headers.get("User-Agent");
     // A 2025-era tool call carries no client name, so it is attributed by
     // User-Agent. A connection, and every 2026-07-28 request, also has the name
     // the client reports, which is more reliable.
+    const probe = userAgentProduct(userAgent) === "pokeMCP-probe";
     let client = classifyClient(null, userAgent);
     let kind = request.method === "POST" ? "unread" : `http_${request.method.toLowerCase()}`;
 
@@ -49,6 +70,7 @@ export async function serveMcp(request: Request, env: Env): Promise<Response> {
                     "mcp",
                     client,
                     call.reason,
+                    probe,
                 ),
         });
     } catch (error) {
@@ -68,6 +90,9 @@ export async function serveMcp(request: Request, env: Env): Promise<Response> {
         trackMcpRequest(env, {
             kind,
             status: response.status,
+            probe,
+            rejection:
+                response.status === 400 ? await rejectionCategory(request, response) : undefined,
             durationMs: Date.now() - started,
             client,
         });

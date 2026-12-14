@@ -1,4 +1,5 @@
 /** Matchup planning from one cached matrix; scores are heuristics, never win rates. */
+
 import { toID } from "../data-loader.js";
 import { championsGeneration } from "./champions-calc.js";
 import { incomingKoHits, likelyKoHits, verdict } from "./counters.js";
@@ -15,6 +16,7 @@ import {
     type SetInput,
     usageSource,
 } from "./matchup.js";
+import { correction } from "./suggestions.js";
 import { fail, ok } from "./types.js";
 
 export const PLAN_SCORE = {
@@ -252,7 +254,7 @@ export async function planMatchup(
             if (!move)
                 return {
                     ok: false as const,
-                    error: `Unknown move "${name}". Check the spelling.`,
+                    error: `Unknown move "${name}". Check the spelling.${correction(name, gen.moves)}`,
                     reason: "unknown_name" as const,
                 };
             moves.push(move.name);

@@ -84,6 +84,11 @@ export default {
     async fetch(request: Request, env: Env, ctx: ExecutionContext) {
         const url = new URL(request.url);
 
+        // Staging shares production data bindings. Expose only the read-only connector.
+        if (env.ENVIRONMENT === "staging" && url.pathname !== "/mcp") {
+            return new Response("Not found", { status: 404 });
+        }
+
         const retirementResponse = getRetirementResponse(url.pathname, request.method);
         if (retirementResponse) return retirementResponse;
 

@@ -1,5 +1,7 @@
 # Pokémon Champions Roadmap
 
+See the [coaching plan](COACHING_PLAN.md) for the simulator, private team versions and practice milestones.
+
 This document tracks the phased rollout of Champions support. If you are
 picking this up: start by reading [`src/regulations/`](../src/regulations/)
 and [`apps/teambuilder/src/lib/champions-utils.ts`](../apps/teambuilder/src/lib/champions-utils.ts)
