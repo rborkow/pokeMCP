@@ -163,11 +163,12 @@ export type Input = {
     rounds: number;
 };
 export async function resolve(input: Input) {
-    const { entries } = await buildPool();
     const mine = await parse(input.paste);
     if (Boolean(input.opponent) === Boolean(input.sheet))
         throw Error("Choose an opponent paste or one sheet ID");
-    const sheet = entries.find((e) => e.id === input.sheet);
+    const sheet = input.sheet
+        ? (await buildPool()).entries.find((e) => e.id === input.sheet)
+        : undefined;
     const foe = input.opponent ? await parse(input.opponent) : sheet?.team;
     if (!foe) throw Error("Unknown or quarantined opponent");
     return { mine, foe, sheet };
@@ -181,14 +182,18 @@ function speed(m: PokemonSet) {
     return championsStats(championsDex.species.get(m.species).baseStats, m.evs!, m.nature).spe;
 }
 
-export async function report(input: Input) {
-    const { mine, foe, sheet } = await resolve(input);
+export async function plan(mine: Team, foe: Team) {
     const result = await planMatchup(
         { format, team: mine.map(member), opponent: foe.map(member) },
         { POKEMON_STATS: { get: async () => null } } as unknown as Env,
     );
     if (result.ok === false) throw Error(result.message);
-    const { lead, back } = result.data;
+    return result.data;
+}
+
+export async function report(input: Input) {
+    const { mine, foe, sheet } = await resolve(input);
+    const { lead, back } = await plan(mine, foe);
     const candidates = [
         [...lead.indices, ...back.indices],
         [...back.indices, ...lead.indices],

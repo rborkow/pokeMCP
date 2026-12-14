@@ -2,6 +2,8 @@
 
 Use the existing pokeMCP planner to pick four, then play two candidate leads against the same seeded opponents in Champions Lab. The companion runs over stdio under one local OS account. It has no public endpoint, account service, telemetry upload or background scheduler.
 
+For the newer [hosted coaching prototype](HOSTED.md), run `bun run coach:hosted-demo --practice`. It works locally and includes a matchup report, team edits and replayable coaching drills. The stdio pilot below runs independently.
+
 ## Try it
 
 With a prepared checkout, run `bun run coach:demo` at the repository root. It selects an example team, tests several tournament opponents and opens the weakest held-out matchup at team preview. It saves nothing.
