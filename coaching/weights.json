@@ -1,0 +1,134 @@
+{
+    "version": "public-midgame-v1",
+    "format": "gen9championsvgc2026regmcbo3",
+    "training": {
+        "sets": 2898,
+        "usedSets": 2766,
+        "games": 5908,
+        "skipped": {
+            "short": 51,
+            "timeout": 73,
+            "invalid": 129,
+            "illusion": 87,
+            "identity": 42
+        },
+        "gamesHash": "9704472bc729017ec9d5660d21278a6f603cf6a79db9c64bed27537335172083",
+        "counts": {
+            "value": 37203,
+            "protect": 98351,
+            "switch": 99910
+        }
+    },
+    "model": {
+        "value": {
+            "full": {
+                "alive": 0.15902915,
+                "hp": 0.48131447,
+                "sleepOrFreeze": -0.58456601,
+                "paralysis": -0.10144139,
+                "burn": -0.47087993,
+                "poison": -0.48585081,
+                "offenseStage": 0.22100644,
+                "otherStage": 0.12523853,
+                "tailwindTurns": 0.06563071,
+                "screenTurns": 0.18852089,
+                "trickRoom": 0.13217051,
+                "endHp": 2.47878498,
+                "endAlive": 2.95128823,
+                "attack": 0.06866,
+                "fasterThreat": -0.05124116,
+                "first": 0.02091998,
+                "myFake": 0.10991296,
+                "guardAvailable": 0.13253536,
+                "low": -0.13198261,
+                "full": -0.00550983,
+                "guarded": -0.06209422
+            },
+            "simple": {
+                "alive": 0.69313914,
+                "hp": 0.85335262
+            },
+            "rate": 0.4867618202833105
+        },
+        "protect": {
+            "full": {
+                "bias": -1.29666807,
+                "hp": -1.06962615,
+                "low": -0.06079961,
+                "full": 0.12033568,
+                "hurt": 0.0635832,
+                "entered": 0.03804122,
+                "guarded": -1.31655766,
+                "hasBench": -0.2375375,
+                "injured": -0.70692245,
+                "asleep": -0.66923518,
+                "stage": 0.16832818,
+                "ally": 0.09556674,
+                "allyGuard": -0.10873917,
+                "outnumbered": 0.27078055,
+                "soloFoe": -0.84345019,
+                "numbers": 0.10476315,
+                "late": 0.15425759,
+                "attack": 0.0668919,
+                "danger": 0.20157758,
+                "first": -0.17782724,
+                "fasterThreat": 0.05768934,
+                "theirFake": 0.92712815,
+                "myFake": -0.78552879,
+                "theirWind": 0.32215196,
+                "ourWind": -0.32704417,
+                "stallWind": 0.45442525,
+                "room": 0.30811078,
+                "pivot": 0.05200275,
+                "intimidate": 0.08195485
+            },
+            "simple": {
+                "bias": -0.92535814,
+                "hp": -0.75187622,
+                "guarded": -1.1952779,
+                "hasBench": -0.05801323
+            },
+            "rate": 0.1628453193155128
+        },
+        "switch": {
+            "full": {
+                "bias": -2.09487844,
+                "hp": -0.40904246,
+                "low": 0.00354322,
+                "full": 0.08614665,
+                "hurt": 0.15015486,
+                "entered": -0.50429991,
+                "guarded": 1.00299009,
+                "guardAvailable": -0.436385,
+                "injured": -0.15411008,
+                "asleep": 0.30457077,
+                "stage": -0.50933174,
+                "ally": 0.27198922,
+                "allyGuard": 0.24891102,
+                "outnumbered": 0,
+                "soloFoe": -0.73711153,
+                "numbers": 0.15662992,
+                "late": -0.40076088,
+                "attack": -0.03765432,
+                "danger": 0.21604696,
+                "first": -0.10205756,
+                "fasterThreat": 0.04503922,
+                "theirFake": 0.44291382,
+                "myFake": -0.31457071,
+                "theirWind": 0.06732514,
+                "ourWind": -0.0177163,
+                "stallWind": -0.07432642,
+                "room": 0.04452369,
+                "pivot": -0.055105,
+                "intimidate": -0.07102085
+            },
+            "simple": {
+                "bias": -1.4168264,
+                "hp": -0.39281783,
+                "guarded": 1.04776269,
+                "guardAvailable": -0.45935371
+            },
+            "rate": 0.13549194274847362
+        }
+    }
+}

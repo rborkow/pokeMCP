@@ -2,7 +2,7 @@
 
 Use the existing pokeMCP planner to pick four, then play two candidate leads against the same seeded opponents in Champions Lab. The companion runs over stdio under one local OS account. It has no public endpoint, account service, telemetry upload or background scheduler.
 
-For the newer [hosted coaching prototype](HOSTED.md), run `bun run coach:hosted-demo --practice`. It works locally and includes a matchup report, team edits and replayable coaching drills. The stdio pilot below runs independently.
+For a standalone two-turn example, run `bun run coach:walkthrough` after setup and open `coaching/.cache/walkthrough.html`. For the [hosted coaching prototype](HOSTED.md), run `bun run coach:hosted-demo --practice`. It includes a matchup report, team edits and replayable drills. Play a few turns, run `debrief`, then `retry` and `back`. The [evaluation report](EVALUATION.md) covers the replay-trained models, paired tests and offline player study. The stdio pilot below runs independently.
 
 ## Try it
 
@@ -39,7 +39,7 @@ Setup archives immutable revisions into the ignored cache, builds upstream Showd
 
 ## Evidence and limits
 
-On December 13, 2026 the data source labeled all five qualifying events M-C. Each also explicitly named Reg M-D and contained a species newly eligible under M-D. Both conditions and the date window are required to admit an M-C-labeled event. The source database remains unchanged. The local pilot used 32 of 40 sheets after checking eligibility, calculator coverage and both validators. Excluded sheets and reasons are visible in coach_sheets. The remaining rules disagreements need review before a public release.
+On December 13, 2026 the data source labeled all five qualifying events M-C. Each also explicitly named Reg M-D and contained a species newly eligible under M-D. Both conditions and the date window are required to admit an M-C-labeled event. The source database remains unchanged. The original audit used 32 of 40 sheets. Practice now accepts 39 after [targeted eligibility checks](EVALUATION.md#practice-eligibility). Excluded sheets and reasons are visible in `coach_sheets`. The remaining sheet requires planner support for Storm Drain.
 
 Sheets omit stat points. The pilot estimates 32 Speed, 32 in the higher base attacking stat (Special Attack on ties) and 2 HP. The planner and battle engine can differ on new abilities and item effects. Each report plays both seats for each seed against a sampled bring. The default two seeds use balanced and pressure pilots, so style and seed are confounded. Treat reversals as prompts for more trials.
 

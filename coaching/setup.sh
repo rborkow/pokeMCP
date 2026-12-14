@@ -20,4 +20,4 @@ printf '%s\n' "$sha" > "$pkg/vendor/SHOWDOWN_SHA"
 printf '%s\n' "$revision" > "$pkg/LAB_SHA"
 ln -s "$pkg" "$root/current"
 node -e 'require("node:fs").renameSync(process.argv[1],process.argv[2])' "$root/current" coaching/.cache/current
-node_modules/.bin/tsc --strict --module esnext --moduleResolution bundler --target es2022 --types node --skipLibCheck --declaration --emitDeclarationOnly --outDir coaching/.cache/lab-types --rootDir coaching/.cache/current/src coaching/.cache/current/src/{pilot/session,pilot/heuristic-pilot,sim/heuristic-player,stats,team}.ts
+node_modules/.bin/tsc --strict --module esnext --moduleResolution bundler --target es2022 --types node --skipLibCheck --declaration --emitDeclarationOnly --outDir coaching/.cache/lab-types --rootDir coaching/.cache/current/src coaching/.cache/current/src/{pilot/session,pilot/heuristic-pilot,pilot/search-candidates,pilot/search-eval,pilot/search-pilot,replays/inner,replays/split,replays/states,sim/heuristic-player,stats,team}.ts

@@ -7,6 +7,7 @@ import type { PilotSpec } from "#lab/pilot/types";
 import { CHAMPIONS_BO3_FORMAT_ID, championsDex } from "#lab/showdown";
 import { chooseLead } from "../src/connector/plan.js";
 import { assumptions, buildPool, hash, parse, plan, provenance, type Team } from "./engine.js";
+import weights from "./weights.json";
 
 const paste = z.string().trim().min(1).max(12000);
 export const requestSchema = z
@@ -23,7 +24,11 @@ export const requestSchema = z
         "Choose one opponent or leave both blank for a field report.",
     );
 export type Submission = z.infer<typeof requestSchema>;
-export const model = { ...provenance, policy: "hosted-v5" };
+export const model = {
+    ...provenance,
+    policy: "hosted-v6",
+    coaching: { version: weights.version, policy: "material-v2", weights: hash(weights) },
+};
 export class InvalidTeam extends Error {}
 async function readTeam(text: string, label: string) {
     try {
@@ -36,7 +41,7 @@ async function readTeam(text: string, label: string) {
 type Style = "balanced" | "pressure" | "tempo";
 type Seat = "p1" | "p2";
 type Spread = "supplied" | "fast" | "bulky";
-export function fixed(slots: number[], style: Style, holdMega = false): PilotSpec {
+export function fixed(slots: number[], style: Style | "control", holdMega = false): PilotSpec {
     const pilot = heuristicPilot({ persona: style, leadMode: "fixed" });
     return {
         id: holdMega ? `${pilot.id}-no-mega` : pilot.id,
@@ -44,7 +49,16 @@ export function fixed(slots: number[], style: Style, holdMega = false): PilotSpe
             const player = pilot.create(seat);
             return {
                 async choose(obs) {
-                    if (obs.kind === "preview") return preview(slots);
+                    if (obs.kind === "preview") {
+                        // A fixed lineup bypasses the pilot's normal preview. Set its
+                        // side before it receives either lead's entrance on turn one.
+                        await player.choose({
+                            ...obs,
+                            log: [],
+                            request: { wait: true, side: { id: seat.context.side } },
+                        });
+                        return preview(slots);
+                    }
                     const answer = await player.choose(obs);
                     if (!holdMega) return answer;
                     return (typeof answer === "string" ? answer : answer.choice).replace(

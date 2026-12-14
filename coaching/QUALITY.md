@@ -4,7 +4,24 @@ Use the coach to rehearse a specific opening. Treat broad lead advice as a start
 
 The final hosted-v4 audit simulated 11557 games including 2304 evaluation games. Both runs used the same 32 eligible tournament sheets. Each sheet appeared once on each side in each run, paired across events with a different six. The two rotations used offsets 7 and 8. The tests share teams, assumed stat spreads and simulator code. They measure transfer to a different policy within the simulator. Neither run estimates results against human players.
 
-## What repeated
+## Current results · hosted-v6
+
+See [multi-turn decisions, repeated interventions and the player study](EVALUATION.md). The earlier opening results below are historical. A fixed lineup used to skip the pilot’s seat initialization at preview. The corrected pilot sees both leads from their first appearance. Use this version for all new comparisons.
+
+On the original 32 sheets, `bun run coach:quality --confirm` and `bun run coach:quality --challenge` ran 11,419 report games and 2,304 evaluation games. There were zero invalid evaluation pairs. Cells count matchups with a better / equal / worse score for the indicated option.
+
+| Fresh evaluation | Offset 8 | Offset 9 |
+| --- | --- | --- |
+| Decisive starting plan on the drill opening | 7 / 8 / 2 | 8 / 5 / 4 |
+| Same plans against the rival’s four | 6 / 6 / 5 | 8 / 6 / 3 |
+| Alternate when the coach flagged a rival response | 2 / 1 / 0 | 5 / 3 / 2 |
+| Alternate without a warning | 7 / 13 / 9 | 5 / 8 / 9 |
+| Turn-one change with positive screening result | 10 / 4 / 0 | 14 / 6 / 1 |
+| Turn-one change with the stricter supported label | 4 / 2 / 0 | 6 / 1 / 0 |
+
+Even after the pilot fix, the stricter first-turn suggestions held up better than lineup warnings. Two flagged alternatives lost ground, and twelve unflagged alternatives improved. Rehearse a different opening before deciding to change the team.
+
+## What repeated · hosted-v4
 
 Each cell counts matchups with a higher / equal / lower score across three new seeds in both seats. Only the rival used the tempo policy. The first two rows include only comparisons where the planner or its challenger had a clear advantage during coaching. The last two rows test a changed first turn against the original bot choice on the drill opening.
 
@@ -36,4 +53,4 @@ The coach now warns when the alternate plan has a consistent advantage against a
 
 The two runs included 11,263 coaching games and 2,304 evaluation games. Both used the same 32 sheets. Offset 9 used new pairings and evaluation seeds 10007, 12007 and 15013. There were no invalid evaluation pairs. The rival lineup is held fixed during evaluation. A warning makes a good prompt to rehearse the alternate. Seven missed cases and the absence of player ratings make an automatic switch premature.
 
-Reproduce with `bun run coach:quality --confirm` and `bun run coach:quality --challenge`. The earlier hosted-v4 results above remain the historical reference.
+To reproduce the historical hosted-v5 results, use commit `fe3c45f` with the same snapshot and the two audit commands above.

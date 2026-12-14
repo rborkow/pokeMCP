@@ -53,6 +53,7 @@ export interface RegulationValidationResult {
 export function validateTeamForRegulation(
     team: TeamPokemon[],
     regulation: LoadedRegulation,
+    learnsetFor: typeof getFullLearnset = getFullLearnset,
 ): RegulationValidationResult {
     const issues: RegulationIssue[] = [];
     const memberLines: string[] = [];
@@ -137,7 +138,7 @@ export function validateTeamForRegulation(
         // pre-evolution and base-forme moves; a species' own entry alone
         // rejects about a third of the moves actually used on the ladder.
         if (member.moves) {
-            const learnset = getFullLearnset(member.pokemon);
+            const learnset = learnsetFor(member.pokemon);
             if (learnset) {
                 for (const moveName of member.moves) {
                     const moveId = toID(moveName);

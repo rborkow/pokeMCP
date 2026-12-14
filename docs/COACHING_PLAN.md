@@ -2,6 +2,8 @@
 
 [Run the local coaching pilot](../coaching/README.md). P2–P4 have local implementations. Public release still requires rules reconciliation, hosted load and cost checks, private account isolation and human review.
 
+The [multi-turn practice guide](../coaching/HOSTED.md#try-a-decision) covers replay, debrief and player-proposed alternatives. The [evaluation report](../coaching/EVALUATION.md) separates forecasting accuracy, simulated interventions and the pending player study. The next product decision depends on whether players improve on unfamiliar boards without assistance.
+
 Implementation plan for P2–P4, December 13, 2026. Estimates assume one engineer and start after the preceding release gate. The goals below are proposed pilot targets.
 
 A player pastes six sets, learns which opposing leads cause trouble, changes one set and sees whether that change helps against the same opponents. Start with a single matchup. Preserve the existing instant tools and complete text responses throughout.

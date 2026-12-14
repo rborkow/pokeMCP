@@ -5,6 +5,8 @@ import { DatabaseSync } from "node:sqlite";
 import { z } from "zod";
 import { replay } from "./drill.js";
 import { buildPool, hash } from "./engine.js";
+import type { Work } from "./host-worker.js";
+import type { lesson } from "./lesson.js";
 import { type analyze, model, requestSchema, type Submission } from "./scouting.js";
 
 type Result = Awaited<ReturnType<typeof analyze>>;
@@ -14,8 +16,12 @@ type Runner = (
     progress: (done: number, count: number) => void,
 ) => Promise<Result>;
 class PublicError extends Error {}
-const run: Runner = (input, signal, progress) =>
-    new Promise((resolve, reject) => {
+const work = <T>(
+    job: Work,
+    signal: AbortSignal,
+    progress?: (done: number, count: number) => void,
+) =>
+    new Promise<T>((resolve, reject) => {
         const child = fork(join(__dirname, "host-worker.ts"), [], {
             cwd: join(__dirname, ".."),
             env: { PATH: process.env.PATH },
@@ -25,33 +31,40 @@ const run: Runner = (input, signal, progress) =>
             killSignal: "SIGKILL",
         });
         child.once("error", reject);
-        child.on(
-            "message",
-            (msg: { done: number; count: number; result?: Result; error?: string }) => {
-                if (msg.error) reject(new PublicError(msg.error));
-                else if (msg.result) resolve(msg.result);
-                else progress(msg.done, msg.count);
-            },
-        );
+        child.on("message", (msg: { done: number; count: number; result?: T; error?: string }) => {
+            if (msg.error) reject(new PublicError(msg.error));
+            else if (msg.result) resolve(msg.result);
+            else progress?.(msg.done, msg.count);
+        });
         child.once("exit", () => reject(Error("Analysis stopped")));
-        child.send(input);
+        child.send(job);
     });
+const run: Runner = (input, signal, progress) =>
+    work<Result>({ kind: "report", input }, signal, progress);
+const choice = z
+    .string()
+    .trim()
+    .min(1)
+    .max(100)
+    .regex(/^[a-z0-9, -]+$/i);
 const branch = z
     .object({
         drill: z.number().int().nonnegative(),
-        path: z
-            .array(
-                z
-                    .string()
-                    .trim()
-                    .min(1)
-                    .max(100)
-                    .regex(/^[a-z0-9, -]+$/i),
-            )
-            .max(64)
-            .default([]),
+        path: z.array(choice).max(64).default([]),
     })
     .strict();
+const review = branch
+    .extend({
+        path: z.array(choice).min(1).max(64),
+        decision: z.number().int().nonnegative().max(63).optional(),
+        alternative: choice.optional(),
+        debrief: z.boolean().optional(),
+    })
+    .refine(
+        (input) =>
+            !input.debrief || (input.decision === undefined && input.alternative === undefined),
+    )
+    .refine((input) => input.decision === undefined || input.decision < input.path.length);
 const respond = (data: unknown, status = 200) =>
     Response.json(data, { status, headers: { "Cache-Control": "private, no-store" } });
 const problem = (error: string, status: number) => respond({ error }, status);
@@ -99,7 +112,7 @@ export class HostedCoach {
     private timer: NodeJS.Timeout;
     private active?: { id: string; controller: AbortController };
     private closed = false;
-    private practicing = new Set<string>();
+    private practicing = new Map<string, { id: string; controller: AbortController }>();
     private pool?: ReturnType<typeof buildPool>;
     constructor(private config: Config) {
         this.db = new DatabaseSync(config.database);
@@ -126,6 +139,8 @@ export class HostedCoach {
             !this.db.prepare("SELECT id FROM reports WHERE id=?").get(this.active.id)
         )
             this.active.controller.abort();
+        for (const { id, controller } of this.practicing.values())
+            if (!this.db.prepare("SELECT id FROM reports WHERE id=?").get(id)) controller.abort();
     }
     private pump() {
         if (this.closed || this.active) return;
@@ -183,6 +198,7 @@ export class HostedCoach {
         this.closed = true;
         clearInterval(this.timer);
         this.active?.controller.abort();
+        for (const { controller } of this.practicing.values()) controller.abort();
         this.db.close();
     }
     private submit(owner: string, input: Submission) {
@@ -259,7 +275,7 @@ export class HostedCoach {
                     return this.submit(owner, parsed.data);
                 }
             }
-            const match = path.match(/^\/reports\/([a-f0-9-]+)(?:\/(cancel|practice))?$/);
+            const match = path.match(/^\/reports\/([a-f0-9-]+)(?:\/(cancel|practice|lesson))?$/);
             const missing = problem("Unknown report", 404);
             if (!match) return missing;
             const [, id, action] = match;
@@ -277,24 +293,36 @@ export class HostedCoach {
                         .run(id);
                 } else this.db.prepare("DELETE FROM reports WHERE id=?").run(id);
                 if (this.active?.id === id) this.active.controller.abort();
+                const session = this.practicing.get(owner);
+                if (session?.id === id) session.controller.abort();
                 return respond({ id, state: action ? "cancelled" : "deleted" });
             }
             const stored: Result | undefined = result ? JSON.parse(String(result)) : undefined;
             if (!action && method === "GET") return respond({ ...summary, report: stored?.report });
-            if (action === "practice" && method === "POST") {
+            if ((action === "practice" || action === "lesson") && method === "POST") {
                 if (!stored || hash(stored.report.model) !== fingerprint)
                     return problem("Current report required", 409);
-                const parsed = branch.safeParse(data);
+                const parsed = (action === "lesson" ? review : branch).safeParse(data);
                 if (!parsed.success || !stored.drills[parsed.data.drill])
                     return problem("Invalid drill or path", 400);
                 if (this.practicing.has(owner) || this.practicing.size >= 4)
                     return problem("Practice busy", 429);
-                this.practicing.add(owner);
+                const controller = new AbortController();
+                this.practicing.set(owner, { id, controller });
+                const signal = AbortSignal.any([
+                    controller.signal,
+                    request.signal,
+                    AbortSignal.timeout(15000),
+                ]);
                 try {
-                    const outcome = await replay(
-                        stored.drills[parsed.data.drill],
-                        parsed.data.path,
-                    );
+                    const drill = stored.drills[parsed.data.drill];
+                    const outcome =
+                        action === "lesson"
+                            ? await work<Awaited<ReturnType<typeof lesson>>>(
+                                  { kind: "lesson", drill, input: parsed.data },
+                                  signal,
+                              )
+                            : await replay(drill, parsed.data.path);
                     if (
                         this.closed ||
                         !this.db
@@ -302,7 +330,13 @@ export class HostedCoach {
                             .get(id, Date.now())
                     )
                         return missing;
-                    return respond(outcome, outcome.error ? 422 : 200);
+                    return respond(outcome, "error" in outcome && outcome.error ? 422 : 200);
+                } catch (error) {
+                    if (controller.signal.aborted) return missing;
+                    if (signal.aborted) return problem("Practice interrupted", 408);
+                    if (error instanceof PublicError && error.message !== "Analysis failed")
+                        return problem(error.message, 422);
+                    return problem("Practice unavailable", 503);
                 } finally {
                     this.practicing.delete(owner);
                 }

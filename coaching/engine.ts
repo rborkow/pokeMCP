@@ -12,6 +12,7 @@ import { planMatchup } from "../src/connector/plan.js";
 import { toID } from "../src/data-loader.js";
 import { loadRegulation } from "../src/regulations/loader.js";
 import { validateTeamForRegulation } from "../src/regulations/validator.js";
+import { practiceAdditions, practiceLearnset } from "./eligibility.js";
 
 export const hash = (value: unknown) =>
     createHash("sha256").update(JSON.stringify(value)).digest("hex");
@@ -44,14 +45,31 @@ if (
     !legal.pokemon.includes("Heatran")
 )
     throw Error("Wrong rules snapshot");
-const regulation = loadRegulation(format, {
-    POKEMON_STATS: { get: async () => legal },
-} as unknown as Env);
+// The official M-D table displays "Floette" for 0670-005. The name-only
+// cache drops the form number. Apply that one correction only to the verified
+// table, retaining the original cohort for reproducible historical audits.
+export function practiceNames(names: string[]) {
+    const species = championsDex.species.get("Floette");
+    if (
+        hash(names) !== "c010874ea9c9c0a4877d9758d47e5895e7d9cc54214c6aae0991cbf40c8f7155" ||
+        species.num !== 670 ||
+        species.formeOrder?.[5] !== "Floette-Eternal"
+    )
+        return names;
+    return names.map((name) => (name === "Floette" ? "Floette-Eternal" : name));
+}
+const practiceLegal = { ...legal, pokemon: practiceNames(legal.pokemon) };
+type Cohort = "practice" | "audit";
+const rules = (snapshot: typeof legal) =>
+    loadRegulation(format, {
+        POKEMON_STATS: { get: async () => snapshot },
+    } as unknown as Env);
+const regulations = { practice: rules(practiceLegal), audit: rules(legal) };
 export const provenance = {
     format,
     engine: read("current/vendor/SHOWDOWN_SHA"),
     lab: read("current/LAB_SHA"),
-    legality: hash(legal),
+    legality: hash([practiceLegal, practiceAdditions]),
     asOf: legal.fetchedAt,
     pool: hash(events),
     policy: "paired-v1",
@@ -61,8 +79,9 @@ export const provenance = {
         ),
     ),
 };
+export const auditProvenance = { ...provenance, legality: hash(legal) };
 export type Team = PokemonSet[];
-export async function validate(team: Team) {
+export async function validate(team: Team, cohort: Cohort = "practice") {
     if (team.length !== 6) throw Error("Provide six complete sets");
     for (const m of team) {
         if (!m.ability || !m.nature || !m.moves.length || m.level !== 50 || !m.evs)
@@ -78,17 +97,22 @@ export async function validate(team: Team) {
     }
     const result = validateTeamForRegulation(
         team.map((m) => ({ ...m, moves: m.moves!, pokemon: m.species })),
-        await regulation,
+        await regulations[cohort],
+        cohort === "practice" ? practiceLearnset : undefined,
     );
     const problems =
         new TeamValidator(CHAMPIONS_FORMAT_ID).validateTeam(Teams.unpack(toPacked(team))) || [];
+    if (!result.ok && !problems.length)
+        throw Error(
+            `The simulator accepts this sheet, but the coaching validator disagrees. It was excluded. ${result.errors.join(" ")}`,
+        );
     if (!result.ok || problems.length) throw Error([...result.errors, ...problems].join(" "));
     return team;
 }
 export async function parse(paste: string) {
     return validate(parseTeamInput({ paste }));
 }
-export async function buildPool() {
+export async function buildPool(cohort: Cohort = "practice") {
     const entries = [];
     const rejected = [];
     const gen = championsGeneration((await loadCalc()).calc);
@@ -139,6 +163,7 @@ export async function buildPool() {
                         level: 50,
                     };
                 }),
+                cohort,
             );
             entries.push({
                 id: `${row.event_id}-${row.placing}`,

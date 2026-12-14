@@ -7,15 +7,33 @@ This service runs locally with the simulator and snapshot from the [pilot setup]
 Run from the repository root with the prepared coaching cache.
 
 ```sh
+bun run coach:walkthrough
 bun run coach:hosted-demo --practice
 bun run coach:hosted-demo --team six.txt --revision edit.txt --practice
 bun run coach:hosted-demo --team six.txt --opponent rival.txt
 bun run coach:test
 ```
 
+For a quick example, open `coaching/.cache/walkthrough.html` after the first command. Pick one of three opening plays. The second turn changes with your first choice. Try both follow-ups and compare a specific replay with the outcomes over 24 sampled endgames. The worksheet is an offline example from two named December tournament sheets. It stores no answers. The interactive terminal accepts your own team and arbitrary legal moves.
+
 Paste files use six complete level-50 Showdown sets with Champions stat points on the EVs lines. Without a team file the demo uses an eligible tournament roster. Supply either an opponent paste or a tournament ID via `--sheet`. Omit both for up to four distinct events, excluding duplicate rosters and your own six. This is a small sample of tournament teams. It has no ladder usage weighting.
 
-Start with the weakest matchup. Play the original command, look at the field and remaining HP, then use `undo` to try the proposed change. Check whether the threatened Pokémon survives and whether its partner pays a cost. Use `reset` to replay the opening, `swap plan` to try the other four or lead pair, `next` to cycle opponents, `revision` to toggle teams and `quit` to exit. Changing plans, opponents or teams clears the current path. Each team's drill uses its own difficult example. Use the paired edit results for matched comparisons.
+Play the original command in the suggested matchup. Before reading the coaching, predict the opposing reply and what your partner gets to do next. If the game asks for a replacement, enter that choice too. You can keep playing after the first loss.
+
+| Command | What to try |
+| --- | --- |
+| `history` | Find the zero-based decision number and read observed losses, blocked moves and field changes. A replacement is a separate decision. |
+| `debrief` | Review up to four turns in a partial or finished game. Start at the earliest selected turn with a change worth rehearsing. |
+| `coach` or `coach 2` | Review the last move or a specific decision, including a replacement. |
+| `whatif 2 move 1 2, switch 3` | Test a legal full command of your own at decision 2. Use the board’s actual move numbers, targets and available reserves. |
+| `retry` then `back` | Replay the tested branch with the original drill seed, then restore the old line. Following the change, make new choices for the new board. |
+| `undo`, `reset`, `swap plan`, `rival`, `next`, `revision`, `quit` | Step back one decision, restart or try a different exercise. Changing the drill clears both branches. Use paired report results to compare team edits. |
+
+A game review samples the opening, first loss, first interruption or field change, and latest move, filling duplicate slots with other turns. It prefers a change worth rehearsing, then an original that beat the tested change, then an example to compare. Each verdict is computed from the pre-decision position. The recap separately labels what happened in the recorded game. A faint does not prove a mistake, and an alternative scored against sampled opponents can fail in the actual exercise.
+
+For example, in the December snapshot the default drill offered `move 2 2, move 2 2`. After `switch 3` and `move 2 2, move 2 1`, `debrief` suggested switching Archaludon out on turn one. This saved Archaludon through the next two turns in 24 of 24 samples. The replacement Basculegion fainted in 20 of them. Try `retry`, `back`, then `whatif 0 move 2 2, switch 4` to test a different cost.
+
+The opening experiment in the report and the later on-demand lesson answer different questions. The report varies whole scenarios. The lesson reconstructs one visible board, compares two actions over matched sampled endgames and explains one follow-up and a downside when observed. Its four verdicts are `rehearse`, `keep`, `mixed` and `unreliable`. It can also decline to compare. Only `rehearse` proposes making a change. See [model evaluation and player study](EVALUATION.md) for the thresholds and results.
 
 ## How to read the evidence
 
@@ -37,10 +55,11 @@ Start with the weakest matchup. Play the original command, look at the field and
 | GET /reports | List your jobs with expiry and progress in completed opponents |
 | GET /reports/:id | Read status and the completed report, including firstDrill and per-plan drill numbers |
 | POST /reports/:id/practice | Send a drill number and optional path array of complete choices after preview. Resend a shorter prefix to rewind. Review retry indices are zero-based prefix lengths. |
+| POST /reports/:id/lesson | Send `drill` and a nonempty `path`. Optionally pass `decision` and/or `alternative`, or `debrief: true` by itself. The response includes a verdict and evidence when available, and a verified `retry` path for the practice endpoint. |
 | POST /reports/:id/cancel | Stop pending work |
 | DELETE /reports/:id | Stop work and delete the report and drills |
 
-One service process owns one database. Interrupted jobs restart on open if the model still matches. The default limits are two outstanding reports per owner, eight total, one analysis process with a 90-second deadline and 512 MiB V8 old-space limit, and 16 stored reports per owner or 128 total. Practice accepts 64 decisions per path, one simultaneous request per principal and four total. Each replay starts from the recorded seed. The simulator can print a late-close warning when a partial session ends.
+One service process owns one database. Interrupted jobs restart on open if the model still matches. The default limits are two outstanding reports per owner, eight total, one analysis process with a 90-second deadline and 512 MiB V8 old-space limit, and 16 stored reports per owner or 128 total. Practice and lessons share a limit of 64 decisions per path, one simultaneous request per principal and four total. Each lesson runs in an isolated process with a 15-second deadline and 512 MiB V8 old-space limit. Neither path nor lesson is persisted. Each replay starts from the recorded seed. The simulator can print a late-close warning when a partial session ends.
 
 Reports expire one hour after submission. Reads enforce expiry and a sweep removes expired rows while the service is running. SQLite stores pending pastes and completed drill sets in plaintext. Use a private directory. Deletion does not cover backups. No external identity provider, public rate limiter, encryption service or deployment is configured. Human-player evaluation, load testing and a data retention decision remain open before public use.
 
@@ -51,7 +70,7 @@ bun run coach:quality
 bun run coach:quality --confirm
 ```
 
-Both commands use the local pool. Each rotates every sheet to a different event and excludes same-roster pairs. The second uses a different rotation and evaluation seeds. Each matchup produces a normal report before evaluation starts. A separate tempo pilot plays both seats on three unused seeds. The audit compares the starting plan with its alternate against the drill opening and against the rival planner's four. It compares the changed move to the original only against the drill opening, since changing targets would change the question. A positive case means the first option earned more points across six paired trials. Failed or fallback trials count as invalid and make the command exit unsuccessfully.
+Both commands use the original local rules and 32-sheet audit cohort on the December snapshot. Expanded practice eligibility is evaluated separately. Each rotates every sheet to a different event and excludes same-roster pairs. The second uses a different rotation and evaluation seeds. Each matchup produces a normal report before evaluation starts. A separate tempo pilot plays both seats on three unused seeds. The audit compares the starting plan with its alternate against the drill opening and against the rival planner's four. It compares the changed move to the original only against the drill opening, since changing targets would change the question. A positive case means the first option earned more points across six paired trials. Failed or fallback trials count as invalid and make the command exit unsuccessfully.
 
 The two commands write baseline and confirm JSON, blind review cards and separate answer keys in the ignored coaching cache. Keep the key hidden for the first pass. For each case have players independently record their plan, predicted opposing response and first turn before revealing the key. Then ask whether the advice was legal, tactically sound and useful, and what would change their choice. A shared bot policy and inferred stats limit the value of repeated simulations.
 

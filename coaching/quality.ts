@@ -7,7 +7,7 @@ import { analyze, type Drill, model, play } from "./scouting.js";
 // Each eligible roster appears once per side. Keep the evaluation opponents
 // and RNG separate from the evidence used to pick the recommendation.
 async function main() {
-    const { entries } = await buildPool();
+    const { entries } = await buildPool("audit");
     const roster = (i: number) => hash(entries[i].team.map((m) => m.species).sort());
     const rotations = Array.from({ length: entries.length }, (_, i) => i + 1).filter((k) =>
         entries.every((a, i) => {
