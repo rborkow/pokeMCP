@@ -8,7 +8,7 @@ VGC Teambuilder is a read-only [Model Context Protocol](https://modelcontextprot
 https://api.pokemcp.com/mcp
 ```
 
-It needs no account and takes no personal information. Add it as a custom connector by address.
+It needs no account and takes no personal information. It is listed in [Claude's connector directory](https://claude.ai/directory/vgc-teambuilder) and in ChatGPT's apps; anywhere else, add it as a custom connector by address.
 
 **Connect:** [docs.pokemcp.com/getting-started](https://docs.pokemcp.com/getting-started) · **Tool reference:** [docs.pokemcp.com/tools](https://docs.pokemcp.com/tools) · **Results and reports:** [www.pokemcp.com](https://www.pokemcp.com)
 

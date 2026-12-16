@@ -4,7 +4,11 @@ import { EvidenceBadge } from "@/components/site/EvidenceBadge";
 import { PokemonLineup } from "@/components/site/PokemonLineup";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { CONNECTOR_DOCS_URL, CONNECTOR_MCP_URL } from "@/lib/connector";
+import {
+    CONNECTOR_CLAUDE_DIRECTORY_URL,
+    CONNECTOR_DOCS_URL,
+    CONNECTOR_MCP_URL,
+} from "@/lib/connector";
 import { eventPlacingToPokemon } from "@/lib/event-pages";
 import { getEventForRequest, getNewsroomEvents } from "@/lib/live-events";
 import { getLatestReport } from "@/lib/reports";
@@ -69,7 +73,12 @@ export default async function HomePage() {
                             )}
                         </div>
                         <p className="mt-6 max-w-2xl text-sm leading-6 text-muted-foreground">
-                            Add it to your assistant as a custom connector with this address:{" "}
+                            Find it in{" "}
+                            <a href={CONNECTOR_CLAUDE_DIRECTORY_URL} className="prep-text-link">
+                                Claude&rsquo;s connector directory
+                            </a>{" "}
+                            or in ChatGPT&rsquo;s apps. Anywhere else, add it as a custom connector with
+                            this address:{" "}
                             <code className="rounded border border-border bg-inset px-1.5 py-0.5 text-foreground">
                                 {CONNECTOR_MCP_URL}
                             </code>
