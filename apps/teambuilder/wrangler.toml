@@ -3,6 +3,13 @@ name = "pokemcp-teambuilder"
 compatibility_date = "2026-07-12"
 compatibility_flags = ["nodejs_compat"]
 main = "worker.ts"
+# Both hostnames are Workers custom domains: deploying creates their DNS records
+# and certificates. www was attached in the dashboard first; listing it here
+# keeps it. The bare domain only redirects to www (src/lib/apex-redirect.ts).
+routes = [
+    { pattern = "www.pokemcp.com", custom_domain = true },
+    { pattern = "pokemcp.com", custom_domain = true },
+]
 assets = { directory = ".open-next/assets", binding = "ASSETS", run_worker_first = ["/review/vgc-teambuilder-demo.mp4"] }
 
 # The site needs no runtime variables or secrets. The Cloudflare Web Analytics
