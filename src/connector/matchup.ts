@@ -1134,7 +1134,7 @@ export async function checkTeamThreats(
         const self = fighter(set.value, moves);
         threats.push({
             pokemon: echo.pokemon,
-            usagePercent: usagePercent.get(toId(threatNames[position])) ?? null,
+            usagePercent: usagePercent.get(toId(canonicalMegaName(threatNames[position]))) ?? null,
             set: describeSpread(echo.nature, echo.statPoints),
             ability: echo.ability,
             item: echo.item,
