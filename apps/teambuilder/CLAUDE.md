@@ -59,8 +59,9 @@ asking.
   unused-file scan will flag it. Keep it — the reports are MDX.
 - **Don't hard-code a regulation.** The home page once filtered events to one regulation id and
   froze when the next regulation started. Events carry their own `regulationLabel`.
-- **The connector is not in the Claude or ChatGPT directories yet.** Copy says "add it as a
-  custom connector" with the address. Change that only when a listing is live.
+- **The connector is listed in Claude's directory and ChatGPT's apps** (December 2026). Copy
+  points there first and gives the address as a custom connector for every other client. Take
+  the links from `src/lib/connector.ts`.
 - **Every environment binds production data.** See the root `CLAUDE.md`.
 
 ## Layout
