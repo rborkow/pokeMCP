@@ -22,7 +22,7 @@ import {
 } from "../connector/formats.js";
 import { type ConnectorCallInfo, registerConnectorTools } from "../connector/register.js";
 import { listFormats } from "../connector/team.js";
-import { CONNECTOR_INFO, CONNECTOR_TOOLS, connectorInstructions } from "../connector/tools.js";
+import { CONNECTOR_INFO, CONNECTOR_INSTRUCTIONS, CONNECTOR_TOOLS } from "../connector/tools.js";
 import { getFullLearnset, getPokemonLearnset } from "../data-loader.js";
 import { getRegulation, listRegulationIds } from "../regulations/registry.js";
 
@@ -198,7 +198,7 @@ function makeEnv(overrides: { kv?: Map<string, unknown>; rows?: UsageRow[] } = {
 }
 
 async function connect(env: Env, calls: ConnectorCallInfo[] = []) {
-    const server = new McpServer(CONNECTOR_INFO, { instructions: connectorInstructions() });
+    const server = new McpServer(CONNECTOR_INFO, { instructions: CONNECTOR_INSTRUCTIONS });
     registerConnectorTools(server, env, (call) => calls.push(call));
     const client = new Client({ name: "connector-test", version: "0.0.0" });
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();

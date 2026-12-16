@@ -5,48 +5,73 @@
  * instructions and six tools' `format` descriptions were built that way and
  * told every client that Regulation M-A (ended June 2026) was in effect.
  *
+ * Text a client keeps must not name a date-dependent regulation at all: the
+ * instructions are held for a whole connection and `server/discover` and
+ * `tools/list` are publicly cached, so a name would go stale at a changeover.
+ * `list_formats` names the defaults live.
+ *
  * This file loads the connector with the clock at the epoch, as a Worker
- * would, and checks that nothing it advertises names a regulation from that
- * date. `node --test` runs each file in its own process, so these imports are
- * the first.
+ * would. `node --test` runs each file in its own process, so these imports
+ * are the first.
  */
 import { strict as assert } from "node:assert";
 import { after, before, describe, it, mock } from "node:test";
 
+type Http = typeof import("../connector/http.js");
 type Tools = typeof import("../connector/tools.js");
+let http: Http;
 let tools: Tools;
 
 before(async () => {
     mock.timers.enable({ apis: ["Date"], now: 0 });
     assert.equal(new Date().getUTCFullYear(), 1970);
+    http = await import("../connector/http.js");
     tools = await import("../connector/tools.js");
     mock.timers.reset();
 });
 
 after(() => mock.timers.reset());
 
+const REGULATION_NAME = /champions-reg[a-z]{2}|Regulation M-[A-Z]/;
+
 describe("connector loaded with a Worker's startup clock", () => {
     it("names no regulation in a legality or calculation tool's format description", () => {
         const described = tools.CONNECTOR_TOOLS.flatMap((tool) => {
             const format = (tool.inputSchema as Record<string, { description?: string }>).format;
-            return format?.description ? [[tool.name, format.description] as const] : [];
+            return format?.description?.includes("regulation in effect")
+                ? [[tool.name, format.description] as const]
+                : [];
         });
-        assert.ok(described.length > 5, "tools with a format input were found");
+        assert.ok(described.length > 5, "tools with a date-dependent default were found");
         for (const [name, description] of described) {
-            assert.doesNotMatch(description, /Regulation M-A|champions-regma/, name);
+            assert.doesNotMatch(description, REGULATION_NAME, name);
         }
     });
 
-    it("builds the instructions from the request's date, not the load's", () => {
-        const text = tools.connectorInstructions();
-        assert.doesNotMatch(text, /champions-regma, the regulation in effect/);
-        assert.match(
-            tools.connectorInstructions("2026-12-16"),
-            /champions-regmd, the regulation in effect/,
+    it("serves instructions that name no regulation and point to list_formats", async () => {
+        const response = await http.handleMcpRequest(
+            new Request("https://api.pokemcp.com/mcp", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json, text/event-stream",
+                },
+                body: JSON.stringify({
+                    jsonrpc: "2.0",
+                    id: 1,
+                    method: "initialize",
+                    params: {
+                        protocolVersion: "2025-06-18",
+                        capabilities: {},
+                        clientInfo: { name: "startup-clock-test", version: "0" },
+                    },
+                }),
+            }),
+            {} as Env,
         );
-        assert.match(
-            tools.connectorInstructions("2026-07-01"),
-            /champions-regmb, the regulation in effect/,
-        );
+        const body = (await response.json()) as { result?: { instructions?: string } };
+        const instructions = body.result?.instructions ?? "";
+        assert.match(instructions, /list_formats names both/);
+        assert.doesNotMatch(instructions, REGULATION_NAME);
     });
 });

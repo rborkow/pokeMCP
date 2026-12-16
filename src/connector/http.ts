@@ -32,7 +32,7 @@ import {
     WebStandardStreamableHTTPServerTransport,
 } from "@modelcontextprotocol/server";
 import { type ConnectorCallInfo, registerConnectorTools } from "./register.js";
-import { CONNECTOR_INFO, connectorInstructions } from "./tools.js";
+import { CONNECTOR_INFO, CONNECTOR_INSTRUCTIONS } from "./tools.js";
 import { UI_EXTENSION_ID, viewsEnabled } from "./views/index.js";
 
 /** The client software named in an `initialize` request. */
@@ -224,7 +224,7 @@ function buildServer(env: Env, onCall: McpRequestHooks["onCall"]): McpServer {
     const cacheHint = { ttlMs: LIST_CACHE_TTL_MS, cacheScope: "public" as const };
     const withViews = viewsEnabled(env);
     const server = new McpServer(CONNECTOR_INFO, {
-        instructions: connectorInstructions(),
+        instructions: CONNECTOR_INSTRUCTIONS,
         // A stateless server can never send a list-changed notification, so it
         // does not offer one (the SDK would otherwise advertise it).
         capabilities: withViews

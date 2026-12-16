@@ -16,14 +16,7 @@ import {
     MAX_COUNTER_CANDIDATES,
     MAX_COUNTER_LIMIT,
 } from "./counters.js";
-import {
-    formatInput,
-    formatOutput,
-    getCurrentRegulation,
-    getDefaultUsageRegulation,
-    todayUtc,
-    usageFormatInput,
-} from "./formats.js";
+import { formatInput, formatOutput, usageFormatInput } from "./formats.js";
 import {
     calculateDamage,
     checkTeamThreats,
@@ -61,28 +54,14 @@ export const CONNECTOR_INFO = {
 };
 
 /**
- * What an omitted `format` means. While the regulation in effect has no usage
- * statistics yet, the usage tools and the calculations' usage sets fall back
- * to the newest regulation that has some.
+ * The server instructions. They describe the format defaults without naming a
+ * regulation, because whatever they name goes stale: a Worker's clock reads
+ * 1970 while its global scope runs (a version that named one said M-A was in
+ * effect in December 2026), `server/discover` results are publicly cached for
+ * an hour, and clients keep the instructions for the whole connection, across
+ * a regulation's changeover. `list_formats` names both defaults, live.
  */
-function defaultFormatSentence(today: string): string {
-    const current = getCurrentRegulation(today);
-    const usage = getDefaultUsageRegulation();
-    if (current.id === usage.id) return `when a tool's format is omitted it uses ${current.id}.`;
-    return (
-        `when a tool's format is omitted, legality checks and calculations use ${current.id}, ` +
-        `the regulation in effect, and the usage-statistics tools use ${usage.id}, the newest ` +
-        `with published statistics. Until ${current.id} has statistics, calculations take ` +
-        `unstated sets from ${usage.id} usage and say so.`
-    );
-}
-
-/**
- * The server instructions, which name today's default regulation. Build them
- * per request, never at module scope: a Worker's clock reads 1970 while its
- * global scope runs, so a constant here named Regulation M-A in production.
- */
-export const connectorInstructions = (today: string = todayUtc()): string =>
+export const CONNECTOR_INSTRUCTIONS =
     "VGC Teambuilder provides read-only data tools for building competitive Pokémon doubles " +
     "(VGC) teams under Pokémon Champions regulations: Pokémon data, move and team legality " +
     "checks, defensive type analysis, usage statistics and trends, and matchup calculations " +
@@ -90,11 +69,15 @@ export const connectorInstructions = (today: string = todayUtc()): string =>
     "calculation tools instead of estimating numbers, and tell the user what a result assumed. " +
     "They are single calculations, not battle simulations. Usage figures come from " +
     "Pokémon Showdown ladder data that Smogon publishes monthly; percentages are shares of " +
-    "teams or sets, not win rates. Formats are regulation ids from list_formats; " +
-    `${defaultFormatSentence(today)} Use English Pokémon names, with ` +
-    "alternate forms hyphenated (Landorus-Therian, Charizard-Mega-Y). This is an unofficial " +
-    "fan project, not affiliated with or endorsed by Nintendo, Creatures Inc., GAME FREAK inc. " +
-    "or The Pokémon Company.";
+    "teams or sets, not win rates. Formats are regulation ids from list_formats. When a " +
+    "tool's format is omitted, legality checks and calculations use the regulation in effect " +
+    "today, and the usage-statistics tools use the newest regulation with published " +
+    "statistics; list_formats names both (defaultFormat and defaultUsageFormat), so call it " +
+    "rather than assume which regulation is current. While the regulation in effect has no " +
+    "statistics, calculations take unstated sets from an earlier regulation's usage and say " +
+    "so. Use English Pokémon names, with alternate forms hyphenated (Landorus-Therian, " +
+    "Charizard-Mega-Y). This is an unofficial fan project, not affiliated with or endorsed " +
+    "by Nintendo, Creatures Inc., GAME FREAK inc. or The Pokémon Company.";
 
 // --- Shared schema pieces ---
 
