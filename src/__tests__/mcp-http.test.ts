@@ -467,6 +467,14 @@ describe("MCP Apps views", () => {
         calculate_damage: "damage-calc",
         get_usage_trend: "usage-trend",
     };
+    // Each view's URI in the first production rollout (4c1e726).
+    const FORMER_VIEW_URIS = [
+        "ui://vgc-teambuilder/damage-calc-5813070f7e37.html",
+        "ui://vgc-teambuilder/matchup-ade3358ab2b4.html",
+        "ui://vgc-teambuilder/speed-ladder-c8ea7482d352.html",
+        "ui://vgc-teambuilder/type-chart-ef934edccf78.html",
+        "ui://vgc-teambuilder/usage-trend-b7b25a8dceea.html",
+    ];
     const viewUriPattern = (view: string) =>
         new RegExp(`^ui://vgc-teambuilder/${view}-[0-9a-f]{12}\\.html$`);
 
@@ -528,9 +536,49 @@ describe("MCP Apps views", () => {
                     connectDomains: [],
                     resourceDomains: [],
                 });
+                // ChatGPT's app-domain key only; the standard ui.domain names a
+                // host-formatted sandbox origin and stays unset.
+                assert.equal(
+                    (view._meta as Record<string, unknown>)["openai/widgetDomain"],
+                    "https://www.pokemcp.com",
+                );
+                assert.equal((view._meta?.ui as { domain?: unknown }).domain, undefined);
                 html.push(view.text);
             }
             assert.notEqual(html[0], html[1], "each tool gets its own view");
+
+            // Each view's address from the first production rollout (4c1e726) still
+            // serves that view's current contents, metadata included, at the
+            // address asked for; the listing doesn't show those addresses.
+            for (const former of FORMER_VIEW_URIS) {
+                const view = /vgc-teambuilder\/([a-z-]+)-/.exec(former)?.[1] as string;
+                const current = uris.find((uri) => uri.includes(`/${view}-`)) as string;
+                const [old] = (await client.readResource({ uri: former })).contents;
+                const [now] = (await client.readResource({ uri: current })).contents;
+                assert.equal(old.uri, former);
+                assert.deepEqual({ ...old, uri: "" }, { ...now, uri: "" }, former);
+            }
+            for (const resource of resources) {
+                assert.equal(resource._meta?.["openai/widgetDomain"], "https://www.pokemcp.com");
+            }
+            const { resourceTemplates } = await client.listResourceTemplates();
+            assert.deepEqual(
+                resourceTemplates.map((template) => template.uriTemplate),
+                ["ui://vgc-teambuilder/{file}"],
+            );
+            for (const missing of [
+                "ui://vgc-teambuilder/not-a-view-000000000000.html",
+                "ui://vgc-teambuilder/speed-ladder.html",
+                "ui://vgc-teambuilder/speed-ladder-00000000000g.html",
+                "ui://vgc-teambuilder/constructor-000000000000.html",
+            ]) {
+                await assert.rejects(
+                    client.readResource({ uri: missing }),
+                    (error: { code?: number; data?: { uri?: string } }) =>
+                        error.code === -32602 && error.data?.uri === missing,
+                    missing,
+                );
+            }
 
             // The tool's own answer is unchanged: text for the model, data for the view.
             const result = await client.callTool({
@@ -543,6 +591,42 @@ describe("MCP Apps views", () => {
             await client.close();
         });
     }
+
+    it("caches current view reads for an hour and earlier-address reads not at all", async () => {
+        const read = async (uri: string) => {
+            const response = await handleMcpRequest(
+                modernPost("resources/read", { uri }, { headers: { "Mcp-Name": uri } }),
+                viewsOn,
+            );
+            assert.equal(response.status, 200, uri);
+            return ((await response.json()) as { result: { ttlMs: number; cacheScope: string } })
+                .result;
+        };
+        const listed = await handleMcpRequest(modernPost("resources/list"), viewsOn);
+        const { result: list } = (await listed.json()) as {
+            result: { resources: { uri: string }[]; ttlMs: number; cacheScope: string };
+        };
+        assert.equal(list.ttlMs, LIST_CACHE_TTL_MS);
+        assert.equal(list.cacheScope, "public");
+        const current = await read(list.resources[0].uri);
+        assert.equal(current.ttlMs, LIST_CACHE_TTL_MS);
+        assert.equal(current.cacheScope, "public");
+        const former = await read(FORMER_VIEW_URIS[0]);
+        assert.equal(former.ttlMs, 0);
+        const templates = await handleMcpRequest(modernPost("resources/templates/list"), viewsOn);
+        const { result: templateList } = (await templates.json()) as {
+            result: { ttlMs: number; cacheScope: string };
+        };
+        assert.equal(templateList.ttlMs, LIST_CACHE_TTL_MS);
+        assert.equal(templateList.cacheScope, "public");
+
+        // With views off there are no resources at all.
+        const off = await handleMcpRequest(modernPost("resources/templates/list"), {
+            MCP_APPS: "off",
+        } as unknown as Env);
+        const { error } = (await off.json()) as { error?: { code: number } };
+        assert.equal(error?.code, -32601);
+    });
 
     for (const era of ["2025", "2026"] as const) {
         it(`serves exactly what it served before views when MCP_APPS is off (${era}-era client)`, async () => {
