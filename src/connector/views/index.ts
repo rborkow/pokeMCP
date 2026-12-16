@@ -164,6 +164,10 @@ export function registerViews(server: McpServer): void {
                 "A view's address from an earlier deployment, kept working for hosts that " +
                 "still hold an older tool list. Serves the current version of that view.",
             mimeType: RESOURCE_MIME_TYPE,
+            // Not cacheable, unlike the exact reads. This answers any hash, so
+            // during a rollback an older deployment would serve its own HTML
+            // under a newer hash; a shared cache must not keep that for an hour.
+            cacheHint: { ttlMs: 0, cacheScope: "private" },
         },
         async (uri) => {
             const view = viewForUri(uri.href);

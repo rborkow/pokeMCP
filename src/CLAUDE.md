@@ -122,8 +122,15 @@ exists so the ladder can map a row back to its entry in the request.
   until its continuous review of the new one passes. OpenAI asks that every published UI resource
   URI keep working meanwhile. So a `ui://vgc-teambuilder/<view>-<any hash>.html` URI serves that
   view's current HTML, through an unlisted resource template (`viewForUri`); `resources/list`
-  still shows only the current five. Keep a view's HTML able to render the current results, and
-  give the view a new name rather than reuse an old one for something else.
+  still shows only the current five, and a read through the template is marked uncacheable
+  (it answers any hash, so in a rollback an older deploy could serve its HTML under a newer one).
+- So HTML and results from different deploys meet, in both directions: an old URI gets new HTML,
+  and a host can replay a saved result into it. Keep view changes compatible both ways: new HTML
+  must still render results an earlier deploy produced (keep reading a field such as
+  `compare_speed`'s `order[].slot` until no published definition lacks it), and output changes
+  stay additive. For an incompatible view, add it under a new name and keep the old name in
+  `VIEW_HTML`, so its published URIs still resolve, until ChatGPT has published tool
+  definitions that no longer point at it.
 - Turning `MCP_APPS` off can't take back HTML a host has already cached: it may keep rendering
   the old view beside results for a while. That fails safe (the view is read-only and the text
   answer is complete), but don't treat switching the flag off as an instant kill switch.
