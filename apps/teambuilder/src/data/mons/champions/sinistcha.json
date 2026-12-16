@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,174 +17,192 @@
    "usage": 0.0760342,
    "rank": 23,
    "raw": 352649
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0928414,
+   "rank": 19,
+   "raw": 289185
   }
  ],
  "abilities": [
   [
    "Hospitality",
-   99.1998866013287
+   99.44627240427069
   ],
   [
    "Heatproof",
-   0.8001133986712979
+   0.5537275957293203
   ]
  ],
  "items": [
   [
    "Colbur Berry",
-   21.384544866047978
-  ],
-  [
-   "Sitrus Berry",
-   18.53748553039283
-  ],
-  [
-   "Kasib Berry",
-   15.966213782324875
-  ],
-  [
-   "Occa Berry",
-   13.479880492018554
+   32.015732097068344
   ],
   [
    "Rocky Helmet",
-   10.120996730941547
+   24.314827021417496
+  ],
+  [
+   "Sitrus Berry",
+   11.881357633081056
+  ],
+  [
+   "Occa Berry",
+   8.27925169030168
+  ],
+  [
+   "Kasib Berry",
+   7.4604974535798965
   ],
   [
    "Coba Berry",
-   6.57265702426492
-  ],
-  [
-   "Focus Sash",
-   4.385764932112855
+   4.875443294600923
   ],
   [
    "Leftovers",
-   3.8841300175963283
+   3.9883381098263198
+  ],
+  [
+   "Eject Button",
+   3.218516142855485
   ]
  ],
  "moves": [
   [
    "Matcha Gotcha",
-   24.446503120741408
+   24.719397723839727
   ],
   [
    "Rage Powder",
-   24.412875243394772
-  ],
-  [
-   "Trick Room",
-   17.274991548098935
+   24.665668925173243
   ],
   [
    "Protect",
-   16.685867391162247
+   19.90659792606828
   ],
   [
-   "Life Dew",
-   7.100206512725997
-  ],
-  [
-   "Shadow Ball",
-   5.337713767230018
+   "Trick Room",
+   15.815760350574514
   ],
   [
    "Strength Sap",
-   2.815932431062823
+   6.477141842529506
+  ],
+  [
+   "Life Dew",
+   4.881491803985948
+  ],
+  [
+   "Shadow Ball",
+   2.536105312791717
   ],
   [
    "Imprison",
-   0.46850504270530013
+   0.29627137123384467
   ],
   [
-   "Psych Up",
-   0.3071944467286357
+   "Calm Mind",
+   0.1267934999235854
   ],
   [
-   "Leaf Storm",
-   0.30544255482839966
+   "Nasty Plot",
+   0.10023367450099341
   ]
  ],
  "spreads": [
   [
    "Bold:32/0/14/0/19/1",
-   11.590875123809868
-  ],
-  [
-   "Bold:32/0/14/0/20/0",
-   8.108642285841503
-  ],
-  [
-   "Bold:32/0/4/0/30/0",
-   4.5838497820796205
+   22.44305475339845
   ],
   [
    "Bold:29/0/14/0/23/0",
-   4.067843284705122
+   12.093613222823066
+  ],
+  [
+   "Bold:32/0/14/0/20/0",
+   7.282798740348935
   ],
   [
    "Bold:32/0/32/2/0/0",
-   2.72734981258601
+   5.334681432531287
+  ],
+  [
+   "Bold:32/0/4/0/30/0",
+   4.111608477850774
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Incineroar",
-   10.105189058790556
+   9.304616577084781
   ],
   [
    "Sneasler",
-   6.532962288364488
+   8.631179412753715
   ],
   [
    "Kingambit",
-   5.3747896016041015
+   7.362874072773431
   ],
   [
    "Delphox-Mega",
-   5.207224937948731
+   6.644544735494004
   ],
   [
    "Floette-Mega",
-   3.905101843207154
-  ],
-  [
-   "Pelipper",
-   3.6487738229556097
-  ],
-  [
-   "Archaludon",
-   3.6401982312926746
+   6.079219471855081
   ],
   [
    "Staraptor-Mega",
-   3.6179191147601464
+   5.437375024070826
   ],
   [
-   "Indeedee-F",
-   3.2433498782128014
+   "Tyranitar-Mega",
+   5.377832683197922
+  ],
+  [
+   "Excadrill",
+   5.162765972102254
+  ],
+  [
+   "Milotic",
+   4.964177612218563
   ],
   [
    "Gholdengo",
-   2.971278742730254
+   4.747695878601568
   ]
  ],
  "counters": [
   {
-   "name": "Sylveon",
+   "name": "Garchomp-Mega-Z",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Tyranitar-Mega",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Excadrill",
+   "name": "Raichu-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Whimsicott",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -196,25 +214,13 @@
    "switchPct": 0
   },
   {
-   "name": "Salamence-Mega",
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Indeedee-F",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Farigiraf",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Swampert-Mega",
+   "name": "Politoed",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -222,7 +228,41 @@
  ],
  "builds": [
   {
-   "item": "Occa Berry",
+   "item": "Rocky Helmet",
+   "ability": "Hospitality",
+   "moves": [
+    "Rage Powder",
+    "Protect",
+    "Matcha Gotcha",
+    "Strength Sap"
+   ],
+   "count": 26,
+   "bestPlacing": 1,
+   "bestPlayer": "syl",
+   "eventName": "ValkrixVGC Champions League #11 |Shiny tatsugiri |",
+   "eventSlug": "2026-11-29-valkrixvgc-champions-league-11-shiny-tatsugiri",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af1f1b4c931f53978d972ec",
+   "nature": "Bold"
+  },
+  {
+   "item": "Colbur Berry",
+   "ability": "Hospitality",
+   "moves": [
+    "Rage Powder",
+    "Matcha Gotcha",
+    "Trick Room",
+    "Protect"
+   ],
+   "count": 11,
+   "bestPlacing": 1,
+   "bestPlayer": "okaime",
+   "eventName": "Beaniest Path to LAIC! #4 M-C Shiny Prizing",
+   "eventSlug": "2026-11-17-beaniest-path-to-laic-4-m-c-shiny-prizing",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aea078d0c463890f304a624",
+   "nature": "Bold"
+  },
+  {
+   "item": "Kasib Berry",
    "ability": "Hospitality",
    "moves": [
     "Matcha Gotcha",
@@ -230,46 +270,12 @@
     "Trick Room",
     "Protect"
    ],
-   "count": 10,
+   "count": 3,
    "bestPlacing": 1,
-   "bestPlayer": "FinnzVGC",
-   "eventName": "Tenki's Cart Weekly #124 - Reg M-C",
-   "eventSlug": "2026-10-29-tenki-s-cart-weekly-124-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adc804297e21d82e5c6dffc",
-   "nature": "Bold"
-  },
-  {
-   "item": "Colbur Berry",
-   "ability": "Hospitality",
-   "moves": [
-    "Matcha Gotcha",
-    "Protect",
-    "Rage Powder",
-    "Trick Room"
-   ],
-   "count": 7,
-   "bestPlacing": 2,
-   "bestPlayer": "Draxolotl",
-   "eventName": "TARTAN'S ROAD TO GDANSK #43 - [REG M-C]",
-   "eventSlug": "2026-10-27-tartan-s-road-to-gdansk-43-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad54b56115c12b73a5a74c6",
-   "nature": "Bold"
-  },
-  {
-   "item": "Rocky Helmet",
-   "ability": "Hospitality",
-   "moves": [
-    "Matcha Gotcha",
-    "Strength Sap",
-    "Rage Powder",
-    "Protect"
-   ],
-   "count": 6,
-   "bestPlacing": 2,
-   "bestPlayer": "Quiijii",
-   "eventName": "Talon's FIGHT CLUB #109 POKEMON CHAMPIONS REG M-C",
-   "eventSlug": "2026-11-06-talon-s-fight-club-109-pokemon-champions-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8eacb115c12b73a5a9034",
+   "bestPlayer": "AdityaKS",
+   "eventName": "Veteran's Cup - S1",
+   "eventSlug": "2026-11-28-veteran-s-cup-s1",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afacae4b2fccaf0272d3d4a",
    "nature": "Bold"
   }
  ]

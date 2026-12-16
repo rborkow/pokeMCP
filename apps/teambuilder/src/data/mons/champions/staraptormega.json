@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.0863521,
    "rank": 21,
    "raw": 246678
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.11264089999999999,
+   "rank": 17,
+   "raw": 207290
   }
  ],
  "abilities": [
@@ -34,155 +40,155 @@
  "moves": [
   [
    "Close Combat",
-   24.99832802025127
+   24.999939307627766
   ],
   [
    "Protect",
-   24.665568002012243
+   24.644627688765883
   ],
   [
    "Brave Bird",
-   23.315358936453347
-  ],
-  [
-   "Roost",
-   12.557370554985237
+   23.137692915789465
   ],
   [
    "Tailwind",
-   12.267264844463849
+   15.104581732388207
+  ],
+  [
+   "Roost",
+   9.86763906769072
   ],
   [
    "Dual Wingbeat",
-   1.5270622127518152
-  ],
-  [
-   "Blaze Kick",
-   0.2509337487957015
+   1.552341937744725
   ],
   [
    "Final Gambit",
-   0.18623799485807704
+   0.4372032401747428
+  ],
+  [
+   "Blaze Kick",
+   0.1543770167502681
   ],
   [
    "U-turn",
-   0.07269454017535866
+   0.039043296991536275
   ],
   [
-   "Sunny Day",
-   0.04430278269663411
+   "Substitute",
+   0.011243919848621357
   ]
  ],
  "spreads": [
   [
    "Jolly:29/1/0/0/4/32",
-   10.148607705486757
+   17.89440995843591
   ],
   [
    "Jolly:32/2/0/0/0/32",
-   6.186749319772903
+   7.273993849810791
   ],
   [
    "Jolly:2/32/0/0/0/32",
-   5.647792865143842
+   5.205689195871111
   ],
   [
    "Jolly:15/23/0/0/0/28",
-   4.967205378848307
+   3.8904995468445254
   ],
   [
-   "Jolly:29/2/1/0/2/32",
-   4.436392125824462
+   "Jolly:25/9/0/0/0/32",
+   3.815222712443208
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Gholdengo",
-   8.55378030827967
+   9.405226583633787
   ],
   [
    "Rillaboom",
-   6.39208458334858
-  ],
-  [
-   "Whimsicott",
-   5.837921265678673
-  ],
-  [
-   "Raichu-Mega-Y",
-   5.6872046684875235
-  ],
-  [
-   "Garchomp",
-   4.73759240391759
-  ],
-  [
-   "Arcanine-Hisui",
-   4.0673810361574985
+   6.339739301879434
   ],
   [
    "Milotic",
-   3.7533646057447556
+   6.031133459499386
   ],
   [
-   "Kingambit",
-   3.700871409288071
+   "Raichu-Mega-Y",
+   5.44571450431904
   ],
   [
-   "Glimmora",
-   3.4061838952369916
+   "Whimsicott",
+   5.063421552912868
+  ],
+  [
+   "Arcanine-Hisui",
+   4.541124287496094
   ],
   [
    "Sinistcha",
-   3.1856265576712124
+   4.481619309829283
+  ],
+  [
+   "Tyranitar-Mega",
+   4.061284403637747
+  ],
+  [
+   "Excadrill",
+   3.9396868000852536
+  ],
+  [
+   "Garchomp",
+   3.50559748123185
   ]
  ],
  "counters": [
   {
-   "name": "Farigiraf",
+   "name": "Froslass-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Volcarona",
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Garchomp-Mega-Z",
+   "name": "Sneasler",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Milotic",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Tyranitar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Garchomp",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Blastoise-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
    "name": "Raichu-Mega-Y",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Arcanine-Hisui",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Armarouge",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Indeedee-F",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Dragapult",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

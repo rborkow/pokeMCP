@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.0443296,
    "rank": 43,
    "raw": 164736
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0422363,
+   "rank": 41,
+   "raw": 89250
   }
  ],
  "abilities": [
@@ -34,131 +40,137 @@
  "moves": [
   [
    "Psychic Fangs",
-   23.229240056614326
+   23.240624709495634
   ],
   [
    "Protect",
-   20.20108370772461
-  ],
-  [
-   "Steel Roller",
-   11.403501107739498
+   18.88788596857723
   ],
   [
    "Stomping Tantrum",
-   10.445745462546457
+   12.066239649080803
+  ],
+  [
+   "Steel Roller",
+   10.463952224583242
   ],
   [
    "Iron Head",
-   8.67112530084716
+   9.871523980384941
   ],
   [
    "Body Press",
-   8.559452191595204
-  ],
-  [
-   "Bullet Punch",
-   5.195596376163606
+   6.226710215915839
   ],
   [
    "Ice Punch",
-   2.334089461665786
+   4.9712188174118115
   ],
   [
-   "Brick Break",
-   1.7219369237490185
+   "Bullet Punch",
+   4.505311801232955
   ],
   [
-   "Iron Defense",
-   1.3314314546629595
+   "Meteor Mash",
+   2.028432968231203
+  ],
+  [
+   "Psych Up",
+   1.5887371390240421
   ]
  ],
  "spreads": [
   [
    "Jolly:2/32/0/0/0/32",
-   17.503440981272398
+   15.503507723115902
   ],
   [
-   "Adamant:31/25/1/0/1/8",
-   4.295750070287821
+   "Jolly:6/32/0/0/0/28",
+   11.389143479643062
   ],
   [
-   "Jolly:28/8/1/0/1/28",
-   4.114700073925774
+   "Jolly:0/32/2/0/0/32",
+   4.021005579604392
   ],
   [
    "Adamant:2/32/0/0/0/32",
-   3.5441062201022824
+   3.8776968791008644
   ],
   [
    "Adamant:7/32/0/0/0/27",
-   2.5703434901036335
+   3.653531949102363
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Indeedee-F",
-   6.663587947030461
-  ],
-  [
-   "Garchomp",
-   5.82261858089975
+   9.624693143572951
   ],
   [
    "Sneasler",
-   5.368251102332325
+   6.336409012895307
   ],
   [
-   "Charizard-Mega-Y",
-   5.163168870767287
-  ],
-  [
-   "Rillaboom",
-   4.645994358852473
-  ],
-  [
-   "Pelipper",
-   4.507180455243493
-  ],
-  [
-   "Archaludon",
-   4.337558990371521
+   "Garchomp",
+   4.020736586180359
   ],
   [
    "Incineroar",
-   4.320548937436117
+   3.846591832456916
+  ],
+  [
+   "Armarouge",
+   3.621823073723539
+  ],
+  [
+   "Charizard-Mega-Y",
+   3.483232439105884
   ],
   [
    "Milotic",
-   3.765247596385003
+   3.4733708788303828
   ],
   [
-   "Grimmsnarl",
-   3.2495636635204534
+   "Whimsicott",
+   3.2973142559331357
+  ],
+  [
+   "Pelipper",
+   3.1878635837271725
+  ],
+  [
+   "Drampa",
+   3.0812144344305454
   ]
  ],
  "counters": [
   {
+   "name": "Charizard-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Indeedee-F",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Armarouge",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Garchomp-Mega-Z",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
    "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Salamence-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Gholdengo",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Raichu-Mega-Y",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -170,19 +182,13 @@
    "switchPct": 0
   },
   {
-   "name": "Arcanine-Hisui",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
    "name": "Pelipper",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Milotic",
+   "name": "Sylveon",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

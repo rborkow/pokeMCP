@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,178 +17,178 @@
    "usage": 0.007008799999999999,
    "rank": 78,
    "raw": 50294
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0081257,
+   "rank": 81,
+   "raw": 32930
   }
  ],
  "abilities": [
   [
    "Queenly Majesty",
-   98.77660042633298
+   99.4111047470416
   ],
   [
    "Leaf Guard",
-   1.1360949547636783
+   0.39866420593221974
   ],
   [
    "Sweet Veil",
-   0.08730461890335545
+   0.19023104702617052
   ]
  ],
  "items": [
   [
    "Wide Lens",
-   38.23944342071054
-  ],
-  [
-   "Choice Scarf",
-   25.43519556422305
-  ],
-  [
-   "Focus Sash",
-   14.8392783735113
+   40.225566480608315
   ],
   [
    "White Herb",
-   6.163556846796942
+   12.71852915702648
+  ],
+  [
+   "Choice Scarf",
+   12.632977238752316
+  ],
+  [
+   "Focus Sash",
+   8.529989604739352
   ],
   [
    "Sitrus Berry",
-   5.842868022152905
+   8.08195341977171
   ],
   [
    "Life Orb",
-   3.68019992072323
+   4.508491745020312
   ],
   [
-   "Leftovers",
-   1.3879133215603645
+   "Expert Belt",
+   3.6667461298897863
   ],
   [
-   "Miracle Seed",
-   0.8073058715220129
+   "Kebia Berry",
+   2.910871676980868
   ]
  ],
  "moves": [
   [
    "Triple Axel",
-   23.180961608299853
+   20.268217409507365
   ],
   [
    "Power Whip",
-   17.912610315860068
+   16.841384744508538
   ],
   [
    "Protect",
-   13.393835247867274
+   15.056254810221098
   ],
   [
    "Low Kick",
-   10.079344481636053
-  ],
-  [
-   "High Jump Kick",
-   6.896715828682663
-  ],
-  [
-   "Trop Kick",
-   6.396352022318082
-  ],
-  [
-   "Zen Headbutt",
-   6.320726963713033
+   12.046386757057952
   ],
   [
    "Taunt",
-   3.899105676491891
+   8.284402958184858
+  ],
+  [
+   "Trop Kick",
+   7.764782147243106
+  ],
+  [
+   "Zen Headbutt",
+   5.841048271088011
+  ],
+  [
+   "High Jump Kick",
+   5.085895983834267
   ],
   [
    "U-turn",
-   3.7452411171427467
+   3.018134399686495
   ],
   [
    "Helping Hand",
-   2.2921571383991965
+   2.1297941239176885
   ]
  ],
  "spreads": [
   [
    "Jolly:2/32/0/0/0/32",
-   30.236586780036234
+   29.165102343319504
+  ],
+  [
+   "Adamant:30/14/0/0/0/22",
+   10.769900471808217
   ],
   [
    "Adamant:2/32/0/0/0/32",
-   10.198266268909356
+   7.1133073297360685
   ],
   [
-   "Adamant:0/32/2/0/0/32",
-   4.77660134283816
+   "Adamant:32/31/0/0/0/3",
+   4.946807938673175
   ],
   [
-   "Jolly:12/24/1/0/0/29",
-   3.956666104575385
-  ],
-  [
-   "Adamant:32/32/0/0/2/0",
-   2.681453773275821
+   "Adamant:25/30/0/0/0/11",
+   3.627219146165682
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Archaludon",
-   6.926811963280291
+   "Pelipper",
+   7.831357462334725
   ],
   [
-   "Pelipper",
-   6.833126165887396
+   "Basculegion-F",
+   5.544310163853618
   ],
   [
    "Whimsicott",
-   4.617227216902303
+   4.575209791432514
   ],
   [
-   "Swampert-Mega",
-   4.52977332453952
+   "Archaludon",
+   3.810625863267108
   ],
   [
-   "Gholdengo",
-   3.0511558394466594
+   "Maushold",
+   3.3822028404538655
   ],
   [
-   "Kingambit",
-   2.8033170751894683
-  ],
-  [
-   "Charizard-Mega-Y",
-   2.7191193756594743
-  ],
-  [
-   "Garchomp",
-   2.396568981907032
+   "Delphox-Mega",
+   3.2389505520572603
   ],
   [
    "Incineroar",
-   2.375668372564353
+   3.19133390492978
   ],
   [
-   "Raichu-Mega-Y",
-   2.3242142814964177
+   "Hydreigon",
+   3.1616131256763302
+  ],
+  [
+   "Sneasler",
+   2.998853009611659
+  ],
+  [
+   "Talonflame",
+   2.942817816089197
   ]
  ],
  "counters": [
   {
-   "name": "Basculegion",
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
    "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -201,18 +201,6 @@
   },
   {
    "name": "Kingambit",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Archaludon",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Charizard-Mega-Y",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -254,21 +242,21 @@
    "nature": "Adamant"
   },
   {
-   "item": "Wide Lens",
+   "item": "Life Orb",
    "ability": "Queenly Majesty",
    "moves": [
-    "Trop Kick",
-    "High Jump Kick",
+    "Power Whip",
+    "Knock Off",
     "Triple Axel",
     "Protect"
    ],
    "count": 1,
-   "bestPlacing": 6,
-   "bestPlayer": "Tricki",
-   "eventName": "Off Meta Fight Club #7 (NEW Rules)",
-   "eventSlug": "2026-10-15-off-meta-fight-club-7-new-rules",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aca6fc6115c12b73a5a0b4c",
-   "nature": "Adamant"
+   "bestPlacing": 7,
+   "bestPlayer": "JackG",
+   "eventName": "Talon's FIGHT CLUB #111 POKEMON CHAMPIONS REG M-C",
+   "eventSlug": "2026-11-20-talon-s-fight-club-111-pokemon-champions-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8eb068a8383117e3f0b99",
+   "nature": "Jolly"
   }
  ]
 }

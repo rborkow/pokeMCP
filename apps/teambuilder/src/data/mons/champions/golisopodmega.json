@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.11164529999999999,
    "rank": 18,
    "raw": 421562
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.079345,
+   "rank": 22,
+   "raw": 200813
   }
  ],
  "abilities": [
@@ -34,131 +40,119 @@
  "moves": [
   [
    "Leech Life",
-   24.3787491051212
+   24.206121761925147
   ],
   [
    "Iron Head",
-   22.087295960277086
+   21.49197647966423
   ],
   [
    "Protect",
-   20.45070487981709
+   19.414273230548023
   ],
   [
    "Sucker Punch",
-   16.436795657090137
+   17.32872752672977
   ],
   [
    "Swords Dance",
-   5.838129721337307
+   6.445017068819291
   ],
   [
    "Drill Run",
-   4.361502860022218
+   3.518679954804994
   ],
   [
    "Liquidation",
-   1.9311446141523303
+   1.8123592007806704
   ],
   [
    "First Impression",
-   1.8827515989525954
-  ],
-  [
-   "Close Combat",
-   0.7619240030053035
+   1.7208144006918848
   ],
   [
    "Aqua Jet",
-   0.47067135780894187
+   1.122539746442726
+  ],
+  [
+   "Close Combat",
+   0.9283659623936713
   ]
  ],
  "spreads": [
   [
    "Adamant:32/32/0/0/2/0",
-   33.404641935037915
+   29.379850017559733
   ],
   [
    "Brave:32/32/0/0/2/0",
-   9.739826419788086
+   14.223889103677836
   ],
   [
    "Adamant:32/32/0/0/0/2",
-   6.916620499455145
+   6.7002065445881405
   ],
   [
-   "Brave:32/32/2/0/0/0",
-   6.0090794706977455
+   "Adamant:32/32/2/0/0/0",
+   6.273227480441966
   ],
   [
-   "Adamant:32/32/0/0/1/1",
-   4.935238066595218
+   "Adamant:32/31/0/0/1/2",
+   5.1334354205617805
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Archaludon",
-   14.867959909223686
+   13.420487223046793
   ],
   [
    "Pelipper",
-   12.008991483551418
+   13.143990527271015
   ],
   [
    "Sneasler",
-   8.800046133425807
+   9.691173123300869
   ],
   [
    "Basculegion-F",
-   7.6945414954694975
-  ],
-  [
-   "Farigiraf",
-   5.213684972658426
-  ],
-  [
-   "Politoed",
-   4.622537365269267
+   8.805105756627816
   ],
   [
    "Raichu-Mega-X",
-   4.097327241893862
+   5.595130252395028
   ],
   [
-   "Rillaboom",
-   3.1268253011476115
+   "Farigiraf",
+   4.260395143490035
   ],
   [
-   "Grimmsnarl",
-   2.8852490664375794
+   "Indeedee-F",
+   2.6185427284875122
   ],
   [
    "Incineroar",
-   2.3689730298463227
+   2.488239033716521
+  ],
+  [
+   "Politoed",
+   2.484957558941821
+  ],
+  [
+   "Grimmsnarl",
+   2.2403882136593776
   ]
  ],
  "counters": [
   {
-   "name": "Ninetales-Alola",
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Garchomp-Mega-Z",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Swampert-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Indeedee-F",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -170,19 +164,31 @@
    "switchPct": 0
   },
   {
-   "name": "Gardevoir-Mega",
+   "name": "Armarouge",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Basculegion",
+   "name": "Volcarona",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Milotic",
+   "name": "Indeedee-F",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Whimsicott",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Camerupt-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

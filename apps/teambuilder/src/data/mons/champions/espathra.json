@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,178 +17,184 @@
    "usage": 0.019967699999999998,
    "rank": 52,
    "raw": 78944
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.011886,
+   "rank": 67,
+   "raw": 40813
   }
  ],
  "abilities": [
   [
    "Speed Boost",
-   99.68699080746784
+   99.50117329630801
   ],
   [
    "Opportunist",
-   0.2774133388594343
+   0.4752033353258172
   ],
   [
    "Frisk",
-   0.035595853672727655
+   0.023623368366179825
   ]
  ],
  "items": [
   [
    "Electric Seed",
-   56.391987383502396
+   32.62107851128429
   ],
   [
    "Grassy Seed",
-   20.11546977849485
-  ],
-  [
-   "Focus Sash",
-   11.801070954099584
-  ],
-  [
-   "Life Orb",
-   3.29290779380689
-  ],
-  [
-   "Colbur Berry",
-   2.474372435526057
+   25.18891862435046
   ],
   [
    "Psychic Seed",
-   2.4530105608237975
+   19.70683176579101
+  ],
+  [
+   "Focus Sash",
+   8.765184574258463
+  ],
+  [
+   "Colbur Berry",
+   3.424234725969031
   ],
   [
    "Sitrus Berry",
-   0.7680289588557437
+   2.6258202756073286
   ],
   [
-   "Kasib Berry",
-   0.7214507945887104
+   "Life Orb",
+   2.3085076384546066
+  ],
+  [
+   "Twisted Spoon",
+   1.6377025593272754
   ]
  ],
  "moves": [
   [
    "Protect",
-   24.82733948276837
+   24.835975919743394
   ],
   [
    "Lumina Crash",
-   23.601349248670108
-  ],
-  [
-   "Baton Pass",
-   22.63399537136161
+   22.775626081024157
   ],
   [
    "Calm Mind",
-   22.590056248524483
+   18.46269790216827
   ],
   [
-   "Expanding Force",
-   2.202282819674303
-  ],
-  [
-   "Sunny Day",
-   1.0016490789191772
+   "Baton Pass",
+   18.202971615515306
   ],
   [
    "Hypnosis",
-   0.4880525535639388
+   4.983190613972147
   ],
   [
-   "Skill Swap",
-   0.4648052046540646
+   "Feather Dance",
+   4.859992695584039
   ],
   [
-   "Dazzling Gleam",
-   0.46243641091908394
+   "Expanding Force",
+   1.8679233320734037
   ],
   [
    "Stored Power",
-   0.4284970080458096
+   1.2639288429873148
+  ],
+  [
+   "Dazzling Gleam",
+   1.0125332139796084
+  ],
+  [
+   "Skill Swap",
+   0.35753766821274596
   ]
  ],
  "spreads": [
   [
    "Timid:32/0/14/0/2/18",
-   14.079370974949839
+   8.94620343535197
   ],
   [
-   "Timid:32/0/2/0/0/32",
-   7.101270282852634
+   "Timid:31/0/8/0/14/13",
+   4.261458371076178
   ],
   [
-   "Timid:32/0/7/0/14/13",
-   6.512370532190424
+   "Modest:32/0/5/19/0/10",
+   3.40481752673207
   ],
   [
    "Modest:2/0/0/32/0/32",
-   5.581363468509656
+   3.236800229488792
   ],
   [
-   "Timid:22/0/12/0/14/18",
-   5.082353434448924
+   "Bold:30/0/30/0/4/2",
+   3.22143756818492
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
+   "Charizard-Mega-Y",
+   9.255742977437432
+  ],
+  [
    "Archaludon",
-   14.72412090293348
+   8.151948365142973
   ],
   [
    "Politoed",
-   12.561332061097374
+   6.8877635909506125
   ],
   [
    "Raichu-Mega-X",
-   11.335599192488509
-  ],
-  [
-   "Charizard-Mega-Y",
-   9.11877365696814
-  ],
-  [
-   "Rillaboom",
-   5.1633476897480515
-  ],
-  [
-   "Incineroar",
-   4.274372654131802
+   6.528382462480834
   ],
   [
    "Garchomp",
-   3.7671391124212397
+   6.477909363552367
+  ],
+  [
+   "Incineroar",
+   5.959942576823617
+  ],
+  [
+   "Rillaboom",
+   5.563100035024734
+  ],
+  [
+   "Staraptor-Mega",
+   4.666042416357036
+  ],
+  [
+   "Indeedee",
+   4.375121280826385
   ],
   [
    "Floette-Mega",
-   2.2061674013381865
-  ],
-  [
-   "Indeedee-F",
-   2.0915928482612043
-  ],
-  [
-   "Venusaur",
-   2.0614470228094666
+   3.86027978701369
   ]
  ],
  "counters": [
   {
-   "name": "Gardevoir-Mega",
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Gholdengo",
+   "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Sneasler",
+   "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -200,25 +206,25 @@
    "switchPct": 0
   },
   {
-   "name": "Gengar-Mega",
+   "name": "Floette-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Delphox-Mega",
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Venusaur",
+   "name": "Farigiraf",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Raichu-Mega-Y",
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -226,20 +232,37 @@
  ],
  "builds": [
   {
-   "item": "Electric Seed",
+   "item": "Grassy Seed",
+   "ability": "Speed Boost",
+   "moves": [
+    "Protect",
+    "Calm Mind",
+    "Baton Pass",
+    "Stored Power"
+   ],
+   "count": 1,
+   "bestPlacing": 1,
+   "bestPlayer": "Jussito",
+   "eventName": "Tenki's Cart Weekly #128 - Reg M-C",
+   "eventSlug": "2026-11-26-tenki-s-cart-weekly-128-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b007216ada8eea1c94cebc1",
+   "nature": "Timid"
+  },
+  {
+   "item": "Psychic Seed",
    "ability": "Speed Boost",
    "moves": [
     "Lumina Crash",
-    "Calm Mind",
-    "Baton Pass",
+    "Hypnosis",
+    "Feather Dance",
     "Protect"
    ],
-   "count": 4,
-   "bestPlacing": 3,
-   "bestPlayer": "MuggyV2",
-   "eventName": "Friday Fight Night 78! $50 Prize & Team Report",
-   "eventSlug": "2026-10-23-friday-fight-night-78-50-prize-team-report",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad313aa115c12b73a5a5e74",
+   "count": 1,
+   "bestPlacing": 4,
+   "bestPlayer": "Spindaa",
+   "eventName": "Alpensee Tour (Reg M-C) #85",
+   "eventSlug": "2026-11-25-alpensee-tour-reg-m-c-85",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8f15d115c12b73a5a907e",
    "nature": "Bold"
   },
   {
@@ -251,29 +274,12 @@
     "Lumina Crash",
     "Baton Pass"
    ],
-   "count": 2,
+   "count": 1,
    "bestPlacing": 5,
    "bestPlayer": "sinistchacha",
    "eventName": "EXTRA LIFE - CHILDRENS HOSPITAL CHARITY TOURNAMENT",
    "eventSlug": "2026-11-07-extra-life-childrens-hospital-charity-tournament",
    "sourceUrl": "https://play.limitlesstcg.com/tournament/6aeabf35e94eae0f94746e72",
-   "nature": "Timid"
-  },
-  {
-   "item": "Grassy Seed",
-   "ability": "Speed Boost",
-   "moves": [
-    "Protect",
-    "Calm Mind",
-    "Baton Pass",
-    "Stored Power"
-   ],
-   "count": 1,
-   "bestPlacing": 7,
-   "bestPlayer": "Jussito",
-   "eventName": "VGC Indigo League #4 (Prize: Eternal Floette)",
-   "eventSlug": "2026-10-23-vgc-indigo-league-4-prize-eternal-floette",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6abb9694783097f8dcb73471",
    "nature": "Timid"
   }
  ]

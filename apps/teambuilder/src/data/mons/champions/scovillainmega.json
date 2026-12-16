@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.011976599999999999,
    "rank": 66,
    "raw": 42697
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0183177,
+   "rank": 51,
+   "raw": 35572
   }
  ],
  "abilities": [
@@ -34,113 +40,113 @@
  "moves": [
   [
    "Rage Powder",
-   24.796161412349797
+   24.624273940794854
   ],
   [
    "Protect",
-   24.39892284369982
+   24.045551790180568
   ],
   [
    "Overheat",
-   20.00633202260106
+   18.623677411524444
   ],
   [
    "Giga Drain",
-   14.090707333378377
+   14.928823028331786
   ],
   [
    "Leech Seed",
-   9.313281802541272
+   10.264782916768985
   ],
   [
    "Flamethrower",
-   4.290702123711929
+   5.541614035649831
   ],
   [
    "Super Fang",
-   1.1110649489142284
+   0.6814170554276195
   ],
   [
-   "Spicy Extract",
-   0.3266517573127045
-  ],
-  [
-   "Energy Ball",
-   0.2895621324085471
+   "Fire Spin",
+   0.2750148225166541
   ],
   [
    "Leaf Storm",
-   0.2629787592117459
+   0.21288281627559924
+  ],
+  [
+   "Burning Jealousy",
+   0.1348122253092045
   ]
  ],
  "spreads": [
   [
-   "Bold:32/0/32/0/2/0",
-   9.515241667540414
+   "Bold:32/0/15/0/19/0",
+   9.86921807413827
+  ],
+  [
+   "Calm:31/0/10/0/25/0",
+   8.765593424005717
   ],
   [
    "Calm:32/0/19/0/15/0",
-   7.860297572059462
+   8.205330598519303
   ],
   [
-   "Bold:32/0/15/0/19/0",
-   5.655084386533214
+   "Bold:32/0/24/0/10/0",
+   7.358501037268699
   ],
   [
-   "Bold:32/0/19/0/15/0",
-   4.543781695218456
-  ],
-  [
-   "Bold:31/0/27/0/8/0",
-   3.009140371186952
+   "Bold:32/0/10/0/24/0",
+   5.227014201639861
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
+   "Basculegion",
+   8.651334283528517
+  ],
+  [
    "Sneasler",
-   9.113373611618695
+   8.563243074593249
   ],
   [
    "Kingambit",
-   8.313134804705633
-  ],
-  [
-   "Basculegion",
-   7.554177966684547
-  ],
-  [
-   "Froslass-Mega",
-   6.711483442219931
+   7.923417964632389
   ],
   [
    "Archaludon",
-   6.090989259465078
+   7.311397624864228
+  ],
+  [
+   "Froslass-Mega",
+   6.0284267877458415
   ],
   [
    "Lycanroc-Dusk",
-   5.4311759561142
+   5.94609482441262
   ],
   [
-   "Politoed",
-   3.9273422494379955
+   "Grimmsnarl",
+   5.411399816741637
   ],
   [
-   "Incineroar",
-   3.3872810363313146
-  ],
-  [
-   "Espathra",
-   3.3295811526164747
+   "Pelipper",
+   4.422511225779267
   ],
   [
    "Gholdengo",
-   2.616695435475396
+   3.330662068320062
+  ],
+  [
+   "Politoed",
+   3.030880995438609
   ]
  ],
  "counters": [
   {
-   "name": "Indeedee-F",
+   "name": "Farigiraf",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -152,25 +158,19 @@
    "switchPct": 0
   },
   {
-   "name": "Farigiraf",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
    "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Kingambit",
+   "name": "Indeedee-F",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Pelipper",
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -182,7 +182,13 @@
    "switchPct": 0
   },
   {
-   "name": "Sneasler",
+   "name": "Kingambit",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Whimsicott",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,196 +17,196 @@
    "usage": 0.021004000000000002,
    "rank": 51,
    "raw": 93862
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.022773599999999998,
+   "rank": 48,
+   "raw": 60411
   }
  ],
  "abilities": [
   [
    "Friend Guard",
-   56.324014661512436
+   56.48683204666251
   ],
   [
    "Technician",
-   43.64264924523245
+   43.48886409449499
   ],
   [
    "Cheek Pouch",
-   0.03333609325511449
+   0.024303858842496258
   ]
  ],
  "items": [
   [
    "Wide Lens",
-   43.826640047008176
+   42.547508834132955
   ],
   [
    "Chople Berry",
-   27.94361510198874
+   31.409248708037474
   ],
   [
    "Focus Sash",
-   14.469537760947143
+   17.42835446306555
   ],
   [
    "Sitrus Berry",
-   7.939048177430386
+   2.746352422186835
   ],
   [
    "Rocky Helmet",
-   2.990958283479232
-  ],
-  [
-   "Lum Berry",
-   0.7621303129805898
+   2.626952992521202
   ],
   [
    "King's Rock",
-   0.5965859352857366
+   2.2754265755868253
+  ],
+  [
+   "Silk Scarf",
+   0.18471902180053895
   ],
   [
    "Mental Herb",
-   0.5713899301665565
+   0.1509972288179827
   ]
  ],
  "moves": [
   [
    "Follow Me",
-   24.040313317888298
+   23.535212834918134
   ],
   [
    "Protect",
-   20.08347354281534
+   18.383687514045807
   ],
   [
    "Population Bomb",
-   11.99899973220776
-  ],
-  [
-   "Taunt",
-   8.815084551107628
-  ],
-  [
-   "Super Fang",
-   8.257061956771947
-  ],
-  [
-   "Feint",
-   6.7087364040067765
+   12.083744531897036
   ],
   [
    "Encore",
-   4.394344665293404
+   9.771279312816029
+  ],
+  [
+   "Taunt",
+   6.871381638343253
+  ],
+  [
+   "Super Fang",
+   6.843180457229154
   ],
   [
    "Helping Hand",
-   3.9879555343710402
+   6.422916093756361
   ],
   [
-   "Beat Up",
-   2.1276711936605865
+   "Feint",
+   5.682067804719971
   ],
   [
-   "U-turn",
-   2.0152262147123206
+   "After You",
+   2.2207448432528984
+  ],
+  [
+   "Baton Pass",
+   2.1162620841863404
   ]
  ],
  "spreads": [
   [
    "Jolly:2/32/0/0/0/32",
-   32.13229888149545
-  ],
-  [
-   "Jolly:32/0/2/0/0/32",
-   8.802389510176429
+   38.511312632227224
   ],
   [
    "Timid:32/0/0/0/2/32",
-   7.028072769751785
+   13.80043205006403
   ],
   [
    "Timid:32/0/2/0/0/32",
-   4.436199828672778
+   6.632734240665301
   ],
   [
-   "Jolly:32/2/0/0/0/32",
-   3.451621318251337
+   "Timid:32/0/1/0/1/32",
+   5.888321871963722
+  ],
+  [
+   "Jolly:32/0/2/0/0/32",
+   4.437405348802017
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Rillaboom",
-   5.448169767882999
+   "Gengar-Mega",
+   6.1307673298364485
   ],
   [
-   "Sneasler",
-   5.270450717334285
+   "Rillaboom",
+   5.883912481401883
   ],
   [
    "Incineroar",
-   4.8832389898891275
-  ],
-  [
-   "Farigiraf",
-   4.116666706704003
-  ],
-  [
-   "Gengar-Mega",
-   3.856596738550532
-  ],
-  [
-   "Floette-Mega",
-   3.286783203847797
+   4.8814883098269775
   ],
   [
    "Basculegion",
-   3.191880368867612
+   4.880990047154931
+  ],
+  [
+   "Farigiraf",
+   4.309890345201022
+  ],
+  [
+   "Whimsicott",
+   4.27502755838862
+  ],
+  [
+   "Floette-Mega",
+   4.172812668147251
+  ],
+  [
+   "Archaludon",
+   2.8381165534063535
   ],
   [
    "Kingambit",
-   3.0541610556321146
+   2.7243085133194884
   ],
   [
-   "Indeedee-F",
-   2.735737594388242
-  ],
-  [
-   "Blastoise-Mega",
-   2.437616975626946
+   "Sableye",
+   2.5974784226777214
   ]
  ],
  "counters": [
   {
+   "name": "Indeedee-F",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Charizard-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Kingambit",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
    "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Armarouge",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Milotic",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Gholdengo",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Staraptor-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sylveon",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -218,13 +218,36 @@
    "switchPct": 0
   },
   {
-   "name": "Rillaboom",
+   "name": "Archaludon",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Farigiraf",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   }
  ],
  "builds": [
+  {
+   "item": "Wide Lens",
+   "ability": "Technician",
+   "moves": [
+    "Population Bomb",
+    "After You",
+    "Follow Me",
+    "Protect"
+   ],
+   "count": 2,
+   "bestPlacing": 2,
+   "bestPlayer": "Syncher",
+   "eventName": "Off Meta Fight Club #9",
+   "eventSlug": "2026-11-05-off-meta-fight-club-9",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae3dd6680a8f79408d21452",
+   "nature": "Jolly"
+  },
   {
    "item": "Sitrus Berry",
    "ability": "Friend Guard",
@@ -234,47 +257,30 @@
     "Taunt",
     "Super Fang"
    ],
-   "count": 2,
-   "bestPlacing": 1,
-   "bestPlayer": "Ariesxvgc",
-   "eventName": "Off Meta Fight Club #8 ($40 USD prize pool)",
-   "eventSlug": "2026-10-29-off-meta-fight-club-8-40-usd-prize-pool",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ada821a97e21d82e5c6cc67",
-   "nature": "Bold"
-  },
-  {
-   "item": "Wide Lens",
-   "ability": "Technician",
-   "moves": [
-    "Population Bomb",
-    "Follow Me",
-    "After You",
-    "Protect"
-   ],
    "count": 1,
-   "bestPlacing": 2,
-   "bestPlayer": "Syncher",
+   "bestPlacing": 4,
+   "bestPlayer": "SeroSmurf",
    "eventName": "Off Meta Fight Club #9",
    "eventSlug": "2026-11-05-off-meta-fight-club-9",
    "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae3dd6680a8f79408d21452",
-   "nature": "Jolly"
+   "nature": "Bold"
   },
   {
-   "item": "Wide Lens",
-   "ability": "Technician",
+   "item": "Focus Sash",
+   "ability": "Friend Guard",
    "moves": [
-    "Population Bomb",
-    "Follow Me",
+    "Helping Hand",
+    "Super Fang",
     "Protect",
-    "Taunt"
+    "Follow Me"
    ],
    "count": 1,
-   "bestPlacing": 2,
-   "bestPlayer": "Kojay",
-   "eventName": "Tuesday Throwdowns #2 ($50 for the Winner!)",
-   "eventSlug": "2026-10-27-tuesday-throwdowns-2-50-for-the-winner",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8e3398a8383117e3f0b5b",
-   "nature": "Jolly"
+   "bestPlacing": 6,
+   "bestPlayer": "shaikhvgc786",
+   "eventName": "Off Meta Fight Club #13 (No restrictions) M-D",
+   "eventSlug": "2026-12-03-off-meta-fight-club-13-no-restrictions-m-d",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b0ccc55ada8eea1c94d5c33",
+   "nature": "Timid"
   }
  ]
 }

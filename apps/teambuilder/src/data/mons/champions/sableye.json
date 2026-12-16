@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,196 +17,172 @@
    "usage": 0.0095663,
    "rank": 70,
    "raw": 95265
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.011125000000000001,
+   "rank": 71,
+   "raw": 79524
   }
  ],
  "abilities": [
   [
    "Prankster",
-   99.73990881153973
+   99.72743017652428
   ],
   [
    "Keen Eye",
-   0.26004722805929337
+   0.27256981623859466
   ],
   [
    "Stall",
-   0.0000439604009738307
+   7.2371246667399185e-9
   ]
  ],
  "items": [
   [
    "Light Clay",
-   41.798521621058306
+   42.411269313701496
   ],
   [
    "Roseli Berry",
-   32.96413335763577
-  ],
-  [
-   "Sitrus Berry",
-   8.73543091771386
+   25.809602320371
   ],
   [
    "Focus Sash",
-   6.244966068368041
+   11.877098499499898
   ],
   [
-   "Eject Button",
-   2.728357793414115
+   "Sitrus Berry",
+   8.458560635246496
+  ],
+  [
+   "Mental Herb",
+   3.8051965107429195
   ],
   [
    "Damp Rock",
-   1.3845297748327212
+   2.418960876052853
   ],
   [
-   "Rocky Helmet",
-   1.278534846668317
+   "Eject Button",
+   2.021354336432198
   ],
   [
-   "Wide Lens",
-   1.2700724300646373
+   "Leftovers",
+   0.9209990467454604
   ]
  ],
  "moves": [
   [
    "Light Screen",
-   14.967106700639546
+   14.35045469434278
   ],
   [
    "Reflect",
-   12.377435380198387
-  ],
-  [
-   "Encore",
-   11.752859884223248
-  ],
-  [
-   "Rain Dance",
-   10.722401560376762
-  ],
-  [
-   "Foul Play",
-   8.751196191942864
-  ],
-  [
-   "Disable",
-   7.970528825180306
-  ],
-  [
-   "Fake Out",
-   7.584566403296645
+   12.521276873306544
   ],
   [
    "Will-O-Wisp",
-   7.196441740994441
+   11.198237755504575
   ],
   [
-   "Quash",
-   4.010490501346794
+   "Encore",
+   10.066091381029134
+  ],
+  [
+   "Rain Dance",
+   8.762386897837342
+  ],
+  [
+   "Foul Play",
+   8.22942315603743
+  ],
+  [
+   "Fake Out",
+   8.141966376417342
   ],
   [
    "Taunt",
-   3.5318620059785006
+   5.247828829291822
+  ],
+  [
+   "Quash",
+   5.131279942283609
+  ],
+  [
+   "Disable",
+   5.127838729659389
   ]
  ],
  "spreads": [
   [
    "Calm:32/0/2/0/32/0",
-   9.538094068858708
+   21.75981766961449
   ],
   [
-   "Careful:32/0/9/0/25/0",
-   6.398262695491054
+   "Calm:32/0/9/0/25/0",
+   6.078653463185806
+  ],
+  [
+   "Relaxed:32/0/32/0/2/0",
+   4.128096531001039
   ],
   [
    "Bold:32/0/32/0/2/0",
-   5.447859107281296
-  ],
-  [
-   "Relaxed:32/0/15/0/19/0",
-   5.305279553151525
+   3.878849593611064
   ],
   [
    "Sassy:32/0/9/0/25/0",
-   4.90176431406696
+   3.311061996557105
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Archaludon",
-   8.259405392614774
-  ],
-  [
-   "Pelipper",
-   5.369907148164311
-  ],
-  [
-   "Swampert-Mega",
-   3.9773417629998886
-  ],
-  [
-   "Sinistcha",
-   3.9541305611394275
-  ],
-  [
-   "Rillaboom",
-   3.602940356499952
-  ],
-  [
-   "Sneasler",
-   2.916284678330118
-  ],
-  [
-   "Golisopod-Mega",
-   2.849848340245681
+   6.837019843861808
   ],
   [
    "Maushold",
-   2.6110900970162305
+   5.317237844095941
   ],
   [
-   "Basculegion",
-   2.5489557580196456
+   "Pelipper",
+   4.949417092067947
   ],
   [
-   "Incineroar",
-   2.4307571411413087
+   "Rillaboom",
+   3.463435338245968
+  ],
+  [
+   "Overqwil",
+   3.4520946240303276
+  ],
+  [
+   "Audino",
+   3.4093136208767305
+  ],
+  [
+   "Zoroark-Hisui",
+   3.3707039848690905
+  ],
+  [
+   "Malamar-Mega",
+   3.1599931390439657
+  ],
+  [
+   "Charizard-Mega-Y",
+   2.8444563052422702
+  ],
+  [
+   "Golisopod-Mega",
+   2.4284954636656413
   ]
  ],
  "counters": [
   {
    "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Gholdengo",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Basculegion",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Indeedee-F",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -218,13 +194,71 @@
    "switchPct": 0
   },
   {
+   "name": "Sneasler",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Charizard-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
    "name": "Garchomp",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Kingambit",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   }
  ],
  "builds": [
+  {
+   "item": "Sitrus Berry",
+   "ability": "Prankster",
+   "moves": [
+    "Protect",
+    "Disable",
+    "Encore",
+    "Rain Dance"
+   ],
+   "count": 1,
+   "bestPlacing": 1,
+   "bestPlayer": "shaikhvgc786",
+   "eventName": "Off Meta Fight Club #12",
+   "eventSlug": "2026-11-26-off-meta-fight-club-12",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6affb0bd9c256f7bbd24067e",
+   "nature": "Calm"
+  },
+  {
+   "item": "Focus Sash",
+   "ability": "Prankster",
+   "moves": [
+    "Disable",
+    "Detect",
+    "Encore",
+    "Fake Out"
+   ],
+   "count": 1,
+   "bestPlacing": 3,
+   "bestPlayer": "ALVIN Rambano",
+   "eventName": "Team Philippines @ VRWC 2026: Tryouts #1 🇵🇭 ONLY",
+   "eventSlug": "2026-11-15-team-philippines-vrwc-2026-tryouts-1-only",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aef2c0cc931f53978d957f8",
+   "nature": "Impish"
+  },
   {
    "item": "Light Clay",
    "ability": "Prankster",
@@ -237,40 +271,6 @@
    "count": 1,
    "bestPlacing": 3,
    "bestPlayer": "LD_067",
-   "eventName": "Off Meta Fight Club #9",
-   "eventSlug": "2026-11-05-off-meta-fight-club-9",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae3dd6680a8f79408d21452",
-   "nature": "Calm"
-  },
-  {
-   "item": "Sitrus Berry",
-   "ability": "Prankster",
-   "moves": [
-    "Quash",
-    "Rain Dance",
-    "Encore",
-    "Disable"
-   ],
-   "count": 1,
-   "bestPlacing": 6,
-   "bestPlayer": "Zuan",
-   "eventName": "Off Meta Fight Club #9",
-   "eventSlug": "2026-11-05-off-meta-fight-club-9",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae3dd6680a8f79408d21452",
-   "nature": "Careful"
-  },
-  {
-   "item": "Light Clay",
-   "ability": "Prankster",
-   "moves": [
-    "Reflect",
-    "Light Screen",
-    "Rain Dance",
-    "Encore"
-   ],
-   "count": 1,
-   "bestPlacing": 7,
-   "bestPlayer": "vishnu21",
    "eventName": "Off Meta Fight Club #9",
    "eventSlug": "2026-11-05-off-meta-fight-club-9",
    "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae3dd6680a8f79408d21452",

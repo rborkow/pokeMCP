@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,178 +17,196 @@
    "usage": 0.1683663,
    "rank": 9,
    "raw": 547098
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.1506187,
+   "rank": 12,
+   "raw": 327918
   }
  ],
  "abilities": [
   [
    "Armor Tail",
-   98.37593064375494
+   98.7823409985748
   ],
   [
    "Sap Sipper",
-   1.3216519167253173
+   0.9018015576206416
   ],
   [
    "Cud Chew",
-   0.3024174395197458
+   0.31585744380454794
   ]
  ],
  "items": [
   [
    "Sitrus Berry",
-   74.34557613002582
+   74.51054103031377
   ],
   [
    "Colbur Berry",
-   11.036143677614316
-  ],
-  [
-   "Focus Sash",
-   4.199563175929842
+   14.561794918091492
   ],
   [
    "Grassy Seed",
-   2.734070507847745
-  ],
-  [
-   "Psychic Seed",
-   1.531497030420934
-  ],
-  [
-   "Life Orb",
-   1.3328107453922595
-  ],
-  [
-   "Mental Herb",
-   0.8956611508591065
+   1.8978618298997763
   ],
   [
    "Rocky Helmet",
-   0.8304222039365425
+   1.4799129778830864
+  ],
+  [
+   "Leftovers",
+   1.3293573461405241
+  ],
+  [
+   "Silk Scarf",
+   1.2969079452138383
+  ],
+  [
+   "Life Orb",
+   1.1550735682055633
+  ],
+  [
+   "Mental Herb",
+   0.9780147758759582
   ]
  ],
  "moves": [
   [
    "Trick Room",
-   23.956609818928232
+   24.363484641745014
   ],
   [
    "Helping Hand",
-   15.638148352649756
+   15.51820454564779
   ],
   [
    "Psychic",
-   15.01702272339506
+   15.275658701875718
   ],
   [
    "Protect",
-   11.309358700232504
+   13.52751497269781
   ],
   [
    "Thunderbolt",
-   9.489671996393769
+   7.2474301664043255
   ],
   [
    "Expanding Force",
-   5.945363005803436
+   5.022291845279198
   ],
   [
    "Hyper Voice",
-   4.006381463303231
+   4.360642627016529
   ],
   [
    "Imprison",
-   3.0152302710474097
+   3.734926225201561
   ],
   [
    "Twin Beam",
-   2.482802545254787
+   2.4934996362894104
   ],
   [
    "Roar",
-   1.477445530123236
+   1.4438707614587578
   ]
  ],
  "spreads": [
   [
-   "Bold:29/0/20/0/17/0",
-   5.681312537834871
+   "Calm:31/0/15/0/20/0",
+   5.052233718576478
+  ],
+  [
+   "Modest:2/0/0/32/0/32",
+   3.6814367072326557
+  ],
+  [
+   "Bold:32/0/20/0/14/0",
+   2.820694049306397
   ],
   [
    "Bold:27/0/20/0/19/0",
-   3.8802348831224687
+   2.7304394321399585
   ],
   [
-   "Quiet:32/0/32/2/0/0",
-   2.990921043528181
-  ],
-  [
-   "Relaxed:32/0/20/0/14/0",
-   2.511186336637008
-  ],
-  [
-   "Sassy:29/0/16/0/21/0",
-   2.0998247709532514
+   "Bold:31/0/21/0/14/0",
+   2.6735523173207016
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Charizard-Mega-Y",
-   7.417411877809671
-  ],
-  [
    "Incineroar",
-   6.624661007469163
-  ],
-  [
-   "Sylveon",
-   6.150360010903575
+   7.471016241243916
   ],
   [
    "Kingambit",
-   6.044926051377655
+   6.227967541110812
   ],
   [
    "Rillaboom",
-   4.520868228826714
+   6.000916872287995
   ],
   [
-   "Sneasler",
-   4.409854643213192
+   "Sylveon",
+   5.999026145839854
+  ],
+  [
+   "Charizard-Mega-Y",
+   5.23585103994913
+  ],
+  [
+   "Camerupt-Mega",
+   4.258594078096797
+  ],
+  [
+   "Raichu-Mega-Y",
+   3.647983751483161
   ],
   [
    "Garchomp",
-   4.306903379944609
+   3.3798169028899636
   ],
   [
-   "Archaludon",
-   3.800668207600076
+   "Sneasler",
+   3.015306263845435
   ],
   [
-   "Garchomp-Mega-Z",
-   3.6192498562930853
-  ],
-  [
-   "Golisopod-Mega",
-   3.4572448187287157
+   "Torkoal",
+   2.8331870282684757
   ]
  ],
  "counters": [
   {
-   "name": "Staraptor-Mega",
+   "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Sneasler",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Pelipper",
+   "name": "Tyranitar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Glimmora",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Pyroar-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -200,25 +218,13 @@
    "switchPct": 0
   },
   {
-   "name": "Rillaboom",
+   "name": "Camerupt-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Dragapult",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Armarouge",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Dragonite-Mega",
+   "name": "Milotic",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -234,47 +240,47 @@
     "Trick Room",
     "Protect"
    ],
-   "count": 19,
+   "count": 28,
    "bestPlacing": 1,
-   "bestPlayer": "Oinky",
-   "eventName": "ValkrixVGC Champions League #09 |Shiny Golisopod |",
-   "eventSlug": "2026-11-08-valkrixvgc-champions-league-09-shiny-golisopod",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae1525c22fd412b92a4e70c",
-   "nature": "Sassy"
+   "bestPlayer": "CptAuroOG",
+   "eventName": "London Corviknights VGC Weekly Tour 23!",
+   "eventSlug": "2026-11-26-london-corviknights-vgc-weekly-tour-23",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad74367115c12b73a5a83b3",
+   "nature": "Calm"
   },
   {
    "item": "Sitrus Berry",
    "ability": "Armor Tail",
    "moves": [
     "Psychic",
-    "Helping Hand",
+    "Trick Room",
     "Thunderbolt",
-    "Trick Room"
+    "Helping Hand"
    ],
-   "count": 13,
+   "count": 6,
    "bestPlacing": 1,
    "bestPlayer": "Abnaa",
    "eventName": "VGC Indigo League #6 (Prize: Eternal Floette)",
    "eventSlug": "2026-11-06-vgc-indigo-league-6-prize-eternal-floette",
    "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac9e84b115c12b73a5a05a9",
-   "nature": "Bold"
+   "nature": "Relaxed"
   },
   {
    "item": "Sitrus Berry",
    "ability": "Armor Tail",
    "moves": [
-    "Thunderbolt",
     "Psychic",
+    "Thunderbolt",
     "Trick Room",
     "Protect"
    ],
-   "count": 8,
+   "count": 6,
    "bestPlacing": 1,
-   "bestPlayer": "138mysx",
-   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#80",
-   "eventSlug": "2026-10-28-sitrus-series-champions-mc-80",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac965538a8383117e3e813d",
-   "nature": "Bold"
+   "bestPlayer": "Sela133VII",
+   "eventName": "Alpensee Tour (Reg M-C) #85",
+   "eventSlug": "2026-11-25-alpensee-tour-reg-m-c-85",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8f15d115c12b73a5a907e",
+   "nature": "Relaxed"
   }
  ]
 }

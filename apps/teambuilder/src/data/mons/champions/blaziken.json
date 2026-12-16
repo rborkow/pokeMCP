@@ -1,0 +1,258 @@
+{
+ "id": "blaziken",
+ "name": "Blaziken",
+ "slug": "champions",
+ "formatId": "gen9championsvgc2026regmc",
+ "formatLabel": "Pokémon Champions — Regulation M-C",
+ "dataThrough": "2026-11",
+ "history": [
+  {
+   "month": "2026-09",
+   "usage": 0.005365,
+   "rank": 96,
+   "raw": 29231
+  },
+  {
+   "month": "2026-10",
+   "usage": 0.0042043,
+   "rank": 107,
+   "raw": 33491
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0059487,
+   "rank": 90,
+   "raw": 30456
+  }
+ ],
+ "abilities": [
+  [
+   "Speed Boost",
+   99.4836361119883
+  ],
+  [
+   "Blaze",
+   0.5163638880116995
+  ]
+ ],
+ "items": [
+  [
+   "Focus Sash",
+   51.696178059523625
+  ],
+  [
+   "Life Orb",
+   40.82019455624089
+  ],
+  [
+   "Shuca Berry",
+   1.4650013994141224
+  ],
+  [
+   "White Herb",
+   0.9258016921084056
+  ],
+  [
+   "Wide Lens",
+   0.630482266979251
+  ],
+  [
+   "Psychic Seed",
+   0.5658758445643767
+  ],
+  [
+   "Charcoal",
+   0.46757383931590873
+  ],
+  [
+   "Leftovers",
+   0.3958706248393781
+  ]
+ ],
+ "moves": [
+  [
+   "Detect",
+   14.703294516975687
+  ],
+  [
+   "Aura Sphere",
+   11.879948649608547
+  ],
+  [
+   "Close Combat",
+   10.720389342815128
+  ],
+  [
+   "Coaching",
+   10.377376542387266
+  ],
+  [
+   "Heat Wave",
+   10.301061159949375
+  ],
+  [
+   "Protect",
+   10.155074429372474
+  ],
+  [
+   "Flare Blitz",
+   9.616058866437866
+  ],
+  [
+   "Rock Slide",
+   6.331487709806782
+  ],
+  [
+   "Overheat",
+   2.812821493724658
+  ],
+  [
+   "Stone Edge",
+   2.7490071965700356
+  ]
+ ],
+ "spreads": [
+  [
+   "Modest:2/0/0/32/0/32",
+   24.964552927652846
+  ],
+  [
+   "Adamant:2/32/0/0/0/32",
+   23.125719191380163
+  ],
+  [
+   "Timid:2/0/0/32/0/32",
+   14.017924691067766
+  ],
+  [
+   "Jolly:2/32/0/0/0/32",
+   7.264283021421764
+  ],
+  [
+   "Adamant:4/30/0/0/0/32",
+   5.979129015139276
+  ]
+ ],
+ "teraTypes": [],
+ "teammates": [
+  [
+   "Rillaboom",
+   9.558117469396285
+  ],
+  [
+   "Kingambit",
+   5.155321586337092
+  ],
+  [
+   "Indeedee-F",
+   5.058539184555203
+  ],
+  [
+   "Milotic",
+   4.314724390645659
+  ],
+  [
+   "Froslass-Mega",
+   4.268440483289073
+  ],
+  [
+   "Salamence-Mega",
+   4.245094847566813
+  ],
+  [
+   "Garchomp",
+   3.5296520428630838
+  ],
+  [
+   "Metagross-Mega",
+   3.17288487665649
+  ],
+  [
+   "Gholdengo",
+   2.9387470678112466
+  ],
+  [
+   "Sinistcha",
+   2.8473601852998343
+  ]
+ ],
+ "counters": [
+  {
+   "name": "Sneasler",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Kingambit",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  }
+ ],
+ "builds": [
+  {
+   "item": "Blazikenite",
+   "ability": "Speed Boost",
+   "moves": [
+    "Flare Blitz",
+    "Rock Slide",
+    "Close Combat",
+    "Detect"
+   ],
+   "count": 4,
+   "bestPlacing": 1,
+   "bestPlayer": "P4bloL",
+   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#84",
+   "eventSlug": "2026-11-25-sitrus-series-champions-mc-84",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af5b1c900d53a11f5b91f07",
+   "nature": "Adamant"
+  },
+  {
+   "item": "Blazikenite",
+   "ability": "Speed Boost",
+   "moves": [
+    "Rock Slide",
+    "Flare Blitz",
+    "Close Combat",
+    "Protect"
+   ],
+   "count": 2,
+   "bestPlacing": 1,
+   "bestPlayer": "shaikhvgc786",
+   "eventName": "Off Meta Fight Club #12",
+   "eventSlug": "2026-11-26-off-meta-fight-club-12",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6affb0bd9c256f7bbd24067e",
+   "nature": "Adamant"
+  },
+  {
+   "item": "blazikenite",
+   "ability": "Speed Boost",
+   "moves": [
+    "Detect",
+    "Flare Blitz",
+    "Close Combat",
+    "Rock Slide"
+   ],
+   "count": 1,
+   "bestPlacing": 2,
+   "bestPlayer": "TheGoatedGuy",
+   "eventName": "Synergy Saga - S3 (₹750 cash prize)",
+   "eventSlug": "2026-11-09-synergy-saga-s3-750-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae8a4f20d00101b48bf4975",
+   "nature": "Adamant"
+  }
+ ]
+}

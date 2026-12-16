@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,160 +17,178 @@
    "usage": 0.318257,
    "rank": 3,
    "raw": 975634
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.3128569,
+   "rank": 4,
+   "raw": 615669
   }
  ],
  "abilities": [
   [
    "Intimidate",
-   99.79233638282548
+   99.85779517341366
   ],
   [
    "Blaze",
-   0.20766361717451975
+   0.14220482658633557
   ]
  ],
  "items": [
   [
    "Sitrus Berry",
-   62.8310076016353
+   61.43112895254982
   ],
   [
    "Chople Berry",
-   16.934874584154734
-  ],
-  [
-   "Passho Berry",
-   5.84538732780622
-  ],
-  [
-   "Rocky Helmet",
-   3.1956189393687664
+   15.572853731473934
   ],
   [
    "White Herb",
-   3.1069531875197542
+   5.9567669698916355
   ],
   [
-   "Leftovers",
-   2.2681816621103046
-  ],
-  [
-   "Life Orb",
-   2.058825199769361
+   "Passho Berry",
+   4.532973891788774
   ],
   [
    "Charcoal",
-   1.3187819309847426
+   4.052451972981617
+  ],
+  [
+   "Leftovers",
+   2.6144111687432368
+  ],
+  [
+   "Rocky Helmet",
+   2.0209165220067966
+  ],
+  [
+   "Life Orb",
+   1.7074059337168515
   ]
  ],
  "moves": [
   [
    "Fake Out",
-   24.69449793044959
+   24.865324719298933
   ],
   [
    "Parting Shot",
-   23.88061885039285
+   23.586156357361638
   ],
   [
    "Flare Blitz",
-   23.27761571351822
+   23.12410923350145
   ],
   [
    "Darkest Lariat",
-   9.60658625799553
+   8.518283937079223
   ],
   [
    "Throat Chop",
-   8.973375822249501
+   7.928076790263034
   ],
   [
    "Protect",
-   3.4013641243534947
-  ],
-  [
-   "Snarl",
-   2.1820201345307653
+   4.243347174649361
   ],
   [
    "Helping Hand",
-   1.332527979349502
+   2.5778981146841082
+  ],
+  [
+   "Snarl",
+   2.1577536193756535
   ],
   [
    "Close Combat",
-   0.8422119863275457
+   0.8949534781819695
   ],
   [
    "Taunt",
-   0.5724579596295534
+   0.86819657012468
   ]
  ],
  "spreads": [
   [
+   "Careful:28/0/2/0/10/26",
+   5.574082310001476
+  ],
+  [
+   "Careful:30/0/13/0/21/2",
+   3.9903568836457635
+  ],
+  [
    "Sassy:31/0/15/0/20/0",
-   3.705537621728493
-  ],
-  [
-   "Careful:32/0/14/0/20/0",
-   3.0904779297774105
-  ],
-  [
-   "Impish:32/0/16/0/17/1",
-   2.7171536311985047
-  ],
-  [
-   "Impish:30/0/20/0/14/2",
-   2.3570742978397634
+   3.8346192920132802
   ],
   [
    "Sassy:32/0/14/0/20/0",
-   1.708907696945515
+   2.6031860971126815
+  ],
+  [
+   "Careful:32/0/14/0/20/0",
+   2.5424953034148214
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Rillaboom",
-   11.275508583776707
+   12.411885381284016
   ],
   [
    "Sneasler",
-   4.784371848437913
+   7.386302633073304
   ],
   [
    "Floette-Mega",
-   4.570873645156242
+   5.829831477226881
   ],
   [
-   "Garchomp",
-   4.203822659595394
+   "Kingambit",
+   5.0634974534528885
   ],
   [
    "Raichu-Mega-Y",
-   4.0751803412595615
+   4.139343384714392
   ],
   [
-   "Garchomp-Mega-Z",
-   3.7891911253578394
-  ],
-  [
-   "Charizard-Mega-Y",
-   3.6563354799076144
-  ],
-  [
-   "Sylveon",
-   3.58367929852867
+   "Gengar-Mega",
+   3.6993432984944237
   ],
   [
    "Farigiraf",
-   3.504620049542468
+   3.5967715352660026
   ],
   [
-   "Gholdengo",
-   3.5018117664805106
+   "Basculegion",
+   3.089044424125086
+  ],
+  [
+   "Sinistcha",
+   2.761177626707219
+  ],
+  [
+   "Garchomp",
+   2.594277864692476
   ]
  ],
  "counters": [
+  {
+   "name": "Pelipper",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Kingambit",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
   {
    "name": "Rillaboom",
    "score": 0,
@@ -178,43 +196,31 @@
    "switchPct": 0
   },
   {
-   "name": "Archaludon",
+   "name": "Golisopod-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Overqwil",
+   "name": "Farigiraf",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Garchomp",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Raichu-Mega-Y",
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Salamence-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Tyranitar-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Corviknight",
+   "name": "Garchomp-Mega-Z",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -227,50 +233,50 @@
    "moves": [
     "Fake Out",
     "Flare Blitz",
-    "Throat Chop",
-    "Parting Shot"
-   ],
-   "count": 60,
-   "bestPlacing": 1,
-   "bestPlayer": "Centiskorch18",
-   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#81",
-   "eventSlug": "2026-11-04-sitrus-series-champions-mc-81",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac02d2b85920e4d2536238f",
-   "nature": "Impish"
-  },
-  {
-   "item": "Sitrus Berry",
-   "ability": "Intimidate",
-   "moves": [
-    "Fake Out",
-    "Darkest Lariat",
-    "Flare Blitz",
-    "Parting Shot"
-   ],
-   "count": 32,
-   "bestPlacing": 1,
-   "bestPlayer": "Asteriio",
-   "eventName": "Friday Fight Night 77! $50 Prize & Team Report",
-   "eventSlug": "2026-10-16-friday-fight-night-77-50-prize-team-report",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6acdb7b7115c12b73a5a2cd5",
-   "nature": "Impish"
-  },
-  {
-   "item": "Sitrus Berry",
-   "ability": "Intimidate",
-   "moves": [
-    "Flare Blitz",
-    "Fake Out",
     "Parting Shot",
-    "Helping Hand"
+    "Throat Chop"
    ],
-   "count": 14,
+   "count": 40,
    "bestPlacing": 1,
-   "bestPlayer": "Force_India",
-   "eventName": "ValkrixVGC Pokemon Champions League #07",
-   "eventSlug": "2026-10-25-valkrixvgc-pokemon-champions-league-07",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ab54228f127b1b52c2811ed",
-   "nature": "Sassy"
+   "bestPlayer": "Comedier",
+   "eventName": "Off Meta Fight Club #13 (No restrictions) M-D",
+   "eventSlug": "2026-12-03-off-meta-fight-club-13-no-restrictions-m-d",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b0ccc55ada8eea1c94d5c33",
+   "nature": "Careful"
+  },
+  {
+   "item": "Sitrus Berry",
+   "ability": "Intimidate",
+   "moves": [
+    "Fake Out",
+    "Flare Blitz",
+    "Helping Hand",
+    "Parting Shot"
+   ],
+   "count": 19,
+   "bestPlacing": 1,
+   "bestPlayer": "PokeReplay",
+   "eventName": "VGC Indigo League #8 (Prize: Eternal Floette)",
+   "eventSlug": "2026-11-27-vgc-indigo-league-8-prize-eternal-floette",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af0ac12c931f53978d967ec",
+   "nature": "Careful"
+  },
+  {
+   "item": "Sitrus Berry",
+   "ability": "Intimidate",
+   "moves": [
+    "Parting Shot",
+    "Fake Out",
+    "Flare Blitz",
+    "Darkest Lariat"
+   ],
+   "count": 16,
+   "bestPlacing": 2,
+   "bestPlayer": "WeAreToast",
+   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#84",
+   "eventSlug": "2026-11-25-sitrus-series-champions-mc-84",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af5b1c900d53a11f5b91f07",
+   "nature": "Careful"
   }
  ]
 }

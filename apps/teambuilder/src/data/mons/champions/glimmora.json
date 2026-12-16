@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,160 +17,172 @@
    "usage": 0.0339988,
    "rank": 45,
    "raw": 78683
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0402158,
+   "rank": 43,
+   "raw": 57819
   }
  ],
  "abilities": [
   [
    "Toxic Debris",
-   99.38384459313397
+   99.6855165913388
   ],
   [
    "Corrosion",
-   0.6161554068660233
+   0.3144834086612022
   ]
  ],
  "items": [
   [
    "Focus Sash",
-   55.23735099885454
+   46.421780411515556
   ],
   [
    "Life Orb",
-   39.451892841525456
-  ],
-  [
-   "Choice Scarf",
-   1.330311925469078
-  ],
-  [
-   "Passho Berry",
-   1.0411873473274098
-  ],
-  [
-   "Air Balloon",
-   0.8420253102645294
+   44.649846568949556
   ],
   [
    "Expert Belt",
-   0.7960852684596136
+   6.419841035858886
+  ],
+  [
+   "Choice Scarf",
+   1.283952673100823
+  ],
+  [
+   "Air Balloon",
+   0.5895125812397521
   ],
   [
    "Red Card",
-   0.5276346790040771
+   0.1989574810633294
   ],
   [
-   "Shuca Berry",
-   0.5196503038040361
+   "Rocky Helmet",
+   0.09661668335392483
+  ],
+  [
+   "Passho Berry",
+   0.08189958145392588
   ]
  ],
  "moves": [
   [
    "Power Gem",
-   24.61926809797952
+   24.820800033070682
   ],
   [
    "Earth Power",
-   24.59723010003184
-  ],
-  [
-   "Spiky Shield",
-   23.91093384411043
+   24.540781465963406
   ],
   [
    "Sludge Bomb",
-   23.72726833202421
+   24.400099709716944
+  ],
+  [
+   "Spiky Shield",
+   23.83874460209445
   ],
   [
    "Mortal Spin",
-   1.549000212735625
+   0.7961128291159383
   ],
   [
    "Protect",
-   0.5602434790310131
+   0.7779176379207551
   ],
   [
    "Energy Ball",
-   0.24977845128014756
+   0.2661366614309405
   ],
   [
    "Stealth Rock",
-   0.2211451780142743
+   0.13405666003556987
   ],
   [
    "Sludge Wave",
-   0.09294391181817366
+   0.09314270116512299
   ],
   [
-   "Toxic",
-   0.08407557091135241
+   "Dazzling Gleam",
+   0.0882203956068033
   ]
  ],
  "spreads": [
   [
    "Modest:2/0/0/32/0/32",
-   23.38142302064917
-  ],
-  [
-   "Timid:1/0/0/32/1/32",
-   18.209873781061216
-  ],
-  [
-   "Modest:1/0/0/32/1/32",
-   15.434612825715611
-  ],
-  [
-   "Timid:2/0/0/32/0/32",
-   13.488023099832732
+   25.41192831230688
   ],
   [
    "Modest:1/0/1/32/0/32",
-   12.495015416515118
+   21.917334032854118
+  ],
+  [
+   "Modest:1/0/0/32/1/32",
+   18.100267010286778
+  ],
+  [
+   "Timid:2/0/0/32/0/32",
+   12.446096896365564
+  ],
+  [
+   "Timid:1/0/0/32/1/32",
+   8.601293900723395
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Whimsicott",
-   11.651949494597567
+   12.017020733838143
   ],
   [
    "Garchomp",
-   8.83480784346708
+   9.425976833027484
   ],
   [
    "Staraptor-Mega",
-   8.651234251760517
+   8.421229758875077
   ],
   [
    "Charizard-Mega-Y",
-   7.6151008365613855
+   7.624847510512713
   ],
   [
    "Indeedee",
-   6.364946579922854
+   6.036280813238773
   ],
   [
    "Kingambit",
-   6.057450400879323
-  ],
-  [
-   "Rillaboom",
-   4.122832906360631
-  ],
-  [
-   "Volcarona",
-   2.5508614587195226
-  ],
-  [
-   "Floette-Mega",
-   2.388421479802281
+   4.8544066675069235
   ],
   [
    "Incineroar",
-   2.140167630819189
+   3.544702465557159
+  ],
+  [
+   "Rillaboom",
+   3.2674531343905757
+  ],
+  [
+   "Floette-Mega",
+   2.753445264154341
+  ],
+  [
+   "Froslass-Mega",
+   2.610734278539697
   ]
  ],
  "counters": [
+  {
+   "name": "Garchomp",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
   {
    "name": "Salamence-Mega",
    "score": 0,
@@ -178,43 +190,37 @@
    "switchPct": 0
   },
   {
-   "name": "Sylveon",
+   "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Gholdengo",
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Indeedee-F",
+   "name": "Froslass-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Milotic",
+   "name": "Whimsicott",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Kommo-o",
+   "name": "Farigiraf",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
    "name": "Volcarona",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Garchomp-Mega-Z",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -225,29 +231,29 @@
    "item": "Glimmoranite",
    "ability": "Toxic Debris",
    "moves": [
-    "Power Gem",
     "Sludge Bomb",
+    "Power Gem",
     "Earth Power",
     "Spiky Shield"
    ],
-   "count": 14,
-   "bestPlacing": 3,
-   "bestPlayer": "Santi Gonzalez",
-   "eventName": "Tenki's Cart Weekly #124 - Reg M-C",
-   "eventSlug": "2026-10-29-tenki-s-cart-weekly-124-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adc804297e21d82e5c6dffc",
-   "nature": "Timid"
+   "count": 10,
+   "bestPlacing": 2,
+   "bestPlayer": "LightaNight08",
+   "eventName": "Sky Pillar Weekly Competition - SS9 - W8",
+   "eventSlug": "2026-11-06-sky-pillar-weekly-competition-ss9-w8",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae810bcae67092a40741102",
+   "nature": "Modest"
   },
   {
    "item": "Life Orb",
    "ability": "Toxic Debris",
    "moves": [
-    "Spiky Shield",
-    "Sludge Bomb",
     "Power Gem",
-    "Earth Power"
+    "Sludge Bomb",
+    "Earth Power",
+    "Spiky Shield"
    ],
-   "count": 10,
+   "count": 8,
    "bestPlacing": 1,
    "bestPlayer": "Tachyon112358",
    "eventName": "Tuesday Throwdowns #3 (Top Cut, $50 for 1st)",
@@ -264,12 +270,12 @@
     "Earth Power",
     "Spiky Shield"
    ],
-   "count": 6,
+   "count": 4,
    "bestPlacing": 1,
-   "bestPlayer": "jonen",
-   "eventName": "Alpensee Tour (Reg M-C) #81",
-   "eventSlug": "2026-10-28-alpensee-tour-reg-m-c-81",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6abaa2a5880ed327106dea23",
+   "bestPlayer": "AGGOAT",
+   "eventName": "Amyverse VGC Champions Arena #20 ❤️ Cash Prize!",
+   "eventSlug": "2026-11-23-amyverse-vgc-champions-arena-20-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afba7bfb2fccaf0272d46ea",
    "nature": "Modest"
   }
  ]

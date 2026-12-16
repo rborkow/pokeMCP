@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.0140343,
    "rank": 63,
    "raw": 68502
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0161201,
+   "rank": 55,
+   "raw": 52261
   }
  ],
  "abilities": [
@@ -28,151 +34,145 @@
  "items": [
   [
    "Choice Scarf",
-   63.80306752158585
+   52.07207707889731
   ],
   [
    "Life Orb",
-   13.539726873545257
-  ],
-  [
-   "Haban Berry",
-   8.880525239627294
+   33.24395048679219
   ],
   [
    "Focus Sash",
-   8.63197459325849
+   4.06161477842229
+  ],
+  [
+   "Haban Berry",
+   3.955439111299102
+  ],
+  [
+   "Expert Belt",
+   2.5540379080332394
   ],
   [
    "Chople Berry",
-   1.7504368235460113
-  ],
-  [
-   "Sitrus Berry",
-   0.710233834922133
+   1.5185300884551083
   ],
   [
    "Scope Lens",
-   0.6361718791419004
+   1.0164448694259662
   ],
   [
    "Roseli Berry",
-   0.5471983416293911
+   0.3068262102237963
   ]
  ],
  "moves": [
   [
    "Dark Pulse",
-   22.888417273164855
+   21.796960386864434
   ],
   [
    "Draco Meteor",
-   22.653846148757626
+   19.341635215116565
   ],
   [
    "Snarl",
-   17.47591036549704
+   17.132490807067274
   ],
   [
    "Earth Power",
-   13.132892042988505
+   14.765736698529231
   ],
   [
    "Protect",
-   7.566702199853459
-  ],
-  [
-   "Flamethrower",
-   5.390506936787459
-  ],
-  [
-   "Tailwind",
-   3.4063609860342234
+   7.871476953294001
   ],
   [
    "Dragon Pulse",
-   2.252802300024514
+   4.9079745497531055
   ],
   [
    "Heat Wave",
-   2.1530784663465043
+   3.8223173037950198
   ],
   [
-   "U-turn",
-   1.3076103447133265
+   "Flamethrower",
+   3.4921073274656345
+  ],
+  [
+   "Fire Blast",
+   2.2456478753070783
+  ],
+  [
+   "Tailwind",
+   1.7793115051159423
   ]
  ],
  "spreads": [
   [
    "Modest:2/0/0/32/0/32",
-   45.48034888605198
+   55.10824386793125
   ],
   [
    "Timid:2/0/0/32/0/32",
-   21.66021499818735
+   13.882696477227652
   ],
   [
-   "Modest:0/0/3/31/0/32",
-   7.367401373387865
+   "Modest:8/0/1/25/0/32",
+   6.539435134427854
   ],
   [
-   "Timid:8/0/0/32/0/26",
-   1.9133769596630958
+   "Modest:26/0/2/15/0/23",
+   2.213842796605718
   ],
   [
-   "Timid:11/0/0/32/0/23",
-   1.7973769572723077
+   "Modest:2/0/0/32/2/30",
+   2.1346445908772345
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Sneasler",
-   8.799140061542525
-  ],
-  [
-   "Indeedee-F",
-   5.742913326780808
-  ],
-  [
-   "Rillaboom",
-   3.670289098935245
+   "Metagross-Mega",
+   5.556541488174673
   ],
   [
    "Whimsicott",
-   3.5520603568445503
+   4.764993222839683
   ],
   [
-   "Metagross-Mega",
-   3.543868290138552
+   "Sneasler",
+   4.5669491203377355
+  ],
+  [
+   "Charizard-Mega-Y",
+   4.427279085094766
+  ],
+  [
+   "Farigiraf",
+   3.914410711038771
+  ],
+  [
+   "Rillaboom",
+   3.528108896970145
   ],
   [
    "Incineroar",
-   3.377000109123475
-  ],
-  [
-   "Gardevoir-Mega",
-   3.1911896119325296
+   3.3036236112172936
   ],
   [
    "Gholdengo",
-   3.0281755808151516
+   3.259624123523852
   ],
   [
-   "Basculegion",
-   2.709492659316725
+   "Glimmora-Mega",
+   3.25207937234077
   ],
   [
-   "Froslass-Mega",
-   2.500579781074993
+   "Annihilape",
+   3.205636947141573
   ]
  ],
  "counters": [
-  {
-   "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
   {
    "name": "Sinistcha",
    "score": 0,
@@ -180,19 +180,19 @@
    "switchPct": 0
   },
   {
-   "name": "Grimmsnarl",
+   "name": "Salamence-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Rillaboom",
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Gardevoir-Mega",
+   "name": "Archaludon",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -204,13 +204,19 @@
    "switchPct": 0
   },
   {
+   "name": "Whimsicott",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
    "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Golisopod-Mega",
+   "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -223,49 +229,15 @@
    "moves": [
     "Draco Meteor",
     "Dark Pulse",
-    "Snarl",
-    "Earth Power"
+    "Flamethrower",
+    "Snarl"
    ],
-   "count": 2,
-   "bestPlacing": 1,
-   "bestPlayer": "Navarri",
-   "eventName": "Wolfey Patreon Tournament - Spooky Cup!",
-   "eventSlug": "2026-10-25-wolfey-patreon-tournament-spooky-cup",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6acf6032115c12b73a5a39fe",
-   "nature": "Modest"
-  },
-  {
-   "item": "Choice Scarf",
-   "ability": "Levitate",
-   "moves": [
-    "Draco Meteor",
-    "Dark Pulse",
-    "Snarl",
-    "Flamethrower"
-   ],
-   "count": 2,
-   "bestPlacing": 1,
-   "bestPlayer": "Sascha \"Kirin\" Eilts",
-   "eventName": "Tenki's Cart Weekly #122 - Reg M-C",
-   "eventSlug": "2026-10-15-tenki-s-cart-weekly-122-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac908358a8383117e3e7b56",
-   "nature": "Modest"
-  },
-  {
-   "item": "Life Orb",
-   "ability": "Levitate",
-   "moves": [
-    "Dark Pulse",
-    "Snarl",
-    "Draco Meteor",
-    "Protect"
-   ],
-   "count": 2,
-   "bestPlacing": 2,
-   "bestPlayer": "THJester16",
-   "eventName": "Spooky Cup - $500 PRIZE POOL",
-   "eventSlug": "2026-10-26-spooky-cup-500-prize-pool",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adf94b780a8f79408d1eb2f",
+   "count": 1,
+   "bestPlacing": 4,
+   "bestPlayer": "leafbeef",
+   "eventName": "⛩️Chadweezy95 VGC Champions Tournament Ep 41!⛩️",
+   "eventSlug": "2026-11-27-chadweezy95-vgc-champions-tournament-ep-41",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b0505fcada8eea1c94d192f",
    "nature": "Modest"
   }
  ]

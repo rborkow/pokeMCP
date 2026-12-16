@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,178 +17,172 @@
    "usage": 0.0692304,
    "rank": 28,
    "raw": 214090
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.044066799999999996,
+   "rank": 38,
+   "raw": 114903
   }
  ],
  "abilities": [
   [
    "Prankster",
-   99.232666477809
+   99.96428021815895
   ],
   [
    "Pickpocket",
-   0.5700132920071002
+   0.029037255289170248
   ],
   [
    "Frisk",
-   0.19732023018389722
+   0.006682526551900231
   ]
  ],
  "items": [
   [
    "Light Clay",
-   91.63535669857787
+   95.18546272186946
   ],
   [
    "Roseli Berry",
-   4.73524529284275
+   1.8113417812302135
   ],
   [
-   "Focus Sash",
-   0.7554893066075
+   "Fairy Feather",
+   0.34996193916597657
   ],
   [
    "Sitrus Berry",
-   0.5307537480936413
-  ],
-  [
-   "Black Glasses",
-   0.43366976472183627
-  ],
-  [
-   "Eject Button",
-   0.42897698910536614
-  ],
-  [
-   "Expert Belt",
-   0.3670046146723695
+   0.3256412014201845
   ],
   [
    "Rocky Helmet",
-   0.2254441410722829
+   0.32121374831114885
+  ],
+  [
+   "Life Orb",
+   0.23022557397878862
+  ],
+  [
+   "Leftovers",
+   0.2149196102764499
+  ],
+  [
+   "Babiri Berry",
+   0.2026161619199043
   ]
  ],
  "moves": [
   [
-   "Parting Shot",
-   24.134467133614304
-  ],
-  [
    "Light Screen",
-   23.296124893118378
+   24.021742558766
   ],
   [
    "Reflect",
-   22.556612915369783
+   23.721084199204142
+  ],
+  [
+   "Parting Shot",
+   23.51628222285197
   ],
   [
    "Spirit Break",
-   21.817275789928125
+   21.984362413767716
   ],
   [
    "Fake Out",
-   3.2868490926648937
-  ],
-  [
-   "Scary Face",
-   1.5792957546940691
+   1.820095702926454
   ],
   [
    "Foul Play",
-   0.8771430350795226
+   1.4079761770706591
   ],
   [
-   "Sucker Punch",
-   0.6974550092365999
+   "Scary Face",
+   1.3518775431830605
   ],
   [
    "Fake Tears",
-   0.4534503141236937
+   0.5052755203794214
   ],
   [
-   "Protect",
-   0.30033994357425975
+   "Sucker Punch",
+   0.47989355413284474
+  ],
+  [
+   "Taunt",
+   0.3246356259562768
   ]
  ],
  "spreads": [
   [
-   "Sassy:29/0/22/0/15/0",
-   11.029137398558635
-  ],
-  [
    "Careful:32/0/19/0/15/0",
-   8.963073743714315
+   9.876765826502568
   ],
   [
-   "Careful:32/0/2/0/32/0",
-   3.8122981590076974
+   "Sassy:29/0/22/0/15/0",
+   9.55889669954111
+  ],
+  [
+   "Careful:32/0/14/0/20/0",
+   3.5419765587759007
+  ],
+  [
+   "Impish:32/0/15/0/19/0",
+   2.5605776584740982
   ],
   [
    "Sassy:31/0/20/0/15/0",
-   3.514340910847612
-  ],
-  [
-   "Sassy:32/0/19/0/15/0",
-   2.9562049872145044
+   2.431564701062471
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Archaludon",
-   14.671408190449014
+   14.69259407798261
   ],
   [
    "Pelipper",
-   11.836541960558373
+   10.984765459272388
   ],
   [
    "Charizard-Mega-Y",
-   10.028021404202121
+   9.346148397681745
   ],
   [
    "Venusaur",
-   6.469456504941269
-  ],
-  [
-   "Garchomp",
-   4.679960572913119
+   5.311453862966946
   ],
   [
    "Golisopod-Mega",
-   4.652933271897148
-  ],
-  [
-   "Garchomp-Mega-Z",
-   4.383394120924818
+   4.033960412470598
   ],
   [
    "Politoed",
-   3.3723399191618806
+   3.938573243615732
   ],
   [
-   "Sinistcha",
-   2.671149257827333
+   "Garchomp",
+   3.693430049957596
   ],
   [
-   "Farigiraf",
-   2.639883916648391
+   "Swampert-Mega",
+   3.5610551127463324
+  ],
+  [
+   "Garchomp-Mega-Z",
+   2.685492502298884
+  ],
+  [
+   "Staraptor-Mega",
+   2.3589480759124224
   ]
  ],
  "counters": [
   {
-   "name": "Archaludon",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Swampert-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
+   "name": "Froslass-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -200,25 +194,37 @@
    "switchPct": 0
   },
   {
-   "name": "Rillaboom",
+   "name": "Floette-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Indeedee",
+   "name": "Farigiraf",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Salamence-Mega",
+   "name": "Sylveon",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Indeedee-F",
+   "name": "Arcanine-Hisui",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -229,35 +235,52 @@
    "item": "Light Clay",
    "ability": "Prankster",
    "moves": [
+    "Parting Shot",
     "Light Screen",
     "Spirit Break",
-    "Reflect",
-    "Parting Shot"
+    "Reflect"
    ],
-   "count": 50,
+   "count": 32,
    "bestPlacing": 1,
-   "bestPlayer": "Koalelu",
-   "eventName": "Amyverse VGC Champions Arena #18 ❤️ Cash Prize!",
-   "eventSlug": "2026-11-09-amyverse-vgc-champions-arena-18-cash-prize",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae8e279e94eae0f94745a97",
+   "bestPlayer": "Joseph Rodriguez",
+   "eventName": "Amyverse VGC Champions Arena #21 ❤️ Cash Prize!",
+   "eventSlug": "2026-11-30-amyverse-vgc-champions-arena-21-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b050886ada8eea1c94d1935",
    "nature": "Careful"
   },
   {
    "item": "Light Clay",
    "ability": "Prankster",
    "moves": [
-    "Spirit Break",
     "Light Screen",
-    "Reflect",
+    "Protect",
+    "Parting Shot",
+    "Spirit Break"
+   ],
+   "count": 1,
+   "bestPlacing": 1,
+   "bestPlayer": "Jussito",
+   "eventName": "Tenki's Cart Weekly #128 - Reg M-C",
+   "eventSlug": "2026-11-26-tenki-s-cart-weekly-128-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b007216ada8eea1c94cebc1",
+   "nature": "Impish"
+  },
+  {
+   "item": "Roseli Berry",
+   "ability": "Prankster",
+   "moves": [
+    "Parting Shot",
+    "Scary Face",
+    "Spirit Break",
     "Fake Out"
    ],
    "count": 1,
-   "bestPlacing": 2,
-   "bestPlayer": "Kronos",
-   "eventName": "Wolfey Patreon Tournament - Spooky Cup!",
-   "eventSlug": "2026-10-25-wolfey-patreon-tournament-spooky-cup",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6acf6032115c12b73a5a39fe",
-   "nature": "Bold"
+   "bestPlacing": 7,
+   "bestPlayer": "PrimeVoltzy",
+   "eventName": "𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐂 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟕",
+   "eventSlug": "2026-11-26-",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b061d1cada8eea1c94d2050",
+   "nature": "Careful"
   }
  ]
 }

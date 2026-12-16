@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,192 +17,180 @@
    "usage": 0.10736380000000001,
    "rank": 19,
    "raw": 372004
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.083695,
+   "rank": 21,
+   "raw": 167574
   }
  ],
  "abilities": [
   [
    "Flame Body",
-   99.2257051382105
+   98.815416529087
   ],
   [
    "Swarm",
-   0.7742948617895055
+   1.1845834709130003
   ]
  ],
  "items": [
   [
-   "Rocky Helmet",
-   35.959274788257865
-  ],
-  [
    "Grassy Seed",
-   32.98442384598641
+   26.497762052847783
   ],
   [
-   "Sitrus Berry",
-   10.717177925595532
+   "Rocky Helmet",
+   18.976273964776603
   ],
   [
    "Leftovers",
-   7.461769456292346
+   16.642750422483594
   ],
   [
    "Charti Berry",
-   6.248468160645071
+   12.564641386344572
   ],
   [
-   "Life Orb",
-   1.7688581433339998
+   "Sitrus Berry",
+   11.303564323339845
   ],
   [
    "Focus Sash",
-   1.709794550100581
+   7.89239970029225
   ],
   [
-   "Electric Seed",
-   1.4251467730002199
+   "Life Orb",
+   2.775264406738208
+  ],
+  [
+   "Passho Berry",
+   2.0379393147289937
   ]
  ],
  "moves": [
   [
    "Protect",
-   15.374922843043997
-  ],
-  [
-   "Rage Powder",
-   14.315830937739069
+   18.1348101652412
   ],
   [
    "Struggle Bug",
-   13.850203103367903
+   15.919006830973196
+  ],
+  [
+   "Rage Powder",
+   13.112188164595704
   ],
   [
    "Quiver Dance",
-   10.929529640291015
-  ],
-  [
-   "Overheat",
-   10.538837766039014
-  ],
-  [
-   "Tailwind",
-   10.383710950236337
+   11.934241392815203
   ],
   [
    "Heat Wave",
-   9.480107537852096
+   11.543646666234904
+  ],
+  [
+   "Overheat",
+   10.348653474714851
+  ],
+  [
+   "Tailwind",
+   6.236307359001107
   ],
   [
    "Giga Drain",
-   6.881437851503117
-  ],
-  [
-   "Fiery Dance",
-   3.8788189249620832
+   4.870215058495125
   ],
   [
    "Bug Buzz",
-   2.2443447985124982
+   3.455835696876828
+  ],
+  [
+   "Fiery Dance",
+   2.3733625920974695
   ]
  ],
  "spreads": [
   [
+   "Modest:32/0/4/5/1/24",
+   4.403662685846486
+  ],
+  [
    "Timid:13/0/30/0/0/23",
-   7.644549158898392
+   3.562591197516216
   ],
   [
    "Modest:32/0/11/5/1/17",
-   4.270735727284746
+   3.2419767946258102
   ],
   [
    "Bold:32/0/32/0/2/0",
-   3.2052544873460347
+   3.1854189167254514
   ],
   [
-   "Bold:32/0/26/0/8/0",
-   2.967416083122284
-  ],
-  [
-   "Timid:21/0/22/0/0/23",
-   1.919443753811558
+   "Bold:32/0/2/32/0/0",
+   2.225601679418881
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Rillaboom",
-   14.854264540183584
+   13.484871997713277
   ],
   [
    "Incineroar",
-   9.70082622165779
-  ],
-  [
-   "Raichu-Mega-Y",
-   7.724554722924775
-  ],
-  [
-   "Garchomp-Mega-Z",
-   7.24276107589087
-  ],
-  [
-   "Basculegion",
-   5.640007451449108
-  ],
-  [
-   "Gholdengo",
-   4.810998680550195
-  ],
-  [
-   "Sneasler",
-   4.26251039353652
+   8.672814091206455
   ],
   [
    "Kingambit",
-   4.068736357065825
+   6.945883254046197
   ],
   [
-   "Floette-Mega",
-   3.9757210626835784
+   "Sneasler",
+   6.885682985829483
+  ],
+  [
+   "Raichu-Mega-Y",
+   6.851844173955396
+  ],
+  [
+   "Basculegion",
+   5.994758854550402
   ],
   [
    "Froslass-Mega",
-   2.1663095250316093
+   4.584604163380029
+  ],
+  [
+   "Garchomp-Mega-Z",
+   4.376538152660618
+  ],
+  [
+   "Floette-Mega",
+   3.4719273265063753
+  ],
+  [
+   "Salamence-Mega",
+   3.435220648236931
   ]
  ],
  "counters": [
   {
-   "name": "Sneasler",
+   "name": "Raichu-Mega-X",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Milotic",
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Excadrill",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Tyranitar-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Staraptor-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Kingambit",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -214,7 +202,25 @@
    "switchPct": 0
   },
   {
-   "name": "Pelipper",
+   "name": "Raichu-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Golisopod-Mega",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Indeedee-F",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Milotic",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -222,15 +228,32 @@
  ],
  "builds": [
   {
+   "item": "Focus Sash",
+   "ability": "Flame Body",
+   "moves": [
+    "Overheat",
+    "Protect",
+    "Rage Powder",
+    "Struggle Bug"
+   ],
+   "count": 10,
+   "bestPlacing": 1,
+   "bestPlayer": "Louie John Valencia",
+   "eventName": "Team Philippines @ VRWC 2026: Tryouts #1 🇵🇭 ONLY",
+   "eventSlug": "2026-11-15-team-philippines-vrwc-2026-tryouts-1-only",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aef2c0cc931f53978d957f8",
+   "nature": "Timid"
+  },
+  {
    "item": "Grassy Seed",
    "ability": "Flame Body",
    "moves": [
+    "Quiver Dance",
     "Heat Wave",
     "Giga Drain",
-    "Quiver Dance",
     "Protect"
    ],
-   "count": 13,
+   "count": 9,
    "bestPlacing": 2,
    "bestPlayer": "kimnaise",
    "eventName": "Trinity Tournament 18 (Double Format)",
@@ -239,38 +262,21 @@
    "nature": "Modest"
   },
   {
-   "item": "Rocky Helmet",
+   "item": "Grassy Seed",
    "ability": "Flame Body",
    "moves": [
-    "Overheat",
-    "Struggle Bug",
-    "Rage Powder",
-    "Tailwind"
-   ],
-   "count": 10,
-   "bestPlacing": 1,
-   "bestPlayer": "Gayangos2001",
-   "eventName": "‼️ACHO CUP: VGC 🕹️💥 #2 | Premio 10€ 💸",
-   "eventSlug": "2026-10-11-acho-cup-vgc-2-premio-10",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac2c9b485920e4d25363fbe",
-   "nature": "Timid"
-  },
-  {
-   "item": "Charti Berry",
-   "ability": "Flame Body",
-   "moves": [
-    "Rage Powder",
-    "Struggle Bug",
-    "Overheat",
+    "Heat Wave",
+    "Bug Buzz",
+    "Quiver Dance",
     "Protect"
    ],
-   "count": 4,
-   "bestPlacing": 4,
-   "bestPlayer": "Alessio Mannucci",
-   "eventName": "Battle Cruise VGC",
-   "eventSlug": "2026-10-26-battle-cruise-vgc",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8ee598a8383117e3f0bb4",
-   "nature": "Timid"
+   "count": 5,
+   "bestPlacing": 3,
+   "bestPlayer": "AJDesai",
+   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#84",
+   "eventSlug": "2026-11-25-sitrus-series-champions-mc-84",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af5b1c900d53a11f5b91f07",
+   "nature": "Modest"
   }
  ]
 }
