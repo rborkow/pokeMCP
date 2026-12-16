@@ -15,7 +15,7 @@ import { InMemoryTransport, McpServer } from "@modelcontextprotocol/server";
 
 import { likelyKoHits, verdict } from "../connector/counters.js";
 import { getCurrentRegulation, usageRegulationFor } from "../connector/formats.js";
-import type { Hit } from "../connector/matchup.js";
+import { type Hit, inSlotOrder } from "../connector/matchup.js";
 import { type ConnectorCallInfo, registerConnectorTools } from "../connector/register.js";
 import { CONNECTOR_INFO } from "../connector/tools.js";
 import { getRegulation, listRegulationIds } from "../regulations/registry.js";
@@ -767,5 +767,37 @@ describe("plan_matchup usage sets", () => {
         assert.equal(sheet.data.opponent[0].statPoints.hp, 32);
         assert.equal(sheet.data.opponent[0].item, null);
         assert.deepEqual(sheet.data.opponent[0].moves, ["Protect"]);
+    });
+});
+
+describe("inSlotOrder", () => {
+    const later = <T>(value: T, ms: number) =>
+        new Promise<T>((resolve) => setTimeout(() => resolve(value), ms));
+    it("keeps request order, not finishing order", async () => {
+        const out = await inSlotOrder([
+            later({ ok: true, n: 1 }, 20),
+            later({ ok: true, n: 2 }, 1),
+        ]);
+        assert.deepEqual(
+            out.map((r) => r.n),
+            [1, 2],
+        );
+    });
+    it("stops at the first failure, ignoring a later rejection", async () => {
+        const out = await inSlotOrder<{ ok: boolean }>([
+            Promise.resolve({ ok: true }),
+            later({ ok: false }, 10),
+            Promise.reject(new Error("later slot")),
+        ]);
+        assert.deepEqual(out, [{ ok: true }, { ok: false }]);
+    });
+    it("rethrows a rejection when nothing before it failed", async () => {
+        await assert.rejects(
+            inSlotOrder<{ ok: boolean }>([
+                Promise.reject(new Error("first")),
+                later({ ok: false }, 5),
+            ]),
+            /first/,
+        );
     });
 });

@@ -30,7 +30,7 @@ import {
     championsGeneration,
 } from "./champions-calc.js";
 import { formatFields, resolveRegulation, usageRegulationFor } from "./formats.js";
-import { pokemonNotFound, resolvePokemon } from "./pokemon.js";
+import { canonicalMegaName, pokemonNotFound, resolvePokemon } from "./pokemon.js";
 import { correction } from "./suggestions.js";
 import { type Failure, fail, ok, round2, type ToolOutcome } from "./types.js";
 
@@ -284,10 +284,11 @@ export async function loadTypical(
 ): Promise<TypicalSet | null> {
     const { statsId } = usageSource(regulation);
     if (!statsId || !env?.POKEMON_STATS) return null;
-    const key = `${statsId}:${toId(name)}`;
+    const statsName = canonicalMegaName(name);
+    const key = `${statsId}:${toId(statsName)}`;
     const cached = typicalSets.get(key);
     if (cached) return cached;
-    const usage = await getPokemonStats(name, statsId, env);
+    const usage = await getPokemonStats(statsName, statsId, env);
     if (!usage) return null;
     const typical = summarize(usage);
     typicalSets.set(key, typical);
@@ -1005,6 +1006,26 @@ export function bestHit(
 
 export const MAX_THREATS = 10;
 
+function failure(error: string, reason: Failure["reason"]): Failure {
+    return { ok: false, error, reason };
+}
+
+/**
+ * Waits for work started together and returns its results in order, up to and including the
+ * first that failed. A rejection is rethrown only if no earlier result failed, so the caller
+ * reports the same error it would have reported running the work one item at a time.
+ */
+export async function inSlotOrder<T extends { ok: boolean }>(work: Promise<T>[]): Promise<T[]> {
+    const settled = await Promise.allSettled(work);
+    const results: T[] = [];
+    for (const outcome of settled) {
+        if (outcome.status === "rejected") throw outcome.reason;
+        results.push(outcome.value);
+        if (outcome.value.ok === false) break;
+    }
+    return results;
+}
+
 export async function checkTeamThreats(
     args: { team: TeamMember[]; format?: string; threats?: string[]; limit?: number },
     env: Env,
@@ -1020,12 +1041,12 @@ export async function checkTeamThreats(
         "spread moves hit both opponents (75% damage), as usual in doubles",
     ];
 
-    // The team.
-    const team: (Fighter & { speed: number })[] = [];
-    for (const member of args.team) {
+    // The team, read concurrently with the usage index (each can need a KV read).
+    const threatSource = usageSource(regulation);
+    const prepareMember = async (member: TeamMember) => {
         const set = await resolveSet(gen, calc, member, regulation, env);
-        if (set.ok === false) return fail(set.error, set.reason);
-        assumptions.push(...set.value.assumptions);
+        if (set.ok === false) return set;
+        const notes = [...set.value.assumptions];
         const name = set.value.echo.pokemon;
 
         let moves: string[];
@@ -1034,7 +1055,7 @@ export async function checkTeamThreats(
             for (const moveName of member.moves) {
                 const known = gen.moves.get(toId(moveName));
                 if (!known) {
-                    return fail(
+                    return failure(
                         `"${moveName}" is not a move in Pokémon Champions. Check the spelling.${correction(moveName, gen.moves)}`,
                         "unknown_name",
                     );
@@ -1046,28 +1067,35 @@ export async function checkTeamThreats(
                 set.value.typical ?? (await loadTypical(member.pokemon, regulation, env));
             moves = commonAttacks(gen, typical, 4);
             if (!moves.length) {
-                const source = usageSource(regulation);
-                return fail(
+                return failure(
                     `No moves were given for ${name} and it has no usage data in ` +
-                        `${source.label}${source.note} to take them from. Pass its moves.`,
+                        `${threatSource.label}${threatSource.note} to take them from. Pass its moves.`,
                     "no_usage",
                 );
             }
-            assumptions.push(
-                `${name}: ${moves.join(", ")} (its most used attacks; no moves were given)`,
-            );
+            notes.push(`${name}: ${moves.join(", ")} (its most used attacks; no moves were given)`);
         }
-        team.push({
+        const value: Fighter & { speed: number } = {
             ...fighter(set.value, moves),
             speed: getFinalSpeed(gen, set.value.pokemon, field, side) as number,
-        });
+        };
+        return { ok: true as const, value, notes };
+    };
+    // getFormatIndex never rejects (a failed read is null), so a team failure still comes first.
+    const [members, index] = await Promise.all([
+        inSlotOrder(args.team.map(prepareMember)),
+        threatSource.statsId ? getFormatIndex(threatSource.statsId, env) : null,
+    ]);
+    const team: (Fighter & { speed: number })[] = [];
+    for (const member of members) {
+        if (member.ok === false) return fail(member.error, member.reason);
+        assumptions.push(...member.notes);
+        team.push(member.value);
     }
 
     // The threats: named by the caller, or the most used Pokémon in the format.
     let threatNames: string[];
     const usagePercent = new Map<string, number>();
-    const threatSource = usageSource(regulation);
-    const index = threatSource.statsId ? await getFormatIndex(threatSource.statsId, env) : null;
     for (const [name, usage] of Object.entries(index?.pokemon ?? {})) {
         usagePercent.set(toId(name), round2(usage * 100));
     }
