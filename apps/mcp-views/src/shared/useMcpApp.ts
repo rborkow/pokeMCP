@@ -7,24 +7,19 @@
  * produced. Interactive views also get the call's arguments, so they can
  * call the same tool again with one input changed (see serverTool.ts).
  */
-import {
-    App,
-    applyDocumentTheme,
-    applyHostFonts,
-    applyHostStyleVariables,
-    type McpUiHostContext,
-} from "@modelcontextprotocol/ext-apps";
 import { useEffect, useState } from "preact/hooks";
+import { type HostContext, HostConnection } from "./host.js";
+import { applyDocumentTheme, applyHostFonts, applyHostStyleVariables } from "./theme.js";
 
 export type ToolArguments = Record<string, unknown>;
 
 export type ViewState<T> =
     | { status: "connecting" }
-    | { status: "waiting"; app: App }
-    | { status: "ready"; app: App; data: T; input: ToolArguments | null }
+    | { status: "waiting"; app: HostConnection }
+    | { status: "ready"; app: HostConnection; data: T; input: ToolArguments | null }
     | { status: "error"; message: string };
 
-function applyContext(context: McpUiHostContext | undefined): void {
+function applyContext(context: HostContext | undefined): void {
     if (!context) return;
     if (context.theme) applyDocumentTheme(context.theme);
     if (context.styles?.variables) applyHostStyleVariables(context.styles.variables);
@@ -39,7 +34,7 @@ export function useMcpApp<T>(name: string): ViewState<T> {
     const [state, setState] = useState<ViewState<T>>({ status: "connecting" });
 
     useEffect(() => {
-        const app = new App({ name, version: "1.0.0" });
+        const app = new HostConnection({ name, version: "1.0.0" });
         // The host sends the arguments before the result. Hosts that don't
         // send them leave this null, and interactive views stay read-only.
         let input: ToolArguments | null = null;

@@ -3,8 +3,12 @@
  * bundles them: src/connector/views/view-html.ts (generated, committed).
  *
  * Each view's resource URI carries a hash of its HTML, so a host that cached
- * an older view never pairs it with a newer tool result. A view over the size
- * budget fails the build.
+ * an older view never pairs it with a newer tool result.
+ *
+ * The HTML is left readable, because directory reviewers read it: no
+ * minification, and a link to this source at the top. The build fails when a
+ * view goes over its size budget, when all of them together go over theirs,
+ * or when a line is long enough to mean minified code got bundled in.
  *
  * Usage (from apps/mcp-views): bun run build
  */
@@ -14,11 +18,17 @@ import { gzipSync } from "node:zlib";
 import { build } from "vite";
 
 /**
- * Gzipped bytes allowed per view. Hosts fetch the HTML for each conversation.
- * About 65 KB of it is the MCP Apps SDK's own runtime (its message schemas
- * are zod), which every view carries; the rest is the view.
+ * Bytes allowed per view and for all views together. A view is about 60 to
+ * 90 KB: its component, Preact and the host bridge (src/shared/host.ts).
+ * Claude's directory allows 2 MB in all; these keep well clear of it.
  */
-const BUDGET_GZIP_BYTES = 100 * 1024;
+const BUDGET_VIEW_BYTES = 192 * 1024;
+const BUDGET_TOTAL_BYTES = 768 * 1024;
+/** Longer lines than this mean minified code; the longest readable line is under 900. */
+const MAX_LINE_LENGTH = 2000;
+const SOURCE_NOTE =
+    "<!-- VGC Teambuilder view, built unminified from" +
+    " https://github.com/rborkow/pokeMCP/tree/main/apps/mcp-views -->";
 const OUT_MODULE = "../../src/connector/views/view-html.ts";
 
 const views = readdirSync("src/views", { withFileTypes: true })
@@ -30,17 +40,31 @@ const built: { name: string; hash: string; html: string }[] = [];
 for (const name of views) {
     process.env.VIEW = name;
     await build({ configFile: "vite.config.ts", logLevel: "error" });
-    const html = readFileSync(`dist/${name}/index.html`, "utf8");
-    const gzip = gzipSync(html).length;
-    if (gzip > BUDGET_GZIP_BYTES) {
+    const output = readFileSync(`dist/${name}/index.html`, "utf8");
+    // Keep the doctype the first thing in the file; the note goes on the next line.
+    const html = output.replace(/^<!doctype html>/i, (doctype) => `${doctype}\n${SOURCE_NOTE}`);
+    if (html === output) throw new Error(`View ${name} doesn't start with a doctype`);
+    const bytes = Buffer.byteLength(html);
+    if (bytes > BUDGET_VIEW_BYTES) {
+        throw new Error(`View ${name} is ${bytes} bytes, over the ${BUDGET_VIEW_BYTES}-byte budget`);
+    }
+    const longest = Math.max(...html.split("\n").map((line) => line.length));
+    if (longest > MAX_LINE_LENGTH) {
         throw new Error(
-            `View ${name} is ${gzip} bytes gzipped, over the ${BUDGET_GZIP_BYTES}-byte budget`,
+            `View ${name} has a ${longest}-character line: minified code got into the bundle`,
         );
     }
+    const gzip = gzipSync(html).length;
     const hash = createHash("sha256").update(html).digest("hex").slice(0, 12);
     built.push({ name, hash, html });
-    console.log(`${name}: ${html.length} bytes, ${gzip} gzipped, hash ${hash}`);
+    console.log(`${name}: ${bytes} bytes, ${gzip} gzipped, hash ${hash}`);
 }
+
+const total = built.reduce((sum, view) => sum + Buffer.byteLength(view.html), 0);
+if (total > BUDGET_TOTAL_BYTES) {
+    throw new Error(`The views total ${total} bytes, over the ${BUDGET_TOTAL_BYTES}-byte budget`);
+}
+console.log(`All views: ${total} bytes`);
 
 const body = built
     .map(
