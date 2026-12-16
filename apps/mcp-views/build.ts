@@ -41,7 +41,7 @@ for (const name of views) {
     process.env.VIEW = name;
     await build({ configFile: "vite.config.ts", logLevel: "error" });
     const output = readFileSync(`dist/${name}/index.html`, "utf8");
-    // After the doctype: a comment before it would put the page in quirks mode.
+    // Keep the doctype the first thing in the file; the note goes on the next line.
     const html = output.replace(/^<!doctype html>/i, (doctype) => `${doctype}\n${SOURCE_NOTE}`);
     if (html === output) throw new Error(`View ${name} doesn't start with a doctype`);
     const bytes = Buffer.byteLength(html);

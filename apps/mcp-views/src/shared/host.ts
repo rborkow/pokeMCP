@@ -23,7 +23,10 @@
 /** The MCP Apps protocol version ext-apps 2.0.4 sends. */
 export const PROTOCOL_VERSION = "2026-01-26";
 
-/** How long to wait for the host to answer a request. The SDK's default too. */
+/**
+ * How long to wait for the host to answer a request, as the SDK does. A tool
+ * call's deadline restarts whenever the host reports progress on it.
+ */
 const REQUEST_TIMEOUT_MS = 60_000;
 
 /** The parts of the host context a view uses. Hosts may send more. */
@@ -89,6 +92,7 @@ export function parentWindowChannel(): Channel {
 type RequestId = string | number;
 
 interface Pending {
+    method: string;
     resolve: (result: unknown) => void;
     reject: (error: Error) => void;
     timer: ReturnType<typeof setTimeout>;
@@ -110,7 +114,8 @@ export class HostConnection {
     private hostContext: HostContext | undefined;
     private hostCapabilities: HostCapabilities | undefined;
     private nextId = 1;
-    private readonly pending = new Map<RequestId, Pending>();
+    /** Keyed by the id as a string, so a host that echoes 1 as "1" still matches. */
+    private readonly pending = new Map<string, Pending>();
     private stopListening: (() => void) | undefined;
     private stopResizing: (() => void) | undefined;
 
@@ -133,13 +138,19 @@ export class HostConnection {
                 appCapabilities: {},
                 protocolVersion: PROTOCOL_VERSION,
             });
-            if (!isRecord(result)) throw new Error("The host's initialize result was empty.");
-            this.hostCapabilities = isRecord(result.hostCapabilities)
-                ? (result.hostCapabilities as HostCapabilities)
-                : {};
-            this.hostContext = isRecord(result.hostContext)
-                ? (result.hostContext as HostContext)
-                : {};
+            // The fields the SDK requires; without them the SDK refuses to connect too.
+            if (
+                !isRecord(result) ||
+                typeof result.protocolVersion !== "string" ||
+                !isRecord(result.hostInfo) ||
+                !isRecord(result.hostCapabilities) ||
+                !isRecord(result.hostContext)
+            ) {
+                throw new Error("The host's initialize result is incomplete.");
+            }
+            this.hostCapabilities = result.hostCapabilities as HostCapabilities;
+            // A context change that arrived during the handshake is newer than the snapshot.
+            this.hostContext = { ...(result.hostContext as HostContext), ...this.hostContext };
             this.notify("ui/notifications/initialized");
             if (this.options.autoResize) this.stopResizing = this.reportSize();
         } catch (error) {
@@ -161,7 +172,7 @@ export class HostConnection {
         name: string;
         arguments: Record<string, unknown>;
     }): Promise<ToolResult> {
-        const result = await this.request("tools/call", params);
+        const result = await this.request("tools/call", params, { progress: true });
         if (!isRecord(result)) throw new Error("The host returned no tool result.");
         return result as ToolResult;
     }
@@ -183,16 +194,39 @@ export class HostConnection {
         }
     }
 
-    private request(method: string, params: Record<string, unknown>): Promise<unknown> {
+    /**
+     * Send a request. With `progress`, it carries a progress token (its id, as
+     * the SDK does) and each progress notice restarts the deadline. A request
+     * that times out is cancelled, so the host can stop working on it.
+     */
+    private request(
+        method: string,
+        params: Record<string, unknown>,
+        { progress = false } = {},
+    ): Promise<unknown> {
         const id = this.nextId++;
+        const key = String(id);
+        const sent = progress
+            ? { ...params, _meta: { ...(params._meta as object), progressToken: id } }
+            : params;
         return new Promise((resolve, reject) => {
-            const timer = setTimeout(() => {
-                this.pending.delete(id);
-                reject(new Error(`The host didn't answer ${method}.`));
-            }, REQUEST_TIMEOUT_MS);
-            this.pending.set(id, { resolve, reject, timer });
-            this.channel.post({ jsonrpc: "2.0", id, method, params });
+            const pending: Pending = { method, resolve, reject, timer: undefined as never };
+            pending.timer = this.startDeadline(key, pending);
+            this.pending.set(key, pending);
+            this.channel.post({ jsonrpc: "2.0", id, method, params: sent });
         });
+    }
+
+    private startDeadline(key: string, pending: Pending): ReturnType<typeof setTimeout> {
+        return setTimeout(() => {
+            if (this.pending.get(key) !== pending) return;
+            this.pending.delete(key);
+            this.notify("notifications/cancelled", {
+                requestId: Number(key),
+                reason: "The view stopped waiting.",
+            });
+            pending.reject(new Error(`The host didn't answer ${pending.method}.`));
+        }, REQUEST_TIMEOUT_MS);
     }
 
     private notify(method: string, params?: Record<string, unknown>): void {
@@ -211,14 +245,19 @@ export class HostConnection {
             else this.handleNotification(method, message.params);
             return;
         }
-        if (!hasId) return;
+        // A response carries a result or an error; anything else isn't one,
+        // and mustn't use up the request it names.
+        const isResult = "result" in message;
+        const isError = isRecord(message.error);
+        if (!hasId || isResult === isError) return;
 
-        const pending = this.pending.get(id);
+        const key = String(id);
+        const pending = this.pending.get(key);
         if (!pending) return;
-        this.pending.delete(id);
+        this.pending.delete(key);
         clearTimeout(pending.timer);
-        if (isRecord(message.error)) {
-            const text = message.error.message;
+        if (isError) {
+            const text = (message.error as Record<string, unknown>).message;
             pending.reject(new Error(typeof text === "string" ? text : "The host refused."));
         } else {
             pending.resolve(message.result);
@@ -255,8 +294,17 @@ export class HostConnection {
                     this.hostContext = { ...this.hostContext, ...fields };
                     this.onhostcontextchanged?.(fields as HostContext);
                     break;
-                // Partial input, cancellation and progress don't change what a
-                // finished view shows.
+                case "notifications/progress": {
+                    const key = String(fields.progressToken);
+                    const pending = this.pending.get(key);
+                    if (pending) {
+                        clearTimeout(pending.timer);
+                        pending.timer = this.startDeadline(key, pending);
+                    }
+                    break;
+                }
+                // Partial input and cancellation don't change what a finished
+                // view shows.
                 default:
                     break;
             }

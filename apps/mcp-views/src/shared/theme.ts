@@ -10,10 +10,14 @@ export function applyDocumentTheme(theme: "light" | "dark"): void {
     root.style.colorScheme = theme;
 }
 
-export function applyHostStyleVariables(variables: Record<string, string | undefined>): void {
+/**
+ * Only custom properties (`--name`) with string values: the SDK's schema allows
+ * no others, and a property like `display` would change the view itself.
+ */
+export function applyHostStyleVariables(variables: Record<string, unknown>): void {
     const root = document.documentElement;
     for (const [name, value] of Object.entries(variables)) {
-        if (value !== undefined) root.style.setProperty(name, value);
+        if (name.startsWith("--") && typeof value === "string") root.style.setProperty(name, value);
     }
 }
 

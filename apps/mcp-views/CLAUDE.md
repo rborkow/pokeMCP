@@ -29,7 +29,9 @@ build.ts             builds every view to one HTML file and writes src/connector
   messages, which read as payment code to a reviewer. `src/shared/host.ts` speaks the same
   protocol in about 300 lines. The SDK stays a dev dependency: `host.test.ts` runs the bridge
   against its host side (`AppBridge`), so check that test still passes after an SDK upgrade, and
-  copy any new protocol message the views need from its `dist/src/app.js`.
+  copy any new protocol message the views need from its `dist/src/app.js`. `built-views.test.ts`
+  loads the generated `view-html.ts` in jsdom and drives each page as a host would: the one test
+  of the production build (Preact aliases included), so rebuild before running it.
 - A view renders from its tool's `structuredContent` only and never fetches data on load. The
   tool's output schema in `src/connector/tools.ts` is the view's contract.
 - Render text through Preact only. No `innerHTML`, `dangerouslySetInnerHTML`, `insertAdjacentHTML`
