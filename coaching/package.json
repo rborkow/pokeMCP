@@ -1,0 +1,7 @@
+{
+    "name": "pokemcp-coaching",
+    "private": true,
+    "imports": {
+        "#lab/*": "./.cache/current/src/*.ts"
+    }
+}

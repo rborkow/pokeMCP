@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+        http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>Two turns · Matchup practice</title>
+    <style>
+        :root {
+            --ink: #172e32;
+            --green: #006856;
+            --muted: #4e6465;
+            --line: #ccdbd7;
+            --paper: #fff;
+            --tint: #e4f2ed;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0 auto 80px;
+            max-width: 790px;
+            padding: 22px;
+            color: var(--ink);
+            font:
+                16px/1.55 system-ui,
+                sans-serif;
+            background: #f5f7f5;
+        }
+        header,
+        nav,
+        .pair,
+        .unit,
+        .top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: space-between;
+        }
+        header {
+            padding: 8px 0 18px;
+            border-bottom: 1px solid var(--line);
+            color: var(--green);
+            font-weight: 700;
+        }
+        h1 {
+            font-size: clamp(24px, 4.5vw, 34px);
+            letter-spacing: -0.035em;
+            line-height: 1.2;
+            margin: 24px 0 10px;
+        }
+        h2 {
+            font-size: 19px;
+            margin: 20px 0 8px;
+        }
+        p {
+            margin: 8px 0;
+        }
+        .note,
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .top {
+            margin-top: 19px;
+        }
+        .pair {
+            margin: 8px 0;
+        }
+        .panel,
+        .member,
+        button {
+            border-radius: 12px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+        }
+        .member {
+            padding: 13px;
+            flex: 1;
+            min-width: 0;
+        }
+        .unit {
+            font-size: 14px;
+            font-weight: 650;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .unit :where(span + span) {
+            font-variant-numeric: tabular-nums;
+            color: var(--muted);
+        }
+        .bar {
+            margin-top: 8px;
+            height: 5px;
+            border-radius: 5px;
+            background: #dce6e3;
+            overflow: hidden;
+        }
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--green);
+        }
+        #foe .bar i {
+            background: #925036;
+        }
+        summary {
+            cursor: pointer;
+            color: var(--green);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        pre {
+            font:
+                14px/1.6 ui-monospace,
+                monospace;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            padding: 13px;
+            background: var(--paper);
+        }
+        button {
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+            padding: 10px 15px;
+            font-weight: 600;
+        }
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #bc600e;
+            outline-offset: 3px;
+        }
+        button:hover,
+        button[aria-pressed="true"] {
+            background: var(--tint);
+            border-color: var(--green);
+        }
+        .play {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            text-align: left;
+            margin: 9px 0;
+            padding: 13px 16px;
+        }
+        .play span {
+            white-space: pre-line;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.65;
+        }
+        .play b {
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--tint);
+            color: var(--green);
+            width: 30px;
+            height: 30px;
+            flex: none;
+        }
+        .play[aria-pressed="true"] b,
+        #advance {
+            background: var(--green);
+            color: white;
+        }
+        #advance:hover {
+            background: #034e42;
+        }
+        #title:focus,
+        #recorded:focus {
+            outline: none;
+        }
+        #totals {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin: 10px 0 17px;
+            gap: 7px;
+        }
+        #totals div {
+            padding: 12px;
+            text-align: center;
+            background: #f3f5f5;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+        #totals b {
+            display: block;
+            font-size: 22px;
+            font-weight: 650;
+            line-height: 1.2;
+        }
+        #totals div:first-child {
+            background: var(--tint);
+            color: var(--green);
+        }
+        #totals div:last-child {
+            background: #faf0e7;
+            color: #834525;
+        }
+        .panel {
+            padding: 4px 19px 14px;
+            margin-top: 18px;
+        }
+        #takeaway p:first-child {
+            color: var(--green);
+            font-weight: 600;
+        }
+        #takeaway p:last-child {
+            border-top: 1px solid var(--line);
+            padding-top: 15px;
+            margin-top: 14px;
+            font-weight: 650;
+        }
+        nav {
+            margin: 14px 0;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+        #trace {
+            padding-left: 20px;
+        }
+        footer {
+            margin: 23px 0 0;
+            border-top: 1px solid var(--line);
+            padding-top: 14px;
+        }
+        @media (max-width: 510px) {
+            body {
+                padding: 14px;
+            }
+            .pair {
+                gap: 6px;
+            }
+            .unit {
+                font-size: 13px;
+            }
+            .member {
+                padding: 10px;
+            }
+            .play {
+                padding: 12px;
+                gap: 10px;
+            }
+            .play span {
+                font-size: 14px;
+            }
+            .panel {
+                padding: 3px 14px 12px;
+            }
+        }
+    </style>
+    <header><span>VGC · Decision practice</span><span id="progress"></span></header>
+    <main>
+        <h1 id="title" tabindex="-1">What would you play?</h1>
+        <p id="prompt"></p>
+        <div class="top"><strong>Opponent</strong><span class="note">Visible HP</span></div>
+        <div class="pair" id="foe"></div>
+        <div class="top"><strong>Your side</strong></div>
+        <div class="pair" id="mine"></div>
+        <details id="detail">
+            <summary>Check the field, moves, stats and reserves</summary>
+            <pre id="full"></pre>
+        </details>
+        <h2>Choose a play</h2>
+        <p class="note">Predict the opposing reply first. You can compare every option.</p>
+        <div id="choices"></div>
+        <section id="feedback" hidden>
+            <div class="panel">
+                <h2 id="recorded" tabindex="-1">What happened in this replay</h2>
+                <p id="events"></p>
+                <details>
+                    <summary>Review the action order</summary>
+                    <ol id="trace"></ol>
+                </details>
+                <h2 id="topic"></h2>
+                <p class="note" id="against"></p>
+                <div id="totals"></div>
+                <div id="takeaway"></div>
+            </div>
+        </section>
+        <nav>
+            <button type="button" id="advance" hidden>Play the next turn</button
+            ><button type="button" id="again" hidden>Try the other plays</button
+            ><button type="button" id="reset" hidden>Back to turn one</button>
+        </nav>
+    </main>
+    <footer>
+        This two-turn exercise uses a tournament matchup with estimated stat spreads. Each choice
+        replays the same starting conditions. A bot fills forced replacements. Coaching compares sampled
+        reserves and spreads against two bot policies through the end of the game. These results
+        describe simulations. This file works offline and saves no answers.
+    </footer>
+    <script id="data" type="application/json">
+        "WALKTHROUGH_DATA"
+    </script>
+    <script>
+        "use strict";
+        const get = (id) => document.getElementById(id);
+        const opening = JSON.parse(get("data").textContent);
+        let current = opening;
+        function node(tag, text) {
+            const n = document.createElement(tag);
+            n.textContent = text;
+            return n;
+        }
+        function team(which) {
+            get(which).replaceChildren(
+                ...current.board[which].map((m) => {
+                    const d = document.createElement("div");
+                    d.className = "member";
+                    const u = document.createElement("div");
+                    u.className = "unit";
+                    u.append(node("span", m.name), node("span", `${m.hp}%`));
+                    const bar = document.createElement("div");
+                    bar.className = "bar";
+                    const fill = document.createElement("i");
+                    fill.style.width = `${m.hp}%`;
+                    bar.append(fill);
+                    d.append(u, bar);
+                    return d;
+                }),
+            );
+        }
+        function choose(c, index) {
+            for (const [i, button] of [...get("choices").children].entries())
+                button.setAttribute("aria-pressed", String(i === index));
+            get("events").textContent =
+                c.facts.join(" ") ||
+                "Neither side lost a Pokémon on this turn. Check the action order for damage and positioning.";
+            get("trace").replaceChildren(...c.observed.map((x) => node("li", x)));
+            get("recorded").textContent = `Play ${"ABC"[index]} in this replay`;
+            get("topic").textContent = c.topic;
+            const alternative = index === 2 ? "C" : "B";
+            const { better, similar, worse } = c.totals;
+            get("against").textContent =
+                `Play ${alternative} compared with A in ${better + similar + worse} paired simulations to the end of the game`;
+            get("totals").replaceChildren(
+                ...[
+                    ["Better", better],
+                    ["Tied", similar],
+                    ["Worse", worse],
+                ].map(([label, value]) => {
+                    const d = document.createElement("div");
+                    d.append(node("b", String(value)), node("span", label));
+                    return d;
+                }),
+            );
+            get("takeaway").replaceChildren(...c.feedback.map((x) => node("p", x)));
+            get("feedback").hidden = false;
+            get("advance").hidden = !c.next;
+            get("advance").onclick = () => show(c.next);
+            get("again").hidden = false;
+            get("reset").hidden = current.turn === 1;
+            get("recorded").focus({ preventScroll: true });
+            get("feedback").scrollIntoView({ block: "nearest" });
+        }
+        function show(row) {
+            current = row;
+            get("title").textContent =
+                current.turn === 1 ? "What would you play?" : "How does your plan change?";
+            get("progress").textContent = `Turn ${row.turn} of 2`;
+            get("prompt").textContent =
+                row.turn === 1
+                    ? "Pelipper and Archaludon face Heatran and Staraptor. Which partner is most at risk, and what would you give up to keep it safe?"
+                    : "This is the board after your first play and any replacements. Identify the biggest threat before committing both moves.";
+            get("feedback").hidden = get("advance").hidden = get("again").hidden = true;
+            get("reset").hidden = row.turn === 1;
+            get("detail").open = false;
+            for (const side of ["foe", "mine"]) team(side);
+            get("full").textContent = row.board.full;
+            get("choices").replaceChildren(
+                ...row.choices.map((c, i) => {
+                    const b = document.createElement("button");
+                    b.className = "play";
+                    b.type = "button";
+                    b.setAttribute("aria-pressed", "false");
+                    b.append(node("b", "ABC"[i]), node("span", c.play.join("\n")));
+                    b.onclick = () => choose(c, i);
+                    return b;
+                }),
+            );
+            get("title").focus({ preventScroll: true });
+            window.scrollTo(0, 0);
+        }
+        get("again").onclick = () => {
+            get("choices").firstElementChild.focus();
+            get("choices").scrollIntoView({ block: "center" });
+        };
+        get("reset").onclick = () => show(opening);
+        show(opening);
+    </script>
+</html>

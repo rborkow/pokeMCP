@@ -12,6 +12,7 @@
         "includes": [
             "**",
             "!worker-configuration.d.ts",
+            "!coaching/.cache",
             "!apps",
             "!v2_planning",
             "!src/data",

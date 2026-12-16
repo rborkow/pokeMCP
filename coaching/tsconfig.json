@@ -1,0 +1,11 @@
+{
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "target": "es2022",
+        "lib": ["es2023"],
+        "esModuleInterop": true,
+        "types": ["node"],
+        "paths": { "#lab/*": ["./.cache/lab-types/*"] }
+    },
+    "include": ["../worker-configuration.d.ts", "../src/env.d.ts", "*.ts", "research/*.ts"]
+}

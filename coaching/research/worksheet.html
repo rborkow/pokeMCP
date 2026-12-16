@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+        http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'"
+    />
+    <title>Decision practice · VGC M-D</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 32px auto 80px;
+            max-width: 780px;
+            padding: 0 18px;
+            color: #172c32;
+            background: #f4f6f4;
+            font: 16px/1.5 system-ui;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid #c6d1cd;
+            padding-bottom: 12px;
+            color: #165f53;
+            font-weight: 650;
+        }
+        h1 {
+            font-size: 28px;
+            letter-spacing: -0.6px;
+            line-height: 1.2;
+        }
+        h2 {
+            font-size: 20px;
+        }
+        article,
+        pre,
+        fieldset {
+            background: white;
+            border: 1px solid #c8d5d1;
+            border-radius: 12px;
+            margin: 18px 0;
+            padding: 18px;
+        }
+        pre {
+            font:
+                14px/1.5 ui-monospace,
+                monospace;
+        }
+        pre,
+        article {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        label {
+            display: block;
+            cursor: pointer;
+            padding: 8px 0;
+        }
+        input {
+            accent-color: #186754;
+        }
+        code {
+            display: block;
+            white-space: pre-wrap;
+            font: 15px/1.6 system-ui;
+            padding-left: 25px;
+        }
+        button {
+            background: #07564a;
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        :focus-visible {
+            outline: 3px solid #ad5f07;
+            outline-offset: 3px;
+        }
+        small {
+            color: #526767;
+        }
+    </style>
+    <header>
+        <span>VGC team practice</span><span id="progress" aria-live="polite">Regulation M-D</span>
+    </header>
+    <section id="welcome">
+        <h1>What would you play?</h1>
+        <p>
+            Choose between two legal commands in 12 simulated positions. You’ll make four decisions,
+            practise four with a second look, then tackle four unfamiliar boards on your own. These
+            cases use approximate stat spreads.
+        </p>
+        <p>
+            This voluntary pilot randomly assigns either an explanation from the coach or time to
+            reconsider during practice. Some advice may be wrong. Pick the better of the two options
+            even if your own choice would be different.
+        </p>
+        <p>
+            Answers stay in this tab until you export them. The file contains a random session code,
+            group, decisions and any helpfulness ratings. It contains no name. Closing or reloading
+            discards progress. Nothing is uploaded.
+        </p>
+        <button type="button" id="start">Start the study</button>
+    </section>
+    <form id="case" hidden>
+        <h1 id="title" tabindex="-1"></h1>
+        <pre id="board"></pre>
+        <article id="feedback" hidden tabindex="-1"></article>
+        <fieldset>
+            <legend id="prompt">Which play do you prefer?</legend>
+            <label
+                ><input type="radio" name="choice" value="A" required /> A &nbsp;<code id="A"></code
+            ></label>
+            <label><input type="radio" name="choice" value="B" /> B &nbsp;<code id="B"></code></label>
+        </fieldset>
+        <fieldset id="rating" hidden disabled>
+            <legend>Was the explanation useful for your decision?</legend>
+            <label><input type="radio" name="helpful" value="yes" required /> Yes</label>
+            <label><input type="radio" name="helpful" value="no" /> No</label>
+            <label><input type="radio" name="helpful" value="unsure" /> Unsure</label>
+        </fieldset>
+        <button type="submit" id="next">Lock my choice</button>
+    </form>
+    <section id="done" hidden>
+        <h1>Practice complete</h1>
+        <p>
+            Save the answer file if you want the study organizer to score it. You can inspect the file
+            before deciding whether to share it.
+        </p>
+        <button type="button" id="save">Export my answers</button>
+    </section>
+    <script type="application/json" id="packet">
+        "PACKET_DATA"
+    </script>
+    <script>
+        "use strict";
+        const { packet, cards } = JSON.parse(document.getElementById("packet").textContent);
+        const el = (id) => document.getElementById(id);
+        const answers = [];
+        let session;
+        let arm;
+        let initial;
+        el("start").onclick = () => {
+            session = crypto.randomUUID();
+            arm = crypto.getRandomValues(new Uint8Array(1))[0] < 128 ? "coach" : "control";
+            el("welcome").hidden = true;
+            show();
+        };
+        function show() {
+            const row = cards[answers.length];
+            el("case").hidden = !row;
+            el("progress").textContent = row ? `${answers.length + 1} / ${cards.length}` : "Finished";
+            if (!row) {
+                el("done").hidden = false;
+                el("save").focus();
+                return;
+            }
+            initial = undefined;
+            el("case").reset();
+            el("rating").hidden = el("rating").disabled = el("feedback").hidden = true;
+            el("feedback").textContent = "";
+            el("title").textContent = {
+                baseline: "First four decisions",
+                practice: "Take a second look",
+                transfer: "Try a new position",
+            }[row.phase];
+            el("prompt").textContent = "Which play do you prefer?";
+            el("board").textContent = row.board;
+            for (const k of ["A", "B"]) el(k).textContent = row[k];
+            el("next").textContent = "Lock my choice";
+            el("title").focus();
+            window.scrollTo(0, 0);
+        }
+        el("case").onsubmit = (event) => {
+            event.preventDefault();
+            const row = cards[answers.length];
+            const form = new FormData(el("case"));
+            const final = form.get("choice");
+            if (row.phase === "practice" && !initial) {
+                initial = final;
+                el("feedback").hidden = false;
+                el("feedback").textContent =
+                    arm === "coach"
+                        ? row.hint
+                        : "Look over the board again. Consider the options for both sides before making your final choice.";
+                el("rating").hidden = el("rating").disabled = arm !== "coach";
+                el("prompt").textContent = `You chose ${initial}. Keep your choice or change it.`;
+                el("next").textContent = "Confirm my decision";
+                el("feedback").focus();
+                return;
+            }
+            answers.push({
+                id: row.id,
+                initial: initial || final,
+                final,
+                helpful: form.get("helpful") || undefined,
+            });
+            show();
+        };
+        el("save").onclick = () => {
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(
+                new Blob([JSON.stringify({ packet, session, arm, answers }, null, 2)], {
+                    type: "application/json",
+                }),
+            );
+            link.download = `decisions-${session}.json`;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        };
+    </script>
+</html>
