@@ -75,11 +75,20 @@ export function resolveUsageRegulation(format: string | undefined): RegulationSe
 const formatDescription = (regulation: RegulationSet) =>
     `Regulation id from list_formats. Defaults to "${regulation.id}" (${regulation.displayName}).`;
 
-/** Shared `format` input for legality and calculation tools. */
+/**
+ * Shared `format` input for legality and calculation tools. Its default moves
+ * with the calendar, so the description doesn't name it: schemas are built
+ * when the Worker loads, when its clock still reads 1970, so a date taken
+ * here would name the oldest regulation (it said M-A until December 2026).
+ * The server instructions, built per request, name the regulation in effect.
+ */
 export const formatInput = z
     .enum(FORMAT_IDS)
     .optional()
-    .describe(formatDescription(getCurrentRegulation()));
+    .describe(
+        "Regulation id from list_formats. Defaults to the regulation in effect today, which " +
+            "list_formats names.",
+    );
 
 /** Shared `format` input for usage-statistics tools. */
 export const usageFormatInput = z
