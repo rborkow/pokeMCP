@@ -190,9 +190,8 @@ describe("usage recording", () => {
             );
             return of("tool_call")[0].blobs[6];
         };
-        // A Mega the registry knows but whose types aren't in the bundled dex yet.
-        assert.equal(await reasonFor(["Golisopod-Mega"]), "data_gap");
-        // Mega-shaped, but no such Mega exists.
+        // Every Mega the registry knows has types now; a newly listed one without them would be
+        // a data_gap. Mega-shaped, but no such Mega exists:
         assert.equal(await reasonFor(["Charizard-Mega-Z"]), "unknown_pokemon");
     });
 

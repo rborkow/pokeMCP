@@ -452,15 +452,18 @@ describe("connector data tools", () => {
         const types = await data(client, "analyze_team_types", {
             team: ["Charizard-Mega-X", "Staraptor-Mega"],
         });
-        assert.deepEqual(types.team, [{ name: "Charizard-Mega-X", types: ["Fire", "Dragon"] }]);
-        assert.deepEqual(types.notFound, ["Staraptor-Mega"]);
+        assert.deepEqual(types.team, [
+            { name: "Charizard-Mega-X", types: ["Fire", "Dragon"] },
+            { name: "Staraptor-Mega", types: ["Fighting", "Flying"] },
+        ]);
+        assert.deepEqual(types.notFound, []);
 
         const lookup = await data(client, "lookup_pokemon", { pokemon: "Charizard-Mega-Y" });
         assert.equal(lookup.baseSpecies, "Charizard");
         assert.equal(lookup.abilities[0].name, "Drought");
     });
 
-    it("handles a Mega whose types and stats are still pending", async () => {
+    it("describes a Mega the dex lacks from the regulation's data", async () => {
         // On the ladder and in the regulation's Mega list, but not in the dex.
         const moves = await data(client, "validate_moveset", {
             pokemon: "Staraptor-Mega",
@@ -472,9 +475,10 @@ describe("connector data tools", () => {
             [true, false],
         );
 
-        const lookup = await errorText(client, "lookup_pokemon", { pokemon: "Staraptor-Mega" });
-        assert.match(lookup, /holding Staraptite/);
-        assert.match(lookup, /base form, Staraptor/);
+        const lookup = await data(client, "lookup_pokemon", { pokemon: "Staraptor-Mega" });
+        assert.deepEqual(lookup.types, ["Fighting", "Flying"]);
+        assert.equal(lookup.baseStats.total, 585);
+        assert.deepEqual(lookup.abilities, [{ name: "Contrary", hidden: false }]);
 
         // Validated as Staraptor holding Staraptite; its Mega ability is accepted.
         const team = await data(client, "validate_team", {
