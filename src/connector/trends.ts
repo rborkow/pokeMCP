@@ -17,7 +17,7 @@ import {
 } from "../meta-history.js";
 import type { RegulationSet } from "../regulations/types.js";
 import { formatFields, resolveUsageRegulation } from "./formats.js";
-import { isKnownPokemon } from "./pokemon.js";
+import { canonicalMegaName, isKnownPokemon } from "./pokemon.js";
 import { type Failure, fail, ok, round2, type ToolOutcome, toPercent } from "./types.js";
 
 export interface RangeArgs {
@@ -74,7 +74,13 @@ export async function getUsageTrend(
     const { regulation, statsId, dates } = history;
 
     const { from, to } = resolveRange(dates, { ...args, window: args.months }, 12);
-    const rows = await getUsageSeries(env, statsId, toID(args.pokemon), from, to);
+    const rows = await getUsageSeries(
+        env,
+        statsId,
+        toID(canonicalMegaName(args.pokemon)),
+        from,
+        to,
+    );
     if (rows.length === 0) {
         return fail(
             `${args.pokemon} has no recorded usage in ${regulation.shortLabel} between ${from} ` +

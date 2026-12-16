@@ -67,10 +67,12 @@ export interface ResolvedPokemon {
  */
 export function canonicalMegaName(input: string): string {
     const trimmed = input.trim();
+    // Only when the rest names a Pokémon and the whole doesn't ("Mega-nium" stays Meganium).
     const prefixed = /^mega[\s-]+(.+?)(?:[\s-]+([xyz]))?$/i.exec(trimmed);
-    const name = prefixed
-        ? `${prefixed[1]}-Mega${prefixed[2] ? `-${prefixed[2].toUpperCase()}` : ""}`
-        : trimmed;
+    const name =
+        prefixed && findPokemon(prefixed[1]) && !findPokemon(trimmed)
+            ? `${prefixed[1]}-Mega${prefixed[2] ? `-${prefixed[2].toUpperCase()}` : ""}`
+            : trimmed;
     return toID(name) === "tatsugirimega" ? "Tatsugiri-Curly-Mega" : name;
 }
 

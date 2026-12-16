@@ -20,6 +20,7 @@ import {
     getDefaultUsageRegulation,
     usageRegulationFor,
 } from "../connector/formats.js";
+import { canonicalMegaName } from "../connector/pokemon.js";
 import { type ConnectorCallInfo, registerConnectorTools } from "../connector/register.js";
 import { listFormats } from "../connector/team.js";
 import { CONNECTOR_INFO, CONNECTOR_INSTRUCTIONS, CONNECTOR_TOOLS } from "../connector/tools.js";
@@ -823,6 +824,15 @@ describe("Mega names in the game's word order", () => {
         });
         assert.equal(hit.attacker.pokemon, "Charizard-Mega-Y");
         assert.equal(hit.attacker.nature, "Modest");
+    });
+
+    it("rewrites only names that aren't Pokémon already", () => {
+        assert.equal(canonicalMegaName("Mega Charizard Y"), "Charizard-Mega-Y");
+        assert.equal(canonicalMegaName("Mega Tatsugiri"), "Tatsugiri-Curly-Mega");
+        assert.equal(canonicalMegaName("Tatsugiri-Mega"), "Tatsugiri-Curly-Mega");
+        assert.equal(canonicalMegaName("Mega-nium"), "Mega-nium");
+        assert.equal(canonicalMegaName("Meganium"), "Meganium");
+        assert.equal(canonicalMegaName("Megaman"), "Megaman");
     });
 });
 

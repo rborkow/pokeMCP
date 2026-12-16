@@ -242,7 +242,10 @@ export async function planMatchup(
         }
         const resolved = await resolveSet(gen, calc, input, regulation, env);
         if (resolved.ok === false) return resolved;
-        const names = input.moves ?? typical?.moves.slice(0, 4);
+        // resolveSet reads usage again when a field is missing; if the first read missed (a
+        // transient KV miss, shared by every slot naming this Pokémon), take what it found.
+        const usage = typical ?? resolved.value.typical ?? null;
+        const names = input.moves ?? usage?.moves.slice(0, 4);
         if (!names)
             return {
                 ok: false as const,
@@ -269,7 +272,7 @@ export async function planMatchup(
             );
         const attacks = commonAttacks(
             gen,
-            { ...typical, moves: moves.map(toID).filter((id) => id !== "fakeout") },
+            { ...usage, moves: moves.map(toID).filter((id) => id !== "fakeout") },
             4,
         );
         const self = fighter(resolved.value, attacks);
