@@ -3,11 +3,11 @@
  * through the host with one input changed, then tell the model what the user
  * now sees so its next reply matches the view.
  *
- * Components never touch the App directly. main.tsx builds a `Recalculate`
- * function from the App and passes it down; the preview page and tests pass a
+ * Components never touch the host connection. main.tsx builds a `Recalculate`
+ * function from it and passes it down; the preview page and tests pass a
  * fake or nothing. With nothing, a component renders read-only.
  */
-import type { App } from "@modelcontextprotocol/ext-apps";
+import type { HostConnection } from "./host.js";
 
 export type RecalcResult<T> = { ok: true; data: T } | { ok: false; message: string };
 
@@ -18,7 +18,7 @@ export type Recalculate<T> = (args: Record<string, unknown>) => Promise<RecalcRe
 export type TellModel = (summary: string) => void;
 
 /** Whether this host lets a view call server tools. */
-export function canCallTools(app: App): boolean {
+export function canCallTools(app: HostConnection): boolean {
     return Boolean(app.getHostCapabilities()?.serverTools);
 }
 
@@ -28,7 +28,7 @@ export function canCallTools(app: App): boolean {
  * the component.
  */
 export function makeRecalculate<T>(
-    app: App,
+    app: HostConnection,
     tool: string,
     isValid: (value: unknown) => value is T,
 ): Recalculate<T> | undefined {
@@ -63,7 +63,7 @@ export function makeRecalculate<T>(
  * don't support it. Each call replaces the previous update, so the summary
  * must stand on its own.
  */
-export function makeTellModel(app: App): TellModel {
+export function makeTellModel(app: HostConnection): TellModel {
     // The host lists the content types it accepts; these notes are text.
     if (!app.getHostCapabilities()?.updateModelContext?.text) return () => {};
     return (summary) => {

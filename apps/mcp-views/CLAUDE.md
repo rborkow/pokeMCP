@@ -5,9 +5,10 @@ connector tool's result. The Worker serves each view as a `ui://` resource; this
 builds them. The design and the phase plan are in the "MCP Apps phase: design and scope" doc.
 
 ```
-src/shared/          useMcpApp (connect to the host, receive the tool result and arguments,
-                     apply host theme), serverTool (recalculate through the host, tell the model),
-                     base.css (host CSS variables with light/dark fallbacks)
+src/shared/          host (the MCP Apps protocol: postMessage JSON-RPC with the host), useMcpApp
+                     (connect, receive the tool result and arguments, apply host theme), theme,
+                     serverTool (recalculate through the host, tell the model), base.css (host
+                     CSS variables with light/dark fallbacks)
 src/views/<name>/    one view: index.html + main.tsx (host wiring) + a pure component + its CSS,
                      a fixture (a real tool result), tests, and preview.tsx (its preview states)
 src/preview/         renders each view's preview.tsx with fixtures, no host: `bun run preview`,
@@ -17,8 +18,18 @@ build.ts             builds every view to one HTML file and writes src/connector
 
 - `bun run build` (or `bun run build:views` from the repo root) typechecks, builds and rewrites
   the generated module. Commit it with the view change; CI fails when it is stale.
-- Preact, not React: the same API at a fraction of the size. About 65 KB gzipped of every view is
-  the MCP Apps SDK runtime; `build.ts` fails a view over 100 KB gzipped.
+- Preact, not React: the same API at a fraction of the size.
+- The HTML stays readable, because directory reviewers read it. Claude's review sent back the
+  minified build (December 2026: it couldn't read the pages and asks that code not be
+  scrambled). So: no minification, Preact bundled from its own source, and `build.ts` fails on
+  a line over 2,000 characters. Keep views small: `build.ts`
+  fails a view over 192 KB or all of them over 768 KB (Claude allows 2 MB in all).
+- The views don't bundle the MCP Apps SDK (`@modelcontextprotocol/ext-apps`). Its `App` brings
+  the MCP client SDK and zod, about 600 KB a view, including zod's "credit card number" format
+  messages, which read as payment code to a reviewer. `src/shared/host.ts` speaks the same
+  protocol in about 300 lines. The SDK stays a dev dependency: `host.test.ts` runs the bridge
+  against its host side (`AppBridge`), so check that test still passes after an SDK upgrade, and
+  copy any new protocol message the views need from its `dist/src/app.js`.
 - A view renders from its tool's `structuredContent` only and never fetches data on load. The
   tool's output schema in `src/connector/tools.ts` is the view's contract.
 - Render text through Preact only. No `innerHTML`, `dangerouslySetInnerHTML`, `insertAdjacentHTML`

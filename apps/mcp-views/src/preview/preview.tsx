@@ -7,7 +7,7 @@
  * src/views/<name>/preview.tsx; open ?view=<name>&theme=dark. Any other query
  * parameters are the view's own preview states.
  */
-import { applyDocumentTheme } from "@modelcontextprotocol/ext-apps";
+import { applyDocumentTheme } from "../shared/theme.js";
 import type { JSX } from "preact";
 import { render } from "preact";
 import "../shared/base.css";
