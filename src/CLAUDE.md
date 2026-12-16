@@ -10,7 +10,7 @@ It calls no AI model.
 
 ## The connector (`connector/`)
 
-15 read-only tools, no auth, Champions regulations only. It is intended for the Claude and
+17 read-only tools, no auth, Champions regulations only. It is intended for the Claude and
 ChatGPT directories, so tool names, descriptions, annotations and output schemas are a
 published contract.
 
