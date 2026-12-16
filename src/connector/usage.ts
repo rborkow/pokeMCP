@@ -14,7 +14,7 @@ import {
     parseChecksCounters,
 } from "../stats.js";
 import { formatFields, resolveUsageRegulation, usageRegulationFor } from "./formats.js";
-import { isKnownPokemon, pokemonNotFound } from "./pokemon.js";
+import { canonicalMegaName, isKnownPokemon, pokemonNotFound } from "./pokemon.js";
 import { type Failure, fail, ok, round2, type ToolOutcome, toPercent } from "./types.js";
 
 // --- Loading ---
@@ -62,10 +62,11 @@ async function loadIndex(format: string | undefined, env: Env): Promise<Loaded<F
 
 /** A Pokémon's stats plus its place in the format's usage ranking. */
 async function loadPokemon(
-    pokemon: string,
+    requestedName: string,
     format: string | undefined,
     env: Env,
 ): Promise<Loaded<{ stats: PokemonStats; rank: number; weight: number }>> {
+    const pokemon = canonicalMegaName(requestedName);
     const requested = resolveUsageRegulation(format);
     const regulation = usageRegulationFor(requested) ?? requested;
     if (!regulation.showdownFormatId) {

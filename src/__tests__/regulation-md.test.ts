@@ -317,6 +317,15 @@ describe("calculator data for Regulation M-D", () => {
         }
     });
 
+    it("can calculate with every Mega Evolution the regulation allows", async () => {
+        const { calc } = await loadCalc();
+        const gen = championsGeneration(calc);
+        const missing = REGMD.megaForms
+            .map((mega) => mega.megaName)
+            .filter((name) => !gen.species.get(toID(name)));
+        assert.deepEqual(missing, [], "add these to CALC_SPECIES_ADDITIONS");
+    });
+
     it("keeps names outside the additions unknown", async () => {
         const { calc } = await loadCalc();
         const gen = championsGeneration(calc);

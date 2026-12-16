@@ -72,6 +72,12 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
   a third of the moves actually used on the ladder.
 - Tools accept the Mega names the usage tools report ("Charizard-Mega-Y"), including Megas
   the bundled dex lacks — resolve names with `resolvePokemon()` in `connector/pokemon.ts`.
+  They also take the game's word order ("Mega Charizard Y") and "Tatsugiri-Mega"; anything
+  that reads usage by name goes through `canonicalMegaName()` first, or the lookup misses.
+- A tool that needs several usage records reads them concurrently (`inSlotOrder` keeps the
+  first failure in input order). Reading them one after another was most of `plan_matchup`,
+  `check_team_threats` and `find_counters`' latency. Usage durations only show waiting on
+  KV and D1: the Workers clock does not advance during computation.
 - Momentum needs three monthly snapshots. Regulations last about three months, so a higher
   minimum makes the tool unusable for the regulation being played.
 - Do not hard-code a regulation as "current". `list_formats` derives each one's status from

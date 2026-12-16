@@ -11,6 +11,7 @@ import {
     commonAttacks,
     fighter,
     type Hit,
+    inSlotOrder,
     loadCalc,
     loadTypical,
     type ResolvedSet,
@@ -148,7 +149,11 @@ export async function findCounters(
             value: { set: set.value, self: fighter(set.value, moves), moves, notes },
         };
     }
-    const threat = await prepare(args.threat);
+    // The threat and the team load together; the first failure (threat, then team order) wins.
+    const [threat, ...members] = await inSlotOrder([
+        prepare(args.threat),
+        ...(args.team ?? []).map((input) => prepare(input)),
+    ]);
     if (threat.ok === false) return fail(threat.error, threat.reason);
     const target = threat.value;
     assumptions.push(...target.notes);
@@ -179,8 +184,7 @@ export async function findCounters(
         };
     }
     const team: ReturnType<typeof evaluate>[] = [];
-    for (const input of args.team ?? []) {
-        const member = await prepare(input);
+    for (const member of members) {
         if (member.ok === false) return fail(member.error, member.reason);
         assumptions.push(...member.value.notes);
         team.push(evaluate(member.value));
@@ -192,23 +196,23 @@ export async function findCounters(
     const suggestions: (ReturnType<typeof evaluate> & { usagePercent: number })[] = [];
     if (!team.some((row) => RANK[row.verdict] <= RANK.Check) && args.suggest !== false) {
         const source = usageSource(regulation);
-        const index = source.statsId ? await getFormatIndex(source.statsId, env) : null;
+        const [index, legal] = await Promise.all([
+            source.statsId ? getFormatIndex(source.statsId, env) : null,
+            loadRegulation(regulation, env).catch(() => null),
+        ]);
         if (!index)
             return fail(
                 `Usage statistics for ${source.label} are unavailable. Try again later, or set suggest to false to check only your team.`,
                 "data_unavailable",
             );
-        let legal: Awaited<ReturnType<typeof loadRegulation>>;
-        try {
-            legal = await loadRegulation(regulation, env);
-        } catch {
+        if (!legal)
             return fail(
                 `The allowed Pokémon list for ${regulation.shortLabel} is unavailable. Try again later, or set suggest to false.`,
                 "data_unavailable",
             );
-        }
         const excluded = new Set(team.map((row) => speciesKey(row.pokemon)));
         // Slice before filtering: the search never expands beyond the top 40 usage entries.
+        const candidates: [string, number][] = [];
         for (const [name, usage] of Object.entries(index.pokemon)
             .sort(([, a], [, b]) => b - a)
             .slice(0, MAX_COUNTER_CANDIDATES)) {
@@ -223,7 +227,12 @@ export async function findCounters(
                 continue;
             const key = speciesKey(name);
             if (excluded.has(key)) continue;
-            const member = await prepare({ pokemon: name });
+            candidates.push([name, usage]);
+        }
+        // Every candidate's set loads at once: one after another, 40 usage reads took seconds.
+        const prepared = await Promise.all(candidates.map(([name]) => prepare({ pokemon: name })));
+        for (const [position, [name, usage]] of candidates.entries()) {
+            const member = prepared[position];
             if (member.ok === false) {
                 assumptions.push(
                     `${name}: suggestion skipped because its usage set or battle data is unavailable`,

@@ -60,7 +60,22 @@ export interface ResolvedPokemon {
  * Mega Evolutions as their own entries, including Champions-only Megas the
  * bundled dex lacks, so every tool has to accept those names back.
  */
-export function resolvePokemon(input: string): ResolvedPokemon | undefined {
+/**
+ * Two spellings models often use for a Mega: the game's word order ("Mega Charizard Y") and
+ * Tatsugiri's Mega without its form. The three Tatsugiri forms Mega Evolve into Pokémon that
+ * are the same in battle, so "Tatsugiri-Mega" takes the Curly form, which plain Tatsugiri is.
+ */
+export function canonicalMegaName(input: string): string {
+    const trimmed = input.trim();
+    const prefixed = /^mega[\s-]+(.+?)(?:[\s-]+([xyz]))?$/i.exec(trimmed);
+    const name = prefixed
+        ? `${prefixed[1]}-Mega${prefixed[2] ? `-${prefixed[2].toUpperCase()}` : ""}`
+        : trimmed;
+    return toID(name) === "tatsugirimega" ? "Tatsugiri-Curly-Mega" : name;
+}
+
+export function resolvePokemon(raw: string): ResolvedPokemon | undefined {
+    const input = canonicalMegaName(raw);
     const mega = findMegaForm(input);
     const species = findPokemon(input);
     if (species) return { name: species.name, species, mega, types: species.types };

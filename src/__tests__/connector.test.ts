@@ -788,6 +788,40 @@ describe("find_counters public connector", () => {
     });
 });
 
+describe("Mega names in the game's word order", () => {
+    let client: Client;
+    before(async () => {
+        const kv = buildKv();
+        const index = kv.get(`${STATS_FORMAT}:_index`) as { pokemon: Record<string, number> };
+        index.pokemon["Charizard-Mega-Y"] = 0.2;
+        kv.set(`${STATS_FORMAT}:charizardmegay`, {
+            displayName: "Charizard-Mega-Y",
+            usage: 0.2,
+            Abilities: { drought: 100 },
+            Items: { charizarditey: 100 },
+            Moves: { heatwave: 100, solarbeam: 80, protect: 100 },
+            Spreads: { "Modest:2/0/0/32/0/32": 100 },
+            Teammates: {},
+        });
+        client = await connect(makeEnv({ kv }));
+    });
+
+    it("reads Mega Charizard Y as Charizard-Mega-Y everywhere a name is taken", async () => {
+        const lookup = await data(client, "lookup_pokemon", { pokemon: "Mega Charizard Y" });
+        assert.equal(lookup.name, "Charizard-Mega-Y");
+        const usage = await data(client, "get_pokemon_usage", { pokemon: "Mega Charizard Y" });
+        assert.equal(usage.pokemon, "Charizard-Mega-Y");
+        // The usage set fills the attacker's spread, so the spelling reached the usage lookup.
+        const hit = await data(client, "calculate_damage", {
+            attacker: { pokemon: "Mega Charizard Y" },
+            defender: { pokemon: "Kingambit", nature: "Adamant", statPoints: {} },
+            move: "Heat Wave",
+        });
+        assert.equal(hit.attacker.pokemon, "Charizard-Mega-Y");
+        assert.equal(hit.attacker.nature, "Modest");
+    });
+});
+
 describe("plan_matchup public connector", () => {
     let client: Client;
     const calls: ConnectorCallInfo[] = [];
@@ -818,5 +852,14 @@ describe("plan_matchup public connector", () => {
         });
         assert.ok(message);
         assert.equal(calls[calls.length - 1].reason, "unknown_pokemon");
+    });
+    it("reports the first failing slot although the sets load concurrently", async () => {
+        // A bad move on the team's last slot comes before an unknown opponent in slot order.
+        const message = await errorText(client, "plan_matchup", {
+            team: [...Array(5).fill(set), { ...set, moves: ["Notamoveatall"] }],
+            opponent: [set, "Notapokemonatall", ...Array(4).fill(set)],
+        });
+        assert.match(message, /Notamoveatall/);
+        assert.equal(calls[calls.length - 1].reason, "unknown_name");
     });
 });
