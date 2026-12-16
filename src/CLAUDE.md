@@ -117,13 +117,20 @@ exists so the ladder can map a row back to its entry in the request.
   model and text-only hosts lose nothing.
 - `resources/list` and `resources/read` are cacheable like `tools/list` (one hour), and are
   reported as request kinds in usage analytics.
-- Caching has two consequences. A deploy that changes a view's HTML retires its old URI, so for up
-  to an hour a host holding a cached tool list asks for a URI that no longer exists and shows the
-  text answer without a view. And turning `MCP_APPS` off can't take back HTML a host has already
-  cached: it may keep rendering the old view beside results for a while. Both fail safe (the view
-  is read-only and the text answer is complete), so don't treat switching the flag off as an
-  instant kill switch. If it ever must be one, serve the retired view URIs for an hour after a
-  change before removing them.
+- A deploy that changes a view's HTML gives it a new URI, but hosts keep asking for the old one
+  for a while: a cached tool list for up to an hour, and ChatGPT the published tool definition
+  until its continuous review of the new one passes. OpenAI asks that every published UI resource
+  URI keep working meanwhile. So a `ui://vgc-teambuilder/<view>-<any hash>.html` URI serves that
+  view's current HTML, through an unlisted resource template (`viewForUri`); `resources/list`
+  still shows only the current five. Keep a view's HTML able to render the current results, and
+  give the view a new name rather than reuse an old one for something else.
+- Turning `MCP_APPS` off can't take back HTML a host has already cached: it may keep rendering
+  the old view beside results for a while. That fails safe (the view is read-only and the text
+  answer is complete), but don't treat switching the flag off as an instant kill switch.
+- View contents carry `_meta["openai/widgetDomain"]` (`https://www.pokemcp.com`), which OpenAI
+  requires on a plugin with UI. Don't set the standard `_meta.ui.domain` to the same value: in
+  the spec it names the view's sandbox origin, whose format each host decides (Claude derives
+  its own), so a wrong value can stop a view rendering.
 - `view-html.ts` is generated (`bun run build:views`); don't edit it. See
   [`apps/mcp-views/CLAUDE.md`](../apps/mcp-views/CLAUDE.md).
 

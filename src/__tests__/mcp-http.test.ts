@@ -528,9 +528,45 @@ describe("MCP Apps views", () => {
                     connectDomains: [],
                     resourceDomains: [],
                 });
+                // ChatGPT's app-domain key only; the standard ui.domain names a
+                // host-formatted sandbox origin and stays unset.
+                assert.equal(
+                    (view._meta as Record<string, unknown>)["openai/widgetDomain"],
+                    "https://www.pokemcp.com",
+                );
+                assert.equal((view._meta?.ui as { domain?: unknown }).domain, undefined);
                 html.push(view.text);
             }
             assert.notEqual(html[0], html[1], "each tool gets its own view");
+
+            // A view's address from an earlier deploy still serves that view's
+            // current HTML, at the address asked for; the listing doesn't show it.
+            const current = uris.find((uri) => uri.includes("/speed-ladder-")) as string;
+            const earlier = "ui://vgc-teambuilder/speed-ladder-000000000000.html";
+            const old = await client.readResource({ uri: earlier });
+            assert.equal(old.contents.length, 1);
+            assert.equal(old.contents[0].uri, earlier);
+            assert.equal(
+                (old.contents[0] as { text: string }).text,
+                (
+                    (await client.readResource({ uri: current })).contents[0] as {
+                        text: string;
+                    }
+                ).text,
+            );
+            const { resourceTemplates } = await client.listResourceTemplates();
+            assert.deepEqual(
+                resourceTemplates.map((template) => template.uriTemplate),
+                ["ui://vgc-teambuilder/{file}"],
+            );
+            for (const missing of [
+                "ui://vgc-teambuilder/not-a-view-000000000000.html",
+                "ui://vgc-teambuilder/speed-ladder.html",
+                "ui://vgc-teambuilder/speed-ladder-00000000000g.html",
+                "ui://vgc-teambuilder/constructor-000000000000.html",
+            ]) {
+                await assert.rejects(client.readResource({ uri: missing }), missing);
+            }
 
             // The tool's own answer is unchanged: text for the model, data for the view.
             const result = await client.callTool({
