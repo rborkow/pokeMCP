@@ -10,6 +10,7 @@ import {
     commonAttacks,
     fighter,
     type Hit,
+    inSlotOrder,
     loadCalc,
     loadTypical,
     resolveSet,
@@ -241,7 +242,10 @@ export async function planMatchup(
         }
         const resolved = await resolveSet(gen, calc, input, regulation, env);
         if (resolved.ok === false) return resolved;
-        const names = input.moves ?? typical?.moves.slice(0, 4);
+        // resolveSet reads usage again when a field is missing; if the first read missed (a
+        // transient KV miss, shared by every slot naming this Pokémon), take what it found.
+        const usage = typical ?? resolved.value.typical ?? null;
+        const names = input.moves ?? usage?.moves.slice(0, 4);
         if (!names)
             return {
                 ok: false as const,
@@ -260,14 +264,15 @@ export async function planMatchup(
             moves.push(move.name);
         }
         if (!input.moves) filled.push(`moves=${moves.join(", ")}`);
-        assumptions.push(...resolved.value.assumptions.map((note) => `${side}[${slot}]: ${note}`));
+        // Returned rather than pushed: the sets load concurrently, and the notes keep slot order.
+        const notes = resolved.value.assumptions.map((note) => `${side}[${slot}]: ${note}`);
         if (filled.length)
-            assumptions.push(
+            notes.push(
                 `${side}[${slot}] ${input.pokemon}: ${filled.join("; ")} (from usage; fields not given)`,
             );
         const attacks = commonAttacks(
             gen,
-            { ...typical, moves: moves.map(toID).filter((id) => id !== "fakeout") },
+            { ...usage, moves: moves.map(toID).filter((id) => id !== "fakeout") },
             4,
         );
         const self = fighter(resolved.value, attacks);
@@ -290,21 +295,22 @@ export async function planMatchup(
                 speed: speed(),
                 tailwind: speed(true),
                 dropped: speed(false, true),
+                notes,
             },
         };
     }
-    const mine: Awaited<ReturnType<typeof prepare>>[] = [];
-    const theirs: typeof mine = [];
-    for (const [side, inputs, output] of [
-        ["team", args.team, mine],
-        ["opponent", args.opponent, theirs],
-    ] as const) {
-        for (const [i, input] of inputs.entries()) {
-            const result = await prepare(input, side, i);
-            if (result.ok === false) return fail(result.error, result.reason);
-            output.push(result);
-        }
+    // All twelve sets load at once: each can need a usage record from KV, and reading them one
+    // after another was most of this tool's latency. The first failure in slot order still wins.
+    const prepared = await inSlotOrder([
+        ...args.team.map((input, i) => prepare(input, "team", i)),
+        ...args.opponent.map((input, i) => prepare(input, "opponent", i)),
+    ]);
+    for (const result of prepared) {
+        if (result.ok === false) return fail(result.error, result.reason);
+        assumptions.push(...result.value.notes);
     }
+    const mine = prepared.slice(0, args.team.length);
+    const theirs = prepared.slice(args.team.length);
     const team = mine.map((r) => {
         if (!r.ok) throw new Error("unreachable");
         return r.value;

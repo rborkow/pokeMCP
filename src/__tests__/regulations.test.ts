@@ -14,6 +14,8 @@ import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { championsGeneration } from "../connector/champions-calc.js";
+import { loadCalc } from "../connector/matchup.js";
 import { getAbility, getPokemon, toID } from "../data-loader.js";
 import { CHAMPIONS_REGMA } from "../regulations/champions-regma.js";
 import { CHAMPIONS_REGMB } from "../regulations/champions-regmb.js";
@@ -372,6 +374,39 @@ describe("validateTeamForRegulationId (KV-loading entry point)", () => {
         assert.equal(res.kind, "validated");
         if (res.kind === "validated") {
             assert.equal(res.result.ok, true);
+        }
+    });
+});
+
+describe("Mega data the dex snapshot lacks", () => {
+    it("matches the calculator's Pokémon Champions types and base stats", async () => {
+        const { calc } = await loadCalc();
+        const gen = championsGeneration(calc);
+        const checked = new Set<string>();
+        for (const id of listRegulationIds()) {
+            for (const mega of getRegulation(id)?.megaForms ?? []) {
+                // Megas built from the dex (formId set) take the dex's numbers instead.
+                if (mega.formId || !mega.postMegaBaseStats || checked.has(mega.megaName)) continue;
+                checked.add(mega.megaName);
+                const species = gen.species.get(toID(mega.megaName));
+                assert.ok(species, `${mega.megaName} is not in the calculator's data`);
+                assert.deepEqual(mega.postMegaTypes, species.types, `${mega.megaName} types`);
+                assert.deepEqual(
+                    mega.postMegaBaseStats,
+                    { ...species.baseStats },
+                    `${mega.megaName} base stats`,
+                );
+            }
+        }
+        assert.ok(checked.has("Staraptor-Mega") && checked.has("Heatran-Mega"));
+    });
+
+    it("gives every Mega a regulation allows its types", () => {
+        for (const id of listRegulationIds()) {
+            for (const mega of getRegulation(id)?.megaForms ?? []) {
+                const dex = getPokemon(mega.megaName);
+                assert.ok(dex || mega.postMegaTypes, `${id}: ${mega.megaName} has no types`);
+            }
         }
     });
 });

@@ -20,6 +20,7 @@ import {
     getDefaultUsageRegulation,
     usageRegulationFor,
 } from "../connector/formats.js";
+import { canonicalMegaName } from "../connector/pokemon.js";
 import { type ConnectorCallInfo, registerConnectorTools } from "../connector/register.js";
 import { listFormats } from "../connector/team.js";
 import { CONNECTOR_INFO, CONNECTOR_INSTRUCTIONS, CONNECTOR_TOOLS } from "../connector/tools.js";
@@ -452,15 +453,18 @@ describe("connector data tools", () => {
         const types = await data(client, "analyze_team_types", {
             team: ["Charizard-Mega-X", "Staraptor-Mega"],
         });
-        assert.deepEqual(types.team, [{ name: "Charizard-Mega-X", types: ["Fire", "Dragon"] }]);
-        assert.deepEqual(types.notFound, ["Staraptor-Mega"]);
+        assert.deepEqual(types.team, [
+            { name: "Charizard-Mega-X", types: ["Fire", "Dragon"] },
+            { name: "Staraptor-Mega", types: ["Fighting", "Flying"] },
+        ]);
+        assert.deepEqual(types.notFound, []);
 
         const lookup = await data(client, "lookup_pokemon", { pokemon: "Charizard-Mega-Y" });
         assert.equal(lookup.baseSpecies, "Charizard");
         assert.equal(lookup.abilities[0].name, "Drought");
     });
 
-    it("handles a Mega whose types and stats are still pending", async () => {
+    it("describes a Mega the dex lacks from the regulation's data", async () => {
         // On the ladder and in the regulation's Mega list, but not in the dex.
         const moves = await data(client, "validate_moveset", {
             pokemon: "Staraptor-Mega",
@@ -472,9 +476,10 @@ describe("connector data tools", () => {
             [true, false],
         );
 
-        const lookup = await errorText(client, "lookup_pokemon", { pokemon: "Staraptor-Mega" });
-        assert.match(lookup, /holding Staraptite/);
-        assert.match(lookup, /base form, Staraptor/);
+        const lookup = await data(client, "lookup_pokemon", { pokemon: "Staraptor-Mega" });
+        assert.deepEqual(lookup.types, ["Fighting", "Flying"]);
+        assert.equal(lookup.baseStats.total, 585);
+        assert.deepEqual(lookup.abilities, [{ name: "Contrary", hidden: false }]);
 
         // Validated as Staraptor holding Staraptite; its Mega ability is accepted.
         const team = await data(client, "validate_team", {
@@ -788,6 +793,49 @@ describe("find_counters public connector", () => {
     });
 });
 
+describe("Mega names in the game's word order", () => {
+    let client: Client;
+    before(async () => {
+        const kv = buildKv();
+        const index = kv.get(`${STATS_FORMAT}:_index`) as { pokemon: Record<string, number> };
+        index.pokemon["Charizard-Mega-Y"] = 0.2;
+        kv.set(`${STATS_FORMAT}:charizardmegay`, {
+            displayName: "Charizard-Mega-Y",
+            usage: 0.2,
+            Abilities: { drought: 100 },
+            Items: { charizarditey: 100 },
+            Moves: { heatwave: 100, solarbeam: 80, protect: 100 },
+            Spreads: { "Modest:2/0/0/32/0/32": 100 },
+            Teammates: {},
+        });
+        client = await connect(makeEnv({ kv }));
+    });
+
+    it("reads Mega Charizard Y as Charizard-Mega-Y everywhere a name is taken", async () => {
+        const lookup = await data(client, "lookup_pokemon", { pokemon: "Mega Charizard Y" });
+        assert.equal(lookup.name, "Charizard-Mega-Y");
+        const usage = await data(client, "get_pokemon_usage", { pokemon: "Mega Charizard Y" });
+        assert.equal(usage.pokemon, "Charizard-Mega-Y");
+        // The usage set fills the attacker's spread, so the spelling reached the usage lookup.
+        const hit = await data(client, "calculate_damage", {
+            attacker: { pokemon: "Mega Charizard Y" },
+            defender: { pokemon: "Kingambit", nature: "Adamant", statPoints: {} },
+            move: "Heat Wave",
+        });
+        assert.equal(hit.attacker.pokemon, "Charizard-Mega-Y");
+        assert.equal(hit.attacker.nature, "Modest");
+    });
+
+    it("rewrites only names that aren't Pokémon already", () => {
+        assert.equal(canonicalMegaName("Mega Charizard Y"), "Charizard-Mega-Y");
+        assert.equal(canonicalMegaName("Mega Tatsugiri"), "Tatsugiri-Curly-Mega");
+        assert.equal(canonicalMegaName("Tatsugiri-Mega"), "Tatsugiri-Curly-Mega");
+        assert.equal(canonicalMegaName("Mega-nium"), "Mega-nium");
+        assert.equal(canonicalMegaName("Meganium"), "Meganium");
+        assert.equal(canonicalMegaName("Megaman"), "Megaman");
+    });
+});
+
 describe("plan_matchup public connector", () => {
     let client: Client;
     const calls: ConnectorCallInfo[] = [];
@@ -818,5 +866,14 @@ describe("plan_matchup public connector", () => {
         });
         assert.ok(message);
         assert.equal(calls[calls.length - 1].reason, "unknown_pokemon");
+    });
+    it("reports the first failing slot although the sets load concurrently", async () => {
+        // A bad move on the team's last slot comes before an unknown opponent in slot order.
+        const message = await errorText(client, "plan_matchup", {
+            team: [...Array(5).fill(set), { ...set, moves: ["Notamoveatall"] }],
+            opponent: [set, "Notapokemonatall", ...Array(4).fill(set)],
+        });
+        assert.match(message, /Notamoveatall/);
+        assert.equal(calls[calls.length - 1].reason, "unknown_name");
     });
 });

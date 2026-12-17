@@ -72,6 +72,12 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
   a third of the moves actually used on the ladder.
 - Tools accept the Mega names the usage tools report ("Charizard-Mega-Y"), including Megas
   the bundled dex lacks — resolve names with `resolvePokemon()` in `connector/pokemon.ts`.
+  They also take the game's word order ("Mega Charizard Y") and "Tatsugiri-Mega"; anything
+  that reads usage by name goes through `canonicalMegaName()` first, or the lookup misses.
+- A tool that needs several usage records reads them concurrently (`inSlotOrder` keeps the
+  first failure in input order). Reading them one after another was most of `plan_matchup`,
+  `check_team_threats` and `find_counters`' latency. Usage durations only show waiting on
+  KV and D1: the Workers clock does not advance during computation.
 - Momentum needs three monthly snapshots. Regulations last about three months, so a higher
   minimum makes the tool unusable for the regulation being played.
 - Do not hard-code a regulation as "current". `list_formats` derives each one's status from
@@ -117,13 +123,27 @@ exists so the ladder can map a row back to its entry in the request.
   model and text-only hosts lose nothing.
 - `resources/list` and `resources/read` are cacheable like `tools/list` (one hour), and are
   reported as request kinds in usage analytics.
-- Caching has two consequences. A deploy that changes a view's HTML retires its old URI, so for up
-  to an hour a host holding a cached tool list asks for a URI that no longer exists and shows the
-  text answer without a view. And turning `MCP_APPS` off can't take back HTML a host has already
-  cached: it may keep rendering the old view beside results for a while. Both fail safe (the view
-  is read-only and the text answer is complete), so don't treat switching the flag off as an
-  instant kill switch. If it ever must be one, serve the retired view URIs for an hour after a
-  change before removing them.
+- A deploy that changes a view's HTML gives it a new URI, but hosts keep asking for the old one
+  for a while: a cached tool list for up to an hour, and ChatGPT the published tool definition
+  until its continuous review of the new one passes. OpenAI asks that every published UI resource
+  URI keep working meanwhile. So a `ui://vgc-teambuilder/<view>-<any hash>.html` URI serves that
+  view's current HTML, through an unlisted resource template (`viewForUri`); `resources/list`
+  still shows only the current five, and a read through the template is marked uncacheable
+  (it answers any hash, so in a rollback an older deploy could serve its HTML under a newer one).
+- So HTML and results from different deploys meet, in both directions: an old URI gets new HTML,
+  and a host can replay a saved result into it. Keep view changes compatible both ways: new HTML
+  must still render results an earlier deploy produced (keep reading a field such as
+  `compare_speed`'s `order[].slot` until no published definition lacks it), and output changes
+  stay additive. For an incompatible view, add it under a new name and keep the old name in
+  `VIEW_HTML`, so its published URIs still resolve, until ChatGPT has published tool
+  definitions that no longer point at it.
+- Turning `MCP_APPS` off can't take back HTML a host has already cached: it may keep rendering
+  the old view beside results for a while. That fails safe (the view is read-only and the text
+  answer is complete), but don't treat switching the flag off as an instant kill switch.
+- View contents carry `_meta["openai/widgetDomain"]` (`https://www.pokemcp.com`), which OpenAI
+  requires on a plugin with UI. Don't set the standard `_meta.ui.domain` to the same value: in
+  the spec it names the view's sandbox origin, whose format each host decides (Claude derives
+  its own), so a wrong value can stop a view rendering.
 - `view-html.ts` is generated (`bun run build:views`); don't edit it. See
   [`apps/mcp-views/CLAUDE.md`](../apps/mcp-views/CLAUDE.md).
 

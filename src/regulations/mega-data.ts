@@ -199,8 +199,10 @@ const REGMC_MEGA_EXCLUDED_BASE = new Set(
  * abilities are taken from Smogon's 2026-10 M-C ladder data, where each of
  * these appears holding exactly this stone with exactly this ability; the
  * stone display names are the ladder's item ids re-cased, so they match by
- * `toID()`. Post-Mega types and stats are not in the ladder data and stay
- * pending. Abilities new to Champions (not in the bundled data) are omitted.
+ * `toID()`. Post-Mega types and base stats are not in the ladder data; they
+ * come from `@smogon/calc`'s Champions data (0.12.0, which models the game
+ * through M-C), and a test checks they still match it. Abilities new to
+ * Champions (not in the bundled data) are omitted.
  */
 const REGMC_NEW_MEGAS_PENDING: MegaForm[] = [
     // New with Regulation M-C.
@@ -209,6 +211,8 @@ const REGMC_NEW_MEGAS_PENDING: MegaForm[] = [
         megaName: "Golisopod-Mega",
         megaStone: "Golisopite",
         postMegaAbility: "Tough Claws",
+        postMegaTypes: ["Bug", "Steel"],
+        postMegaBaseStats: { hp: 75, atk: 150, def: 175, spa: 70, spd: 120, spe: 40 },
         championsExclusive: true,
     },
     {
@@ -216,6 +220,8 @@ const REGMC_NEW_MEGAS_PENDING: MegaForm[] = [
         megaName: "Baxcalibur-Mega",
         megaStone: "Baxcalibrite",
         postMegaAbility: "Thermal Exchange",
+        postMegaTypes: ["Dragon", "Ice"],
+        postMegaBaseStats: { hp: 115, atk: 175, def: 117, spa: 105, spd: 101, spe: 87 },
         championsExclusive: true,
     },
     {
@@ -223,6 +229,8 @@ const REGMC_NEW_MEGAS_PENDING: MegaForm[] = [
         megaName: "Absol-Mega-Z",
         megaStone: "Absolite Z",
         postMegaAbility: "Sharpness",
+        postMegaTypes: ["Dark", "Ghost"],
+        postMegaBaseStats: { hp: 65, atk: 154, def: 60, spa: 75, spd: 60, spe: 151 },
         championsExclusive: true,
     },
     {
@@ -230,12 +238,16 @@ const REGMC_NEW_MEGAS_PENDING: MegaForm[] = [
         megaName: "Garchomp-Mega-Z",
         megaStone: "Garchompite Z",
         postMegaAbility: "Levitate",
+        postMegaTypes: ["Dragon"],
+        postMegaBaseStats: { hp: 108, atk: 130, def: 85, spa: 141, spd: 85, spe: 151 },
         championsExclusive: true,
     },
     {
         basePokemon: "Lucario",
         megaName: "Lucario-Mega-Z",
         megaStone: "Lucarionite Z",
+        postMegaTypes: ["Fighting", "Steel"],
+        postMegaBaseStats: { hp: 70, atk: 100, def: 70, spa: 164, spd: 70, spe: 151 },
         championsExclusive: true,
     },
     // On the ladder since Regulation M-B, but absent from the dex snapshot.
@@ -244,6 +256,8 @@ const REGMC_NEW_MEGAS_PENDING: MegaForm[] = [
         megaName: "Raichu-Mega-X",
         megaStone: "Raichunite X",
         postMegaAbility: "Electric Surge",
+        postMegaTypes: ["Electric"],
+        postMegaBaseStats: { hp: 60, atk: 135, def: 95, spa: 90, spd: 95, spe: 110 },
         championsExclusive: true,
     },
     {
@@ -251,6 +265,8 @@ const REGMC_NEW_MEGAS_PENDING: MegaForm[] = [
         megaName: "Raichu-Mega-Y",
         megaStone: "Raichunite Y",
         postMegaAbility: "No Guard",
+        postMegaTypes: ["Electric"],
+        postMegaBaseStats: { hp: 60, atk: 100, def: 55, spa: 160, spd: 80, spe: 130 },
         championsExclusive: true,
     },
     {
@@ -258,6 +274,8 @@ const REGMC_NEW_MEGAS_PENDING: MegaForm[] = [
         megaName: "Staraptor-Mega",
         megaStone: "Staraptite",
         postMegaAbility: "Contrary",
+        postMegaTypes: ["Fighting", "Flying"],
+        postMegaBaseStats: { hp: 85, atk: 140, def: 100, spa: 60, spd: 90, spe: 110 },
         championsExclusive: true,
     },
     {
@@ -265,12 +283,16 @@ const REGMC_NEW_MEGAS_PENDING: MegaForm[] = [
         megaName: "Glimmora-Mega",
         megaStone: "Glimmoranite",
         postMegaAbility: "Adaptability",
+        postMegaTypes: ["Rock", "Poison"],
+        postMegaBaseStats: { hp: 83, atk: 90, def: 105, spa: 150, spd: 96, spe: 101 },
         championsExclusive: true,
     },
     {
         basePokemon: "Scovillain",
         megaName: "Scovillain-Mega",
         megaStone: "Scovillainite",
+        postMegaTypes: ["Grass", "Fire"],
+        postMegaBaseStats: { hp: 65, atk: 138, def: 85, spa: 138, spd: 85, spe: 75 },
         championsExclusive: true,
     },
     {
@@ -278,6 +300,8 @@ const REGMC_NEW_MEGAS_PENDING: MegaForm[] = [
         megaName: "Meowstic-F-Mega",
         megaStone: "Meowsticite",
         postMegaAbility: "Trace",
+        postMegaTypes: ["Psychic"],
+        postMegaBaseStats: { hp: 74, atk: 48, def: 76, spa: 143, spd: 101, spe: 124 },
         championsExclusive: true,
     },
 ];

@@ -1,4 +1,5 @@
 // Direct imports for Cloudflare Workers (no filesystem access)
+import { CHAMPIONS_SPECIES_CORRECTIONS } from "./champions-dex.js";
 import { CHAMPIONS_LEARN_SOURCE, CHAMPIONS_LEARNSET_ADDITIONS } from "./champions-learnsets.js";
 
 import { Abilities } from "./data/abilities.js";
@@ -22,7 +23,10 @@ import type {
 } from "./types.js";
 
 // Use the imported data directly
-const pokedexData = Pokedex as PokedexTable;
+const pokedexData: PokedexTable = { ...(Pokedex as PokedexTable) };
+for (const [id, correction] of Object.entries(CHAMPIONS_SPECIES_CORRECTIONS)) {
+    if (pokedexData[id]) pokedexData[id] = { ...pokedexData[id], ...correction };
+}
 const movesData = Moves as MovesTable;
 const learnsetsData = Learnsets as LearnsetsTable;
 const formatsData = FormatsData as FormatsDataTable;

@@ -61,12 +61,18 @@ build.ts             builds every view to one HTML file and writes src/connector
 ## Turning views on in production
 
 Production enabled all five views on December 13, 2026 after automated checks and staging
-smoke tests under an approved release exception. Real host checks and Claude directory review
-were not confirmed by this rollout. Run `node --import tsx scripts/smoke-views.ts <MCP URL>`
-against staging and production to verify both protocol generations and the deployed HTML.
+smoke tests under an approved release exception. Claude's directory review approved the listing with
+the views on December 16, 2026, after PR #167 made the pages readable. Host checks so far: the
+Speed ladder renders in Claude (web) and its Trick Room toggle works. Still unchecked: a
+recalculation through Claude (Tailwind or a damage-calc toggle, then a follow-up question that
+should quote the new numbers), and every view in ChatGPT and VS Code. Run
+`node --import tsx scripts/smoke-views.ts <MCP URL>` against staging and production to verify
+both protocol generations and the deployed HTML.
+
 For future releases:
 
-1. Claude's directory review of the current listing is finished. Views change what reviewers see.
+1. No directory review of the current listing is in progress. Views change what reviewers see,
+   and a new view or a change to a view's HTML is something they read (keep it readable).
 2. Each of the five views has been tried against staging (`MCP_APPS` is "on" there) in Claude
    (web or desktop), ChatGPT and VS Code: it renders inline in both themes, the text answer is
    still complete, and in the Speed ladder and damage calculator a change recalculates and the

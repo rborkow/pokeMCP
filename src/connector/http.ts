@@ -240,7 +240,13 @@ function buildServer(env: Env, onCall: McpRequestHooks["onCall"]): McpServer {
         cacheHints: {
             "tools/list": cacheHint,
             "server/discover": cacheHint,
-            ...(withViews ? { "resources/list": cacheHint, "resources/read": cacheHint } : {}),
+            ...(withViews
+                ? {
+                      "resources/list": cacheHint,
+                      "resources/templates/list": cacheHint,
+                      "resources/read": cacheHint,
+                  }
+                : {}),
         },
     });
     registerConnectorTools(server, env, onCall);

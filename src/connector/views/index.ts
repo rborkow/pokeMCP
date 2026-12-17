@@ -16,7 +16,11 @@
  */
 
 import { RESOURCE_MIME_TYPE, registerAppResource } from "@modelcontextprotocol/ext-apps/server";
-import type { McpServer } from "@modelcontextprotocol/server";
+import {
+    type McpServer,
+    ResourceNotFoundError,
+    ResourceTemplate,
+} from "@modelcontextprotocol/server";
 import { VIEW_HTML, type ViewName } from "./view-html.js";
 
 export type { ViewName };
@@ -69,6 +73,55 @@ export function viewUri(view: ViewName): string {
     return `ui://vgc-teambuilder/${view}-${VIEW_HTML[view].hash}.html`;
 }
 
+/**
+ * The view an earlier URI named: `<view>-<any 12-hex hash>.html`. A deploy that
+ * changes a view's HTML gives it a new URI, but hosts keep the old one for a
+ * while: a cached tool list (up to an hour), and in ChatGPT the published tool
+ * definition until its review of the new one passes, which can take longer.
+ * OpenAI asks that every published UI resource URI keep working meanwhile. An
+ * old URI therefore serves the current HTML, which renders the current tool
+ * results that the host pairs it with.
+ */
+export function viewForUri(uri: string): ViewName | undefined {
+    const match = /^ui:\/\/vgc-teambuilder\/([a-z-]+)-[0-9a-f]{12}\.html$/.exec(uri);
+    if (!match || !Object.keys(VIEW_HTML).includes(match[1])) return undefined;
+    return match[1] as ViewName;
+}
+
+/**
+ * ChatGPT's name for the app's own domain ("Open in app" and link handling).
+ * OpenAI requires it on a plugin with UI. Only ChatGPT's key is set: the
+ * standard `_meta.ui.domain` instead names the view's sandbox origin, which
+ * each host formats its own way (Claude derives one), so setting it to the
+ * site's address could stop a view rendering.
+ */
+const OPENAI_WIDGET_DOMAIN = "https://www.pokemcp.com";
+
+/** `_meta` for a view's contents in `resources/read`. */
+function viewContentMeta(): Record<string, unknown> {
+    return {
+        ui: {
+            csp: { connectDomains: [], resourceDomains: [] },
+            prefersBorder: true,
+        },
+        "openai/widgetDomain": OPENAI_WIDGET_DOMAIN,
+    };
+}
+
+/** One view's `resources/read` result, at the URI the host asked for. */
+function viewContents(view: ViewName, uri: string) {
+    return {
+        contents: [
+            {
+                uri,
+                mimeType: RESOURCE_MIME_TYPE,
+                text: VIEW_HTML[view].html,
+                _meta: viewContentMeta(),
+            },
+        ],
+    };
+}
+
 /** `_meta` for a tool that renders with a view. */
 export function viewToolMeta(view: ViewName): Record<string, unknown> {
     const resourceUri = viewUri(view);
@@ -91,23 +144,35 @@ export function registerViews(server: McpServer): void {
                 // Views load nothing from outside the document: no fonts,
                 // images or scripts from other domains, and no fetches. An
                 // empty CSP list keeps the host's strictest default.
-                _meta: { ui: { csp: { connectDomains: [], resourceDomains: [] } } },
+                _meta: {
+                    ui: { csp: { connectDomains: [], resourceDomains: [] } },
+                    "openai/widgetDomain": OPENAI_WIDGET_DOMAIN,
+                },
             },
-            async () => ({
-                contents: [
-                    {
-                        uri,
-                        mimeType: RESOURCE_MIME_TYPE,
-                        text: VIEW_HTML[view].html,
-                        _meta: {
-                            ui: {
-                                csp: { connectDomains: [], resourceDomains: [] },
-                                prefersBorder: true,
-                            },
-                        },
-                    },
-                ],
-            }),
+            async () => viewContents(view, uri),
         );
     }
+
+    // Earlier URIs of the views (see viewForUri). Readable, never listed: the
+    // template has no list callback, so resources/list still shows only the
+    // current five.
+    server.registerResource(
+        "Earlier view addresses",
+        new ResourceTemplate("ui://vgc-teambuilder/{file}", { list: undefined }),
+        {
+            description:
+                "A view's address from an earlier deployment, kept working for hosts that " +
+                "still hold an older tool list. Serves the current version of that view.",
+            mimeType: RESOURCE_MIME_TYPE,
+            // Not cacheable, unlike the exact reads. This answers any hash, so
+            // during a rollback an older deployment would serve its own HTML
+            // under a newer hash; a shared cache must not keep that for an hour.
+            cacheHint: { ttlMs: 0, cacheScope: "private" },
+        },
+        async (uri) => {
+            const view = viewForUri(uri.href);
+            if (!view) throw new ResourceNotFoundError(uri.href);
+            return viewContents(view, uri.href);
+        },
+    );
 }
