@@ -101,6 +101,15 @@ export interface RegulationSet {
      * simply skipped by the tournament fetcher.
      */
     limitlessFormatId?: string;
+    /**
+     * MunchStats format identifier for in-game Champions usage rankings
+     * (e.g. `"championsdoubles"` on munchstats.com/api/{format}/0/{pokemon}).
+     * Drives the weekly MunchStats refresh pipeline and weekly rank-based
+     * trends in `META_DB` (`source = "munchstats-champions"`). Only the
+     * currently active in-game Champions regulation should set this, since
+     * `championsdoubles` always reflects the live in-game ladder.
+     */
+    munchstatsFormatId?: string;
 }
 
 /**

@@ -63,3 +63,12 @@ export function listRegulationStatsFormats(): string[] {
         (id): id is string => typeof id === "string" && id.length > 0,
     );
 }
+
+/**
+ * Regulations configured for weekly MunchStats Champions in-game refreshes.
+ */
+export function listMunchstatsRegulations(): RegulationSet[] {
+    return REGULATIONS.filter(
+        (r) => typeof r.munchstatsFormatId === "string" && r.munchstatsFormatId.length > 0,
+    );
+}

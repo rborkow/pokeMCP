@@ -95,13 +95,21 @@ const statsPokemonInput = z
         'Pokémon name in English. Mega Evolutions are tracked separately, e.g. "Charizard-Mega-Y"',
     );
 
-const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Use YYYY-MM");
+const month = z
+    .string()
+    .regex(/^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/, "Use YYYY-MM or YYYY-MM-DD");
 
 const rangeInput = {
     from: month
         .optional()
-        .describe("First month, YYYY-MM. The nearest month with data is used if it has none"),
-    to: month.optional().describe("Last month, YYYY-MM. Defaults to the most recent month"),
+        .describe(
+            "First snapshot date (YYYY-MM for monthly, YYYY-MM-DD for weekly). The nearest snapshot with data is used if it has none",
+        ),
+    to: month
+        .optional()
+        .describe(
+            "Last snapshot date (YYYY-MM or YYYY-MM-DD). Defaults to the most recent snapshot",
+        ),
 };
 
 const monthsInput = (fallback: number) =>
@@ -140,8 +148,17 @@ const share = z.object({
 });
 
 const rangeOutput = {
-    from: z.string().describe("First month compared, YYYY-MM"),
-    to: z.string().describe("Last month compared, YYYY-MM"),
+    from: z.string().describe("First snapshot compared, YYYY-MM or YYYY-MM-DD"),
+    to: z.string().describe("Last snapshot compared, YYYY-MM or YYYY-MM-DD"),
+    source: z
+        .enum(["smogon-chaos", "munchstats-champions"])
+        .optional()
+        .describe("Data source backing the history series"),
+    cadence: z.enum(["monthly", "weekly"]).optional().describe("Snapshot cadence"),
+    metric: z
+        .enum(["usage", "rank"])
+        .optional()
+        .describe("Whether changes are measured in usage percentage points or in-game ranks"),
 };
 
 const mover = z.object({
@@ -149,7 +166,12 @@ const mover = z.object({
     changePoints: z.number().describe("Change in usage, in percentage points"),
     fromPercent: z.number(),
     toPercent: z.number(),
-    rank: z.number().describe("Usage rank in the last month"),
+    rank: z.number().describe("Usage rank in the last snapshot"),
+    fromRank: z.number().optional().describe("Rank in the first snapshot (rank-based sources)"),
+    rankChange: z
+        .number()
+        .optional()
+        .describe("Ranks gained from first to last snapshot; positive = climbed toward #1"),
 });
 
 const momentumEntry = z.object({
@@ -157,10 +179,15 @@ const momentumEntry = z.object({
     slopePointsPerMonth: z
         .number()
         .describe("Fitted change in usage per month, in percentage points"),
-    usagePercent: z.number().describe("Usage in the last month, 0–100"),
+    usagePercent: z.number().describe("Usage in the last snapshot, 0–100"),
     accelerating: z
         .boolean()
         .describe("True if the rise or decline is steeper in the later half of the range"),
+    rank: z.number().optional().describe("Rank in the last snapshot (rank-based sources)"),
+    slopeRanksPerPeriod: z
+        .number()
+        .optional()
+        .describe("Fitted ranks gained per snapshot period; positive = climbing toward #1"),
 });
 
 // --- Tools ---
@@ -684,7 +711,15 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             netChangePoints: z
                 .number()
                 .describe("Last month's usage minus the first's, in percentage points"),
+            netRankChange: z
+                .number()
+                .optional()
+                .describe("Ranks gained across the range (first rank minus last rank)"),
             peak: z.object({ month: z.string(), usagePercent: z.number() }),
+            peakRank: z
+                .object({ date: z.string(), rank: z.number() })
+                .optional()
+                .describe("Highest (lowest-numbered) rank reached in the range"),
         },
         view: "usage-trend",
         run: (args, env) => getUsageTrend(args, env),
@@ -710,7 +745,13 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             newEntrants: z.array(
                 z.object({ name: z.string(), usagePercent: z.number(), rank: z.number() }),
             ),
-            dropouts: z.array(z.object({ name: z.string(), previousUsagePercent: z.number() })),
+            dropouts: z.array(
+                z.object({
+                    name: z.string(),
+                    previousUsagePercent: z.number(),
+                    previousRank: z.number().optional(),
+                }),
+            ),
         },
         run: (args, env) => getMetaShifts(args, env),
     },
@@ -747,6 +788,11 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
                         .number()
                         .describe("Standard deviation of month-to-month change, in points"),
                     usagePercent: z.number(),
+                    rank: z.number().optional(),
+                    volatilityRanks: z
+                        .number()
+                        .optional()
+                        .describe("Standard deviation of snapshot-to-snapshot rank change"),
                 }),
             ),
         },

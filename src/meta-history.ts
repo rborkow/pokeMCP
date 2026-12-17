@@ -17,8 +17,12 @@ const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes (mirrors stats.ts)
 // Capped because every session on a machine shares it.
 const cache = new BoundedTtlCache<unknown>(48, CACHE_TTL_MS);
 
-const SOURCE = "smogon-chaos";
-// Three monthly points is the least a trend line can be fitted to. Regulations
+export type HistorySource = "smogon-chaos" | "munchstats-champions";
+export type HistoryCadence = "monthly" | "weekly";
+
+export const SMOGON_SOURCE: HistorySource = "smogon-chaos";
+export const MUNCHSTATS_SOURCE: HistorySource = "munchstats-champions";
+// Three snapshots is the least a trend line can be fitted to. Regulations
 // last about three months, so a higher minimum meant momentum was never
 // available for the regulation people are actually playing.
 export const MIN_MOMENTUM_HISTORY = 3;
@@ -26,6 +30,9 @@ export const MIN_MOMENTUM_HISTORY = 3;
 export const MIN_MOMENTUM_FALLBACK = 2;
 export const ENTRY_THRESHOLD = 0.02; // 2% usage to count as a meaningful entrant/dropout
 const MOMENTUM_RELEVANCE = 0.02; // only track momentum for mons reaching ~2% usage
+/** For rank-only sources (in-game Champions), track entrants/momentum inside the top 50. */
+export const RANK_ENTRY_THRESHOLD = 50;
+const RANK_MOMENTUM_RELEVANCE = 50;
 
 // --- Types ---
 
@@ -63,12 +70,26 @@ export function monthIndex(date: string): number {
     return y * 12 + (m - 1);
 }
 
-/** Nearest available snapshot date (by month distance) to a requested date. */
-function nearest(dates: string[], target: string): string {
+/**
+ * Monotonic period index for measuring distance between snapshot dates.
+ * Monthly dates ("YYYY-MM") return months since year 0; weekly dates ("YYYY-MM-DD")
+ * return integer weeks since the Unix epoch.
+ */
+export function snapshotPeriodIndex(date: string, cadence?: HistoryCadence): number {
+    const mode: HistoryCadence = cadence ?? (date.length >= 10 ? "weekly" : "monthly");
+    if (mode === "monthly") return monthIndex(date);
+    const [y, m, d = 1] = date.split("-").map(Number);
+    return Date.UTC(y, m - 1, d) / (7 * 86_400_000);
+}
+
+/** Nearest available snapshot date (by period distance) to a requested date. */
+function nearest(dates: string[], target: string, cadence?: HistoryCadence): string {
+    const mode: HistoryCadence = cadence ?? (dates[0]?.length >= 10 ? "weekly" : "monthly");
     let best = dates[0];
     let bestDiff = Number.POSITIVE_INFINITY;
+    const targetIdx = snapshotPeriodIndex(target, mode);
     for (const d of dates) {
-        const diff = Math.abs(monthIndex(d) - monthIndex(target));
+        const diff = Math.abs(snapshotPeriodIndex(d, mode) - targetIdx);
         if (diff < bestDiff) {
             bestDiff = diff;
             best = d;
@@ -81,15 +102,16 @@ export function resolveRange(
     dates: string[],
     args: { from?: string; to?: string; window?: number },
     defaultWindow: number,
+    cadence?: HistoryCadence,
 ): { from: string; to: string; inRange: string[] } {
     const to = args.to
         ? dates.includes(args.to)
             ? args.to
-            : nearest(dates, args.to)
+            : nearest(dates, args.to, cadence)
         : dates[dates.length - 1];
     let from: string;
     if (args.from) {
-        from = dates.includes(args.from) ? args.from : nearest(dates, args.from);
+        from = dates.includes(args.from) ? args.from : nearest(dates, args.from, cadence);
     } else {
         const w = args.window && args.window > 0 ? args.window : defaultWindow;
         const toIdx = dates.indexOf(to);
@@ -143,43 +165,53 @@ export function hasDb(env: Env): boolean {
     return Boolean((env as { META_DB?: unknown }).META_DB);
 }
 
-export async function getDates(env: Env, format: string): Promise<string[]> {
-    return cached(`dates:${format}`, async () => {
+export async function getDates(
+    env: Env,
+    format: string,
+    source: HistorySource = SMOGON_SOURCE,
+): Promise<string[]> {
+    return cached(`dates:${source}:${format}`, async () => {
         const res = await env.META_DB.prepare(
             "SELECT date FROM meta_snapshot WHERE format = ? AND source = ? ORDER BY date",
         )
-            .bind(format, SOURCE)
+            .bind(format, source)
             .all();
         return ((res.results as { date: string }[]) || []).map((r) => r.date);
     });
 }
 
-export async function getBoard(env: Env, format: string, date: string): Promise<BoardRow[]> {
-    return cached(`board:${format}:${date}`, async () => {
+export async function getBoard(
+    env: Env,
+    format: string,
+    date: string,
+    source: HistorySource = SMOGON_SOURCE,
+): Promise<BoardRow[]> {
+    return cached(`board:${source}:${format}:${date}`, async () => {
         const res = await env.META_DB.prepare(
             "SELECT pokemon_id, display_name, usage, rank, raw_count FROM usage_snapshot " +
                 "WHERE format = ? AND source = ? AND date = ? ORDER BY rank",
         )
-            .bind(format, SOURCE, date)
+            .bind(format, source, date)
             .all<BoardRow>();
         return res.results || [];
     });
 }
 
-/** One Pokémon's monthly usage and rank between two snapshot dates (inclusive). */
+/** One Pokémon's usage and rank between two snapshot dates (inclusive). */
 export async function getUsageSeries(
     env: Env,
     format: string,
     pokemonId: string,
     from: string,
     to: string,
+    source: HistorySource = SMOGON_SOURCE,
 ): Promise<{ date: string; display_name: string; usage: number; rank: number }[]> {
     const res = await env.META_DB.prepare(
         "SELECT date, display_name, usage, rank FROM usage_snapshot " +
             "WHERE format = ? AND source = ? AND pokemon_id = ? AND date BETWEEN ? AND ? " +
             "ORDER BY date",
     )
-        .bind(format, SOURCE, pokemonId, from, to)
+        .bind(format, source, pokemonId, from, to)
         .all<{ date: string; display_name: string; usage: number; rank: number }>();
     return res.results || [];
 }
@@ -193,16 +225,24 @@ export interface ShiftResult {
     dropouts: BoardRow[];
 }
 
+export interface RankShiftResult {
+    risers: { name: string; rankDelta: number; fromRank: number; toRank: number }[];
+    fallers: { name: string; rankDelta: number; fromRank: number; toRank: number }[];
+    entrants: BoardRow[];
+    dropouts: BoardRow[];
+}
+
 export async function computeShifts(
     env: Env,
     format: string,
     from: string,
     to: string,
     limit: number,
+    source: HistorySource = SMOGON_SOURCE,
 ): Promise<ShiftResult> {
     const [fromBoard, toBoard] = await Promise.all([
-        getBoard(env, format, from),
-        getBoard(env, format, to),
+        getBoard(env, format, from, source),
+        getBoard(env, format, to, source),
     ]);
     const fromMap = new Map(fromBoard.map((r) => [r.pokemon_id, r]));
     const toMap = new Map(toBoard.map((r) => [r.pokemon_id, r]));
@@ -241,18 +281,72 @@ export async function computeShifts(
     };
 }
 
+/**
+ * Compare two snapshots for a rank-only source (e.g. Champions in-game rankings).
+ * Positive `rankDelta` means moving up toward #1 (`fromRank - toRank > 0`).
+ * Only Pokémon inside `RANK_ENTRY_THRESHOLD` at either endpoint are ranked as movers.
+ */
+export async function computeRankShifts(
+    env: Env,
+    format: string,
+    from: string,
+    to: string,
+    limit: number,
+    source: HistorySource = MUNCHSTATS_SOURCE,
+): Promise<RankShiftResult> {
+    const [fromBoard, toBoard] = await Promise.all([
+        getBoard(env, format, from, source),
+        getBoard(env, format, to, source),
+    ]);
+    const fromMap = new Map(fromBoard.map((r) => [r.pokemon_id, r]));
+    const toMap = new Map(toBoard.map((r) => [r.pokemon_id, r]));
+
+    const movers: RankShiftResult["risers"] = [];
+    for (const [id, t] of toMap) {
+        const f = fromMap.get(id);
+        if (f && (f.rank <= RANK_ENTRY_THRESHOLD || t.rank <= RANK_ENTRY_THRESHOLD)) {
+            movers.push({
+                name: t.display_name,
+                rankDelta: f.rank - t.rank,
+                fromRank: f.rank,
+                toRank: t.rank,
+            });
+        }
+    }
+
+    return {
+        risers: movers
+            .filter((m) => m.rankDelta > 0)
+            .sort((a, b) => b.rankDelta - a.rankDelta || a.toRank - b.toRank)
+            .slice(0, limit),
+        fallers: movers
+            .filter((m) => m.rankDelta < 0)
+            .sort((a, b) => a.rankDelta - b.rankDelta || a.toRank - b.toRank)
+            .slice(0, limit),
+        entrants: toBoard
+            .filter((r) => !fromMap.has(r.pokemon_id) && r.rank <= RANK_ENTRY_THRESHOLD)
+            .sort((a, b) => a.rank - b.rank)
+            .slice(0, limit),
+        dropouts: fromBoard
+            .filter((r) => !toMap.has(r.pokemon_id) && r.rank <= RANK_ENTRY_THRESHOLD)
+            .sort((a, b) => a.rank - b.rank)
+            .slice(0, limit),
+    };
+}
+
 export async function computeMomentum(
     env: Env,
     format: string,
     from: string,
     to: string,
     minPoints = MIN_MOMENTUM_HISTORY,
+    source: HistorySource = SMOGON_SOURCE,
 ): Promise<MoverMetric[]> {
     const res = await env.META_DB.prepare(
         "SELECT date, pokemon_id, display_name, usage FROM usage_snapshot " +
             "WHERE format = ? AND source = ? AND date BETWEEN ? AND ? ORDER BY pokemon_id, date",
     )
-        .bind(format, SOURCE, from, to)
+        .bind(format, source, from, to)
         .all();
     const rows =
         (res.results as { pokemon_id: string; display_name: string; usage: number }[]) || [];
@@ -282,6 +376,60 @@ export async function computeMomentum(
             ewma: ewma(usages, 0.5),
             volatility: volatility(usages),
             acceleration: acceleration(usages),
+        });
+    }
+    return metrics;
+}
+
+/**
+ * Fit rank momentum across snapshots for rank-only sources (e.g. Champions in-game).
+ * Sign convention matches `computeMomentum`: positive `slope` / `delta` = climbing
+ * toward #1 (ranks gained per snapshot). `latest` is the latest positive rank (#1 = 1).
+ */
+export async function computeRankMomentum(
+    env: Env,
+    format: string,
+    from: string,
+    to: string,
+    minPoints = MIN_MOMENTUM_HISTORY,
+    source: HistorySource = MUNCHSTATS_SOURCE,
+): Promise<MoverMetric[]> {
+    const res = await env.META_DB.prepare(
+        "SELECT date, pokemon_id, display_name, rank FROM usage_snapshot " +
+            "WHERE format = ? AND source = ? AND date BETWEEN ? AND ? ORDER BY pokemon_id, date",
+    )
+        .bind(format, source, from, to)
+        .all();
+    const rows =
+        (res.results as { pokemon_id: string; display_name: string; rank: number }[]) || [];
+
+    const series = new Map<string, { name: string; ranks: number[] }>();
+    for (const r of rows) {
+        let s = series.get(r.pokemon_id);
+        if (!s) {
+            s = { name: r.display_name, ranks: [] };
+            series.set(r.pokemon_id, s);
+        }
+        s.ranks.push(r.rank);
+    }
+
+    const metrics: MoverMetric[] = [];
+    for (const s of series.values()) {
+        const { ranks } = s;
+        if (ranks.length < minPoints) continue;
+        const latest = ranks[ranks.length - 1];
+        const earliest = ranks[0];
+        if (latest > RANK_MOMENTUM_RELEVANCE && earliest > RANK_MOMENTUM_RELEVANCE) continue;
+        // Negate rank so higher values = more popular (climbing toward #1).
+        const inverted = ranks.map((r) => -r);
+        metrics.push({
+            name: s.name,
+            latest,
+            delta: earliest - latest,
+            slope: linregSlope(inverted),
+            ewma: -ewma(inverted, 0.5),
+            volatility: volatility(ranks),
+            acceleration: acceleration(inverted),
         });
     }
     return metrics;

@@ -42,6 +42,7 @@ export const CHAMPIONS_REGMD: RegulationSet = {
         "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf/en/pokemon.html",
     legalityKvKey: "champions-regmd:_legality",
     limitlessFormatId: "M-D",
+    munchstatsFormatId: "championsdoubles",
     megaForms: CHAMPIONS_REGMD_MEGAS,
     // Every regulation since M-B has allowed several Mega Stones per team;
     // recheck against M-D's first ladder month.
