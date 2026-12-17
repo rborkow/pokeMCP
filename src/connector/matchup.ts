@@ -33,9 +33,11 @@ import {
     CALC_ENTRY_BOOSTS,
     CALC_UNAPPLIED_ABILITIES,
     CALC_UNAPPLIED_ITEMS,
+    calculateChampionsDamage,
     championsGeneration,
 } from "./champions-calc.js";
 import { formatFields, resolveRegulation, usageRegulationFor } from "./formats.js";
+import { analyzeDamageItemEffects, analyzeSpeedItemEffects } from "./item-effects.js";
 import { canonicalMegaName, pokemonNotFound, resolvePokemon } from "./pokemon.js";
 import { correction } from "./suggestions.js";
 import { type Failure, fail, ok, round2, type ToolOutcome } from "./types.js";
@@ -47,21 +49,48 @@ import { type Failure, fail, ok, round2, type ToolOutcome } from "./types.js";
 type Calc = any;
 type CalcPokemon = any;
 
-let calcPromise: Promise<{ calc: Calc; getFinalSpeed: Calc }> | null = null;
+let calcPromise: Promise<{
+    calc: Calc;
+    getFinalSpeed: Calc;
+    championsMech: Calc;
+    mechUtil: Calc;
+}> | null = null;
+let loadedChampionsMech: Calc = null;
+let loadedMechUtil: Calc = null;
 
-export function loadCalc(): Promise<{ calc: Calc; getFinalSpeed: Calc }> {
+export function loadCalc(): Promise<{
+    calc: Calc;
+    getFinalSpeed: Calc;
+    championsMech: Calc;
+    mechUtil: Calc;
+}> {
     if (!calcPromise) {
         calcPromise = (async () => {
             // The package is CommonJS: depending on the loader its exports sit
             // on the namespace or under `default`.
             const main: Calc = await import("@smogon/calc");
-            // `getFinalSpeed` is not part of the package's public index. The
-            // dependency is pinned to an exact version and the speed tests pin
-            // known values, so a change there fails loudly.
-            const util: Calc = await import("@smogon/calc/dist/mechanics/util");
+            // Internal mechanics modules are not part of the package's public
+            // index. The dependency is pinned to an exact version and tests pin
+            // known values, so any upstream change fails loudly.
+            const utilMod: Calc = await import("@smogon/calc/dist/mechanics/util");
+            const champsMod: Calc = await import("@smogon/calc/dist/mechanics/champions");
             const calc = main.calculate ? main : main.default;
-            const getFinalSpeed = util.getFinalSpeed ?? util.default?.getFinalSpeed;
-            return { calc, getFinalSpeed };
+            const mechUtil = utilMod.getFinalSpeed ? utilMod : utilMod.default;
+            const championsMech = champsMod.calculateChampions ? champsMod : champsMod.default;
+            loadedChampionsMech = championsMech;
+            loadedMechUtil = mechUtil;
+            const rawGetFinalSpeed = mechUtil.getFinalSpeed;
+            // `getFinalSpeed` does not run `checkItem`, so Klutz would otherwise
+            // fail to suppress Choice Scarf or Iron Ball in Speed comparisons.
+            const getFinalSpeed = (gen: Calc, pokemon: Calc, field: Calc, side: Calc) => {
+                if (pokemon.hasAbility("Klutz") && pokemon.item) {
+                    const clone = pokemon.clone();
+                    mechUtil.checkItem(clone, !!field?.isMagicRoom);
+                    return rawGetFinalSpeed(gen, clone, field, side);
+                }
+                return rawGetFinalSpeed(gen, pokemon, field, side);
+            };
+            return { calc, getFinalSpeed, championsMech, mechUtil };
         })();
     }
     return calcPromise;
@@ -122,6 +151,7 @@ export interface FieldInput {
     friendGuard?: boolean;
     criticalHit?: boolean;
     singleTarget?: boolean;
+    metronomeCount?: number;
 }
 
 // --- Resolving a set ---
@@ -510,6 +540,9 @@ function fieldNotes(field: FieldInput = {}): string[] {
     if (field.helpingHand) notes.push("Helping Hand");
     if (field.friendGuard) notes.push("Friend Guard");
     if (field.criticalHit) notes.push("critical hit");
+    if (field.metronomeCount && field.metronomeCount >= 2) {
+        notes.push(`Metronome use #${field.metronomeCount}`);
+    }
     return notes;
 }
 
@@ -601,6 +634,7 @@ interface DamageResult {
     knockOut?: { hits: number | null; chancePercent: number | null; text: string };
     noDamageReason?: string;
     description: string;
+    rawResult: Calc;
 }
 
 const SPREAD_TARGETS = ["allAdjacent", "allAdjacentFoes"];
@@ -608,6 +642,8 @@ const SPREAD_TARGETS = ["allAdjacent", "allAdjacentFoes"];
 function runDamage(
     gen: Calc,
     calc: Calc,
+    championsMech: Calc,
+    mechUtil: Calc,
     attacker: CalcPokemon,
     defender: CalcPokemon,
     moveName: string,
@@ -625,10 +661,29 @@ function runDamage(
     const isSpreadMove = SPREAD_TARGETS.includes(known.target);
     const move = new calc.Move(gen, known.name, {
         isCrit: !!field.criticalHit,
+        timesUsedWithMetronome:
+            field.metronomeCount && field.metronomeCount >= 2
+                ? field.metronomeCount - 1
+                : undefined,
         // A spread move with one target left does full damage.
         overrides: isSpreadMove && field.singleTarget ? { target: "normal" } : undefined,
     });
-    const result = calc.calculate(gen, attacker, defender, move, buildField(calc, field));
+    const result = calculateChampionsDamage(
+        calc,
+        championsMech,
+        mechUtil,
+        gen,
+        attacker,
+        defender,
+        move,
+        buildField(calc, field),
+    );
+    // `@smogon/calc`'s `getKOChance` interprets `timesUsedWithMetronome > 1`
+    // as a multi-turn sequence rather than a single boosted hit; normalize it
+    // after the damage rolls have been computed.
+    if (result.move.timesUsedWithMetronome && result.move.timesUsedWithMetronome > 1) {
+        result.move.timesUsedWithMetronome = 1;
+    }
     const [min, max] = result.range() as [number, number];
     const defenderHp = defender.maxHP() as number;
     const base = {
@@ -644,6 +699,7 @@ function runDamage(
         minPercent: round2((min / defenderHp) * 100),
         maxPercent: round2((max / defenderHp) * 100),
         defenderHp,
+        rawResult: result,
     };
 
     if (max === 0) {
@@ -699,7 +755,7 @@ export async function calculateDamage(
     },
     env: Env,
 ): Promise<ToolOutcome> {
-    const { calc } = await loadCalc();
+    const { calc, championsMech, mechUtil } = await loadCalc();
     const gen = championsGeneration(calc);
     const regulation = resolveRegulation(args.format);
     const field = args.field ?? {};
@@ -714,6 +770,8 @@ export async function calculateDamage(
     const damage = runDamage(
         gen,
         calc,
+        championsMech,
+        mechUtil,
         attacker.value.pokemon,
         defender.value.pokemon,
         args.move,
@@ -721,6 +779,16 @@ export async function calculateDamage(
     );
     if (damage.ok === false) return fail(damage.error, damage.reason);
     const result = damage.value;
+
+    const transparency = analyzeDamageItemEffects({
+        gen,
+        attacker: attacker.value.echo,
+        defender: defender.value.echo,
+        result: result.rawResult,
+        field,
+        ko: result.knockOut,
+        defenderTypes: defender.value.pokemon.types as string[],
+    });
 
     const assumptions = [
         "level 50, doubles battle",
@@ -741,6 +809,9 @@ export async function calculateDamage(
         `Attacker: ${setLine(attacker.value.echo)}`,
         `Defender: ${setLine(defender.value.echo)}`,
         ...(conditions.length ? [`Conditions: ${conditions.join(", ")}`] : []),
+        ...(transparency.calculationWarnings.length
+            ? ["", "Warnings:", ...transparency.calculationWarnings.map((line) => `- ${line}`)]
+            : []),
         "",
         "Assumed:",
         ...assumptions.map((line) => `- ${line}`),
@@ -761,11 +832,22 @@ export async function calculateDamage(
                 maxPercent: result.maxPercent,
                 defenderHp: result.defenderHp,
             },
-            ...(result.knockOut ? { knockOut: result.knockOut } : {}),
+            ...(result.knockOut
+                ? {
+                      knockOut: {
+                          ...result.knockOut,
+                          includesRecovery: transparency.koIncludesRecovery,
+                          includesSurvival: transparency.koIncludesSurvival,
+                      },
+                  }
+                : {}),
             ...(result.noDamageReason ? { noDamageReason: result.noDamageReason } : {}),
             description: result.description,
             conditions,
             assumptions,
+            appliedEffects: transparency.appliedEffects,
+            unsupportedEffects: transparency.unsupportedEffects,
+            calculationWarnings: transparency.calculationWarnings,
         },
         lines.join("\n"),
     );
@@ -859,6 +941,19 @@ export async function compareSpeed(
         if (tied.length > 1) ties.push(tied.map((entry) => entry.pokemon));
     }
 
+    const speedTransparency = analyzeSpeedItemEffects(
+        resolved.map((entry, index) => {
+            const { echo } = (entry as { ok: true; value: ResolvedSet }).value;
+            return {
+                pokemon: echo.pokemon,
+                ability: echo.ability,
+                item: echo.item,
+                boosts: echo.boosts as Record<string, number> | undefined,
+                abilityActive: args.pokemon[index].abilityActive,
+            };
+        }),
+    );
+
     const conditions = [
         ...(args.weather ? [`${WEATHER[args.weather]} weather`] : []),
         ...(args.terrain ? [`${TERRAIN[args.terrain]} Terrain`] : []),
@@ -880,6 +975,9 @@ export async function compareSpeed(
             ? ["", ...ties.map((group) => `Speed tie: ${group.join(", ")} (decided at random).`)]
             : []),
         ...(conditions.length ? ["", `Conditions: ${conditions.join(", ")}`] : []),
+        ...(speedTransparency.calculationWarnings.length
+            ? ["", "Warnings:", ...speedTransparency.calculationWarnings.map((line) => `- ${line}`)]
+            : []),
         "",
         "Assumed:",
         ...assumptions.map((line) => `- ${line}`),
@@ -895,6 +993,9 @@ export async function compareSpeed(
             ties,
             conditions,
             assumptions,
+            appliedEffects: speedTransparency.appliedEffects,
+            unsupportedEffects: speedTransparency.unsupportedEffects,
+            calculationWarnings: speedTransparency.calculationWarnings,
         },
         lines.join("\n"),
     );
@@ -978,6 +1079,8 @@ export function bestHit(
                     damage = runDamage(
                         gen,
                         calc,
+                        loadedChampionsMech,
+                        loadedMechUtil,
                         attacker.pokemon,
                         defender.pokemon,
                         move,

@@ -332,7 +332,7 @@ describe("calculator data for Regulation M-D", () => {
         assert.equal(gen.moves.get("psystrike"), undefined);
     });
 
-    it("calculates M-D's new Pokémon and says when an item's boost is left out", async () => {
+    it("calculates M-D's new Pokémon and applies Choice Specs", async () => {
         const outcome = await calculateDamage(
             {
                 attacker: {
@@ -350,8 +350,16 @@ describe("calculator data for Regulation M-D", () => {
         );
         if (!outcome.ok) assert.fail((outcome as { message: string }).message);
         else {
-            assert.match(outcome.text, /Heatran Magma Storm vs\. .*Dondozo/);
-            assert.match(outcome.text, /Choice Specs's 1\.5× Special Attack is not included/);
+            assert.match(outcome.text, /Choice Specs Heatran Magma Storm vs\. .*Dondozo/);
+            assert.doesNotMatch(
+                outcome.text,
+                /Choice Specs's 1\.5× Special Attack is not included/,
+            );
+            assert.ok(
+                (outcome.data.appliedEffects as string[]).some((e) =>
+                    /Choice Specs \(1\.5× Special Attack\)/.test(e),
+                ),
+            );
         }
     });
 

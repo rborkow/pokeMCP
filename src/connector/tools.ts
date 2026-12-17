@@ -806,10 +806,14 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "Champions doubles: the damage range, the share of the defender's HP, and the " +
             "chance to knock it out. Use it instead of estimating damage. Any part of a set " +
             "that is left out is filled in from the regulation's usage statistics and listed " +
-            "under `assumptions`. A move that hits both opponents is calculated at its reduced " +
+            "under `assumptions`. Applies held-item modifiers (including Assault Vest, Choice " +
+            "Band, Choice Specs, Life Orb, type-boosting items, type-resist berries, Terrain " +
+            "Seeds, Air Balloon, Iron Ball and Leftovers) and reports applied, excluded and " +
+            "conditional held-item effects in `appliedEffects`, `unsupportedEffects` and " +
+            "`calculationWarnings`. A move that hits both opponents is calculated at its reduced " +
             "doubles damage unless `singleTarget` is set. This is one calculation, not a battle " +
-            "simulation: it does not account for the rest of the turn, switching or luck " +
-            "beyond the damage roll and critical hits.",
+            "simulation: it does not account for the rest of the turn, switching, survival items " +
+            "(Focus Sash) or luck beyond the damage roll and critical hits.",
         inputSchema: {
             attacker: setInput.describe("The Pokémon using the move"),
             defender: setInput.describe("The Pokémon being hit"),
@@ -834,6 +838,15 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
                         .describe(
                             "Set true when a spread move has only one target left, so it does " +
                                 "full damage.",
+                        ),
+                    metronomeCount: z
+                        .number()
+                        .int()
+                        .min(1)
+                        .max(6)
+                        .optional()
+                        .describe(
+                            "Consecutive use count (1–6) for the Metronome held item (1 = 1.0×, 2 = 1.2×, …, 6 = 2.0×).",
                         ),
                 })
                 .strict()
@@ -865,6 +878,18 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
                         .nullable()
                         .describe("Chance of a knock-out in that many hits, 0–100, when known"),
                     text: z.string(),
+                    includesRecovery: z
+                        .boolean()
+                        .optional()
+                        .describe(
+                            "Whether end-of-turn recovery (e.g. Leftovers, Grassy Terrain) was included in KO probability",
+                        ),
+                    includesSurvival: z
+                        .boolean()
+                        .optional()
+                        .describe(
+                            "Whether survival items (Focus Sash, Focus Band) were included in KO probability (always false)",
+                        ),
                 })
                 .optional()
                 .describe("Absent when the move deals no damage"),
@@ -872,6 +897,22 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             description: z.string().describe("The calculation in standard damage-calc notation"),
             conditions: z.array(z.string()),
             assumptions: assumptionsOutput,
+            appliedEffects: z
+                .array(z.string())
+                .optional()
+                .describe("Held-item effects that were applied in this calculation"),
+            unsupportedEffects: z
+                .array(z.string())
+                .optional()
+                .describe(
+                    "Held-item effects intentionally excluded from single-hit calculation and why",
+                ),
+            calculationWarnings: z
+                .array(z.string())
+                .optional()
+                .describe(
+                    "Warnings about missing battle state for conditional items, suppression, or KO-probability caveats",
+                ),
         },
         view: "damage-calc",
         run: (args, env) => calculateDamage(args, env),
@@ -940,6 +981,18 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             ties: z.array(z.array(z.string())).describe("Groups with equal Speed"),
             conditions: z.array(z.string()),
             assumptions: assumptionsOutput,
+            appliedEffects: z
+                .array(z.string())
+                .optional()
+                .describe("Held-item Speed modifiers applied in this comparison"),
+            unsupportedEffects: z
+                .array(z.string())
+                .optional()
+                .describe("Held-item turn-order effects excluded from deterministic Speed order"),
+            calculationWarnings: z
+                .array(z.string())
+                .optional()
+                .describe("Warnings about item suppression or conditional Speed items"),
         },
         view: "speed-ladder",
         run: (args, env) => compareSpeed(args, env),

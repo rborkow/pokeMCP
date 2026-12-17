@@ -158,6 +158,8 @@ describe("calculate_damage", () => {
             hits: 2,
             chancePercent: 100,
             text: "guaranteed 2HKO",
+            includesRecovery: false,
+            includesSurvival: false,
         });
         assert.deepEqual(data.move, {
             name: "Earthquake",
