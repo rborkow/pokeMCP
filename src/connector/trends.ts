@@ -72,6 +72,10 @@ async function loadHistory(format: string | undefined, env: Env): Promise<Histor
         };
     }
 
+    // Prefer weekly MunchStats Champions history while a regulation is active
+    // (munchstatsFormatId is set) so ~3-month formats get 12-13 weekly points
+    // instead of 2-3 monthly Smogon dumps. Once a regulation rotates, removing
+    // munchstatsFormatId falls back to Smogon's monthly archive.
     const munchDates = regulation.munchstatsFormatId
         ? await getDates(env, regulation.id, MUNCHSTATS_SOURCE)
         : [];
@@ -134,6 +138,8 @@ async function loadHistory(format: string | undefined, env: Env): Promise<Histor
 }
 
 const signed = (points: number) => `${points >= 0 ? "+" : ""}${points}`;
+const windowSnapshots = (months: number | undefined, cadence: HistoryCadence) =>
+    months && months > 0 ? (cadence === "weekly" ? months * 4 : months) : undefined;
 
 // --- get_usage_trend ---
 
@@ -145,7 +151,12 @@ export async function getUsageTrend(
     if (history.ok === false) return fail(history.error, history.reason);
     const { regulation, statsId, dates, source, cadence, metric } = history;
 
-    const { from, to } = resolveRange(dates, { ...args, window: args.months }, 12, cadence);
+    const { from, to } = resolveRange(
+        dates,
+        { ...args, window: windowSnapshots(args.months, cadence) },
+        12,
+        cadence,
+    );
     const rows = await getUsageSeries(env, statsId, toID(args.pokemon), from, to, source);
     if (rows.length === 0) {
         return fail(
@@ -231,7 +242,7 @@ export async function getMetaShifts(
     const defaultWindow = cadence === "weekly" ? 4 : 3;
     const { from, to } = resolveRange(
         dates,
-        { ...args, window: args.months },
+        { ...args, window: windowSnapshots(args.months, cadence) },
         defaultWindow,
         cadence,
     );
@@ -362,7 +373,7 @@ export async function getUsageMomentum(
 
     const { from, to, inRange } = resolveRange(
         dates,
-        { ...args, window: args.months },
+        { ...args, window: windowSnapshots(args.months, cadence) },
         defaultWindow,
         cadence,
     );

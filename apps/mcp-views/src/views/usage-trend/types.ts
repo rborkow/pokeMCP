@@ -1,6 +1,6 @@
 /** `structuredContent` of the get_usage_trend tool (see its outputSchema). */
 export interface TrendPoint {
-    /** YYYY-MM */
+    /** YYYY-MM (monthly) or YYYY-MM-DD (weekly) */
     month: string;
     /** Share of teams, 0–100 */
     usagePercent: number;
@@ -11,17 +11,22 @@ export interface UsageTrendData {
     pokemon: string;
     format?: string;
     formatName?: string;
+    source?: "smogon-chaos" | "munchstats-champions";
+    cadence?: "monthly" | "weekly";
+    metric?: "usage" | "rank";
     from: string;
     to: string;
     points: TrendPoint[];
     netChangePoints: number;
+    netRankChange?: number;
     peak: { month: string; usagePercent: number };
+    peakRank?: { date: string; rank: number };
 }
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
     typeof value === "object" && value !== null;
 const isMonth = (value: unknown): value is string =>
-    typeof value === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
+    typeof value === "string" && /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/.test(value);
 const isAmount = (value: unknown): value is number =>
     typeof value === "number" && Number.isFinite(value) && value >= 0;
 /** A share of teams: 0–100. */

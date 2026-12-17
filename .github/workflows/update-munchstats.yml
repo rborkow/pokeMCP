@@ -66,10 +66,16 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      - name: Append weekly snapshot to history (D1)
+      - name: Emit weekly D1 SQL (dry run)
+        if: ${{ inputs.dry_run }}
         run: bun run append-munchstats-history
         env:
-          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          DRY_RUN: "1"
+
+      - name: Append weekly snapshot to history (D1)
+        if: ${{ !inputs.dry_run }}
+        run: bun run append-munchstats-history
+        env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 

@@ -27,7 +27,11 @@ const API_BASE = "https://www.munchstats.com/api";
 const USER_AGENT = "pokeMCP/1.0 (+https://www.pokemcp.com; weekly Champions stats refresh)";
 // Matches robots.txt Crawl-delay: 10 by default.
 const FETCH_DELAY_MS = Number(process.env.FETCH_DELAY_MS || 10_000);
-const TOP_N = Math.max(0, Number(process.env.TOP_N ?? 60));
+const rawTopN = Number(process.env.TOP_N ?? 60);
+if (!Number.isFinite(rawTopN) || rawTopN < 0) {
+    throw new Error(`Invalid TOP_N="${process.env.TOP_N}": expected a non-negative number`);
+}
+const TOP_N = Math.floor(rawTopN);
 const MIN_POKEMON = Number(process.env.MIN_POKEMON || 50);
 const FORMAT_FILTER = (process.env.FORMAT_FILTER || "").trim();
 const SEED_CANDIDATES = (process.env.SEED_POKEMON || "Rillaboom,Incineroar,Garchomp,Whimsicott")
@@ -61,8 +65,12 @@ async function fetchPokemonApi(
             return null;
         }
         if ((res.status === 429 || res.status >= 500) && attempt < 3) {
-            const retryAfter = Number(res.headers.get("retry-after"));
-            const backoff = Number.isFinite(retryAfter) ? retryAfter * 1000 : 15_000 * 2 ** attempt;
+            const retryAfterHeader = res.headers.get("retry-after");
+            const retryAfter = retryAfterHeader ? Number(retryAfterHeader) : Number.NaN;
+            const backoff =
+                Number.isFinite(retryAfter) && retryAfter > 0
+                    ? retryAfter * 1000
+                    : 15_000 * 2 ** attempt;
             console.log(
                 `  HTTP ${res.status} for ${pokemon} — backing off ${Math.round(backoff / 1000)}s`,
             );
