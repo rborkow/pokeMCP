@@ -104,6 +104,17 @@ function changePhrase(summary: Summary): string {
 }
 
 export function headline(data: UsageTrendData): string {
+    if (data.metric === "rank") {
+        const first = data.points[0];
+        const last = data.points[data.points.length - 1];
+        const delta = first.rank - last.rank;
+        const now = `${data.pokemon}: rank #${last.rank} (${last.month})`;
+        if (data.points.length === 1) return now;
+        if (delta === 0) return `${now}, unchanged since ${first.month}`;
+        const abs = Math.abs(delta);
+        const dir = delta > 0 ? "up" : "down";
+        return `${now}, ${dir} ${abs} ${abs === 1 ? "rank" : "ranks"} since ${first.month}`;
+    }
     const summary = summarise(data);
     const { last, withYear } = summary;
     const now = `${data.pokemon}: ${percent(last.usagePercent)} of teams in ${monthName(monthIndex(last.month), withYear)}`;
@@ -534,6 +545,48 @@ function DataTable({ points, peakIndex }: { points: TrendPoint[]; peakIndex: num
     );
 }
 
+function RankTrend({ data }: { data: UsageTrendData }) {
+    const { points } = data;
+    const regulation = data.formatName ?? data.format;
+    const peakIndex = points.reduce((best, p, i) => (p.rank < points[best].rank ? i : best), 0);
+
+    return (
+        <div class="view usage-trend">
+            <h1 class="view-title">{headline(data)}</h1>
+            <p class="view-subtitle">
+                {regulation && `${regulation} · `}
+                {data.from === data.to ? data.to : `${data.from} to ${data.to}`} (weekly)
+            </p>
+            <details class="trend-table" open>
+                <summary>Weekly rank history ({points.length} weeks)</summary>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Week</th>
+                            <th scope="col">In-game rank</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {points.map((p, i) => (
+                            <tr key={p.month}>
+                                <th scope="row">
+                                    {p.month}
+                                    {i === peakIndex && <span class="peak-tag"> (peak)</span>}
+                                </th>
+                                <td>{rankLabel(p.rank)}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </details>
+            <p class="trend-footnote">
+                Rankings come from weekly Pokémon Champions in-game data via MunchStats (#1 is most
+                used).
+            </p>
+        </div>
+    );
+}
+
 export function UsageTrend({
     data,
     initialWidth = 640,
@@ -541,6 +594,7 @@ export function UsageTrend({
     data: UsageTrendData;
     initialWidth?: number;
 }) {
+    if (data.metric === "rank") return <RankTrend data={data} />;
     const summary = summarise(data);
     const { points } = data;
     const single = points.length === 1;

@@ -26,10 +26,20 @@ const inFlight = new Map<string, Promise<PokemonStats | null>>();
 // --- Types ---
 
 export interface FormatIndex {
-    info: UsageStatistics["info"];
-    pokemon: Record<string, number>; // displayName → usage
+    info: UsageStatistics["info"] & {
+        source?: string;
+        usageKind?: "usage" | "rank";
+        fetchedAt?: string;
+        championsUpdated?: string;
+        attribution?: string;
+    };
+    pokemon: Record<string, number>; // displayName → usage (or rank-derived score)
+    /** Present for rank-only sources (e.g. MunchStats in-game Champions): displayName → 1-based rank. */
+    ranks?: Record<string, number>;
     version: number;
 }
+
+export const MUNCHSTATS_KV_PREFIX = "munchstats";
 
 export interface PokemonStats {
     displayName: string;
@@ -112,6 +122,29 @@ export async function getPokemonStats(
     } finally {
         inFlight.delete(cacheKey);
     }
+}
+
+/**
+ * Read the weekly MunchStats Champions in-game index for a regulation.
+ * Stored under `munchstats:{regulationId}:_index` in POKEMON_STATS KV.
+ */
+export async function getMunchstatsFormatIndex(
+    regulationId: string,
+    env: Env,
+): Promise<FormatIndex | null> {
+    return getFormatIndex(`${MUNCHSTATS_KV_PREFIX}:${regulationId}`, env);
+}
+
+/**
+ * Read one Pokémon's weekly MunchStats Champions in-game stats (moves, items,
+ * abilities, natures, stat-point spreads, teammates).
+ */
+export async function getMunchstatsPokemonStats(
+    pokemonName: string,
+    regulationId: string,
+    env: Env,
+): Promise<PokemonStats | null> {
+    return getPokemonStats(pokemonName, `${MUNCHSTATS_KV_PREFIX}:${regulationId}`, env);
 }
 
 /**

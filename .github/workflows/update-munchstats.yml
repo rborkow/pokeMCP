@@ -1,0 +1,87 @@
+name: Update MunchStats Champions Stats (Weekly)
+
+on:
+  # Run weekly on Tuesdays at 07:00 UTC (after weekend events + Monday updates).
+  # Snapshots are anchored to ISO Monday (YYYY-MM-DD) in META_DB so manual
+  # mid-week re-runs are idempotent.
+  schedule:
+    - cron: "0 7 * * 2"
+
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Fetch and emit SQL only (skip Cloudflare KV and D1 writes)"
+        type: boolean
+        default: false
+      format:
+        description: "Optional single regulation id (e.g. champions-regmd)"
+        type: string
+        default: ""
+      top_n:
+        description: "Number of top ranked Pokémon to fetch full set details for"
+        type: string
+        default: "60"
+
+concurrency:
+  group: update-munchstats
+  cancel-in-progress: false
+
+jobs:
+  update-munchstats:
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Fetch Champions data from MunchStats
+        run: bun run fetch-munchstats
+        env:
+          FORMAT_FILTER: ${{ inputs.format }}
+          TOP_N: ${{ inputs.top_n || '60' }}
+
+      # Keep raw weekly dumps inspectable as a workflow artifact instead of
+      # committing churning JSON to git.
+      - name: Upload raw MunchStats snapshot as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: munchstats-champions-${{ github.run_id }}
+          path: src/cached-munchstats/
+          retention-days: 30
+
+      - name: Upload MunchStats snapshot to KV
+        if: ${{ !inputs.dry_run }}
+        run: bun run upload-munchstats
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Emit weekly D1 SQL (dry run)
+        if: ${{ inputs.dry_run }}
+        run: bun run append-munchstats-history
+        env:
+          DRY_RUN: "1"
+
+      - name: Append weekly snapshot to history (D1)
+        if: ${{ !inputs.dry_run }}
+        run: bun run append-munchstats-history
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Verify MunchStats KV update
+        if: ${{ !inputs.dry_run }}
+        run: bun run verify-munchstats
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
