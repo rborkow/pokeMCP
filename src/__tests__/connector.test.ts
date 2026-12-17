@@ -25,7 +25,8 @@ import { type ConnectorCallInfo, registerConnectorTools } from "../connector/reg
 import { listFormats } from "../connector/team.js";
 import { CONNECTOR_INFO, CONNECTOR_INSTRUCTIONS, CONNECTOR_TOOLS } from "../connector/tools.js";
 import { getFullLearnset, getPokemonLearnset } from "../data-loader.js";
-import { getRegulation, listRegulationIds } from "../regulations/registry.js";
+import { getRegulation, listRegulationIds, statsKeyFor } from "../regulations/registry.js";
+import type { RegulationSet } from "../regulations/types.js";
 
 // --- Fixtures ---
 
@@ -34,7 +35,12 @@ import { getRegulation, listRegulationIds } from "../regulations/registry.js";
 // where that regulation reads it: its own statistics, or an earlier
 // regulation's while it has none.
 const REG = getCurrentRegulation();
-const STATS_FORMAT = usageRegulationFor(REG)?.showdownFormatId as string;
+const STATS_FORMAT = statsKeyFor(usageRegulationFor(REG) as RegulationSet) as string;
+// Monthly Smogon trend fixtures hang off Reg M-C (the newest regulation with
+// Smogon monthly chaos data), while Reg M-D's weekly MunchStats trends are
+// covered in munchstats-trends.test.ts.
+const MONTHLY_TREND_REG = "champions-regmc";
+const MONTHLY_TREND_FORMAT = getRegulation(MONTHLY_TREND_REG)?.showdownFormatId as string;
 const MONTHS = ["2026-06", "2026-07", "2026-08", "2026-09"];
 
 /** Usage fraction per month, oldest first. `null` = absent that month. */
@@ -67,7 +73,7 @@ function buildUsageRows(): UsageRow[] {
             .sort(([, a], [, b]) => (b[monthIndex] as number) - (a[monthIndex] as number));
         present.forEach(([name, series], i) => {
             rows.push({
-                format: STATS_FORMAT,
+                format: MONTHLY_TREND_FORMAT,
                 date,
                 pokemon_id: id(name),
                 display_name: name,
@@ -533,7 +539,7 @@ describe("connector data tools", () => {
 
     it("labels earlier snapshots and keeps historical queries scoped to the requested format", async () => {
         const format = "champions-regmd";
-        if (getRegulation(format)?.showdownFormatId) return;
+        if (statsKeyFor(getRegulation(format) as RegulationSet)) return;
         for (const tool of [
             "get_top_usage",
             "get_pokemon_usage",
@@ -627,7 +633,10 @@ describe("connector data tools", () => {
     });
 
     it("get_usage_trend returns the monthly series", async () => {
-        const out = await data(client, "get_usage_trend", { pokemon: "Kingambit" });
+        const out = await data(client, "get_usage_trend", {
+            format: MONTHLY_TREND_REG,
+            pokemon: "Kingambit",
+        });
         assert.equal(out.from, "2026-06");
         assert.equal(out.to, "2026-09");
         assert.equal(out.points.length, 4);
@@ -637,7 +646,11 @@ describe("connector data tools", () => {
     });
 
     it("get_meta_shifts compares two months", async () => {
-        const out = await data(client, "get_meta_shifts", { from: "2026-06", to: "2026-09" });
+        const out = await data(client, "get_meta_shifts", {
+            format: MONTHLY_TREND_REG,
+            from: "2026-06",
+            to: "2026-09",
+        });
         assert.equal(out.risers[0].name, "Kingambit");
         assert.equal(out.risers[0].changePoints, 19);
         assert.equal(out.fallers[0].name, "Sinistcha");
@@ -649,7 +662,7 @@ describe("connector data tools", () => {
     });
 
     it("get_usage_momentum fits trends across the range", async () => {
-        const out = await data(client, "get_usage_momentum", {});
+        const out = await data(client, "get_usage_momentum", { format: MONTHLY_TREND_REG });
         assert.equal(out.snapshots, 4);
         assert.equal(out.rising[0].name, "Kingambit");
         assert.equal(out.declining[0].name, "Sinistcha");
@@ -657,30 +670,45 @@ describe("connector data tools", () => {
     });
 
     it("get_usage_momentum works from three months, the length of a regulation", async () => {
-        const out = await data(client, "get_usage_momentum", { months: 3 });
+        const out = await data(client, "get_usage_momentum", {
+            format: MONTHLY_TREND_REG,
+            months: 3,
+        });
         assert.equal(out.snapshots, 3);
         assert.equal(out.from, "2026-07");
         assert.equal(out.rising[0].name, "Kingambit");
     });
 
     it("get_usage_momentum reports the straight change when there are only two months", async () => {
-        const out = await data(client, "get_usage_momentum", { months: 2 });
+        const out = await data(client, "get_usage_momentum", {
+            format: MONTHLY_TREND_REG,
+            months: 2,
+        });
         assert.equal(out.snapshots, 2);
         assert.match(out.note, /Only two monthly snapshots/);
         assert.deepEqual(out.volatile, []);
         assert.ok(out.rising.length + out.declining.length > 0);
         for (const m of [...out.rising, ...out.declining]) assert.equal(m.accelerating, false);
-        const full = await data(client, "get_usage_momentum", {});
+        const full = await data(client, "get_usage_momentum", { format: MONTHLY_TREND_REG });
         assert.equal(full.note, undefined);
     });
 
     it("trend tools explain missing history without internals", async () => {
-        const unknown = await errorText(client, "get_usage_trend", { pokemon: "Magikarp" });
+        const unknown = await errorText(client, "get_usage_trend", {
+            format: MONTHLY_TREND_REG,
+            pokemon: "Magikarp",
+        });
         assert.match(unknown, /no recorded usage/);
-        const short = await errorText(client, "get_usage_momentum", { months: 1 });
+        const short = await errorText(client, "get_usage_momentum", {
+            format: MONTHLY_TREND_REG,
+            months: 1,
+        });
         assert.match(short, /at least 2 monthly snapshots/);
         assert.match(short, /get_top_usage/);
-        const badMonth = await errorText(client, "get_meta_shifts", { from: "June" });
+        const badMonth = await errorText(client, "get_meta_shifts", {
+            format: MONTHLY_TREND_REG,
+            from: "June",
+        });
         assert.match(badMonth, /YYYY-MM/);
         for (const text of [unknown, short]) assert.doesNotMatch(text, INTERNAL);
     });
@@ -742,7 +770,10 @@ describe("connector with no data behind a format", () => {
             },
         };
         const client = await connect(env);
-        const text = await errorText(client, "get_usage_trend", { pokemon: "Kingambit" });
+        const text = await errorText(client, "get_usage_trend", {
+            format: MONTHLY_TREND_REG,
+            pokemon: "Kingambit",
+        });
         assert.match(text, /try again/i);
         assert.doesNotMatch(text, /boom|D1/);
     });

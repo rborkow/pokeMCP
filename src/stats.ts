@@ -41,6 +41,20 @@ export interface FormatIndex {
 
 export const MUNCHSTATS_KV_PREFIX = "munchstats";
 
+/**
+ * Return `[name, usage]` entries ordered by popularity: ascending 1-based rank
+ * for rank-only sources (MunchStats Champions in-game), or descending usage
+ * share for Smogon chaos indexes.
+ */
+export function rankedPokemonEntries(index: FormatIndex): [string, number][] {
+    if (index.info?.usageKind === "rank" && index.ranks) {
+        return Object.entries(index.ranks)
+            .sort(([, a], [, b]) => a - b)
+            .map(([name]) => [name, index.pokemon[name] ?? 0]);
+    }
+    return Object.entries(index.pokemon).sort(([, a], [, b]) => b - a);
+}
+
 export interface PokemonStats {
     displayName: string;
     usage: number;

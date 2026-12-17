@@ -18,16 +18,17 @@ import { getCurrentRegulation, usageRegulationFor } from "../connector/formats.j
 import { type Hit, inSlotOrder } from "../connector/matchup.js";
 import { type ConnectorCallInfo, registerConnectorTools } from "../connector/register.js";
 import { CONNECTOR_INFO } from "../connector/tools.js";
-import { getRegulation, listRegulationIds } from "../regulations/registry.js";
+import { getRegulation, listRegulationIds, statsKeyFor } from "../regulations/registry.js";
+import type { RegulationSet } from "../regulations/types.js";
 
 // Usage data lives where the default regulation reads it: its own statistics,
 // or an earlier regulation's while it has none. A regulation with neither is
 // left empty for the "no usage data" cases: the usage cache is shared across
 // the file, so those cases must not reuse a format that has data.
 const REG = getCurrentRegulation();
-const STATS_FORMAT = usageRegulationFor(REG)?.showdownFormatId as string;
+const STATS_FORMAT = statsKeyFor(usageRegulationFor(REG) as RegulationSet) as string;
 const EMPTY_FORMAT = listRegulationIds().find(
-    (id) => id !== REG.id && getRegulation(id)?.showdownFormatId !== STATS_FORMAT,
+    (id) => id !== REG.id && statsKeyFor(getRegulation(id) as RegulationSet) !== STATS_FORMAT,
 ) as string;
 
 const USAGE: Record<string, Record<string, unknown>> = {
@@ -75,8 +76,11 @@ const env = {
                     pokemon: { Kingambit: 0.4, Sneasler: 0.3 },
                 };
             }
-            const [format, id] = key.split(":");
-            return format === STATS_FORMAT ? (USAGE[id] ?? null) : null;
+            if (key.startsWith(`${STATS_FORMAT}:`)) {
+                const id = key.slice(STATS_FORMAT.length + 1);
+                return USAGE[id] ?? null;
+            }
+            return null;
         },
     },
 } as unknown as Env;

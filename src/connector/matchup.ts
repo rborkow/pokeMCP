@@ -21,8 +21,14 @@
  */
 
 import { BoundedTtlCache } from "../bounded-cache.js";
+import { statsKeyFor } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
-import { getFormatIndex, getPokemonStats, type PokemonStats } from "../stats.js";
+import {
+    getFormatIndex,
+    getPokemonStats,
+    type PokemonStats,
+    rankedPokemonEntries,
+} from "../stats.js";
 import {
     CALC_ENTRY_BOOSTS,
     CALC_UNAPPLIED_ABILITIES,
@@ -267,11 +273,12 @@ export interface UsageSource {
  */
 export function usageSource(regulation: RegulationSet): UsageSource {
     const source = usageRegulationFor(regulation);
+    const statsId = source ? statsKeyFor(source) : undefined;
     if (!source || source.id === regulation.id) {
-        return { statsId: source?.showdownFormatId, label: regulation.shortLabel, note: "" };
+        return { statsId, label: regulation.shortLabel, note: "" };
     }
     return {
-        statsId: source.showdownFormatId,
+        statsId,
         label: source.shortLabel,
         note: ` (${regulation.shortLabel} has no published statistics yet)`,
     };
@@ -1109,8 +1116,7 @@ export async function checkTeamThreats(
                 "data_unavailable",
             );
         }
-        threatNames = Object.entries(index.pokemon)
-            .sort(([, a], [, b]) => b - a)
+        threatNames = rankedPokemonEntries(index)
             .slice(0, Math.min(args.limit ?? 8, MAX_THREATS))
             .map(([name]) => name);
     }

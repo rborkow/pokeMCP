@@ -87,14 +87,13 @@ describe("Regulation M-D registration", () => {
         assert.equal(droopy?.megaStone, "Tatsugirinite");
     });
 
-    it("has no usage statistics id until Smogon publishes M-D's first month", () => {
-        // Flip this when `showdownFormatId` is set (January 2027): the usage
-        // tools then default to M-D and calculations stop borrowing M-C's sets.
+    it("defaults usage statistics to M-D via MunchStats before Smogon publishes", () => {
         if (REGMD.showdownFormatId) {
             assert.equal(REGMD.showdownFormatId, "gen9championsvgc2026regmd");
         } else {
-            assert.equal(getLatestStatsRegulation()?.id, "champions-regmc");
+            assert.equal(REGMD.munchstatsFormatId, "championsdoubles");
         }
+        assert.equal(getLatestStatsRegulation()?.id, "champions-regmd");
     });
 });
 
@@ -139,15 +138,11 @@ describe("default formats", () => {
         assert.equal(resolveUsageRegulation(undefined).id, getDefaultUsageRegulation().id);
     });
 
-    it("names the regulation whose usage sets a calculation borrows", () => {
+    it("uses M-D's MunchStats KV key directly once wired up, and borrows for unmapped regulations", () => {
         const source = usageSource(REGMD);
-        if (REGMD.showdownFormatId) {
-            assert.equal(source.note, "");
-        } else {
-            assert.equal(source.statsId, REGMC.showdownFormatId);
-            assert.equal(source.label, REGMC.shortLabel);
-            assert.match(source.note, /Champions Reg M-D has no published statistics yet/);
-        }
+        assert.equal(source.note, "");
+        assert.equal(source.label, REGMD.shortLabel);
+        assert.equal(source.statsId, REGMD.showdownFormatId ?? `munchstats:${REGMD.id}`);
         assert.deepEqual(usageSource(REGMC), {
             statsId: REGMC.showdownFormatId,
             label: REGMC.shortLabel,

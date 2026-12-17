@@ -34,17 +34,27 @@ export function listRegulationIds(): string[] {
 }
 
 /**
- * Newest regulation (by start date) that has a published Smogon stats mapping.
+ * KV stats key prefix for a regulation's current usage/ranking data:
+ * Smogon's `showdownFormatId` when published, otherwise `munchstats:{id}`
+ * when the regulation is backed by weekly MunchStats Champions in-game data.
+ */
+export function statsKeyFor(regulation: RegulationSet): string | undefined {
+    if (regulation.showdownFormatId) return regulation.showdownFormatId;
+    if (regulation.munchstatsFormatId) return `munchstats:${regulation.id}`;
+    return undefined;
+}
+
+/**
+ * Newest regulation (by start date) that has published usage or ranking stats
+ * (either Smogon monthly chaos or weekly MunchStats Champions data).
  *
  * Champions replaced mainline VGC as the flagship ladder in 2026, so stats
- * consumers that need a sensible default format (e.g. meta-trends) key off
- * this instead of a hardcoded VGC id. A brand-new regulation sits in the
- * registry without `showdownFormatId` until Smogon's first monthly dump after
- * it starts — defaults must skip it rather than dead-end on "not published
- * yet", and will auto-advance once the mapping is flipped on.
+ * consumers that need a sensible default format key off this instead of a
+ * hardcoded VGC id. A brand-new regulation without any stats mapping yet is
+ * skipped until either MunchStats or Smogon is wired up.
  */
 export function getLatestStatsRegulation(): RegulationSet | undefined {
-    return REGULATIONS.filter((r) => r.showdownFormatId).sort((a, b) =>
+    return REGULATIONS.filter((r) => Boolean(statsKeyFor(r))).sort((a, b) =>
         b.startDate.localeCompare(a.startDate),
     )[0];
 }
