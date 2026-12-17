@@ -7,8 +7,12 @@ import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
 import { getCurrentRegulation, usageRegulationFor } from "../connector/formats.js";
 import { planMatchup } from "../connector/plan.js";
+import { statsKeyFor } from "../regulations/registry.js";
+import type { RegulationSet } from "../regulations/types.js";
 
-const STATS_FORMAT = usageRegulationFor(getCurrentRegulation())?.showdownFormatId as string;
+const STATS_FORMAT = statsKeyFor(
+    usageRegulationFor(getCurrentRegulation()) as RegulationSet,
+) as string;
 const KINGAMBIT = {
     displayName: "Kingambit",
     usage: 0.49,

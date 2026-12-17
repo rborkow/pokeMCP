@@ -12,9 +12,14 @@ import {
 } from "../connector/formats.js";
 import { checkTeamThreats } from "../connector/matchup.js";
 import { getUsageTrend } from "../connector/trends.js";
+import { statsKeyFor } from "../regulations/registry.js";
+import type { RegulationSet } from "../regulations/types.js";
 
-const STATS_FORMAT = usageRegulationFor(getCurrentRegulation())?.showdownFormatId as string;
-const TREND_FORMAT = getDefaultUsageRegulation().showdownFormatId as string;
+const STATS_FORMAT = statsKeyFor(
+    usageRegulationFor(getCurrentRegulation()) as RegulationSet,
+) as string;
+const DEFAULT_USAGE = getDefaultUsageRegulation();
+const TREND_FORMAT = DEFAULT_USAGE.showdownFormatId ?? DEFAULT_USAGE.id;
 
 const kv = new Map<string, unknown>([
     [

@@ -5,6 +5,7 @@
  * can review and select them individually.
  */
 import { getAbility, getItem, getMove, getPokemon, toID } from "../data-loader.js";
+import { statsKeyFor } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
 import {
     type FormatIndex,
@@ -12,6 +13,7 @@ import {
     getPokemonStats,
     type PokemonStats,
     parseChecksCounters,
+    rankedPokemonEntries,
 } from "../stats.js";
 import { formatFields, resolveUsageRegulation, usageRegulationFor } from "./formats.js";
 import { canonicalMegaName, isKnownPokemon, pokemonNotFound } from "./pokemon.js";
@@ -45,10 +47,11 @@ function statsUnavailable(regulation: RegulationSet): string {
 async function loadIndex(format: string | undefined, env: Env): Promise<Loaded<FormatIndex>> {
     const requested = resolveUsageRegulation(format);
     const regulation = usageRegulationFor(requested) ?? requested;
-    if (!regulation.showdownFormatId) {
+    const statsKey = statsKeyFor(regulation);
+    if (!statsKey) {
         return { ok: false, regulation, error: noStatsYet(regulation), reason: "data_unavailable" };
     }
-    const index = await getFormatIndex(regulation.showdownFormatId, env);
+    const index = await getFormatIndex(statsKey, env);
     if (!index) {
         return {
             ok: false,
@@ -65,17 +68,18 @@ async function loadPokemon(
     requestedName: string,
     format: string | undefined,
     env: Env,
-): Promise<Loaded<{ stats: PokemonStats; rank: number; weight: number }>> {
+): Promise<Loaded<{ stats: PokemonStats; rank: number; weight: number; isRankOnly: boolean }>> {
     const pokemon = canonicalMegaName(requestedName);
     const requested = resolveUsageRegulation(format);
     const regulation = usageRegulationFor(requested) ?? requested;
-    if (!regulation.showdownFormatId) {
+    const statsKey = statsKeyFor(regulation);
+    if (!statsKey) {
         return { ok: false, regulation, error: noStatsYet(regulation), reason: "data_unavailable" };
     }
 
     const [stats, index] = await Promise.all([
-        getPokemonStats(pokemon, regulation.showdownFormatId, env),
-        getFormatIndex(regulation.showdownFormatId, env),
+        getPokemonStats(pokemon, statsKey, env),
+        getFormatIndex(statsKey, env),
     ]);
     if (!index) {
         return {
@@ -114,11 +118,14 @@ async function loadPokemon(
         };
     }
 
-    const rank = 1 + Object.values(index.pokemon).filter((usage) => usage > stats.usage).length;
+    const isRankOnly = index.info?.usageKind === "rank";
+    const rank = isRankOnly
+        ? (index.ranks?.[stats.displayName] ?? (typeof stats.rank === "number" ? stats.rank : 1))
+        : 1 + Object.values(index.pokemon).filter((usage) => usage > stats.usage).length;
     // Every recorded set has exactly one ability, so the ability weights sum to
     // this Pokémon's total weighted count — the denominator for "% of sets".
     const weight = Object.values(stats.Abilities ?? {}).reduce((sum, v) => sum + v, 0);
-    return { ok: true, regulation, value: { stats, rank, weight } };
+    return { ok: true, regulation, value: { stats, rank, weight, isRankOnly } };
 }
 
 /** Top entries of a weighted tally as `{ name, percent }` of the Pokémon's sets. */
@@ -157,24 +164,36 @@ export async function getTopUsage(
     const loaded = await loadIndex(args.format, env);
     if (loaded.ok === false) return fail(loaded.error, loaded.reason);
     const { regulation, value: index } = loaded;
+    const isRankOnly = index.info?.usageKind === "rank";
 
-    const pokemon = Object.entries(index.pokemon)
-        .sort(([, a], [, b]) => b - a)
+    const pokemon = rankedPokemonEntries(index)
         .slice(0, args.limit ?? 20)
-        .map(([name, usage], i) => ({ rank: i + 1, name, usagePercent: toPercent(usage) }));
+        .map(([name, usage], i) => ({
+            rank: isRankOnly ? (index.ranks?.[name] ?? i + 1) : i + 1,
+            name,
+            usagePercent: toPercent(usage),
+        }));
 
     const data = {
         ...formatFields(regulation),
-        battles: index.info["number of battles"],
+        battles: index.info["number of battles"] ?? 0,
         pokemonCount: Object.keys(index.pokemon).length,
         pokemon,
     };
-    const text = [
-        `**Top ${pokemon.length} Pokémon by usage — ${regulation.shortLabel}**`,
-        `${data.battles.toLocaleString("en-US")} battles, ${data.pokemonCount} Pokémon recorded`,
-        "",
-        ...pokemon.map((p) => `${p.rank}. ${p.name} — ${p.usagePercent}%`),
-    ].join("\n");
+    const text = isRankOnly
+        ? [
+              `**Top ${pokemon.length} Pokémon by in-game rank — ${regulation.shortLabel}**`,
+              `${data.pokemonCount} Pokémon ranked (weekly via MunchStats` +
+                  `${index.info.championsUpdated ? `, updated ${index.info.championsUpdated}` : ""})`,
+              "",
+              ...pokemon.map((p) => `${p.rank}. ${p.name}`),
+          ].join("\n")
+        : [
+              `**Top ${pokemon.length} Pokémon by usage — ${regulation.shortLabel}**`,
+              `${data.battles.toLocaleString("en-US")} battles, ${data.pokemonCount} Pokémon recorded`,
+              "",
+              ...pokemon.map((p) => `${p.rank}. ${p.name} — ${p.usagePercent}%`),
+          ].join("\n");
     return usageResult(data, text, args.format);
 }
 
@@ -194,7 +213,7 @@ export async function getPokemonUsage(
     const loaded = await loadPokemon(args.pokemon, args.format, env);
     if (loaded.ok === false) return fail(loaded.error, loaded.reason);
     const { regulation, value } = loaded;
-    const { stats, rank, weight } = value;
+    const { stats, rank, weight, isRankOnly } = value;
 
     const abilities = topShares(stats.Abilities, weight, 4, abilityName);
     const items = topShares(stats.Items, weight, 8, itemName);
@@ -214,8 +233,11 @@ export async function getPokemonUsage(
         moves,
         spreads,
     };
+    const headline = isRankOnly
+        ? `**${stats.displayName} — ${regulation.shortLabel}**: rank #${rank} (in-game Champions via MunchStats)`
+        : `**${stats.displayName} — ${regulation.shortLabel}**: ${data.usagePercent}% usage (rank #${rank})`;
     const text = [
-        `**${stats.displayName} — ${regulation.shortLabel}**: ${data.usagePercent}% usage (rank #${rank})`,
+        headline,
         "",
         `Abilities: ${shareList(abilities)}`,
         `Items: ${shareList(items)}`,
@@ -240,7 +262,29 @@ export async function getTeammates(
     const loaded = await loadPokemon(args.pokemon, args.format, env);
     if (loaded.ok === false) return fail(loaded.error, loaded.reason);
     const { regulation, value } = loaded;
-    const { stats, weight } = value;
+    const { stats, weight, isRankOnly } = value;
+
+    if (isRankOnly) {
+        const ranked = Object.entries(stats.Teammates ?? {})
+            .filter(([key]) => key !== "")
+            .sort(([, a], [, b]) => b - a)
+            .slice(0, args.limit ?? 10)
+            .map(([name]) => ({ name, percent: 0 }));
+        if (ranked.length === 0) {
+            return fail(
+                `No teammate data is recorded for ${stats.displayName} in ${regulation.shortLabel}.`,
+                "no_usage",
+            );
+        }
+        const data = { pokemon: stats.displayName, ...formatFields(regulation), teammates: ranked };
+        const text = [
+            `**Common teammates of ${stats.displayName} — ${regulation.shortLabel}**`,
+            "(ranked in-game teammates via MunchStats)",
+            "",
+            ...ranked.map((t, i) => `${i + 1}. ${t.name}`),
+        ].join("\n");
+        return usageResult(data, text, args.format);
+    }
 
     const teammates = topShares(stats.Teammates, weight, args.limit ?? 10, (key) => key);
     if (teammates.length === 0) {

@@ -17,6 +17,7 @@ import {
     parseTeammatesList,
 } from "../../scripts/lib/munchstats.js";
 import { getMetaShifts, getUsageMomentum, getUsageTrend } from "../connector/trends.js";
+import { getPokemonUsage, getTeammates, getTopUsage } from "../connector/usage.js";
 import { resolveRange, snapshotPeriodIndex } from "../meta-history.js";
 
 function mockWeeklyD1(
@@ -256,6 +257,76 @@ describe("Weekly Champions rank-based trends", () => {
             assert.ok(d.rising[0].slopeRanksPerPeriod > 0);
             assert.equal(d.declining[0].name, "Incineroar");
             assert.ok(d.declining[0].slopeRanksPerPeriod < 0);
+        }
+    });
+
+    it("defaults get_top_usage, get_pokemon_usage, and get_teammates to Reg M-D MunchStats KV", async () => {
+        const kv = new Map<string, unknown>([
+            [
+                "munchstats:champions-regmd:_index",
+                {
+                    version: 2,
+                    info: {
+                        metagame: "champions-regmd",
+                        cutoff: 0,
+                        "number of battles": 0,
+                        source: MUNCHSTATS_SOURCE,
+                        usageKind: "rank",
+                        championsUpdated: "December 16, 2026 at 14:05 UTC",
+                    },
+                    pokemon: { Rillaboom: 0, Sneasler: 0, Heatran: 0 },
+                    ranks: { Rillaboom: 1, Sneasler: 2, Heatran: 3 },
+                },
+            ],
+            [
+                "munchstats:champions-regmd:rillaboom",
+                {
+                    displayName: "Rillaboom",
+                    rank: 1,
+                    usage: 0,
+                    Abilities: { "Grassy Surge": 99.9, Overgrow: 0.1 },
+                    Items: { "Assault Vest": 79.8 },
+                    Moves: { "Grassy Glide": 98.0, "Fake Out": 97.3 },
+                    Spreads: { "Adamant:32/32/0/0/0/2": 7.0 },
+                    Teammates: { Heatran: 10, Sneasler: 9 },
+                },
+            ],
+        ]);
+        const env = {
+            POKEMON_STATS: { get: async (key: string) => kv.get(key) ?? null },
+        } as unknown as Env;
+
+        const top = await getTopUsage({ limit: 3 }, env);
+        assert.equal(top.ok, true);
+        if (top.ok) {
+            const d = top.data as Record<string, any>;
+            assert.equal(d.format, "champions-regmd");
+            assert.equal(d.pokemon[0].name, "Rillaboom");
+            assert.equal(d.pokemon[0].rank, 1);
+            assert.equal(d.pokemon[1].name, "Sneasler");
+            assert.match(top.text, /by in-game rank — Champions Reg M-D/);
+        }
+
+        const mon = await getPokemonUsage({ pokemon: "Rillaboom" }, env);
+        assert.equal(mon.ok, true);
+        if (mon.ok) {
+            const d = mon.data as Record<string, any>;
+            assert.equal(d.format, "champions-regmd");
+            assert.equal(d.rank, 1);
+            assert.equal(d.abilities[0].name, "Grassy Surge");
+            assert.equal(d.abilities[0].percent, 99.9);
+            assert.equal(d.moves[0].name, "Grassy Glide");
+            assert.match(mon.text, /rank #1 \(in-game Champions via MunchStats\)/);
+        }
+
+        const mates = await getTeammates({ pokemon: "Rillaboom", limit: 2 }, env);
+        assert.equal(mates.ok, true);
+        if (mates.ok) {
+            const d = mates.data as Record<string, any>;
+            assert.equal(d.format, "champions-regmd");
+            assert.equal(d.teammates[0].name, "Heatran");
+            assert.equal(d.teammates[1].name, "Sneasler");
+            assert.match(mates.text, /ranked in-game teammates via MunchStats/);
         }
     });
 });

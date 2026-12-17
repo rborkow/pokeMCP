@@ -2,7 +2,7 @@
 
 import { toID } from "../data-loader.js";
 import { loadRegulation } from "../regulations/loader.js";
-import { getFormatIndex } from "../stats.js";
+import { getFormatIndex, rankedPokemonEntries } from "../stats.js";
 import { championsGeneration } from "./champions-calc.js";
 import { formatFields, resolveRegulation } from "./formats.js";
 import {
@@ -213,9 +213,7 @@ export async function findCounters(
         const excluded = new Set(team.map((row) => speciesKey(row.pokemon)));
         // Slice before filtering: the search never expands beyond the top 40 usage entries.
         const candidates: [string, number][] = [];
-        for (const [name, usage] of Object.entries(index.pokemon)
-            .sort(([, a], [, b]) => b - a)
-            .slice(0, MAX_COUNTER_CANDIDATES)) {
+        for (const [name, usage] of rankedPokemonEntries(index).slice(0, MAX_COUNTER_CANDIDATES)) {
             const resolved = resolvePokemon(name);
             if (!resolved || (resolved.unknownMega && !resolved.mega)) continue;
             const base = resolved.mega?.basePokemon ?? resolved.name;

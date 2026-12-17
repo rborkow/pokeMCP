@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { getLatestStatsRegulation, getRegulation, REGULATIONS } from "../regulations/registry.js";
+import {
+    getLatestStatsRegulation,
+    getRegulation,
+    REGULATIONS,
+    statsKeyFor,
+} from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
 
 /**
@@ -56,9 +61,9 @@ export function usageRegulationFor(
     regulation: RegulationSet,
     regulations: readonly RegulationSet[] = REGULATIONS,
 ): RegulationSet | undefined {
-    if (regulation.showdownFormatId) return regulation;
+    if (statsKeyFor(regulation)) return regulation;
     return newestFirst(regulations).find(
-        (r) => r.showdownFormatId && r.startDate < regulation.startDate,
+        (r) => Boolean(statsKeyFor(r)) && r.startDate < regulation.startDate,
     );
 }
 
