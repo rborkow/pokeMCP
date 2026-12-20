@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.1384831,
    "rank": 13,
    "raw": 508211
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.11342790000000001,
+   "rank": 16,
+   "raw": 256724
   }
  ],
  "abilities": [
@@ -28,165 +34,147 @@
  "items": [
   [
    "Life Orb",
-   81.49967416359613
+   82.88875706197284
   ],
   [
    "Choice Scarf",
-   7.320042637731807
-  ],
-  [
-   "Leftovers",
-   2.5409997850906914
+   8.334782034406686
   ],
   [
    "Grassy Seed",
-   2.471438299494642
+   1.6977461390786577
   ],
   [
-   "Focus Sash",
-   2.1578770331936417
+   "Leftovers",
+   1.4685808188979417
   ],
   [
    "Metal Coat",
-   1.0381805867060974
+   1.228218657104711
   ],
   [
-   "White Herb",
-   0.7434522783463495
+   "Focus Sash",
+   1.1537233365948891
   ],
   [
-   "Sitrus Berry",
-   0.35300966527023614
+   "Spell Tag",
+   0.6475526874712134
+  ],
+  [
+   "Air Balloon",
+   0.6239956729530559
   ]
  ],
  "moves": [
   [
-   "Shadow Ball",
-   24.934517978174437
+   "Make It Rain",
+   24.915013990201693
   ],
   [
-   "Make It Rain",
-   24.80325340426978
+   "Shadow Ball",
+   24.907350089952182
   ],
   [
    "Protect",
-   22.978799025598846
+   22.965028840678745
   ],
   [
    "Nasty Plot",
-   21.253401033344833
+   21.703952630528818
   ],
   [
    "Power Gem",
-   2.7600680432045044
+   2.372629935503275
   ],
   [
    "Trick",
-   1.0715924650336084
-  ],
-  [
-   "Focus Blast",
-   0.5574304621287105
-  ],
-  [
-   "Thunderbolt",
-   0.4858977358323525
+   1.3511552033634422
   ],
   [
    "Psychic",
-   0.3813077940222484
+   0.4648048885880711
   ],
   [
-   "Steel Beam",
-   0.26810949321491384
+   "Thunderbolt",
+   0.4521924023472446
+  ],
+  [
+   "Focus Blast",
+   0.20445027487979484
+  ],
+  [
+   "Dazzling Gleam",
+   0.19559887031302794
   ]
  ],
  "spreads": [
   [
    "Modest:2/0/0/32/0/32",
-   10.402705121347605
+   10.312961515044732
+  ],
+  [
+   "Modest:27/0/12/0/17/10",
+   8.860116064635944
   ],
   [
    "Timid:2/0/0/32/0/32",
-   9.614591082336107
-  ],
-  [
-   "Modest:17/0/0/7/22/20",
-   5.542932040038848
-  ],
-  [
-   "Timid:7/0/0/27/0/32",
-   4.406780834049987
+   6.317074241430744
   ],
   [
    "Modest:17/0/0/17/0/32",
-   2.780627743712827
+   3.61897552405614
+  ],
+  [
+   "Timid:7/0/0/27/0/32",
+   3.456468038736897
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Rillaboom",
-   13.151561865600309
-  ],
-  [
-   "Incineroar",
-   8.047742755857897
-  ],
-  [
-   "Raichu-Mega-Y",
-   7.584113292523097
+   10.662297668094975
   ],
   [
    "Staraptor-Mega",
-   5.333772278313477
+   9.339964876710482
   ],
   [
-   "Sneasler",
-   4.466796440471082
-  ],
-  [
-   "Garchomp-Mega-Z",
-   4.093157896932783
-  ],
-  [
-   "Salamence-Mega",
-   3.9424076280861478
-  ],
-  [
-   "Arcanine-Hisui",
-   3.7794805080872345
-  ],
-  [
-   "Volcarona",
-   3.729892759138838
+   "Raichu-Mega-Y",
+   7.662530533311139
   ],
   [
    "Milotic",
-   3.683468591209456
+   6.7934136500772
+  ],
+  [
+   "Arcanine-Hisui",
+   5.150341357386813
+  ],
+  [
+   "Incineroar",
+   4.904611644871813
+  ],
+  [
+   "Tyranitar-Mega",
+   4.5219501203386425
+  ],
+  [
+   "Excadrill",
+   4.211364393957438
+  ],
+  [
+   "Sinistcha",
+   3.8860156635944247
+  ],
+  [
+   "Primarina",
+   3.7947292749012895
   ]
  ],
  "counters": [
   {
    "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Espathra",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Salamence-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -198,19 +186,37 @@
    "switchPct": 0
   },
   {
-   "name": "Glimmora-Mega",
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Floette-Mega",
+   "name": "Whimsicott",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Dragapult",
+   "name": "Milotic",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Torkoal",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Gholdengo",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Garchomp-Mega-Z",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -221,35 +227,18 @@
    "item": "Life Orb",
    "ability": "Good as Gold",
    "moves": [
-    "Shadow Ball",
-    "Make It Rain",
-    "Nasty Plot",
-    "Protect"
-   ],
-   "count": 93,
-   "bestPlacing": 1,
-   "bestPlayer": "Altkyle",
-   "eventName": "THE DOJO CHAMPIONS TOURNAMENT",
-   "eventSlug": "2026-11-10-the-dojo-champions-tournament",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aee2dd4e99f3235a75e25d1",
-   "nature": "Modest"
-  },
-  {
-   "item": "Life Orb",
-   "ability": "Good as Gold",
-   "moves": [
     "Make It Rain",
     "Protect",
     "Shadow Ball",
-    "Power Gem"
+    "Nasty Plot"
    ],
-   "count": 5,
-   "bestPlacing": 2,
-   "bestPlayer": "Draxolotl",
-   "eventName": "TARTAN'S ROAD TO GDANSK #43 - [REG M-C]",
-   "eventSlug": "2026-10-27-tartan-s-road-to-gdansk-43-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad54b56115c12b73a5a74c6",
-   "nature": "Timid"
+   "count": 98,
+   "bestPlacing": 1,
+   "bestPlayer": "syl",
+   "eventName": "ValkrixVGC Champions League #11 |Shiny tatsugiri |",
+   "eventSlug": "2026-11-29-valkrixvgc-champions-league-11-shiny-tatsugiri",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af1f1b4c931f53978d972ec",
+   "nature": "Modest"
   },
   {
    "item": "Choice Scarf",
@@ -262,10 +251,27 @@
    ],
    "count": 2,
    "bestPlacing": 1,
-   "bestPlayer": "CaioVGC ",
-   "eventName": "Intimidators Champions Challenge #51 REG M-C",
-   "eventSlug": "2026-10-19-intimidators-champions-challenge-51-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad5ff65115c12b73a5a789a",
+   "bestPlayer": "P4bloL",
+   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#84",
+   "eventSlug": "2026-11-25-sitrus-series-champions-mc-84",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af5b1c900d53a11f5b91f07",
+   "nature": "Modest"
+  },
+  {
+   "item": "Life Orb",
+   "ability": "Good as Gold",
+   "moves": [
+    "Shadow Ball",
+    "Make it Rain",
+    "Nasty Plot",
+    "Protect"
+   ],
+   "count": 2,
+   "bestPlacing": 3,
+   "bestPlayer": "Mohammad Libao",
+   "eventName": "Team Philippines @ VRWC 2026: Tryouts #2 🇵🇭 ONLY",
+   "eventSlug": "2026-11-21-team-philippines-vrwc-2026-tryouts-2-only",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aef7a9ac931f53978d95b01",
    "nature": "Modest"
   }
  ]

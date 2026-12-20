@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.0151122,
    "rank": 59,
    "raw": 65032
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.013192299999999999,
+   "rank": 62,
+   "raw": 39474
   }
  ],
  "abilities": [
@@ -34,125 +40,113 @@
  "moves": [
   [
    "Close Combat",
-   24.284553099476007
+   24.336690307076626
   ],
   [
    "Flare Blitz",
-   24.254395022389875
+   24.259239957172483
   ],
   [
    "Rock Slide",
-   21.300766720635654
+   21.90098663545353
   ],
   [
    "Detect",
-   16.798531995307055
+   16.853723887672828
   ],
   [
    "Protect",
-   8.13346958256571
+   8.062215310380227
   ],
   [
    "Swords Dance",
-   1.1121818774066745
+   0.7992462366080876
   ],
   [
-   "Rock Tomb",
-   0.6067094194580814
+   "Substitute",
+   0.6735205691675217
   ],
   [
    "Knock Off",
-   0.6052574795843894
+   0.6299712508222932
   ],
   [
-   "Thunder Punch",
-   0.3517369169641463
+   "Coaching",
+   0.43809921782786293
   ],
   [
-   "Aura Sphere",
-   0.2977414052010055
+   "Heat Wave",
+   0.3059097814337513
   ]
  ],
  "spreads": [
   [
    "Adamant:2/32/0/0/0/32",
-   43.07861934132332
-  ],
-  [
-   "Adamant:12/20/0/0/4/30",
-   5.977066763562376
-  ],
-  [
-   "Adamant:14/20/0/0/0/32",
-   4.505188481943934
-  ],
-  [
-   "Adamant:0/32/2/0/0/32",
-   3.6728660219620095
+   66.60333927641099
   ],
   [
    "Adamant:4/32/0/0/0/30",
-   3.148891776947708
+   2.0566058071104685
+  ],
+  [
+   "Adamant:12/20/0/0/4/30",
+   1.9742216374546353
+  ],
+  [
+   "Adamant:4/29/1/0/0/32",
+   1.266143181159543
+  ],
+  [
+   "Adamant:16/20/0/0/0/30",
+   1.2471972734137233
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Kingambit",
-   12.206485593876122
+   13.221114974702456
   ],
   [
    "Rillaboom",
-   10.993919405695832
+   11.865114433716847
   ],
   [
    "Farigiraf",
-   6.702890057990599
+   7.134345379474394
   ],
   [
    "Primarina",
-   5.191553206622049
-  ],
-  [
-   "Torkoal",
-   4.54070246183011
+   5.530122910861792
   ],
   [
    "Sneasler",
-   3.424056455059179
-  ],
-  [
-   "Indeedee-F",
-   3.388039693155611
-  ],
-  [
-   "Basculegion",
-   2.947041671999706
-  ],
-  [
-   "Milotic",
-   2.493395595548074
+   4.675554694601365
   ],
   [
    "Salamence-Mega",
-   2.2782759334769938
+   4.083750436035277
+  ],
+  [
+   "Basculegion",
+   3.894249070889053
+  ],
+  [
+   "Raichu-Mega-Y",
+   3.828182491387888
+  ],
+  [
+   "Froslass-Mega",
+   3.2274892685654146
+  ],
+  [
+   "Torkoal",
+   2.819122401309462
   ]
  ],
  "counters": [
   {
-   "name": "Gholdengo",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Rillaboom",
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -164,25 +158,37 @@
    "switchPct": 0
   },
   {
+   "name": "Indeedee-F",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Charizard-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
    "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Salamence-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sylveon",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Pelipper",
+   "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

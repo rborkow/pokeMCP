@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,204 +17,210 @@
    "usage": 0.0721189,
    "rank": 25,
    "raw": 169603
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0450038,
+   "rank": 37,
+   "raw": 89064
   }
  ],
  "abilities": [
   [
    "Chlorophyll",
-   99.70820083170344
+   99.41492187647428
   ],
   [
    "Overgrow",
-   0.29179916829657054
+   0.5850781235257135
   ]
  ],
  "items": [
   [
    "Focus Sash",
-   59.073577735206406
+   64.68744355131221
   ],
   [
    "Life Orb",
-   31.798461210047545
+   27.730479377817463
   ],
   [
    "Wide Lens",
-   7.267528191289527
+   5.251061014598452
   ],
   [
-   "Occa Berry",
-   0.6730927007913362
+   "Scope Lens",
+   0.5126002581495902
   ],
   [
-   "Wise Glasses",
-   0.254709536031091
-  ],
-  [
-   "Coba Berry",
-   0.17723444556275827
+   "Payapa Berry",
+   0.37771714476761586
   ],
   [
    "Leftovers",
-   0.16210523099552385
+   0.32288936934106305
   ],
   [
-   "Poison Barb",
-   0.12311291525782707
+   "Sitrus Berry",
+   0.31766013223098666
+  ],
+  [
+   "Occa Berry",
+   0.21721159913763974
   ]
  ],
  "moves": [
   [
    "Sludge Bomb",
-   24.35447466909759
+   24.240338456237193
   ],
   [
    "Protect",
-   23.867676093753374
+   23.282587960207902
   ],
   [
    "Leaf Storm",
-   20.685661167356596
+   19.84231399472873
   ],
   [
    "Sleep Powder",
-   17.569555340159802
+   18.650023396798773
   ],
   [
    "Earth Power",
-   10.69879622884249
+   9.568903381450511
   ],
   [
    "Energy Ball",
-   1.1460855316260103
-  ],
-  [
-   "Solar Beam",
-   0.532193371373585
+   1.9435065965810265
   ],
   [
    "Giga Drain",
-   0.5273604561380454
+   0.8880867069534485
+  ],
+  [
+   "Solar Beam",
+   0.5764572267415045
   ],
   [
    "Weather Ball",
-   0.2648906811510429
+   0.43700791468655403
   ],
   [
-   "Bulldoze",
-   0.08014775651308183
+   "Sunny Day",
+   0.1249515033621414
   ]
  ],
  "spreads": [
   [
    "Modest:2/0/0/32/0/32",
-   65.67636887740144
+   61.33702212514294
   ],
   [
    "Modest:1/0/0/32/1/32",
-   13.744051752861733
+   11.803060929115802
   ],
   [
    "Timid:2/0/0/32/0/32",
-   4.009994311774892
+   6.386325529256124
   ],
   [
    "Modest:0/0/2/32/0/32",
-   2.831858121897338
+   3.7351426473120117
   ],
   [
    "Modest:4/0/0/30/0/32",
-   1.677778021829753
+   2.885055438590024
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Charizard-Mega-Y",
-   18.71169267828894
+   15.946173343985212
   ],
   [
    "Garchomp",
-   10.982630158329322
-  ],
-  [
-   "Incineroar",
-   9.298062439924962
-  ],
-  [
-   "Sylveon",
-   8.72961431313953
-  ],
-  [
-   "Archaludon",
-   7.360110523548141
-  ],
-  [
-   "Grimmsnarl",
-   6.210341723581363
-  ],
-  [
-   "Pelipper",
-   5.885480156932391
+   7.530130402393816
   ],
   [
    "Farigiraf",
-   5.1298073477428865
+   6.943245283565935
   ],
   [
-   "Toxapex",
-   4.444955262995707
+   "Incineroar",
+   6.409758573805338
+  ],
+  [
+   "Archaludon",
+   5.975115747997971
+  ],
+  [
+   "Sylveon",
+   5.411609779252044
+  ],
+  [
+   "Grimmsnarl",
+   5.200861798060688
+  ],
+  [
+   "Pelipper",
+   5.1767693176823215
   ],
   [
    "Garchomp-Mega-Z",
-   3.3461313928329397
+   4.789687151822191
+  ],
+  [
+   "Torkoal",
+   4.279631175844215
   ]
  ],
  "counters": [
   {
-   "name": "Farigiraf",
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Camerupt-Mega",
+   "name": "Basculegion",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Indeedee-F",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Gholdengo",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Tyranitar-Mega",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Pelipper",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
    "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Swampert-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Archaludon",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Grimmsnarl",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Politoed",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Espathra",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -230,12 +236,12 @@
     "Sleep Powder",
     "Protect"
    ],
-   "count": 28,
+   "count": 22,
    "bestPlacing": 1,
-   "bestPlayer": "Gus_0Z",
-   "eventName": "MetaVGC Arena #1 - Reg MC - Prizes: R$ 50 + Shiny",
-   "eventSlug": "2026-10-17-metavgc-arena-1-reg-mc-prizes-r-50-shiny",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad0f6c68a8383117e3ec545",
+   "bestPlayer": "Joseph Rodriguez",
+   "eventName": "Amyverse VGC Champions Arena #21 ❤️ Cash Prize!",
+   "eventSlug": "2026-11-30-amyverse-vgc-champions-arena-21-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b050886ada8eea1c94d1935",
    "nature": "Modest"
   },
   {
@@ -244,32 +250,32 @@
    "moves": [
     "Leaf Storm",
     "Sludge Bomb",
-    "Earth Power",
-    "Protect"
+    "Protect",
+    "Earth Power"
    ],
-   "count": 12,
-   "bestPlacing": 1,
-   "bestPlayer": "LuscaVGC",
-   "eventName": "Intimidators Champions Challenge #52 REG M-C",
-   "eventSlug": "2026-10-26-intimidators-champions-challenge-52-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adf3a9180a8f79408d1e7e8",
+   "count": 5,
+   "bestPlacing": 3,
+   "bestPlayer": "Lartizan",
+   "eventName": "Amyverse VGC Champions Arena #19 ❤️ Cash Prize!",
+   "eventSlug": "2026-11-16-amyverse-vgc-champions-arena-19-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af28d46e99f3235a75e5895",
    "nature": "Modest"
   },
   {
-   "item": "Focus Sash",
+   "item": "Venusaurite",
    "ability": "Chlorophyll",
    "moves": [
     "Sludge Bomb",
-    "Earth Power",
     "Sleep Powder",
-    "Protect"
+    "Giga Drain",
+    "Earth Power"
    ],
-   "count": 4,
+   "count": 3,
    "bestPlacing": 1,
-   "bestPlayer": "Z2R Carretta",
-   "eventName": "Intimidators Champions Challenge #50 REG M-C",
-   "eventSlug": "2026-10-12-intimidators-champions-challenge-50-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6accfc7d115c12b73a5a2049",
+   "bestPlayer": "Koalelu",
+   "eventName": "Amyverse VGC Champions Arena #18 ❤️ Cash Prize!",
+   "eventSlug": "2026-11-09-amyverse-vgc-champions-arena-18-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae8e279e94eae0f94745a97",
    "nature": "Modest"
   }
  ]

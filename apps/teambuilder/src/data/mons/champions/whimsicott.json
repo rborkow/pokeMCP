@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,190 +17,172 @@
    "usage": 0.1158234,
    "rank": 17,
    "raw": 433490
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.16682200000000003,
+   "rank": 8,
+   "raw": 331769
   }
  ],
  "abilities": [
   [
    "Prankster",
-   95.1375801579927
+   97.05288838693178
   ],
   [
    "Chlorophyll",
-   4.784692693221694
+   2.92136384640226
   ],
   [
    "Infiltrator",
-   0.07772714878561873
+   0.02574776666594498
   ]
  ],
  "items": [
   [
    "Focus Sash",
-   64.78707215661697
+   72.84150858648849
   ],
   [
    "Occa Berry",
-   9.353750723442515
-  ],
-  [
-   "Babiri Berry",
-   7.7307623606827
-  ],
-  [
-   "Life Orb",
-   5.503308409820619
+   7.626257004119434
   ],
   [
    "Fairy Feather",
-   4.778207212076181
+   7.1627657561549345
   ],
   [
-   "Mental Herb",
-   2.8760044388832458
+   "Babiri Berry",
+   3.480747442230042
+  ],
+  [
+   "Life Orb",
+   2.273096390963506
   ],
   [
    "Rocky Helmet",
-   1.295076910511538
+   2.1032019651421328
+  ],
+  [
+   "Mental Herb",
+   1.5525098121838554
   ],
   [
    "Coba Berry",
-   1.29142275268702
+   1.542534370303023
   ]
  ],
  "moves": [
   [
    "Tailwind",
-   24.31050185924442
+   24.527623701315115
   ],
   [
    "Moonblast",
-   23.342532770771168
+   23.816134502009113
   ],
   [
    "Encore",
-   16.96177949783147
+   20.811243175892635
   ],
   [
    "Protect",
-   15.975063472415673
+   17.0923611548477
   ],
   [
    "Sunny Day",
-   5.135114925508877
+   4.044499621103785
   ],
   [
    "Charm",
-   4.813943980808507
+   3.5228538632595945
   ],
   [
-   "Fake Tears",
-   1.6329376771997268
-  ],
-  [
-   "Dazzling Gleam",
-   1.0039464015322654
-  ],
-  [
-   "Grassy Terrain",
-   0.8799158967890398
+   "Helping Hand",
+   0.7488769387453225
   ],
   [
    "Energy Ball",
-   0.8613190950564115
+   0.7303180579443502
+  ],
+  [
+   "Dazzling Gleam",
+   0.7299420203309954
+  ],
+  [
+   "Taunt",
+   0.723150661328907
   ]
  ],
  "spreads": [
   [
    "Timid:2/0/0/32/0/32",
-   47.511179066685976
-  ],
-  [
-   "Modest:2/0/0/32/0/32",
-   7.345896936606165
-  ],
-  [
-   "Timid:32/0/10/0/17/7",
-   5.1159769583160335
-  ],
-  [
-   "Timid:15/0/0/32/0/19",
-   3.9422093360347006
+   50.79833570048121
   ],
   [
    "Timid:0/0/2/32/0/32",
-   3.854237288323293
+   7.916926284169357
+  ],
+  [
+   "Modest:2/0/0/32/0/32",
+   5.649524453900607
+  ],
+  [
+   "Timid:32/0/0/2/0/32",
+   3.9574332876567455
+  ],
+  [
+   "Timid:32/0/10/0/17/7",
+   2.663045127241262
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Charizard-Mega-Y",
-   10.216760504063691
-  ],
-  [
-   "Garchomp",
-   9.04206520829505
+   12.027901248006392
   ],
   [
    "Kingambit",
-   7.212084179920832
+   10.156274268973341
   ],
   [
    "Basculegion",
-   7.123237951080333
+   9.249812288132519
+  ],
+  [
+   "Garchomp",
+   8.105998748628087
   ],
   [
    "Sneasler",
-   4.9159930738208555
+   7.7616602152071
   ],
   [
-   "Staraptor-Mega",
-   4.3524611216455895
-  ],
-  [
-   "Glimmora",
-   3.420308502774966
+   "Salamence-Mega",
+   4.045547371107344
   ],
   [
    "Floette-Mega",
-   3.292425413968511
+   3.9237573021646077
+  ],
+  [
+   "Staraptor-Mega",
+   3.4189018051687587
+  ],
+  [
+   "Glimmora",
+   2.896947555989491
   ],
   [
    "Indeedee-F",
-   3.132069733233298
-  ],
-  [
-   "Indeedee",
-   2.902313703923366
+   2.88308720262787
   ]
  ],
  "counters": [
   {
-   "name": "Pawmot",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Froslass-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Garchomp",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Milotic",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Kingambit",
+   "name": "Salamence-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -212,13 +194,37 @@
    "switchPct": 0
   },
   {
-   "name": "Tyranitar-Mega",
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Indeedee-F",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
    "name": "Pelipper",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Glimmora",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Raichu-Mega-Y",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -229,12 +235,12 @@
    "item": "Focus Sash",
    "ability": "Prankster",
    "moves": [
-    "Protect",
-    "Encore",
     "Moonblast",
-    "Tailwind"
+    "Tailwind",
+    "Encore",
+    "Protect"
    ],
-   "count": 47,
+   "count": 58,
    "bestPlacing": 1,
    "bestPlayer": "MakeItRain",
    "eventName": "Alpensee Tour (Reg M-C) #83",
@@ -248,10 +254,10 @@
    "moves": [
     "Moonblast",
     "Tailwind",
-    "Protect",
-    "Sunny Day"
+    "Sunny Day",
+    "Protect"
    ],
-   "count": 10,
+   "count": 6,
    "bestPlacing": 1,
    "bestPlayer": "Tachyon112358",
    "eventName": "Tuesday Throwdowns #3 (Top Cut, $50 for 1st)",
@@ -264,16 +270,16 @@
    "ability": "Prankster",
    "moves": [
     "Moonblast",
+    "Encore",
     "Tailwind",
-    "Charm",
-    "Encore"
+    "Sunny Day"
    ],
-   "count": 4,
-   "bestPlacing": 3,
-   "bestPlayer": "gamervision",
-   "eventName": "⛩️$30 VGC Champions Tournament Ep 33!⛩️",
-   "eventSlug": "2026-10-16-30-vgc-champions-tournament-ep-33",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac9235f8a8383117e3e7ca4",
+   "count": 3,
+   "bestPlacing": 2,
+   "bestPlayer": "PinkomeVGC",
+   "eventName": "VGC Indigo League #7 (Prize: Shiny Heatran)",
+   "eventSlug": "2026-11-14-vgc-indigo-league-7-prize-shiny-heatran",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aee023ee99f3235a75e23c6",
    "nature": "Timid"
   }
  ]

@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,172 +17,190 @@
    "usage": 0.153986,
    "rank": 11,
    "raw": 535945
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.1188259,
+   "rank": 15,
+   "raw": 309384
   }
  ],
  "abilities": [
   [
    "Drizzle",
-   99.88715841855611
+   99.90293168731216
   ],
   [
    "Keen Eye",
-   0.08237312971119015
+   0.06827277716948382
   ],
   [
    "Rain Dish",
-   0.030468451732683557
+   0.028795535518342966
   ]
  ],
  "items": [
   [
    "Sitrus Berry",
-   36.73285330897645
+   35.473858793829635
   ],
   [
    "Damp Rock",
-   26.95731201667309
+   26.915269282369152
   ],
   [
    "Focus Sash",
-   26.00482896741384
+   22.60689876940868
   ],
   [
    "Choice Scarf",
-   4.300485693621243
+   9.532449448168826
   ],
   [
    "Life Orb",
-   2.4975196862374998
-  ],
-  [
-   "Mystic Water",
-   0.809563204877901
+   2.9942106734350946
   ],
   [
    "Rocky Helmet",
-   0.4313932773087952
+   0.6078799830385206
   ],
   [
-   "Bright Powder",
-   0.4145336197948695
+   "Mystic Water",
+   0.36889854851354326
+  ],
+  [
+   "Leftovers",
+   0.2769916391188939
   ]
  ],
  "moves": [
   [
    "Hurricane",
-   24.623656998391148
+   24.628060039111098
   ],
   [
    "Weather Ball",
-   22.36093465409802
+   22.3546173060749
   ],
   [
    "Wide Guard",
-   18.306877419218207
+   17.063225079331076
   ],
   [
    "Tailwind",
-   15.618749486239219
+   14.71074640263479
   ],
   [
    "Helping Hand",
-   7.653003180052165
+   6.257252168921014
   ],
   [
    "Protect",
-   5.469988597248577
+   5.457628920360665
   ],
   [
    "Muddy Water",
-   2.4239093885295397
-  ],
-  [
-   "Rain Dance",
-   0.8562436251739769
+   3.0708713496361653
   ],
   [
    "Ice Beam",
-   0.8218263077543216
+   2.170393288018264
+  ],
+  [
+   "Rain Dance",
+   1.9523060315871352
   ],
   [
    "U-turn",
-   0.6205741590745442
+   1.169311254219126
   ]
  ],
  "spreads": [
   [
+   "Timid:2/0/0/32/0/32",
+   10.747350793378862
+  ],
+  [
    "Modest:2/0/0/32/0/32",
-   12.939621264462826
+   9.174157187303187
   ],
   [
    "Bold:32/0/10/17/7/0",
-   9.037385866016773
+   6.7254805403779425
   ],
   [
-   "Timid:2/0/0/32/0/32",
-   7.708945915235295
+   "Timid:0/0/0/32/2/32",
+   4.062105880903085
   ],
   [
-   "Bold:31/0/0/0/16/19",
-   4.694819500998258
-  ],
-  [
-   "Modest:32/0/0/32/2/0",
-   3.4985546340356284
+   "Quiet:17/0/10/32/7/0",
+   3.5891632594306673
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Archaludon",
-   17.8129108687793
+   16.830255030491738
   ],
   [
    "Golisopod-Mega",
-   8.706945643418612
+   8.776791020543428
   ],
   [
    "Sneasler",
-   7.672714914371517
+   8.062908608427193
   ],
   [
    "Basculegion-F",
-   6.425577144111748
-  ],
-  [
-   "Grimmsnarl",
-   5.321580341894682
-  ],
-  [
-   "Charizard-Mega-Y",
-   4.9788668870073804
-  ],
-  [
-   "Swampert-Mega",
-   4.820796005471236
+   6.880360200695014
   ],
   [
    "Raichu-Mega-X",
-   3.557843858835863
+   4.46996541033257
   ],
   [
-   "Venusaur",
-   2.756449120734213
+   "Grimmsnarl",
+   4.073717945123325
   ],
   [
-   "Garchomp-Mega-Z",
-   2.658857335801508
+   "Swampert-Mega",
+   3.8625953493522087
+  ],
+  [
+   "Charizard-Mega-Y",
+   3.332367468455207
+  ],
+  [
+   "Rillaboom",
+   2.4539525265359465
+  ],
+  [
+   "Indeedee-F",
+   2.1294378512496674
   ]
  ],
  "counters": [
   {
-   "name": "Sylveon",
+   "name": "Gengar-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Swampert-Mega",
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Tyranitar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -194,31 +212,19 @@
    "switchPct": 0
   },
   {
-   "name": "Camerupt-Mega",
+   "name": "Armarouge",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Whimsicott",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
    "name": "Torkoal",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Farigiraf",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Indeedee",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -230,16 +236,16 @@
    "ability": "Drizzle",
    "moves": [
     "Weather Ball",
+    "Wide Guard",
     "Hurricane",
-    "Tailwind",
-    "Wide Guard"
+    "Tailwind"
    ],
-   "count": 29,
+   "count": 22,
    "bestPlacing": 1,
-   "bestPlayer": "Koalelu",
-   "eventName": "Amyverse VGC Champions Arena #18 ❤️ Cash Prize!",
-   "eventSlug": "2026-11-09-amyverse-vgc-champions-arena-18-cash-prize",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae8e279e94eae0f94745a97",
+   "bestPlayer": "Joseph Rodriguez",
+   "eventName": "Amyverse VGC Champions Arena #21 ❤️ Cash Prize!",
+   "eventSlug": "2026-11-30-amyverse-vgc-champions-arena-21-cash-prize",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6b050886ada8eea1c94d1935",
    "nature": "Bold"
   },
   {
@@ -251,12 +257,12 @@
     "Wide Guard",
     "Helping Hand"
    ],
-   "count": 23,
-   "bestPlacing": 1,
-   "bestPlayer": "Tobi_Hope",
-   "eventName": "VGC Indigo League #4 (Prize: Eternal Floette)",
-   "eventSlug": "2026-10-23-vgc-indigo-league-4-prize-eternal-floette",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6abb9694783097f8dcb73471",
+   "count": 18,
+   "bestPlacing": 2,
+   "bestPlayer": "gaergaeaf",
+   "eventName": "Friday Fight Night 82! $50 Prize & Team Report",
+   "eventSlug": "2026-11-20-friday-fight-night-82-50-prize-team-report",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af7f53cb2fccaf0272d1cb8",
    "nature": "Bold"
   },
   {
@@ -264,16 +270,16 @@
    "ability": "Drizzle",
    "moves": [
     "Hurricane",
+    "Wide Guard",
     "Weather Ball",
-    "Tailwind",
-    "Wide Guard"
+    "Tailwind"
    ],
-   "count": 5,
+   "count": 8,
    "bestPlacing": 1,
-   "bestPlayer": "Gus_0Z",
-   "eventName": "MetaVGC Arena #3 | Reg M-C | $10 Prize + Shinies",
-   "eventSlug": "2026-10-29-metavgc-arena-3-reg-m-c-10-prize-shinies",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adf6f5f80a8f79408d1e986",
+   "bestPlayer": "Tricki",
+   "eventName": "Beaniest Path to Stuttgart! #5 M-C Shiny Prizes",
+   "eventSlug": "2026-11-24-beaniest-path-to-stuttgart-5-m-c-shiny-prizes",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afcb24bee43ef78914773e1",
    "nature": "Modest"
   }
  ]

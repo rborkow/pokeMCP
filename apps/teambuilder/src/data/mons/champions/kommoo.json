@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,196 +17,178 @@
    "usage": 0.07137450000000001,
    "rank": 26,
    "raw": 165207
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.053014,
+   "rank": 32,
+   "raw": 75441
   }
  ],
  "abilities": [
   [
    "Soundproof",
-   81.59973943810343
+   84.884983548673
   ],
   [
    "Bulletproof",
-   15.989872936568686
+   9.171934096761392
   ],
   [
    "Overcoat",
-   2.4103876253278984
+   5.943082354565598
   ]
  ],
  "items": [
   [
-   "Leftovers",
-   54.772873314093
-  ],
-  [
    "Life Orb",
-   37.25906016816692
+   43.80515511956695
   ],
   [
-   "Sitrus Berry",
-   2.047529711735345
+   "Leftovers",
+   43.28053918335512
   ],
   [
    "Dragon Fang",
-   1.8719778822163757
+   3.8842068891793757
   ],
   [
-   "Grassy Seed",
-   0.8086690942367845
+   "Sitrus Berry",
+   3.2122864375079074
   ],
   [
    "Focus Sash",
-   0.7932279771177025
+   1.9498801309790803
   ],
   [
    "Haban Berry",
-   0.45749518412491796
+   1.4189463378250926
   ],
   [
-   "Psychic Seed",
-   0.3709066425809665
+   "Shell Bell",
+   0.8056612127398154
+  ],
+  [
+   "Grassy Seed",
+   0.5248390759284252
   ]
  ],
  "moves": [
   [
    "Clanging Scales",
-   24.509159268094663
+   24.447038319186706
   ],
   [
    "Protect",
-   24.272099972425178
+   23.877223259748153
   ],
   [
    "Aura Sphere",
-   22.399291605914616
+   23.18160252171335
   ],
   [
    "Clangorous Soul",
-   15.751727394103089
+   13.253961719941401
   ],
   [
    "Flamethrower",
-   8.9032511166585
+   11.030839528666997
   ],
   [
    "Vacuum Wave",
-   2.2315351709809725
-  ],
-  [
-   "Body Press",
-   0.4304905062792203
-  ],
-  [
-   "Draco Meteor",
-   0.3205236901821997
-  ],
-  [
-   "Iron Defense",
-   0.30731512510891307
+   2.446737332837807
   ],
   [
    "Drain Punch",
-   0.20376655681426195
+   0.37406998931524416
+  ],
+  [
+   "Body Press",
+   0.22698954757430395
+  ],
+  [
+   "Dragon Claw",
+   0.22212277864966412
+  ],
+  [
+   "Draco Meteor",
+   0.21770151265334756
   ]
  ],
  "spreads": [
   [
    "Modest:2/0/0/32/0/32",
-   17.828459941078894
-  ],
-  [
-   "Modest:27/0/0/32/0/7",
-   10.847091764150061
+   22.520237476814348
   ],
   [
    "Modest:1/0/0/32/1/32",
-   5.364927605365477
+   12.389494764315748
   ],
   [
-   "Modest:11/0/1/20/2/32",
-   4.504282193572156
+   "Modest:27/0/0/32/0/7",
+   11.22263820163483
   ],
   [
    "Timid:2/0/0/32/0/32",
-   4.220471818149309
+   3.197659364705289
+  ],
+  [
+   "Modest:11/0/1/20/2/32",
+   3.0855240737519605
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Incineroar",
-   8.834101063541
+   "Indeedee-F",
+   9.4982044601634
   ],
   [
    "Rillaboom",
-   8.800635611908197
+   8.063714735968425
   ],
   [
-   "Indeedee-F",
-   6.909532170203732
-  ],
-  [
-   "Kingambit",
-   6.460382497515253
+   "Incineroar",
+   7.276249839903061
   ],
   [
    "Sneasler",
-   5.709779237826942
-  ],
-  [
-   "Gengar-Mega",
-   5.226113771153868
+   6.859488263328868
   ],
   [
    "Gardevoir-Mega",
-   4.791231731482347
+   5.910502964017343
   ],
   [
-   "Charizard-Mega-Y",
-   3.920840799370373
+   "Gengar-Mega",
+   5.425270527638553
   ],
   [
    "Armarouge",
-   3.1834545565914314
+   5.0563275106504015
   ],
   [
-   "Raichu-Mega-Y",
-   2.8076379130126172
+   "Kingambit",
+   4.136966834397968
+  ],
+  [
+   "Charizard-Mega-Y",
+   3.9072529102771307
+  ],
+  [
+   "Whimsicott",
+   2.8308512104924612
   ]
  ],
  "counters": [
   {
-   "name": "Excadrill",
+   "name": "Politoed",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Raichu-Mega-Y",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Salamence-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Kingambit",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Annihilape",
+   "name": "Archaludon",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -218,7 +200,31 @@
    "switchPct": 0
   },
   {
-   "name": "Farigiraf",
+   "name": "Primarina",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Delphox-Mega",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Volcarona",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Basculegion-F",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

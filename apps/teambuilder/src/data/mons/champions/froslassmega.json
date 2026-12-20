@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.0590913,
    "rank": 30,
    "raw": 163041
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0735886,
+   "rank": 23,
+   "raw": 119898
   }
  ],
  "abilities": [
@@ -34,123 +40,111 @@
  "moves": [
   [
    "Blizzard",
-   24.96869279652458
-  ],
-  [
-   "Shadow Ball",
-   23.794892237475963
+   24.980839355769046
   ],
   [
    "Protect",
-   23.595783236604618
+   24.755711604407413
+  ],
+  [
+   "Shadow Ball",
+   24.58451261014676
   ],
   [
    "Aurora Veil",
-   21.967816499328745
+   22.29262072239863
   ],
   [
    "Taunt",
-   1.1087268272654738
-  ],
-  [
-   "Frost Breath",
-   1.0330175405055673
-  ],
-  [
-   "Rain Dance",
-   0.6044517583337058
-  ],
-  [
-   "Thunderbolt",
-   0.5872211816266432
+   0.5280728727521471
   ],
   [
    "Nasty Plot",
-   0.5817876267081523
+   0.5138309275481922
+  ],
+  [
+   "Thunderbolt",
+   0.4331567602925128
   ],
   [
    "Will-O-Wisp",
-   0.5125827995643143
+   0.4264673783992098
+  ],
+  [
+   "Rain Dance",
+   0.290569436017
+  ],
+  [
+   "Weather Ball",
+   0.2860886276627065
   ]
  ],
  "spreads": [
   [
    "Timid:2/0/0/32/0/32",
-   21.5154330862286
+   23.24973803060999
   ],
   [
    "Timid:32/0/0/2/0/32",
-   4.42867007819909
+   11.499611013661763
   ],
   [
-   "Modest:2/0/0/32/0/32",
-   3.024998033688538
+   "Timid:23/0/1/1/14/27",
+   2.7098540772389494
   ],
   [
-   "Timid:32/0/4/1/5/24",
-   3.0228501924818447
+   "Timid:20/0/4/10/0/32",
+   2.173355159792308
   ],
   [
-   "Modest:19/0/2/24/3/18",
-   2.9447487290817085
+   "Modest:4/0/0/32/0/30",
+   1.8863225445931793
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Kingambit",
-   12.04224416726461
+   "Sneasler",
+   14.469955451325964
   ],
   [
-   "Sneasler",
-   10.94396232276439
+   "Kingambit",
+   14.451898372804353
   ],
   [
    "Rillaboom",
-   9.585747868600988
+   7.1390147649597475
   ],
   [
    "Basculegion",
-   7.292626321356477
-  ],
-  [
-   "Incineroar",
-   5.047676347107137
-  ],
-  [
-   "Garchomp",
-   4.193724896466453
+   6.519190404001489
   ],
   [
    "Volcarona",
-   3.935998086419793
+   5.214235346698477
   ],
   [
-   "Arcanine-Hisui",
-   2.9761961189266386
+   "Garchomp",
+   4.7883650389864165
   ],
   [
-   "Raichu-Mega-Y",
-   2.5549422596781493
+   "Incineroar",
+   4.706794324736769
   ],
   [
-   "Dragonite-Mega",
-   2.5391104692971083
+   "Whimsicott",
+   3.693196615365648
+  ],
+  [
+   "Salamence-Mega",
+   3.122810443899311
+  ],
+  [
+   "Charizard-Mega-Y",
+   2.4489168049472845
   ]
  ],
  "counters": [
-  {
-   "name": "Whimsicott",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Tyranitar-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
   {
    "name": "Sneasler",
    "score": 0,
@@ -158,31 +152,43 @@
    "switchPct": 0
   },
   {
-   "name": "Basculegion",
+   "name": "Glimmora",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Archaludon",
+   "name": "Staraptor-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Basculegion-F",
+   "name": "Sylveon",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Pelipper",
+   "name": "Grimmsnarl",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Salamence-Mega",
+   "name": "Kingambit",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Charizard-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

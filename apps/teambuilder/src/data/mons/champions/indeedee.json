@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,166 +17,202 @@
    "usage": 0.057714999999999995,
    "rank": 32,
    "raw": 244426
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.04376820000000001,
+   "rank": 39,
+   "raw": 101346
   }
  ],
  "abilities": [
   [
    "Psychic Surge",
-   99.66378709055084
+   99.8025367287141
   ],
   [
    "Inner Focus",
-   0.3252235383257208
+   0.19598298566157954
   ],
   [
    "Synchronize",
-   0.01098937112344319
+   0.0014802856243061697
   ]
  ],
  "items": [
   [
    "Focus Sash",
-   48.83871705440704
+   53.90833009775885
   ],
   [
    "Choice Scarf",
-   43.12205400477917
-  ],
-  [
-   "Twisted Spoon",
-   2.1109222369239107
+   40.009058836112914
   ],
   [
    "Colbur Berry",
-   1.9982463603300669
+   1.6824471392542943
   ],
   [
    "Life Orb",
-   1.9902137538211115
+   1.3652797543064257
   ],
   [
    "Psychic Seed",
-   0.7075864130076729
+   1.1258290613507977
   ],
   [
    "Sitrus Berry",
-   0.6177857066400629
+   0.6322504172673535
   ],
   [
-   "Terrain Extender",
-   0.12078716286754616
+   "Twisted Spoon",
+   0.404179214226285
+  ],
+  [
+   "Rocky Helmet",
+   0.2909592043025978
   ]
  ],
  "moves": [
   [
    "Expanding Force",
-   24.961588962109786
+   24.95509457779359
   ],
   [
    "Trick Room",
-   13.870079311267977
+   14.517399890557977
   ],
   [
    "Imprison",
-   12.013830957604636
-  ],
-  [
-   "Mystical Fire",
-   10.167748489353203
-  ],
-  [
-   "Protect",
-   9.954471748289514
-  ],
-  [
-   "Trick",
-   9.292916409900421
+   12.706374569783552
   ],
   [
    "Hyper Voice",
-   7.331189396302712
+   9.779521301203925
   ],
   [
-   "Energy Ball",
-   2.3963685660050875
+   "Mystical Fire",
+   8.345011704294643
+  ],
+  [
+   "Protect",
+   8.062237398561162
+  ],
+  [
+   "Trick",
+   7.758321270544667
   ],
   [
    "Dazzling Gleam",
-   2.272338133953472
+   3.18331954443584
   ],
   [
-   "Helping Hand",
-   2.0668540862216696
+   "Shadow Ball",
+   1.982354718035377
+  ],
+  [
+   "Energy Ball",
+   1.5152277463143013
   ]
  ],
  "spreads": [
   [
    "Timid:2/0/0/32/0/32",
-   45.12471532387423
+   55.13429609638744
   ],
   [
    "Modest:2/0/0/32/0/32",
-   18.771791080461607
+   16.292777041411
   ],
   [
    "Modest:0/0/2/32/0/32",
-   9.350251310170206
-  ],
-  [
-   "Modest:12/0/0/32/0/22",
-   2.8130706279259248
+   5.389465941653114
   ],
   [
    "Timid:0/0/0/32/2/32",
-   2.51689073958935
+   4.2574781239969335
+  ],
+  [
+   "Modest:12/0/0/32/0/22",
+   1.8345283469134097
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Sneasler",
-   11.889079556771774
+   9.468211642688521
   ],
   [
    "Charizard-Mega-Y",
-   7.278652725053718
+   8.239537757684165
   ],
   [
    "Whimsicott",
-   5.824414376703095
+   7.880502324197675
   ],
   [
    "Garchomp",
-   5.192699974559852
-  ],
-  [
-   "Salamence-Mega",
-   4.721684550384502
-  ],
-  [
-   "Tyranitar-Mega",
-   4.220190959740243
-  ],
-  [
-   "Excadrill",
-   4.196514090787037
+   6.62639540909566
   ],
   [
    "Staraptor-Mega",
-   3.8366078798620897
+   6.138359604497556
   ],
   [
    "Glimmora",
-   3.7494655036176083
+   5.546356855254697
   ],
   [
-   "Kingambit",
-   3.534006188074242
+   "Salamence-Mega",
+   3.472299781825926
+  ],
+  [
+   "Tyranitar-Mega",
+   2.963812750288404
+  ],
+  [
+   "Excadrill",
+   2.8544920328362733
+  ],
+  [
+   "Metagross-Mega",
+   2.676642618516455
   ]
  ],
  "counters": [
   {
-   "name": "Sneasler",
+   "name": "Garchomp-Mega-Z",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Kingambit",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Raichu-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Indeedee-F",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Charizard-Mega-Y",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -188,37 +224,7 @@
    "switchPct": 0
   },
   {
-   "name": "Grimmsnarl",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Pelipper",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Arcanine-Hisui",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Indeedee",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Salamence-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Incineroar",
+   "name": "Floette-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -226,20 +232,37 @@
  ],
  "builds": [
   {
+   "item": "Choice Scarf",
+   "ability": "Psychic Surge",
+   "moves": [
+    "Expanding Force",
+    "Trick",
+    "Mystical Fire",
+    "Future Sight"
+   ],
+   "count": 3,
+   "bestPlacing": 2,
+   "bestPlayer": "MatRodny",
+   "eventName": "Talon's FIGHT CLUB #111 POKEMON CHAMPIONS REG M-C",
+   "eventSlug": "2026-11-20-talon-s-fight-club-111-pokemon-champions-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8eb068a8383117e3f0b99",
+   "nature": "Timid"
+  },
+  {
    "item": "Focus Sash",
    "ability": "Psychic Surge",
    "moves": [
     "Expanding Force",
-    "Energy Ball",
     "Imprison",
+    "hyper voice",
     "Trick Room"
    ],
-   "count": 5,
-   "bestPlacing": 1,
-   "bestPlayer": "Whatsinthebox",
-   "eventName": "Sky Pillar Weekly Competition - SS9 - W4",
-   "eventSlug": "2026-10-09-sky-pillar-weekly-competition-ss9-w4",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac330d485920e4d253643ad",
+   "count": 1,
+   "bestPlacing": 2,
+   "bestPlayer": "Lixard",
+   "eventName": "Veteran's Cup - S1",
+   "eventSlug": "2026-11-28-veteran-s-cup-s1",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6afacae4b2fccaf0272d3d4a",
    "nature": "Timid"
   },
   {
@@ -251,29 +274,12 @@
     "Trick Room",
     "Imprison"
    ],
-   "count": 4,
+   "count": 1,
    "bestPlacing": 3,
-   "bestPlayer": "AndresitoKun",
-   "eventName": "Sketch Academy Sunday Regulation M-C Tournament",
-   "eventSlug": "2026-10-19-sketch-academy-sunday-regulation-m-c-tournament",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aba1756880ed327106de55f",
-   "nature": "Timid"
-  },
-  {
-   "item": "Focus Sash",
-   "ability": "Psychic Surge",
-   "moves": [
-    "Expanding Force",
-    "Imprison",
-    "Trick Room",
-    "Protect"
-   ],
-   "count": 2,
-   "bestPlacing": 5,
-   "bestPlayer": "Goulz",
-   "eventName": "Tuesday Throwdowns #2 ($50 for the Winner!)",
-   "eventSlug": "2026-10-27-tuesday-throwdowns-2-50-for-the-winner",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8e3398a8383117e3f0b5b",
+   "bestPlayer": "Leon000",
+   "eventName": "⛩️Chadweezy95 $60 VGC Champions Tourny Ep 37!⛩️",
+   "eventSlug": "2026-11-14-chadweezy95-60-vgc-champions-tourny-ep-37",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af743b9ee43ef7891473645",
    "nature": "Timid"
   }
  ]

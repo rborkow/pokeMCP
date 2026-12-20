@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,157 +17,163 @@
    "usage": 0.0578911,
    "rank": 31,
    "raw": 185850
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.06462760000000001,
+   "rank": 26,
+   "raw": 139336
   }
  ],
  "abilities": [
   [
    "Liquid Voice",
-   98.72427352243702
+   99.44224809626033
   ],
   [
    "Torrent",
-   1.2757264775629953
+   0.557751903739669
   ]
  ],
  "items": [
   [
    "Leftovers",
-   50.328538692753355
-  ],
-  [
-   "Life Orb",
-   17.93344688841688
+   60.63401751338201
   ],
   [
    "Sitrus Berry",
-   15.773527374069237
+   14.555293298001404
+  ],
+  [
+   "Life Orb",
+   11.070974531181626
   ],
   [
    "Grassy Seed",
-   6.826238658621407
+   5.591139088055897
   ],
   [
    "Mystic Water",
-   5.354513527161742
-  ],
-  [
-   "Fairy Feather",
-   1.0119960884057233
-  ],
-  [
-   "Rindo Berry",
-   0.5911098823283675
+   5.221018928362979
   ],
   [
    "Expert Belt",
-   0.48718344414231085
+   1.3433962573538902
+  ],
+  [
+   "Kebia Berry",
+   0.3393360230839339
+  ],
+  [
+   "Fairy Feather",
+   0.2711707818366975
   ]
  ],
  "moves": [
   [
    "Protect",
-   24.809998597939405
+   24.81122484228041
   ],
   [
    "Hyper Voice",
-   24.615716227282096
+   24.780895830889516
   ],
   [
    "Moonblast",
-   24.233440637967703
+   24.37533823317147
   ],
   [
    "Calm Mind",
-   14.697100997230866
+   17.00828554160685
   ],
   [
    "Perish Song",
-   3.2392494545992094
-  ],
-  [
-   "Dazzling Gleam",
-   2.0468968094962343
+   2.880281978604716
   ],
   [
    "Aqua Jet",
-   1.9345961917668921
+   1.2852779040736129
+  ],
+  [
+   "Dazzling Gleam",
+   1.1031063558325862
   ],
   [
    "Haze",
-   0.8806241033553492
-  ],
-  [
-   "Ice Beam",
-   0.606027543685349
+   0.6069384514875774
   ],
   [
    "Energy Ball",
-   0.4910285093327204
+   0.4759019040160696
+  ],
+  [
+   "Ice Beam",
+   0.41413034966461726
   ]
  ],
  "spreads": [
   [
    "Modest:22/0/24/4/0/16",
-   5.833052123398836
+   5.738655030016685
   ],
   [
    "Modest:32/0/2/32/0/0",
-   5.099334316898101
+   3.8937188526447954
   ],
   [
    "Modest:32/0/0/32/2/0",
-   2.8167720599535704
+   3.2747660406015475
   ],
   [
-   "Quiet:32/0/2/32/0/0",
-   2.2873171762357956
+   "Modest:21/0/18/4/0/23",
+   2.923305690340173
   ],
   [
-   "Modest:29/0/0/32/0/5",
-   2.1833150911631005
+   "Quiet:32/0/32/0/2/0",
+   2.4955166116350362
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Rillaboom",
-   14.28283656837244
-  ],
-  [
-   "Incineroar",
-   7.743016610730104
+   14.9566610275469
   ],
   [
    "Raichu-Mega-Y",
-   7.737659144041781
+   10.009996949281371
+  ],
+  [
+   "Incineroar",
+   8.673250031802802
   ],
   [
    "Gholdengo",
-   6.640475354202073
-  ],
-  [
-   "Kingambit",
-   4.802841498358868
-  ],
-  [
-   "Arcanine-Hisui",
-   4.659988853468233
+   6.660131202101464
   ],
   [
    "Staraptor-Mega",
-   4.482534348602711
+   5.493284177659349
+  ],
+  [
+   "Arcanine-Hisui",
+   5.388177123020448
   ],
   [
    "Farigiraf",
-   3.8627267234982927
+   4.703964604115321
+  ],
+  [
+   "Kingambit",
+   3.6910151746682462
   ],
   [
    "Sneasler",
-   3.4917867485565126
+   3.4929446729989073
   ],
   [
-   "Garchomp-Mega-Z",
-   3.1500961541318664
+   "Gengar-Mega",
+   2.760266436868386
   ]
  ],
  "counters": [
@@ -178,7 +184,7 @@
    "switchPct": 0
   },
   {
-   "name": "Incineroar",
+   "name": "Kommo-o",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -190,31 +196,31 @@
    "switchPct": 0
   },
   {
-   "name": "Tyranitar-Mega",
+   "name": "Gengar-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Garchomp-Mega-Z",
+   "name": "Indeedee-F",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Gholdengo",
+   "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Excadrill",
+   "name": "Farigiraf",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Salamence-Mega",
+   "name": "Milotic",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -230,47 +236,47 @@
     "Calm Mind",
     "Protect"
    ],
-   "count": 26,
+   "count": 35,
    "bestPlacing": 1,
-   "bestPlayer": "Evan M",
-   "eventName": "Friday Fight Night 80! $50 Prize & Team Report",
-   "eventSlug": "2026-11-06-friday-fight-night-80-50-prize-team-report",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae575670d00101b48bf316a",
+   "bestPlayer": "P4bloL",
+   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#84",
+   "eventSlug": "2026-11-25-sitrus-series-champions-mc-84",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af5b1c900d53a11f5b91f07",
    "nature": "Modest"
   },
   {
-   "item": "Life Orb",
+   "item": "Grassy Seed",
    "ability": "Liquid Voice",
    "moves": [
-    "Hyper Voice",
     "Moonblast",
-    "Aqua Jet",
+    "Hyper Voice",
+    "Calm Mind",
     "Protect"
    ],
    "count": 3,
-   "bestPlacing": 3,
-   "bestPlayer": "NMR | FelipeT",
-   "eventName": "Intimidators Champions Challenge #50 REG M-C",
-   "eventSlug": "2026-10-12-intimidators-champions-challenge-50-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6accfc7d115c12b73a5a2049",
-   "nature": "Quiet"
+   "bestPlacing": 1,
+   "bestPlayer": "FarigiBoy",
+   "eventName": "REG. M-C |👑CROWN FIGHT Bo3 TOUR #92👑",
+   "eventSlug": "2026-11-20-reg-m-c-crown-fight-bo3-tour-92",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac96a26115c12b73a5a0111",
+   "nature": "Modest"
   },
   {
-   "item": "Life Orb",
+   "item": "Sitrus Berry",
    "ability": "Liquid Voice",
    "moves": [
     "Protect",
-    "Moonblast",
     "Hyper Voice",
-    "Dazzling Gleam"
+    "Moonblast",
+    "Calm Mind"
    ],
-   "count": 2,
-   "bestPlacing": 1,
-   "bestPlayer": "Papucaru",
-   "eventName": "Off Meta Fight Club #7 (NEW Rules)",
-   "eventSlug": "2026-10-15-off-meta-fight-club-7-new-rules",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aca6fc6115c12b73a5a0b4c",
-   "nature": "Quiet"
+   "count": 3,
+   "bestPlacing": 2,
+   "bestPlayer": "MatRodny",
+   "eventName": "Talon's FIGHT CLUB #111 POKEMON CHAMPIONS REG M-C",
+   "eventSlug": "2026-11-20-talon-s-fight-club-111-pokemon-champions-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8eb068a8383117e3f0b99",
+   "nature": "Modest"
   }
  ]
 }

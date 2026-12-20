@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.0168929,
    "rank": 57,
    "raw": 45135
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0124116,
+   "rank": 65,
+   "raw": 29844
   }
  ],
  "abilities": [
@@ -34,123 +40,111 @@
  "moves": [
   [
    "Rock Slide",
-   24.884297769107434
+   24.918243188501027
   ],
   [
    "Dual Wingbeat",
-   23.513332878407866
+   24.207051211454072
   ],
   [
    "Tailwind",
-   23.134341985832805
+   23.641789750092016
   ],
   [
    "Protect",
-   11.706662606739705
+   12.188420870564197
   ],
   [
    "Wide Guard",
-   8.273792248036079
+   8.191970421244195
   ],
   [
    "Ice Fang",
-   7.363246827007814
+   5.4116767013564635
   ],
   [
    "Taunt",
-   0.5176142312057888
+   0.6171847019984089
   ],
   [
-   "Crunch",
-   0.10978984767523348
+   "Sunny Day",
+   0.17877084477305713
   ],
   [
-   "Earthquake",
-   0.09704452464886679
+   "Psychic Fangs",
+   0.14657085517018634
   ],
   [
-   "Rain Dance",
-   0.08925469456123891
+   "Ancient Power",
+   0.10074917621433084
   ]
  ],
  "spreads": [
   [
    "Jolly:2/32/0/0/0/32",
-   35.250743979250885
+   29.436868837563786
   ],
   [
-   "Jolly:0/32/0/0/2/32",
-   4.518411551706139
-  ],
-  [
-   "Jolly:16/13/0/0/5/32",
-   4.322794655795451
-  ],
-  [
-   "Jolly:4/25/1/0/4/32",
-   3.76892867243555
+   "Jolly:28/3/2/0/1/32",
+   9.707256475529682
   ],
   [
    "Jolly:16/18/0/0/0/32",
-   3.739585985011383
+   7.452753681050968
+  ],
+  [
+   "Jolly:10/20/1/0/3/32",
+   7.373523376602977
+  ],
+  [
+   "Adamant:2/32/0/0/0/32",
+   3.368160246089463
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Kingambit",
-   13.982803084534009
+   14.525461085541508
   ],
   [
    "Garchomp",
-   11.367790521555573
-  ],
-  [
-   "Sylveon",
-   11.155611526823048
+   13.139883528508872
   ],
   [
    "Charizard-Mega-Y",
-   10.66476007048103
+   12.493112441283397
+  ],
+  [
+   "Sylveon",
+   12.17460315780294
   ],
   [
    "Farigiraf",
-   8.71620615535582
+   10.50586845266237
   ],
   [
    "Incineroar",
-   4.120044069012989
+   4.716063911359359
   ],
   [
    "Rillaboom",
-   3.9897653023277293
-  ],
-  [
-   "Gholdengo",
-   3.355200454226138
+   2.5394688797207308
   ],
   [
    "Sneasler",
-   3.328067801077673
+   2.521348769249446
   ],
   [
    "Basculegion",
-   2.796576264567173
+   2.0165761837430134
+  ],
+  [
+   "Indeedee-F",
+   1.2794418085906252
   ]
  ],
  "counters": [
-  {
-   "name": "Whimsicott",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Garchomp",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
   {
    "name": "Sneasler",
    "score": 0,
@@ -164,25 +158,25 @@
    "switchPct": 0
   },
   {
+   "name": "Kingambit",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
    "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Garchomp-Mega-Z",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Raichu-Mega-Y",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Volcarona",
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

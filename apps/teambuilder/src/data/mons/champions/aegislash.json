@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.0062117,
    "rank": 85,
    "raw": 41882
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0061658,
+   "rank": 88,
+   "raw": 31406
   }
  ],
  "abilities": [
@@ -28,159 +34,147 @@
  "items": [
   [
    "Focus Sash",
-   26.600409042609822
-  ],
-  [
-   "Spell Tag",
-   19.29760123342785
+   40.55291292392629
   ],
   [
    "Life Orb",
-   11.03511686115717
+   19.054233199187106
   ],
   [
-   "White Herb",
-   10.075274334256292
+   "Spell Tag",
+   7.694344850002205
   ],
   [
    "Occa Berry",
-   9.89294314520811
+   7.606248472706429
+  ],
+  [
+   "Kasib Berry",
+   7.33680800663217
   ],
   [
    "Leftovers",
-   8.467497122033887
+   6.984333135602949
   ],
   [
    "Colbur Berry",
-   5.134411675880898
+   2.889842890819598
   ],
   [
-   "Expert Belt",
-   3.239750342902259
+   "Sitrus Berry",
+   2.0649437695391204
   ]
  ],
  "moves": [
   [
    "Poltergeist",
-   19.84474873459467
+   18.955560093207218
   ],
   [
    "King's Shield",
-   19.189014149927626
-  ],
-  [
-   "Wide Guard",
-   15.28036682269314
-  ],
-  [
-   "Iron Head",
-   11.940086996376056
+   17.278855997904348
   ],
   [
    "Shadow Sneak",
-   11.577880754350943
+   14.810098651187023
   ],
   [
-   "Sacred Sword",
-   5.700249716104165
+   "Wide Guard",
+   14.67094146484923
+  ],
+  [
+   "Iron Head",
+   11.88227495368106
   ],
   [
    "Close Combat",
-   5.700241681402129
+   10.208804639082107
+  ],
+  [
+   "Sacred Sword",
+   3.0096529118757567
   ],
   [
    "Shadow Ball",
-   2.951686623258288
+   2.492484725221963
   ],
   [
    "Flash Cannon",
-   2.7861009580371308
+   2.3892637230533036
   ],
   [
-   "Solar Blade",
-   2.2850070140554806
+   "Swords Dance",
+   1.497399584394052
   ]
  ],
  "spreads": [
   [
    "Adamant:2/32/0/0/0/32",
-   21.75912721116807
+   21.5266340464494
   ],
   [
-   "Brave:32/32/2/0/0/0",
-   9.643077186990475
+   "Adamant:27/32/0/0/0/7",
+   12.162493809428828
   ],
   [
    "Adamant:32/32/0/0/2/0",
-   7.752508069603434
+   6.04980219803382
   ],
   [
-   "Adamant:20/21/2/0/8/15",
-   7.393422693635876
+   "Adamant:32/32/0/0/0/2",
+   6.019775784487537
   ],
   [
-   "Adamant:17/10/4/0/7/28",
-   5.45419926070356
+   "Brave:32/32/2/0/0/0",
+   4.7110126870065985
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Incineroar",
-   6.848027931097735
-  ],
-  [
-   "Charizard-Mega-Y",
-   6.248131261977624
-  ],
-  [
    "Rillaboom",
-   5.125791420172436
-  ],
-  [
-   "Whimsicott",
-   4.907418448663706
-  ],
-  [
-   "Sneasler",
-   4.702055702239577
-  ],
-  [
-   "Kommo-o",
-   4.2995942650202625
+   7.194576136305061
   ],
   [
    "Garchomp",
-   3.970287150415192
+   6.915948671288589
   ],
   [
-   "Glimmora-Mega",
-   3.778387224964288
+   "Charizard-Mega-Y",
+   6.623036141402039
   ],
   [
-   "Farigiraf",
-   3.5625781921258426
+   "Incineroar",
+   6.466021850334479
   ],
   [
-   "Kingambit",
-   3.4572719823240976
+   "Sylveon",
+   4.32468606147609
+  ],
+  [
+   "Sneasler",
+   3.7493161205567866
+  ],
+  [
+   "Whimsicott",
+   3.039790015839241
+  ],
+  [
+   "Volcarona",
+   3.0221730861558935
+  ],
+  [
+   "Scrafty-Mega",
+   2.6546290778568022
+  ],
+  [
+   "Milotic",
+   2.518056456632248
   ]
  ],
  "counters": [
   {
    "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -192,30 +186,13 @@
    "switchPct": 0
   },
   {
-   "name": "Archaludon",
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   }
  ],
  "builds": [
-  {
-   "item": "Focus Sash",
-   "ability": "Stance Change",
-   "moves": [
-    "Poltergeist",
-    "Close Combat",
-    "Shadow Sneak",
-    "Wide Guard"
-   ],
-   "count": 3,
-   "bestPlacing": 1,
-   "bestPlayer": "LuscaVGC",
-   "eventName": "Intimidators Champions Challenge #52 REG M-C",
-   "eventSlug": "2026-10-26-intimidators-champions-challenge-52-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6adf3a9180a8f79408d1e7e8",
-   "nature": "Adamant"
-  },
   {
    "item": "Focus Sash",
    "ability": "Stance Change",
@@ -234,21 +211,21 @@
    "nature": "Adamant"
   },
   {
-   "item": "Life Orb",
+   "item": "Focus Sash",
    "ability": "Stance Change",
    "moves": [
-    "Iron Head",
     "Poltergeist",
-    "Wide Guard",
+    "Shadow Sneak",
+    "Close Combat",
     "King's Shield"
    ],
    "count": 1,
-   "bestPlacing": 1,
-   "bestPlayer": "Tricki",
-   "eventName": "Sketch Academy Sunday Regulation M-C Tournament",
-   "eventSlug": "2026-10-12-sketch-academy-sunday-regulation-m-c-tournament",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aba172d783097f8dcb725fc",
-   "nature": "Brave"
+   "bestPlacing": 5,
+   "bestPlayer": "Darius_Milkmaker",
+   "eventName": "Talon's FIGHT CLUB #111 POKEMON CHAMPIONS REG M-C",
+   "eventSlug": "2026-11-20-talon-s-fight-club-111-pokemon-champions-reg-m-c",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8eb068a8383117e3f0b99",
+   "nature": "Adamant"
   }
  ]
 }

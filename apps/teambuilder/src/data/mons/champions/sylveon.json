@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,192 +17,180 @@
    "usage": 0.10626849999999999,
    "rank": 20,
    "raw": 267612
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.08685230000000001,
+   "rank": 20,
+   "raw": 159794
   }
  ],
  "abilities": [
   [
    "Pixilate",
-   99.88284514934111
+   99.89877273160492
   ],
   [
    "Cute Charm",
-   0.11715485065889578
+   0.10122726839508045
   ]
  ],
  "items": [
   [
    "Fairy Feather",
-   92.59476952988076
+   81.16545487613837
   ],
   [
    "Life Orb",
-   5.146826700356131
+   15.778631607319843
   ],
   [
    "Leftovers",
-   1.0655662267589037
+   2.283018759837037
   ],
   [
    "Sitrus Berry",
-   0.7057335563008424
+   0.13831475757441797
   ],
   [
-   "Grassy Seed",
-   0.0919395866797632
-  ],
-  [
-   "Electric Seed",
-   0.0845632838167252
+   "Rocky Helmet",
+   0.11409888697413294
   ],
   [
    "Choice Scarf",
-   0.06692339669888352
+   0.10467744060714895
   ],
   [
-   "Focus Sash",
-   0.04769573974637244
+   "Sablenite",
+   0.09655464570999642
+  ],
+  [
+   "Babiri Berry",
+   0.07034961746877842
   ]
  ],
  "moves": [
   [
    "Hyper Voice",
-   24.976872766348947
+   24.959677566775827
   ],
   [
    "Detect",
-   17.51198336503832
+   16.538784664883522
   ],
   [
    "Quick Attack",
-   16.071834284121273
+   13.928999342193334
   ],
   [
    "Hyper Beam",
-   13.66833857747972
-  ],
-  [
-   "Yawn",
-   9.508547770975403
+   13.110229023525369
   ],
   [
    "Protect",
-   7.371410440731103
+   7.981335849800364
   ],
   [
    "Moonblast",
-   5.699985161057693
+   7.866725129995025
   ],
   [
    "Calm Mind",
-   2.445608797026068
+   5.942181817971484
+  ],
+  [
+   "Yawn",
+   4.55767125851129
   ],
   [
    "Mystical Fire",
-   1.2829854649466776
+   3.1892115404924155
   ],
   [
-   "Round",
-   0.33538083642036304
+   "Weather Ball",
+   0.45679928353378924
   ]
  ],
  "spreads": [
   [
-   "Modest:25/0/28/10/0/3",
-   9.580365846740674
+   "Modest:7/0/32/20/0/7",
+   8.568945364698799
+  ],
+  [
+   "Quiet:32/0/2/32/0/0",
+   3.3956197206290213
   ],
   [
    "Modest:13/0/32/20/0/1",
-   4.861115583534085
-  ],
-  [
-   "Modest:32/0/26/8/0/0",
-   4.7725023207116
-  ],
-  [
-   "Modest:9/0/22/20/0/15",
-   4.4158472341879484
+   2.8529283336243774
   ],
   [
    "Modest:32/0/2/32/0/0",
-   3.097169836115121
+   2.8081466630272462
+  ],
+  [
+   "Quiet:7/0/32/27/0/0",
+   2.6492887777023904
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Charizard-Mega-Y",
-   10.8497936412811
+   "Farigiraf",
+   10.403476758994094
   ],
   [
    "Incineroar",
-   10.732542091545682
+   9.171102263156468
   ],
   [
-   "Farigiraf",
-   9.74431426006421
-  ],
-  [
-   "Garchomp",
-   9.542301422124375
-  ],
-  [
-   "Venusaur",
-   5.9243394270152585
-  ],
-  [
-   "Kingambit",
-   5.644394902381667
+   "Charizard-Mega-Y",
+   7.850840863623376
   ],
   [
    "Rillaboom",
-   5.508520164180976
+   7.104019892574663
+  ],
+  [
+   "Garchomp",
+   6.794794070060941
+  ],
+  [
+   "Kingambit",
+   6.135469727117038
   ],
   [
    "Raichu-Mega-Y",
-   3.2967855300852333
+   5.84455429055159
+  ],
+  [
+   "Camerupt-Mega",
+   3.680297803051882
+  ],
+  [
+   "Venusaur",
+   2.8041070128879433
   ],
   [
    "Sneasler",
-   3.263518172805836
-  ],
-  [
-   "Salamence-Mega",
-   3.075983111957669
+   2.751452808919425
   ]
  ],
  "counters": [
   {
-   "name": "Garchomp",
+   "name": "Floette-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Sinistcha",
+   "name": "Froslass-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Pelipper",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Archaludon",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Salamence-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Kingambit",
+   "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -214,7 +202,25 @@
    "switchPct": 0
   },
   {
-   "name": "Glimmora",
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Archaludon",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Grimmsnarl",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Charizard-Mega-Y",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -225,51 +231,51 @@
    "item": "Fairy Feather",
    "ability": "Pixilate",
    "moves": [
-    "Hyper Voice",
-    "Quick Attack",
-    "Detect",
-    "Hyper Beam"
-   ],
-   "count": 13,
-   "bestPlacing": 1,
-   "bestPlayer": "138mysx",
-   "eventName": "🍋Sitrus-Series🍋|Champions-MC|#80",
-   "eventSlug": "2026-10-28-sitrus-series-champions-mc-80",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac965538a8383117e3e813d",
-   "nature": "Modest"
-  },
-  {
-   "item": "Fairy Feather",
-   "ability": "Pixilate",
-   "moves": [
+    "Calm Mind",
     "Hyper Voice",
     "Moonblast",
-    "Calm Mind",
     "Detect"
    ],
-   "count": 7,
+   "count": 17,
    "bestPlacing": 1,
-   "bestPlayer": "Oinky",
-   "eventName": "ValkrixVGC Champions League #09 |Shiny Golisopod |",
-   "eventSlug": "2026-11-08-valkrixvgc-champions-league-09-shiny-golisopod",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ae1525c22fd412b92a4e70c",
+   "bestPlayer": "TheTired",
+   "eventName": "VGC Indigo League #7 (Prize: Shiny Heatran)",
+   "eventSlug": "2026-11-14-vgc-indigo-league-7-prize-shiny-heatran",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aee023ee99f3235a75e23c6",
    "nature": "Modest"
   },
   {
    "item": "Fairy Feather",
    "ability": "Pixilate",
    "moves": [
-    "Hyper Beam",
     "Hyper Voice",
+    "Hyper Beam",
     "Quick Attack",
-    "Protect"
+    "Detect"
    ],
-   "count": 7,
+   "count": 15,
    "bestPlacing": 1,
-   "bestPlayer": "Abnaa",
-   "eventName": "VGC Indigo League #6 (Prize: Eternal Floette)",
-   "eventSlug": "2026-11-06-vgc-indigo-league-6-prize-eternal-floette",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac9e84b115c12b73a5a05a9",
+   "bestPlayer": "Sela133VII",
+   "eventName": "Alpensee Tour (Reg M-C) #85",
+   "eventSlug": "2026-11-25-alpensee-tour-reg-m-c-85",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8f15d115c12b73a5a907e",
+   "nature": "Modest"
+  },
+  {
+   "item": "Fairy Feather",
+   "ability": "Pixilate",
+   "moves": [
+    "Hyper Voice",
+    "Yawn",
+    "Quick Attack",
+    "Detect"
+   ],
+   "count": 6,
+   "bestPlacing": 2,
+   "bestPlayer": "boredom",
+   "eventName": "THE DOJO CHAMPIONS TOURNAMENT",
+   "eventSlug": "2026-11-10-the-dojo-champions-tournament",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aee2dd4e99f3235a75e25d1",
    "nature": "Modest"
   }
  ]

@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,170 +17,170 @@
    "usage": 0.0050787,
    "rank": 96,
    "raw": 41073
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0061614999999999994,
+   "rank": 89,
+   "raw": 25769
   }
  ],
  "abilities": [
   [
    "Sharpness",
-   99.5348978591973
+   99.47200469251578
   ],
   [
    "Steadfast",
-   0.26791575725076733
+   0.35246871296281984
   ],
   [
    "Justified",
-   0.19718638355192716
+   0.17552659452140015
   ]
  ],
  "items": [
   [
    "Focus Sash",
-   31.128383302630315
-  ],
-  [
-   "Life Orb",
-   15.812890521118128
+   32.353029259933066
   ],
   [
    "White Herb",
-   13.924601317058984
+   15.584901876298108
   ],
   [
    "Choice Scarf",
-   8.223267610925058
-  ],
-  [
-   "Expert Belt",
-   7.458779436995361
-  ],
-  [
-   "Iron Ball",
-   6.410678605306039
+   11.279065571255522
   ],
   [
    "Psychic Seed",
-   4.742338772094986
+   10.507383109334564
+  ],
+  [
+   "Life Orb",
+   8.377088961610403
+  ],
+  [
+   "Black Belt",
+   4.57658843601837
   ],
   [
    "Scope Lens",
-   3.6364816493268752
+   4.295908696772435
+  ],
+  [
+   "Sitrus Berry",
+   4.27547276984344
   ]
  ],
  "moves": [
   [
    "Sacred Sword",
-   24.863179531300396
+   24.891722909114538
   ],
   [
    "Psycho Cut",
-   23.729655427773217
+   23.502012544803573
   ],
   [
    "Wide Guard",
-   14.628124848918686
+   13.00112275796419
   ],
   [
    "Trick Room",
-   12.14463018956173
-  ],
-  [
-   "Leaf Blade",
-   6.8714402517150015
+   12.68738193868618
   ],
   [
    "Protect",
-   6.567117742368264
+   7.000901074265978
   ],
   [
    "Night Slash",
-   6.147316327214798
+   4.29626328567326
   ],
   [
-   "Coaching",
-   0.7023978910584926
+   "Leaf Blade",
+   3.824310265741303
   ],
   [
-   "Feint",
-   0.4249609151444407
+   "Upper Hand",
+   2.3523893561083176
   ],
   [
-   "Shadow Claw",
-   0.38108581224317706
+   "Rock Slide",
+   1.612966481460042
+  ],
+  [
+   "Destiny Bond",
+   1.4426232756962656
   ]
  ],
  "spreads": [
   [
-   "Brave:32/32/2/0/0/0",
-   17.158689439502677
-  ],
-  [
-   "Brave:32/32/0/0/2/0",
-   16.815328300273293
-  ],
-  [
-   "Adamant:0/32/0/0/0/32",
-   12.01897773290897
-  ],
-  [
    "Adamant:2/32/0/0/0/32",
-   10.586137811926264
+   19.184626579067174
   ],
   [
    "Jolly:2/32/0/0/0/32",
-   9.936899042625644
+   14.301738834863794
+  ],
+  [
+   "Brave:32/32/0/0/2/0",
+   8.813025463384902
+  ],
+  [
+   "Brave:32/32/2/0/0/0",
+   8.207318382265196
+  ],
+  [
+   "Brave:21/32/13/0/0/0",
+   5.332774266981722
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Indeedee-F",
-   12.330421020559363
-  ],
-  [
-   "Kingambit",
-   6.041977020070785
+   9.657989794297533
   ],
   [
    "Torkoal",
-   5.484725740896282
+   5.128412162286703
   ],
   [
-   "Incineroar",
-   5.411343155118141
+   "Kingambit",
+   4.767012505594619
   ],
   [
    "Camerupt-Mega",
-   4.819805124800294
-  ],
-  [
-   "Hatterene",
-   4.285695263974418
+   4.730349824040992
   ],
   [
    "Farigiraf",
-   3.197455099379811
+   4.452327638737326
+  ],
+  [
+   "Hatterene",
+   4.144151551990513
+  ],
+  [
+   "Pelipper",
+   3.6150955386553782
+  ],
+  [
+   "Archaludon",
+   3.5536775887632723
+  ],
+  [
+   "Basculegion",
+   3.300825360282193
   ],
   [
    "Armarouge",
-   3.1420750087038387
-  ],
-  [
-   "Sinistcha",
-   2.9506793362127275
-  ],
-  [
-   "Charizard-Mega-X",
-   2.37888405461016
+   3.078346764062517
   ]
  ],
  "counters": [
-  {
-   "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
   {
    "name": "Rillaboom",
    "score": 0,
@@ -188,59 +188,13 @@
    "switchPct": 0
   },
   {
-   "name": "Kingambit",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Charizard-Mega-Y",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Garchomp",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   }
  ],
  "builds": [
-  {
-   "item": "Life Orb",
-   "ability": "Sharpness",
-   "moves": [
-    "Sacred Sword",
-    "Night Slash",
-    "Psycho Cut",
-    "Protect"
-   ],
-   "count": 1,
-   "bestPlacing": 1,
-   "bestPlayer": "MonkeyT",
-   "eventName": "Sketch Academy Sunday Regulation M-C Tournament",
-   "eventSlug": "2026-10-19-sketch-academy-sunday-regulation-m-c-tournament",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aba1756880ed327106de55f",
-   "nature": "Adamant"
-  },
-  {
-   "item": "Focus Sash",
-   "ability": "Sharpness",
-   "moves": [
-    "Sacred Sword",
-    "Trick Room",
-    "Psycho Cut",
-    "Wide Guard"
-   ],
-   "count": 1,
-   "bestPlacing": 5,
-   "bestPlayer": "NervoX",
-   "eventName": "Off Meta Fight Club #8 ($40 USD prize pool)",
-   "eventSlug": "2026-10-29-off-meta-fight-club-8-40-usd-prize-pool",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ada821a97e21d82e5c6cc67",
-   "nature": "Brave"
-  },
   {
    "item": "Scope Lens",
    "ability": "Sharpness",

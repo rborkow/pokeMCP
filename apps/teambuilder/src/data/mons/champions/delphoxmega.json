@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.0513332,
    "rank": 39,
    "raw": 127362
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0642146,
+   "rank": 27,
+   "raw": 92251
   }
  ],
  "abilities": [
@@ -34,143 +40,125 @@
  "moves": [
   [
    "Protect",
-   24.881809843003268
+   24.854767096494008
   ],
   [
    "Heat Wave",
-   24.61225897376472
+   24.781334483930493
   ],
   [
    "Nasty Plot",
-   17.70228628974806
+   20.372364917922607
   ],
   [
    "Psychic",
-   17.009889408744865
+   18.91005678072424
   ],
   [
    "Psyshock",
-   4.684259052968044
+   4.256713257679868
   ],
   [
    "Encore",
-   3.4698402886220467
+   2.150664983817939
   ],
   [
    "Expanding Force",
-   3.2064268892246486
+   1.6096314630914215
   ],
   [
    "Substitute",
-   1.3977897222400653
+   1.0691701805827079
   ],
   [
    "Calm Mind",
-   0.7108917908036767
+   0.40987841768110234
   ],
   [
-   "Flamethrower",
-   0.31577279717689055
+   "Grass Knot",
+   0.21932007395251388
   ]
  ],
  "spreads": [
   [
+   "Timid:10/0/9/15/0/32",
+   28.354595472072187
+  ],
+  [
    "Timid:9/0/14/11/0/32",
-   16.44848181257791
+   9.902109496727338
   ],
   [
    "Timid:2/0/0/32/0/32",
-   11.80569288452557
+   7.827503271167692
   ],
   [
    "Timid:1/0/0/32/1/32",
-   7.605246318308626
-  ],
-  [
-   "Timid:4/0/0/30/0/32",
-   5.0938485117954375
+   7.374290714634898
   ],
   [
    "Timid:11/0/4/19/0/32",
-   3.9751927366447797
+   3.1310666221652648
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Sneasler",
-   12.679673282076296
+   "Kingambit",
+   14.991259235734548
   ],
   [
-   "Kingambit",
-   12.621946068908338
+   "Sneasler",
+   13.820335470416211
   ],
   [
    "Incineroar",
-   9.558943562725995
+   10.135562424634035
   ],
   [
    "Sinistcha",
-   7.71288427907242
-  ],
-  [
-   "Garchomp",
-   6.11925891852731
-  ],
-  [
-   "Rillaboom",
-   5.606367889547449
-  ],
-  [
-   "Basculegion",
-   4.619153218290875
+   9.606680787923391
   ],
   [
    "Floette-Mega",
-   4.320500865700027
+   8.149300473099963
+  ],
+  [
+   "Rillaboom",
+   4.079224543473416
+  ],
+  [
+   "Basculegion",
+   3.446904375680377
   ],
   [
    "Dragonite-Mega",
-   4.073086307288315
+   2.862936050221178
   ],
   [
-   "Kommo-o",
-   3.1379068477967986
+   "Garchomp",
+   2.789378383116266
+  ],
+  [
+   "Farigiraf",
+   2.645333256918501
   ]
  ],
  "counters": [
   {
-   "name": "Milotic",
+   "name": "Kommo-o",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Espathra",
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Archaludon",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Primarina",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Indeedee",
+   "name": "Whimsicott",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -182,7 +170,25 @@
    "switchPct": 0
   },
   {
-   "name": "Arcanine-Hisui",
+   "name": "Raichu-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Kingambit",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

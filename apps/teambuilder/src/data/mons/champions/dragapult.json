@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,172 +17,184 @@
    "usage": 0.0291308,
    "rank": 46,
    "raw": 100548
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0123393,
+   "rank": 66,
+   "raw": 50383
   }
  ],
  "abilities": [
   [
    "Clear Body",
-   65.82171308798907
+   60.982445621117485
   ],
   [
    "Infiltrator",
-   28.757102820655756
+   28.57510873586609
   ],
   [
    "Cursed Body",
-   5.421184091355188
+   10.442445643016423
   ]
  ],
  "items": [
   [
    "Life Orb",
-   44.52939708671139
+   59.982376451276224
   ],
   [
    "Focus Sash",
-   34.612577026050346
+   22.620115137637516
   ],
   [
    "Wide Lens",
-   9.523383064833732
-  ],
-  [
-   "Light Clay",
-   3.996101856097257
-  ],
-  [
-   "White Herb",
-   1.5634510093955132
-  ],
-  [
-   "Choice Scarf",
-   1.3277377254234926
+   4.607586729060843
   ],
   [
    "Colbur Berry",
-   1.2640030372920579
+   3.3584150667454002
   ],
   [
    "Haban Berry",
-   0.8188719281491399
+   2.0804967678123254
+  ],
+  [
+   "Choice Scarf",
+   1.980330766103362
+  ],
+  [
+   "Light Clay",
+   0.8933674968046772
+  ],
+  [
+   "White Herb",
+   0.7866502568216959
   ]
  ],
  "moves": [
   [
    "Protect",
-   17.610655478198716
-  ],
-  [
-   "Will-O-Wisp",
-   16.78947510693154
+   16.625898984822506
   ],
   [
    "Draco Meteor",
-   13.258006617837164
+   16.0796865811212
+  ],
+  [
+   "Will-O-Wisp",
+   15.757358384214132
   ],
   [
    "Shadow Ball",
-   11.757592590445434
+   14.701036425308528
   ],
   [
    "Dragon Darts",
-   8.542892987103503
-  ],
-  [
-   "Curse",
-   7.249271268967074
-  ],
-  [
-   "Psychic Fangs",
-   4.54764270937912
+   5.821198054031996
   ],
   [
    "Light Screen",
-   4.45895607487122
+   5.61823549474463
   ],
   [
    "Phantom Force",
-   2.951485053859258
+   4.5717012638856325
+  ],
+  [
+   "Psychic Fangs",
+   3.0304224453320834
   ],
   [
    "Beat Up",
-   2.2643345409565483
+   2.9203944248345644
+  ],
+  [
+   "U-turn",
+   2.076276245963657
   ]
  ],
  "spreads": [
   [
-   "Adamant:2/32/0/0/0/32",
-   24.631545115777104
-  ],
-  [
    "Timid:2/0/0/32/0/32",
-   19.928123242955063
-  ],
-  [
-   "Jolly:2/32/0/0/0/32",
-   13.611732574969562
+   23.9217044872848
   ],
   [
    "Modest:2/0/0/32/0/32",
-   10.776239869563593
+   15.867815835224883
   ],
   [
-   "Timid:0/0/1/32/1/32",
-   2.0468955156182314
+   "Jolly:2/32/0/0/0/32",
+   9.836270396430628
+  ],
+  [
+   "Modest:0/0/0/32/2/32",
+   6.1174536657763685
+  ],
+  [
+   "Jolly:5/32/0/0/0/29",
+   5.327045583925988
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Archaludon",
-   7.995330050920857
+   "Indeedee-F",
+   6.97505652877346
   ],
   [
    "Rillaboom",
-   7.769777772721111
+   5.846374006587551
   ],
   [
-   "Politoed",
-   7.036316334441213
-  ],
-  [
-   "Golisopod-Mega",
-   6.103449459569026
-  ],
-  [
-   "Annihilape",
-   5.634229019852512
-  ],
-  [
-   "Indeedee-F",
-   4.62368328984285
-  ],
-  [
-   "Charizard-Mega-Y",
-   4.122405836126807
-  ],
-  [
-   "Sneasler",
-   3.209328397161916
+   "Milotic",
+   5.261663743676357
   ],
   [
    "Incineroar",
-   3.16237781099828
+   4.491346852955836
   ],
   [
-   "Whimsicott",
-   2.98921912166715
+   "Staraptor-Mega",
+   4.235684650163087
+  ],
+  [
+   "Charizard-Mega-Y",
+   3.8007148214013013
+  ],
+  [
+   "Kingambit",
+   3.615436417864472
+  ],
+  [
+   "Metagross-Mega",
+   3.592766823456849
+  ],
+  [
+   "Sneasler",
+   3.3461151240730893
+  ],
+  [
+   "Volcarona",
+   3.299063359738663
   ]
  ],
  "counters": [
   {
-   "name": "Tyranitar-Mega",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Garchomp",
+   "name": "Basculegion",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -194,31 +206,13 @@
    "switchPct": 0
   },
   {
-   "name": "Farigiraf",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Volcarona",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Garchomp-Mega-Z",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Gholdengo",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
    "name": "Indeedee-F",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -227,20 +221,20 @@
  "builds": [
   {
    "item": "Life Orb",
-   "ability": "Infiltrator",
+   "ability": "Clear Body",
    "moves": [
-    "Will-O-Wisp",
-    "Draco Meteor",
     "Shadow Ball",
-    "Protect"
+    "Draco Meteor",
+    "Will-O-Wisp",
+    "Light Screen"
    ],
-   "count": 4,
+   "count": 2,
    "bestPlacing": 3,
-   "bestPlayer": "ronk",
-   "eventName": "Talon's FIGHT CLUB #105 POKEMON CHAMPIONS REG M-C",
-   "eventSlug": "2026-10-08-talon-s-fight-club-105-pokemon-champions-reg-m-c",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aab46e038886b36383c21d5",
-   "nature": "Timid"
+   "bestPlayer": "MichaelderBeste",
+   "eventName": "Alpensee Tour (Reg M-D) #86",
+   "eventSlug": "2026-12-02-alpensee-tour-reg-m-d-86",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad8f1978a8383117e3f0c28",
+   "nature": "Modest"
   },
   {
    "item": "Focus Sash",

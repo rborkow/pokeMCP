@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,196 +17,184 @@
    "usage": 0.021306600000000002,
    "rank": 50,
    "raw": 57959
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0141485,
+   "rank": 60,
+   "raw": 51018
   }
  ],
  "abilities": [
   [
    "Regenerator",
-   99.52337442969245
+   99.18468470988395
   ],
   [
    "Merciless",
-   0.40014798985639044
+   0.8091853247212064
   ],
   [
    "Limber",
-   0.07647758045116608
+   0.006129965394842941
   ]
  ],
  "items": [
   [
    "Leftovers",
-   97.07987526355952
+   97.23353666639152
   ],
   [
    "Rocky Helmet",
-   1.0911657015514746
+   1.0607748619684807
   ],
   [
    "Sitrus Berry",
-   0.6922927285149999
+   0.8104678938111481
   ],
   [
    "Binding Band",
-   0.25650049282379456
+   0.269826075317671
   ],
   [
-   "Shuca Berry",
-   0.19871673711751012
-  ],
-  [
-   "Grassy Seed",
-   0.19730008557217252
-  ],
-  [
-   "Mental Herb",
-   0.16068770604705007
+   "Payapa Berry",
+   0.2465301720562154
   ],
   [
    "nothing",
-   0.0720295159749041
+   0.1402882204172495
+  ],
+  [
+   "Life Orb",
+   0.09399869976285585
+  ],
+  [
+   "Mental Herb",
+   0.048731795169017
   ]
  ],
  "moves": [
   [
-   "Infestation",
-   24.676033763310112
+   "Toxic",
+   24.702067943792713
   ],
   [
-   "Toxic",
-   24.664657653122553
+   "Infestation",
+   24.510999470425475
   ],
   [
    "Baneful Bunker",
-   24.557875188813323
+   24.33373798171368
   ],
   [
    "Wide Guard",
-   23.894718325383963
+   23.30831219593605
   ],
   [
    "Recover",
-   1.1997232786238505
+   1.6093801661219111
   ],
   [
    "Haze",
-   0.16830597603599143
+   0.2774607127751241
   ],
   [
    "Protect",
-   0.12454565324079513
+   0.1880359208981247
   ],
   [
    "Icy Wind",
-   0.11158215322820926
-  ],
-  [
-   "Stockpile",
-   0.10696492032979445
+   0.17208657844629177
   ],
   [
    "Chilling Water",
-   0.07942548414122341
+   0.1502647490498774
+  ],
+  [
+   "Stockpile",
+   0.11593990753025743
   ]
  ],
  "spreads": [
   [
-   "Relaxed:32/0/18/0/16/0",
-   53.06587996386018
+   "Bold:32/0/18/0/16/0",
+   28.222381500945172
   ],
   [
-   "Bold:32/0/18/0/16/0",
-   9.18251518080613
+   "Relaxed:32/0/18/0/16/0",
+   8.939851094486356
   ],
   [
    "Bold:32/0/8/0/26/0",
-   5.032312753220735
+   7.750640408330399
   ],
   [
-   "Calm:32/0/2/0/32/0",
-   3.2859344894707823
+   "Relaxed:32/0/32/0/2/0",
+   4.954701861714225
   ],
   [
-   "Relaxed:32/0/32/0/0/2",
-   2.523384765616531
+   "Bold:32/0/20/0/14/0",
+   4.316148873285051
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Incineroar",
-   17.942361259938423
-  ],
-  [
-   "Garchomp",
-   17.092474952227047
+   14.987372365882173
   ],
   [
    "Charizard-Mega-Y",
-   16.604849765460827
+   12.655638144075015
   ],
   [
-   "Sylveon",
-   15.317953396370715
+   "Garchomp",
+   12.408548658658198
   ],
   [
    "Venusaur",
-   15.045384020110964
+   6.874509539064595
+  ],
+  [
+   "Sylveon",
+   6.853017184686662
   ],
   [
    "Rillaboom",
-   2.0864843145547862
+   3.612736705174327
   ],
   [
-   "Floette-Mega",
-   0.8128978292325908
+   "Sneasler",
+   3.543483177205641
   ],
   [
-   "Whimsicott",
-   0.7310686542144713
+   "Kingambit",
+   3.1559820513494
   ],
   [
-   "Delphox-Mega",
-   0.6959004424747544
+   "Hydreigon",
+   2.994636202416289
   ],
   [
-   "Garchomp-Mega-Z",
-   0.6709752136167842
+   "Froslass-Mega",
+   2.8363355982055896
   ]
  ],
  "counters": [
   {
-   "name": "Salamence-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Indeedee-F",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Garchomp",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Garchomp-Mega-Z",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
    "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Basculegion",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -218,7 +206,25 @@
    "switchPct": 0
   },
   {
-   "name": "Rillaboom",
+   "name": "Kingambit",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Whimsicott",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Garchomp",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -229,18 +235,18 @@
    "item": "Leftovers",
    "ability": "Regenerator",
    "moves": [
-    "Infestation",
     "Toxic",
+    "Infestation",
     "Wide Guard",
     "Baneful Bunker"
    ],
    "count": 7,
    "bestPlacing": 2,
-   "bestPlayer": "boredom",
-   "eventName": "THE DOJO CHAMPIONS TOURNAMENT",
-   "eventSlug": "2026-11-10-the-dojo-champions-tournament",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aee2dd4e99f3235a75e25d1",
-   "nature": "Relaxed"
+   "bestPlayer": "GielBakker",
+   "eventName": "REG. M-C |👑CROWN FIGHT Bo3 TOUR #92👑",
+   "eventSlug": "2026-11-20-reg-m-c-crown-fight-bo3-tour-92",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac96a26115c12b73a5a0111",
+   "nature": "Bold"
   }
  ]
 }
