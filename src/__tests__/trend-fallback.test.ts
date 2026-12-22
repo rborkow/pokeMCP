@@ -99,7 +99,10 @@ describe("comparing snapshots in a regulation's first week", () => {
         });
     }
 
-    it("does not call an older regulation the one before, when that one is too short too", async () => {
+    it("does not call an older regulation the one before, when that one is too short too", async (t) => {
+        // Past the few minutes that snapshot dates are cached.
+        const later = Date.now() + 60 * 60 * 1_000;
+        t.mock.method(Date, "now", () => later);
         const older = getRegulation("champions-regmb")?.showdownFormatId as string;
         const months = BOARDS[EARLIER_ID];
         BOARDS[older] = months;

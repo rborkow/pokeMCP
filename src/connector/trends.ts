@@ -163,13 +163,18 @@ async function loadComparableHistory(
         const older = await loadRegulationHistory(candidate, env);
         if (older.ok === false || older.dates.length < MIN_MOMENTUM_FALLBACK) continue;
         const unit = cadence === "weekly" ? "week" : "month";
+        const ended = regulation.endDate && Date.parse(regulation.endDate) < Date.now();
+        const which =
+            candidate === earlier[0]
+                ? "the regulation before it"
+                : "the newest earlier regulation with enough data";
         return {
             history: older,
             requested: regulation,
             notice:
                 `${regulation.shortLabel} has only one ${unit} of data` +
-                `${regulation.endDate ? "" : " so far"}, so this shows ${candidate.shortLabel}, ` +
-                `${candidate === earlier[0] ? "the regulation before it" : "the newest earlier regulation with enough data"}. Pokémon and rules changed ` +
+                `${ended ? "" : " so far"}, so this shows ${candidate.shortLabel}, ${which}. ` +
+                "Pokémon and rules changed " +
                 "between them, so don't read these as current trends.",
         };
     }
