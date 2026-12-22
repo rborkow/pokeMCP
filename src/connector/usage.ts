@@ -21,7 +21,8 @@ import {
     smogonRegulationFor,
     usageRegulationFor,
 } from "./formats.js";
-import { canonicalMegaName, isKnownPokemon, pokemonNotFound } from "./pokemon.js";
+import { canonicalPokemonName, unknownNameReason } from "./names.js";
+import { isKnownPokemon, pokemonNotFound } from "./pokemon.js";
 import { type Failure, fail, ok, round2, type ToolOutcome, toPercent } from "./types.js";
 
 // --- Loading ---
@@ -91,7 +92,7 @@ async function loadPokemon(
     format: string | undefined,
     env: Env,
 ): Promise<Loaded<{ stats: PokemonStats; rank: number; weight: number; isRankOnly: boolean }>> {
-    const pokemon = canonicalMegaName(requestedName);
+    const pokemon = canonicalPokemonName(requestedName);
     const requested = resolveUsageRegulation(format);
     const regulation = usageRegulationFor(requested) ?? requested;
     const statsKey = statsKeyFor(regulation);
@@ -125,7 +126,7 @@ async function loadPokemon(
             return {
                 ok: false,
                 regulation,
-                reason: "unknown_pokemon",
+                reason: unknownNameReason("pokemon", requestedName),
                 error: pokemonNotFound(pokemon),
             };
         }

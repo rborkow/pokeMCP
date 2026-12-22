@@ -29,7 +29,8 @@ import {
 } from "../meta-history.js";
 import type { RegulationSet } from "../regulations/types.js";
 import { formatFields, resolveUsageRegulation } from "./formats.js";
-import { canonicalMegaName, findMegaForm, isKnownPokemon } from "./pokemon.js";
+import { canonicalPokemonName, unknownNameReason } from "./names.js";
+import { findMegaForm, isKnownPokemon } from "./pokemon.js";
 import { type Failure, fail, ok, round2, type ToolOutcome, toPercent } from "./types.js";
 
 export interface RangeArgs {
@@ -158,7 +159,7 @@ export async function getUsageTrend(
         12,
         cadence,
     );
-    const requested = canonicalMegaName(args.pokemon);
+    const requested = canonicalPokemonName(args.pokemon);
     // The game ranks a Mega Evolution together with its base Pokémon.
     const mega = metric === "rank" ? findMegaForm(requested) : undefined;
     const rows = await getUsageSeries(
@@ -174,7 +175,7 @@ export async function getUsageTrend(
             `${args.pokemon} has no recorded usage in ${regulation.shortLabel} between ${from} ` +
                 `and ${to}. Check the spelling${metric === "rank" ? "" : ' (Mega Evolutions are listed separately, for example "Charizard-Mega-Y")'}, ` +
                 "or call get_top_usage to see which Pokémon are used.",
-            isKnownPokemon(args.pokemon) ? "no_usage" : "unknown_pokemon",
+            isKnownPokemon(args.pokemon) ? "no_usage" : unknownNameReason("pokemon", args.pokemon),
         );
     }
 

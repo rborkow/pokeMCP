@@ -22,8 +22,8 @@ import {
     type SetInput,
     usageSource,
 } from "./matchup.js";
+import { resolveNamed } from "./names.js";
 import { resolvePokemon } from "./pokemon.js";
-import { correction } from "./suggestions.js";
 import { fail, ok, round2, type ToolOutcome } from "./types.js";
 
 export const COUNTER_MAX_TAKEN_PERCENT = 50;
@@ -119,13 +119,9 @@ export async function findCounters(
         if (input.moves?.length) {
             moves = [];
             for (const name of input.moves.slice(0, 4)) {
-                const known = gen.moves.get(toID(name));
-                if (!known)
-                    return {
-                        ok: false as const,
-                        error: `"${name}" is not a move in Pokémon Champions. Check the spelling.${correction(name, gen.moves)}`,
-                        reason: "unknown_name" as const,
-                    };
+                const found = resolveNamed<any>("move", gen.moves, name);
+                if (found.ok === false) return found;
+                const known = found.value;
                 if (known.category !== "Status" && toID(known.name) !== "fakeout")
                     moves.push(known.name);
             }

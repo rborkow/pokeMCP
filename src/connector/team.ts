@@ -2,7 +2,7 @@
  * Connector tools for regulations: listing the supported formats and
  * validating a team against one.
  */
-import { toID } from "../data-loader.js";
+import { getPokemon, toID } from "../data-loader.js";
 import { REGULATIONS, statsKeyFor } from "../regulations/registry.js";
 import { validateTeamForRegulationId } from "../regulations/validator.js";
 import type { TeamPokemon } from "../types.js";
@@ -104,7 +104,12 @@ export async function validateTeam(
             return { ...plain, pokemon: resolved.species.name };
         }
         const mega = resolved?.mega;
-        if (!mega) return plain;
+        if (!mega) {
+            // Keep a name the validator knows; otherwise give it the one ours means.
+            return resolved && !getPokemon(member.pokemon)
+                ? { ...plain, pokemon: resolved.species.name }
+                : plain;
+        }
 
         megaNames.set(index, mega.megaName);
         if (!regulation.megaForms.some((f) => toID(f.megaName) === toID(mega.megaName))) {

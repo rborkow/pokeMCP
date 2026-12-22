@@ -44,8 +44,8 @@ import {
     usageRegulationFor,
 } from "./formats.js";
 import { analyzeDamageItemEffects, analyzeSpeedItemEffects } from "./item-effects.js";
-import { canonicalMegaName, findMegaForm, pokemonNotFound, resolvePokemon } from "./pokemon.js";
-import { correction } from "./suggestions.js";
+import { canonicalPokemonName, resolveNamed, unknownNameReason } from "./names.js";
+import { findMegaForm, isKnownPokemon, pokemonNotFound, resolvePokemon } from "./pokemon.js";
 import { type Failure, fail, ok, round2, type ToolOutcome } from "./types.js";
 
 // --- The calculator, loaded on first use ---
@@ -290,7 +290,10 @@ function findSpecies(gen: Calc, input: string): Resolved<FoundSpecies> {
 
     // Fall back to this connector's own name handling (spelling variants).
     const resolved = resolvePokemon(input);
-    const viaDex = resolved ? tryId(toId(resolved.name)) : null;
+    const viaDex = resolved
+        ? (tryId(toId(resolved.name)) ??
+          (resolved.mega || resolved.unknownMega ? null : tryId(toId(resolved.species.name))))
+        : null;
     if (viaDex) return { ok: true, value: viaDex };
 
     // A real Pokémon that is not in Pokémon Champions is not a spelling mistake.
@@ -299,7 +302,7 @@ function findSpecies(gen: Calc, input: string): Resolved<FoundSpecies> {
         error: resolved
             ? `${resolved.name} is not in Pokémon Champions' battle data, so it cannot be used in a calculation.`
             : pokemonNotFound(input),
-        reason: "unknown_pokemon",
+        reason: isKnownPokemon(input) ? "not_in_champions" : unknownNameReason("pokemon", input),
     };
 }
 
@@ -337,7 +340,7 @@ export async function loadTypical(
 ): Promise<TypicalSet | null> {
     const { statsId } = usageSource(regulation);
     if (!statsId || !env?.POKEMON_STATS) return null;
-    const statsName = canonicalMegaName(name);
+    const statsName = canonicalPokemonName(name);
     // The set's wording and fallback depend on the regulation asked about, not only its source.
     const key = `${regulation.id}:${statsId}:${toId(statsName)}`;
     const cached = typicalSets.get(key);
@@ -452,6 +455,9 @@ export async function resolveSet(
     const species = found.value;
 
     const assumptions: string[] = [];
+    if (toId(canonicalPokemonName(input.pokemon)) !== toId(input.pokemon)) {
+        assumptions.push(`"${input.pokemon.trim()}" read as ${species.name}`);
+    }
     const needsUsage =
         (input.nature === undefined && input.statPoints === undefined) ||
         input.ability === undefined ||
@@ -477,15 +483,9 @@ export async function resolveSet(
         }
     } else {
         if (input.nature !== undefined) {
-            const known = gen.natures.get(toId(input.nature));
-            if (!known) {
-                return {
-                    ok: false,
-                    error: `"${input.nature}" is not a nature.${correction(input.nature, gen.natures)} Use one such as Adamant, Jolly, Modest, Timid, Bold or Calm.`,
-                    reason: "unknown_name",
-                };
-            }
-            nature = known.name;
+            const known = resolveNamed<Calc>("nature", gen.natures, input.nature);
+            if (known.ok === false) return known;
+            nature = known.value.name;
         } else {
             assumptions.push(`${species.name}: neutral nature (none was given)`);
         }
@@ -507,15 +507,9 @@ export async function resolveSet(
 
     let ability: string;
     if (input.ability !== undefined) {
-        const known = gen.abilities.get(toId(input.ability));
-        if (!known) {
-            return {
-                ok: false,
-                error: `"${input.ability}" is not a known ability.${correction(input.ability, gen.abilities)}`,
-                reason: "unknown_name",
-            };
-        }
-        ability = known.name;
+        const known = resolveNamed<Calc>("ability", gen.abilities, input.ability);
+        if (known.ok === false) return known;
+        ability = known.value.name;
     } else {
         const common = gen.abilities.get(typical?.ability ?? "");
         const fallback = gen.species.get(species.id)?.abilities?.[0];
@@ -530,16 +524,10 @@ export async function resolveSet(
 
     let item: string | null = null;
     if (input.item !== undefined) {
-        if (!["", "none", "noitem", "nothing"].includes(toId(input.item))) {
-            const known = gen.items.get(toId(input.item));
-            if (!known) {
-                return {
-                    ok: false,
-                    error: `"${input.item}" is not a known item.${correction(input.item, gen.items)}`,
-                    reason: "unknown_name",
-                };
-            }
-            item = known.name;
+        if (!["", "none", "noitem", "nothing", "na", "null"].includes(toId(input.item))) {
+            const known = resolveNamed<Calc>("item", gen.items, input.item);
+            if (known.ok === false) return known;
+            item = known.value.name;
         }
     } else {
         const common = gen.items.get(typical?.item ?? "");
@@ -756,14 +744,9 @@ function runDamage(
     moveName: string,
     field: FieldInput,
 ): Resolved<DamageResult> {
-    const known = gen.moves.get(toId(moveName));
-    if (!known) {
-        return {
-            ok: false,
-            error: `"${moveName}" is not a move in Pokémon Champions. Check the spelling.${correction(moveName, gen.moves)}`,
-            reason: "unknown_name",
-        };
-    }
+    const found = resolveNamed<Calc>("move", gen.moves, moveName);
+    if (found.ok === false) return found;
+    const known = found.value;
 
     const isSpreadMove = SPREAD_TARGETS.includes(known.target);
     const move = new calc.Move(gen, known.name, {
@@ -1225,7 +1208,7 @@ export const MAX_THREATS = 10;
 
 /** A Pokémon's in-game rank. A Mega Evolution is ranked with its base Pokémon. */
 export function inGameRank(ranks: Record<string, number>, name: string): number | undefined {
-    const mega = findMegaForm(canonicalMegaName(name));
+    const mega = findMegaForm(canonicalPokemonName(name));
     const id = toId(mega ? rankedAs(mega) : name);
     return Object.entries(ranks).find(([ranked]) => toId(ranked) === id)?.[1];
 }
@@ -1283,14 +1266,9 @@ export async function checkTeamThreats(
         if (member.moves?.length) {
             moves = [];
             for (const moveName of member.moves) {
-                const known = gen.moves.get(toId(moveName));
-                if (!known) {
-                    return failure(
-                        `"${moveName}" is not a move in Pokémon Champions. Check the spelling.${correction(moveName, gen.moves)}`,
-                        "unknown_name",
-                    );
-                }
-                moves.push(known.name);
+                const known = resolveNamed<Calc>("move", gen.moves, moveName);
+                if (known.ok === false) return known;
+                moves.push(known.value.name);
             }
         } else {
             const typical =
@@ -1377,7 +1355,7 @@ export async function checkTeamThreats(
             // The game publishes ranks only; 0% would read as "nobody uses it".
             usagePercent: ranks
                 ? null
-                : (usagePercent.get(toId(canonicalMegaName(threatNames[position]))) ?? null),
+                : (usagePercent.get(toId(canonicalPokemonName(threatNames[position]))) ?? null),
             set: describeSpread(echo.nature, echo.statPoints),
             ability: echo.ability,
             item: echo.item,

@@ -43,6 +43,8 @@ export interface PokemonSpecies {
     changesFrom?: string; // Forme that inherits its base forme's learnset (e.g. Rotom-Wash)
     otherFormes?: string[];
     formeOrder?: string[];
+    baseForme?: string; // The base form's own name (e.g. "Midday" for Lycanroc)
+    isCosmeticForme?: boolean; // Looks different, same in battle (e.g. Gastrodon-East)
     // Gen-specific mechanics
     canGigantamax?: string; // Gen 8: G-Max move name
     requiredTeraType?: string; // Gen 9: Required Tera Type (e.g., Ogerpon forms)
