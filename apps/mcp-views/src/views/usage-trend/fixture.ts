@@ -39,6 +39,38 @@ export const USAGE_TREND_REGMA_FIXTURE: UsageTrendData = {
     peak: { month: "2026-04", usagePercent: 36.83 },
 };
 
+/** Real: Incineroar in Regulation M-D's first week of in-game rankings (2026-12-21). */
+export const USAGE_TREND_RANK_ONE_FIXTURE: UsageTrendData = {
+    pokemon: "Incineroar",
+    format: "champions-regmd",
+    formatName: "Pokémon Champions — Regulation M-D",
+    source: "munchstats-champions",
+    cadence: "weekly",
+    metric: "rank",
+    from: "2026-12-14",
+    to: "2026-12-14",
+    points: [{ month: "2026-12-14", usagePercent: 0, rank: 10 }],
+    netChangePoints: 0,
+    netRankChange: 0,
+    peak: { month: "2026-12-14", usagePercent: 0 },
+    peakRank: { date: "2026-12-14", rank: 10 },
+};
+
+/** SYNTHETIC: four weeks of in-game rankings across a year boundary. */
+export const USAGE_TREND_RANK_FIXTURE: UsageTrendData = {
+    ...USAGE_TREND_RANK_ONE_FIXTURE,
+    to: "2027-01-04",
+    points: [
+        { month: "2026-12-14", usagePercent: 0, rank: 10 },
+        { month: "2026-12-21", usagePercent: 0, rank: 7 },
+        { month: "2026-12-28", usagePercent: 0, rank: 4 },
+        { month: "2027-01-04", usagePercent: 0, rank: 6 },
+    ],
+    netRankChange: 4,
+    peak: { month: "2026-12-28", usagePercent: 0 },
+    peakRank: { date: "2026-12-28", rank: 4 },
+};
+
 /**
  * SYNTHETIC series builder: one point per value, consecutive months from
  * `start` (YYYY-MM). Ranks are invented from the usage. Not production data.
