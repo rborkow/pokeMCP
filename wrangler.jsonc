@@ -99,7 +99,10 @@
     "vars": {
         "ENVIRONMENT": "development",
         // MCP Apps views on the connector (src/connector/views): "on" or "off".
-        "MCP_APPS": "on"
+        "MCP_APPS": "on",
+        // The get_tournament_teams tool (src/connector/tournaments.ts): "on" or "off". Off in
+        // production until the directory listings describe it.
+        "TOURNAMENT_TOOL": "on"
     },
     /**
      * ENVIRONMENT-SPECIFIC CONFIGURATIONS
@@ -112,7 +115,8 @@
             "name": "pokemon-mcp-staging",
             "vars": {
                 "ENVIRONMENT": "staging",
-                "MCP_APPS": "on"
+                "MCP_APPS": "on",
+                "TOURNAMENT_TOOL": "on"
             },
             // Staging uses the same KV as production (read-only access is fine)
             // To create separate staging KV, run:
@@ -174,7 +178,8 @@
             "name": "pokemon-mcp-production",
             "vars": {
                 "ENVIRONMENT": "production",
-                "MCP_APPS": "on"
+                "MCP_APPS": "on",
+                "TOURNAMENT_TOOL": "off"
             },
             "kv_namespaces": [
                 {

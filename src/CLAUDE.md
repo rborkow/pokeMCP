@@ -26,6 +26,8 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
 │                         meta-history.ts computations)
 ├── connector/matchup.ts  calculate_damage, compare_speed, check_team_threats
 │                         (@smogon/calc in Champions mode + KV usage for default sets)
+├── connector/tournaments.ts  get_tournament_teams (D1), served only where the
+│                         `TOURNAMENT_TOOL` variable is "on": staging and development
 ├── connector/formats.ts  `format` = a regulation id; defaults: regulation in effect / newest with stats
 └── connector/views/      MCP Apps views: `ui://` resources + `_meta.ui` on tools that have one
                           (view-html.ts is generated from apps/mcp-views)
@@ -80,6 +82,8 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
   KV and D1: the Workers clock does not advance during computation.
 - Momentum needs three monthly snapshots. Regulations last about three months, so a higher
   minimum makes the tool unusable for the regulation being played.
+- Tournament results hold text organizers and players typed. `connector/tournaments.ts` cleans
+  every string and never returns a player's name; keep both.
 - Do not hard-code a regulation as "current". `list_formats` derives each one's status from
   its dates. Legality and calculation tools default to the regulation in effect
   (`getCurrentRegulation`); usage tools default to the newest regulation with published
