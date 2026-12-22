@@ -20,6 +20,13 @@ describe("public integration retirement", () => {
         assert.equal(getRetirementResponse("/api/team/share", "POST")?.status, 410);
         assert.equal(getRetirementResponse("/api/team/abc123", "GET"), null);
     });
+
+    it("retires team preview images", async () => {
+        const response = getRetirementResponse("/og/team/abc123", "GET");
+        assert.equal(response?.status, 410);
+        const body = (await response?.json()) as { message: string };
+        assert.match(body.message, /preview images/);
+    });
 });
 
 describe("public MCP rate limit", () => {

@@ -19,7 +19,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const formatName = sharedTeam.format.toUpperCase();
     const title = `${formatName} Team`;
     const description = `${formatName} team: ${pokemonNames}`;
-    const ogImageUrl = `https://api.pokemcp.com/og/team/${sharedTeam.id}`;
 
     return {
         title,
@@ -27,20 +26,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         openGraph: {
             title,
             description,
-            images: [
-                {
-                    url: ogImageUrl,
-                    width: 1200,
-                    height: 630,
-                    alt: `${formatName} team with ${pokemonNames}`,
-                },
-            ],
+            // Setting openGraph here replaces the layout's, image included.
+            images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "PokeMCP" }],
         },
         twitter: {
             card: "summary_large_image",
             title,
             description,
-            images: [ogImageUrl],
+            images: ["/og-image.png"],
         },
     };
 }
