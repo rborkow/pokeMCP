@@ -7,12 +7,13 @@
  */
 import { BoundedTtlCache } from "../bounded-cache.js";
 import { toID } from "../data-loader.js";
+import { rankedAs } from "../ingame-records.js";
 import { hasDb } from "../meta-history.js";
 import { REGULATIONS } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
 import { resolveEventRegulation } from "../tournaments/event-regulation.js";
 import { formatFields, resolveRegulation } from "./formats.js";
-import { pokemonNotFound, resolvePokemon } from "./pokemon.js";
+import { isKnownPokemon, pokemonNotFound, resolvePokemon } from "./pokemon.js";
 import { fail, ok, round2, type ToolOutcome } from "./types.js";
 
 export const DEFAULT_TEAM_LIMIT = 5;
@@ -86,10 +87,10 @@ function readTeam(json: string): TeamPokemon[] {
     if (!Array.isArray(slots)) return [];
     return slots.slice(0, 6).flatMap((slot) => {
         // Limitless ids are Showdown-shaped where its display names are not.
-        const name =
-            resolvePokemon(String(slot?.id ?? ""))?.name ??
-            resolvePokemon(String(slot?.name ?? ""))?.name ??
-            cleanText(slot?.name);
+        // resolvePokemon returns an unknown "<Pokémon>-Mega" as typed, so its answer is
+        // cleaned as well.
+        const known = (value: unknown) => cleanText(resolvePokemon(cleanText(value))?.name);
+        const name = known(slot?.id) || known(slot?.name) || cleanText(slot?.name);
         if (!name) return [];
         const moves = Array.isArray(slot.moves) ? slot.moves : [];
         const item = cleanText(slot.item);
@@ -188,7 +189,9 @@ export async function getTournamentTeams(
     env: Env,
 ): Promise<ToolOutcome> {
     const wanted = args.pokemon ? resolvePokemon(args.pokemon) : undefined;
-    if (args.pokemon && !wanted) return fail(pokemonNotFound(args.pokemon), "unknown_pokemon");
+    // resolvePokemon also accepts Megas that don't exist, which no team can have.
+    if (args.pokemon && (!wanted || !isKnownPokemon(args.pokemon)))
+        return fail(pokemonNotFound(args.pokemon), "unknown_pokemon");
     if (!hasDb(env)) {
         return fail(
             "Tournament results are unavailable right now. Try again later.",
@@ -224,9 +227,14 @@ export async function getTournamentTeams(
 
     // A team sheet lists the Pokémon holding its stone, not the Mega Evolution.
     const stone = wanted?.mega ? toID(wanted.mega.megaStone) : undefined;
-    const species = toID(wanted?.mega?.basePokemon ?? wanted?.species.name ?? "");
+    // Floette-Mega's is Floette-Eternal, listed under either name.
+    const species = new Set(
+        wanted?.mega
+            ? [toID(wanted.mega.basePokemon), toID(rankedAs(wanted.mega))]
+            : [toID(wanted?.species.name ?? "")],
+    );
     const isWanted = (p: TeamPokemon) =>
-        toID(p.name) === species && (!stone || toID(p.item ?? "") === stone);
+        species.has(toID(p.name)) && (!stone || toID(p.item ?? "") === stone);
     const matched = wanted
         ? results.teams.filter((team) => team.pokemon.some(isWanted))
         : results.teams;
@@ -244,7 +252,7 @@ export async function getTournamentTeams(
     const counts = new Map<string, number>();
     for (const team of matched) {
         for (const name of new Set(team.pokemon.map((p) => p.name))) {
-            if (wanted && toID(name) === species) continue;
+            if (wanted && species.has(toID(name))) continue;
             counts.set(name, (counts.get(name) ?? 0) + 1);
         }
     }
