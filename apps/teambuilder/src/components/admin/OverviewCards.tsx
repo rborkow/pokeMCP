@@ -48,8 +48,8 @@ export function OverviewCards({ range }: { range: string }) {
             value: formatNumber(assistantConnections),
             subtitle:
                 otherConnections > 0
-                    ? `from Claude, ChatGPT and Codex; ${formatNumber(otherConnections)} more from crawlers and other clients`
-                    : "from Claude, ChatGPT and Codex",
+                    ? `from Claude, ChatGPT and other assistants; ${formatNumber(otherConnections)} more from crawlers and other clients`
+                    : "from Claude, ChatGPT and other assistants",
         },
         {
             title: "Tool calls",

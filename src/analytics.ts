@@ -7,6 +7,9 @@
  * problem if it did not (such as "unknown_move", never the name), how long it
  * took, and which assistant software made the request.
  *
+ * A client family is what classifyClient() called the client when the row was written. The
+ * muse, google and monitor families began in December 2026; earlier rows for them say "other".
+ *
  * Each event type is one value of `index1`. Column positions are part of the
  * stored data, so add new columns at the end and never reuse a position.
  *
