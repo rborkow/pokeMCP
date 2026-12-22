@@ -21,6 +21,7 @@
  */
 
 import { BoundedTtlCache } from "../bounded-cache.js";
+import { megaFormHeldBy, rankedAs } from "../ingame-records.js";
 import { statsKeyFor } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
 import {
@@ -36,9 +37,14 @@ import {
     calculateChampionsDamage,
     championsGeneration,
 } from "./champions-calc.js";
-import { formatFields, resolveRegulation, usageRegulationFor } from "./formats.js";
+import {
+    formatFields,
+    resolveRegulation,
+    smogonRegulationFor,
+    usageRegulationFor,
+} from "./formats.js";
 import { analyzeDamageItemEffects, analyzeSpeedItemEffects } from "./item-effects.js";
-import { canonicalMegaName, pokemonNotFound, resolvePokemon } from "./pokemon.js";
+import { canonicalMegaName, findMegaForm, pokemonNotFound, resolvePokemon } from "./pokemon.js";
 import { correction } from "./suggestions.js";
 import { type Failure, fail, ok, round2, type ToolOutcome } from "./types.js";
 
@@ -191,12 +197,18 @@ interface TypicalSet {
     item: string | null;
     /** Move ids, most used first. */
     moves: string[];
+    /** Whose usage this is, for the result's assumptions: "Champions Reg M-D usage". */
+    from: string;
+    /** True when the regulation has no sets for the Pokémon and an earlier one's were used. */
+    borrowed: boolean;
 }
 
 const typicalSets = new BoundedTtlCache<TypicalSet>(600, 5 * 60 * 1000);
 
-function summarize(usage: PokemonStats): TypicalSet {
+function summarize(usage: PokemonStats, from: string, borrowed = false): TypicalSet {
     return {
+        from,
+        borrowed,
         spread: parseSpread(topKey(usage.Spreads) ?? ""),
         ability: topKey(usage.Abilities, ["noability"]),
         item: topKey(usage.Items, ["nothing"]),
@@ -325,11 +337,60 @@ export async function loadTypical(
     const key = `${statsId}:${toId(statsName)}`;
     const cached = typicalSets.get(key);
     if (cached) return cached;
-    const usage = await getPokemonStats(statsName, statsId, env);
-    if (!usage) return null;
-    const typical = summarize(usage);
-    typicalSets.set(key, typical);
+    const typical = await readTypical(statsName, statsId, regulation, env);
+    if (typical) typicalSets.set(key, typical);
     return typical;
+}
+
+async function readTypical(
+    name: string,
+    statsId: string,
+    regulation: RegulationSet,
+    env: Env,
+): Promise<TypicalSet | null> {
+    const source = usageSource(regulation);
+    const usage = await getPokemonStats(name, statsId, env);
+    const recorded = Boolean(usage?.Spreads || usage?.Moves);
+    if (usage && recorded && usage.megaShare?.mainMega !== false) {
+        const shared = usage.megaShare
+            ? `, where the game counts ${usage.megaShare.base} and its Mega Evolutions together`
+            : "";
+        return summarize(usage, `${source.label} usage${source.note}${shared}`);
+    }
+
+    // The in-game data has sets for the most used Pokémon only, and a Pokémon's
+    // less common Mega would get its other Mega's sets. An earlier regulation's
+    // own sets for it are the better estimate.
+    const earlier = smogonRegulationFor(regulation);
+    if (earlier?.showdownFormatId && earlier.showdownFormatId !== statsId) {
+        const older = await getPokemonStats(name, earlier.showdownFormatId, env);
+        if (older) {
+            const why = `because ${regulation.shortLabel} has no sets for it`;
+            return summarize(older, `${earlier.shortLabel} usage, ${why}`, true);
+        }
+    }
+    if (!usage || !recorded) return null;
+    return summarize(
+        usage,
+        `${source.label} usage for ${usage.megaShare?.base}, mostly sets that do not become this Mega`,
+    );
+}
+
+/**
+ * The form a Pokémon from the usage ranking is normally played in. The in-game
+ * ranking lists "Charizard" where nearly every set holds Charizardite Y, so a
+ * threat taken from it by name alone would be calculated without Mega Evolving.
+ */
+export async function playedForm(
+    name: string,
+    regulation: RegulationSet,
+    env: Env,
+): Promise<string> {
+    // Smogon lists Mega Evolutions as their own entries, so its names are already right.
+    if (usageRegulationFor(regulation)?.showdownFormatId) return name;
+    const typical = await loadTypical(name, regulation, env);
+    if (!typical?.item || typical.borrowed) return name;
+    return megaFormHeldBy(name, typical.item, regulation.megaForms)?.megaName ?? name;
 }
 
 export async function resolveSet(
@@ -350,8 +411,7 @@ export async function resolveSet(
         input.ability === undefined ||
         input.item === undefined;
     const typical = needsUsage ? await loadTypical(input.pokemon, regulation, env) : null;
-    const usageFrom = usageSource(regulation);
-    const from = `most common in ${usageFrom.label} usage${usageFrom.note}`;
+    const from = `most common in ${typical?.from}`;
 
     // Nature and stat points travel together: a spread only makes sense whole.
     let nature = "Hardy";
@@ -414,9 +474,10 @@ export async function resolveSet(
         const common = gen.abilities.get(typical?.ability ?? "");
         const fallback = gen.species.get(species.id)?.abilities?.[0];
         ability = common?.name ?? fallback ?? "";
+        const isMega = findMegaForm(species.name) !== undefined;
         if (ability) {
             assumptions.push(
-                `${species.name}: ${ability} (${common ? from : "its first ability"}; no ability was given)`,
+                `${species.name}: ${ability} (${isMega ? "its ability once Mega Evolved" : common ? from : "its first ability"}; no ability was given)`,
             );
         }
     }
@@ -1116,6 +1177,13 @@ export function bestHit(
 
 export const MAX_THREATS = 10;
 
+/** A Pokémon's in-game rank. A Mega Evolution is ranked with its base Pokémon. */
+export function inGameRank(ranks: Record<string, number>, name: string): number | undefined {
+    const mega = findMegaForm(canonicalMegaName(name));
+    const id = toId(mega ? rankedAs(mega) : name);
+    return Object.entries(ranks).find(([ranked]) => toId(ranked) === id)?.[1];
+}
+
 function failure(error: string, reason: Failure["reason"]): Failure {
     return { ok: false, error, reason };
 }
@@ -1219,10 +1287,13 @@ export async function checkTeamThreats(
                 "data_unavailable",
             );
         }
-        threatNames = rankedPokemonEntries(index)
-            .slice(0, Math.min(args.limit ?? 8, MAX_THREATS))
-            .map(([name]) => name);
+        threatNames = await Promise.all(
+            rankedPokemonEntries(index)
+                .slice(0, Math.min(args.limit ?? 8, MAX_THREATS))
+                .map(([name]) => playedForm(name, regulation, env)),
+        );
     }
+    const ranks = index?.info?.usageKind === "rank" ? (index.ranks ?? {}) : null;
 
     const threatSets = await Promise.all(
         threatNames.map(async (name) => {
@@ -1241,9 +1312,15 @@ export async function checkTeamThreats(
         const moves = commonAttacks(gen, typical, 4);
         const speed = getFinalSpeed(gen, pokemon, field, side) as number;
         const self = fighter(set.value, moves);
+        const rank = ranks ? inGameRank(ranks, threatNames[position]) : undefined;
+        if (typical?.borrowed) assumptions.push(`${echo.pokemon}: set from ${typical.from}`);
         threats.push({
             pokemon: echo.pokemon,
-            usagePercent: usagePercent.get(toId(canonicalMegaName(threatNames[position]))) ?? null,
+            // The game publishes ranks only; 0% would read as "nobody uses it".
+            usagePercent: ranks
+                ? null
+                : (usagePercent.get(toId(canonicalMegaName(threatNames[position]))) ?? null),
+            ...(rank ? { rank } : {}),
             set: describeSpread(echo.nature, echo.statPoints),
             ability: echo.ability,
             item: echo.item,
@@ -1272,7 +1349,7 @@ export async function checkTeamThreats(
         `Team speeds: ${team.map((m) => `${m.name} ${m.speed}`).join(", ")}`,
         "",
         ...threats.flatMap((threat) => [
-            `**${threat.pokemon}**${threat.usagePercent !== null ? ` (${threat.usagePercent}% usage)` : ""} — ` +
+            `**${threat.pokemon}**${threat.usagePercent !== null ? ` (${threat.usagePercent}% usage)` : threat.rank ? ` (#${threat.rank} in-game)` : ""} — ` +
                 `speed ${threat.speed}; ${threat.set}; ${threat.ability || "no ability data"}; ${threat.item ?? "no item"}`,
             `- Your best hit: ${hitText(threat.bestAnswer, (hit) => hit.attacker)}`,
             `- Its best hit: ${hitText(threat.biggestRisk, (hit) => `into ${hit.defender},`)}`,

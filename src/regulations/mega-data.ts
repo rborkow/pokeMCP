@@ -201,8 +201,7 @@ const REGMC_MEGA_EXCLUDED_BASE = new Set(
  * stone display names are the ladder's item ids re-cased, so they match by
  * `toID()`. Post-Mega types and base stats are not in the ladder data; they
  * come from `@smogon/calc`'s Champions data (0.12.0, which models the game
- * through M-C), and a test checks they still match it. Abilities new to
- * Champions (not in the bundled data) are omitted.
+ * through M-C), and a test checks they still match it.
  */
 const REGMC_NEW_MEGAS_PENDING: MegaForm[] = [
     // New with Regulation M-C.
@@ -246,6 +245,7 @@ const REGMC_NEW_MEGAS_PENDING: MegaForm[] = [
         basePokemon: "Lucario",
         megaName: "Lucario-Mega-Z",
         megaStone: "Lucarionite Z",
+        postMegaAbility: "Aura Guard",
         postMegaTypes: ["Fighting", "Steel"],
         postMegaBaseStats: { hp: 70, atk: 100, def: 70, spa: 164, spd: 70, spe: 151 },
         championsExclusive: true,
@@ -291,6 +291,7 @@ const REGMC_NEW_MEGAS_PENDING: MegaForm[] = [
         basePokemon: "Scovillain",
         megaName: "Scovillain-Mega",
         megaStone: "Scovillainite",
+        postMegaAbility: "Spicy Spray",
         postMegaTypes: ["Grass", "Fire"],
         postMegaBaseStats: { hp: 65, atk: 138, def: 85, spa: 138, spd: 85, spe: 75 },
         championsExclusive: true,

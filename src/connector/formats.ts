@@ -67,6 +67,20 @@ export function usageRegulationFor(
     );
 }
 
+/**
+ * The newest regulation up to `regulation` with Smogon's own monthly statistics.
+ * In-game rankings cover only the most used Pokémon's sets and have no
+ * checks-and-counters data, so tools fall back to this and say so.
+ */
+export function smogonRegulationFor(
+    regulation: RegulationSet,
+    regulations: readonly RegulationSet[] = REGULATIONS,
+): RegulationSet | undefined {
+    return newestFirst(regulations).find(
+        (r) => Boolean(r.showdownFormatId) && r.startDate <= regulation.startDate,
+    );
+}
+
 /** A legality or calculation tool's `format` argument, defaulting to the regulation in effect. */
 export function resolveRegulation(format: string | undefined): RegulationSet {
     return (format && getRegulation(format)) || getCurrentRegulation();

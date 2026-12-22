@@ -14,7 +14,7 @@
  * Remove an entry once the calculator's Champions data has it; a test fails
  * when one becomes redundant.
  */
-import { getFullLearnset, toID } from "../data-loader.js";
+import { getFullLearnset, getPokemon, toID } from "../data-loader.js";
 
 type Calc = any;
 
@@ -108,8 +108,12 @@ export const CALC_ENTRY_BOOSTS: Readonly<
  */
 export const CALC_UNAPPLIED_ABILITIES: Readonly<Record<string, string>> = {
     battlebond: "+1 Attack, Special Attack and Speed after a knockout",
+    costar: "copying its ally's stat changes on entry",
+    download: "+1 Attack or Special Attack on entry",
     dragonsmaw: "1.5× Attack and Special Attack for Dragon moves",
     slowstart: "halved Attack for its first five turns",
+    stormdrain: "immunity to Water moves",
+    toxicboost: "1.5× Attack while poisoned",
     transistor: "1.3× Attack and Special Attack for Electric moves",
 };
 
@@ -965,7 +969,11 @@ export function championsGeneration(calc: Calc): Calc {
     const speciesTable = withOverrides(gen9.species);
     for (const id of species) {
         const data = speciesTable.get(id);
-        for (const ability of Object.values(data?.abilities ?? {})) {
+        // The calculator lists one ability per Pokémon; the dex has all of them.
+        for (const ability of [
+            ...Object.values(data?.abilities ?? {}),
+            ...Object.values(getPokemon(id)?.abilities ?? {}),
+        ]) {
             abilities.add(toID(String(ability)));
         }
         const learnset = getFullLearnset(data?.baseSpecies ?? data?.name ?? id) ?? {};

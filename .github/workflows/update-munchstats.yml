@@ -20,7 +20,7 @@ on:
       top_n:
         description: "Number of top ranked Pokémon to fetch full set details for"
         type: string
-        default: "60"
+        default: "120"
 
 concurrency:
   group: update-munchstats
@@ -48,7 +48,7 @@ jobs:
         run: bun run fetch-munchstats
         env:
           FORMAT_FILTER: ${{ inputs.format }}
-          TOP_N: ${{ inputs.top_n || '60' }}
+          TOP_N: ${{ inputs.top_n || '120' }}
 
       # Keep raw weekly dumps inspectable as a workflow artifact instead of
       # committing churning JSON to git.

@@ -5,7 +5,7 @@
  * can review and select them individually.
  */
 import { getAbility, getItem, getMove, getPokemon, toID } from "../data-loader.js";
-import { statsKeyFor } from "../regulations/registry.js";
+import { REGULATIONS, statsKeyFor } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
 import {
     type FormatIndex,
@@ -15,7 +15,12 @@ import {
     parseChecksCounters,
     rankedPokemonEntries,
 } from "../stats.js";
-import { formatFields, resolveUsageRegulation, usageRegulationFor } from "./formats.js";
+import {
+    formatFields,
+    resolveUsageRegulation,
+    smogonRegulationFor,
+    usageRegulationFor,
+} from "./formats.js";
 import { canonicalMegaName, isKnownPokemon, pokemonNotFound } from "./pokemon.js";
 import { type Failure, fail, ok, round2, type ToolOutcome, toPercent } from "./types.js";
 
@@ -23,12 +28,26 @@ import { type Failure, fail, ok, round2, type ToolOutcome, toPercent } from "./t
 
 type Loaded<T> = { regulation: RegulationSet } & (Failure | { ok: true; value: T });
 
-function usageResult(data: { format: string }, text: string, format?: string): ToolOutcome {
+function usageResult(
+    data: { format: string },
+    text: string,
+    format?: string,
+    notes: string[] = [],
+): ToolOutcome {
     const requested = resolveUsageRegulation(format);
-    if (requested.id === data.format) return ok(data, text);
+    if (requested.id === data.format) {
+        if (!notes.length) return ok(data, text);
+        return ok({ ...data, notice: notes.join(" ") }, `${text}\n\n${notes.join("\n")}`);
+    }
     const notice = `${requested.shortLabel} statistics are not published yet. Showing historical ${data.format} data only. Current usage may differ.`;
     return ok({ ...data, requestedFormat: requested.id, notice }, `${notice}\n\n${text}`);
 }
+
+// The output schemas require usagePercent, and clients may hold an older copy
+// of them, so the field stays and the notice says what its 0 means.
+const RANK_ONLY =
+    "Source: in-game rankings captured by MunchStats. The game publishes ranks, not usage " +
+    "percentages, so usagePercent is 0 and means unknown.";
 
 function noStatsYet(regulation: RegulationSet): string {
     return (
@@ -112,9 +131,12 @@ async function loadPokemon(
             regulation,
             reason: "no_usage",
             error:
-                `${name} has no recorded usage in ${regulation.shortLabel}. Check the spelling ` +
-                `(Mega Evolutions are listed separately, for example "Charizard-Mega-Y"), or ` +
-                "call get_top_usage to see which Pokémon are used.",
+                index.info?.usageKind === "rank"
+                    ? `${name} has no recorded usage in ${regulation.shortLabel}'s in-game rankings. ` +
+                      "Call get_top_usage to see which Pokémon are used."
+                    : `${name} has no recorded usage in ${regulation.shortLabel}. Check the spelling ` +
+                      `(Mega Evolutions are listed separately, for example "Charizard-Mega-Y"), or ` +
+                      "call get_top_usage to see which Pokémon are used.",
         };
     }
 
@@ -124,7 +146,10 @@ async function loadPokemon(
         : 1 + Object.values(index.pokemon).filter((usage) => usage > stats.usage).length;
     // Every recorded set has exactly one ability, so the ability weights sum to
     // this Pokémon's total weighted count — the denominator for "% of sets".
-    const weight = Object.values(stats.Abilities ?? {}).reduce((sum, v) => sum + v, 0);
+    // In-game tallies are already percentages of sets.
+    const weight = isRankOnly
+        ? 100
+        : Object.values(stats.Abilities ?? {}).reduce((sum, v) => sum + v, 0);
     return { ok: true, regulation, value: { stats, rank, weight, isRankOnly } };
 }
 
@@ -147,8 +172,14 @@ function topShares(
         .filter((entry) => entry.percent > 0);
 }
 
+// Mega Stones the bundled item data doesn't have yet ("heatranite").
+const megaStoneNames = new Map(
+    REGULATIONS.flatMap((r) => r.megaForms.map((f) => [toID(f.megaStone), f.megaStone] as const)),
+);
+
 // The chaos files key moves, items and abilities by id ("chopleberry").
-const itemName = (id: string) => (id === "nothing" ? "No item" : (getItem(id)?.name ?? id));
+const itemName = (id: string) =>
+    id === "nothing" ? "No item" : (getItem(id)?.name ?? megaStoneNames.get(id) ?? id);
 const moveName = (id: string) => getMove(id)?.name ?? id;
 const abilityName = (id: string) => getAbility(id)?.name ?? id;
 
@@ -187,6 +218,8 @@ export async function getTopUsage(
                   `${index.info.championsUpdated ? `, updated ${index.info.championsUpdated}` : ""})`,
               "",
               ...pokemon.map((p) => `${p.rank}. ${p.name}`),
+              "",
+              "Each Pokémon is ranked together with its Mega Evolutions.",
           ].join("\n")
         : [
               `**Top ${pokemon.length} Pokémon by usage — ${regulation.shortLabel}**`,
@@ -194,7 +227,7 @@ export async function getTopUsage(
               "",
               ...pokemon.map((p) => `${p.rank}. ${p.name} — ${p.usagePercent}%`),
           ].join("\n");
-    return usageResult(data, text, args.format);
+    return usageResult(data, text, args.format, isRankOnly ? [RANK_ONLY] : []);
 }
 
 // --- get_pokemon_usage ---
@@ -204,6 +237,35 @@ function parseSpread(key: string) {
     const [nature, values = ""] = key.split(":");
     const [hp = 0, atk = 0, def = 0, spa = 0, spd = 0, spe = 0] = values.split("/").map(Number);
     return { nature, hp, atk, def, spa, spd, spe };
+}
+
+/** What a reader of an in-game record has to know to read it correctly. */
+function inGameNotes(stats: PokemonStats, regulation: RegulationSet): string[] {
+    const notes = [RANK_ONLY];
+    const mega = stats.megaShare;
+    if (mega) {
+        notes.push(
+            `The game records ${mega.base} together with its Mega Evolutions: ` +
+                `${round2(mega.stonePercent)}% of its sets hold this Mega's stone, and the rank, ` +
+                `moves and spreads cover all of them.${mega.mainMega ? "" : " Most of them are another form."}`,
+        );
+    }
+    if (stats.Spreads) {
+        notes.push(
+            "Natures and stat points are recorded separately; each spread is shown with the " +
+                "Pokémon's most common nature.",
+        );
+    }
+    if (!stats.Moves && !stats.Spreads) {
+        const earlier = smogonRegulationFor(regulation);
+        notes.push(
+            "Sets are collected only for the most used Pokémon, and this one ranks too low." +
+                (earlier
+                    ? ` For its sets in ${earlier.shortLabel}, pass format "${earlier.id}".`
+                    : ""),
+        );
+    }
+    return notes;
 }
 
 export async function getPokemonUsage(
@@ -250,7 +312,7 @@ export async function getPokemonUsage(
                 )
                 .join(", ") || "no data"),
     ].join("\n");
-    return usageResult(data, text, args.format);
+    return usageResult(data, text, args.format, isRankOnly ? inGameNotes(stats, regulation) : []);
 }
 
 // --- get_teammates ---
@@ -283,7 +345,10 @@ export async function getTeammates(
             "",
             ...ranked.map((t, i) => `${i + 1}. ${t.name}`),
         ].join("\n");
-        return usageResult(data, text, args.format);
+        return usageResult(data, text, args.format, [
+            "Source: in-game rankings captured by MunchStats. Teammates are in order; the game " +
+                "publishes no percentages, so percent is 0 and means unknown.",
+        ]);
     }
 
     const teammates = topShares(stats.Teammates, weight, args.limit ?? 10, (key) => key);
@@ -310,8 +375,16 @@ export async function getChecksAndCounters(
     args: { pokemon: string; format?: string; limit?: number },
     env: Env,
 ): Promise<ToolOutcome> {
-    const loaded = await loadPokemon(args.pokemon, args.format, env);
-    if (loaded.ok === false) return fail(loaded.error, loaded.reason);
+    // Only Smogon publishes this data; in-game rankings have none.
+    const requested = resolveUsageRegulation(args.format);
+    const source = smogonRegulationFor(requested) ?? requested;
+    const loaded = await loadPokemon(args.pokemon, source.id, env);
+    const earlier =
+        source.id === requested.id
+            ? ""
+            : `Smogon has not published checks-and-counters data for ${requested.shortLabel} yet, ` +
+              `so this is from ${source.shortLabel}. `;
+    if (loaded.ok === false) return fail(earlier + loaded.error, loaded.reason);
     const { regulation, value } = loaded;
     const { stats } = value;
 
@@ -319,7 +392,7 @@ export async function getChecksAndCounters(
     const entries = raw ? parseChecksCounters(raw, args.limit ?? 10) : [];
     if (entries.length === 0) {
         return fail(
-            `No checks-and-counters data is recorded for ${stats.displayName} in ` +
+            `${earlier}No checks-and-counters data is recorded for ${stats.displayName} in ` +
                 `${regulation.shortLabel}; it needs enough ladder matchups to be published. ` +
                 "Try get_teammates or get_pokemon_usage instead.",
             "no_usage",
@@ -344,5 +417,7 @@ export async function getChecksAndCounters(
                 `${c.encounters.toLocaleString("en-US")} encounters`,
         ),
     ].join("\n");
-    return usageResult(data, text, args.format);
+    if (!earlier) return ok(data, text);
+    const notice = `${earlier}Current usage may differ.`;
+    return ok({ ...data, requestedFormat: requested.id, notice }, `${notice}\n\n${text}`);
 }

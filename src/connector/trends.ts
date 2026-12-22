@@ -7,6 +7,7 @@
  * (`source = "munchstats-champions"`, rank-based).
  */
 import { toID } from "../data-loader.js";
+import { rankedAs } from "../ingame-records.js";
 import {
     computeMomentum,
     computeRankMomentum,
@@ -28,7 +29,7 @@ import {
 } from "../meta-history.js";
 import type { RegulationSet } from "../regulations/types.js";
 import { formatFields, resolveUsageRegulation } from "./formats.js";
-import { canonicalMegaName, isKnownPokemon } from "./pokemon.js";
+import { canonicalMegaName, findMegaForm, isKnownPokemon } from "./pokemon.js";
 import { type Failure, fail, ok, round2, type ToolOutcome, toPercent } from "./types.js";
 
 export interface RangeArgs {
@@ -157,10 +158,13 @@ export async function getUsageTrend(
         12,
         cadence,
     );
+    const requested = canonicalMegaName(args.pokemon);
+    // The game ranks a Mega Evolution together with its base Pokémon.
+    const mega = metric === "rank" ? findMegaForm(requested) : undefined;
     const rows = await getUsageSeries(
         env,
         statsId,
-        toID(canonicalMegaName(args.pokemon)),
+        toID(mega ? rankedAs(mega) : requested),
         from,
         to,
         source,
@@ -168,8 +172,8 @@ export async function getUsageTrend(
     if (rows.length === 0) {
         return fail(
             `${args.pokemon} has no recorded usage in ${regulation.shortLabel} between ${from} ` +
-                `and ${to}. Check the spelling (Mega Evolutions are listed separately, for ` +
-                `example "Charizard-Mega-Y"), or call get_top_usage to see which Pokémon are used.`,
+                `and ${to}. Check the spelling${metric === "rank" ? "" : ' (Mega Evolutions are listed separately, for example "Charizard-Mega-Y")'}, ` +
+                "or call get_top_usage to see which Pokémon are used.",
             isKnownPokemon(args.pokemon) ? "no_usage" : "unknown_pokemon",
         );
     }
@@ -209,6 +213,9 @@ export async function getUsageTrend(
             "",
             `Net rank change: ${signed(netRankChange)} (#${first.rank} → #${last.rank}). ` +
                 `Peak: #${bestRank.rank} on ${bestRank.month}.`,
+            ...(mega
+                ? [`The game ranks ${name} together with its Mega Evolutions, so this covers both.`]
+                : []),
         ].join("\n");
         return ok(data, text);
     }

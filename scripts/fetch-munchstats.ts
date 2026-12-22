@@ -10,7 +10,7 @@
  * top `TOP_N` ranked Pokémon.
  *
  * Usage:
- *   bun run fetch-munchstats                       # all configured regulations, top 60 sets
+ *   bun run fetch-munchstats                       # all configured regulations, top 120 sets
  *   TOP_N=5 FETCH_DELAY_MS=2000 bun run fetch-munchstats   # quick local dry run
  *   FORMAT_FILTER=champions-regmd bun run fetch-munchstats
  */
@@ -27,7 +27,7 @@ const API_BASE = "https://www.munchstats.com/api";
 const USER_AGENT = "pokeMCP/1.0 (+https://www.pokemcp.com; weekly Champions stats refresh)";
 // Matches robots.txt Crawl-delay: 10 by default.
 const FETCH_DELAY_MS = Number(process.env.FETCH_DELAY_MS || 10_000);
-const rawTopN = Number(process.env.TOP_N ?? 60);
+const rawTopN = Number(process.env.TOP_N ?? 120);
 if (!Number.isFinite(rawTopN) || rawTopN < 0) {
     throw new Error(`Invalid TOP_N="${process.env.TOP_N}": expected a non-negative number`);
 }

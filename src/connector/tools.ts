@@ -68,8 +68,9 @@ export const CONNECTOR_INSTRUCTIONS =
     "(damage, Speed order, and a team checked against the most used Pokémon). Use the " +
     "calculation tools instead of estimating numbers, and tell the user what a result assumed. " +
     "They are single calculations, not battle simulations. Usage figures come from " +
-    "Pokémon Showdown ladder data that Smogon publishes monthly; percentages are shares of " +
-    "teams or sets, not win rates. Formats are regulation ids from list_formats. When a " +
+    "Pokémon Showdown ladder data that Smogon publishes monthly or, for a regulation Smogon has " +
+    "not covered yet, from in-game rankings captured weekly by MunchStats, which give ranks but no " +
+    "usage percentages. Percentages are shares of teams or sets, not win rates. Formats are regulation ids from list_formats. When a " +
     "tool's format is omitted, legality checks and calculations use the regulation in effect " +
     "today, and the usage-statistics tools use the newest regulation with published " +
     "statistics; list_formats names both (defaultFormat and defaultUsageFormat), so call it " +
@@ -561,7 +562,9 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "Rank the most-used Pokémon in a regulation by the share of ladder teams they appear " +
             "on, from the most recent month of usage statistics loaded for that regulation (the " +
             "month itself is not reported; get_usage_trend shows dated history). Use it to see " +
-            "what a team should expect to face. Mega Evolutions are ranked as separate entries.",
+            "what a team should expect to face. Smogon's statistics rank Mega Evolutions as " +
+            "separate entries; in-game rankings, used until Smogon covers a regulation, count " +
+            "them with their base Pokémon and give no percentages.",
         inputSchema: { format: snapshotFormatInput, limit: limitInput(20, 50) },
         outputSchema: {
             ...formatOutput,
@@ -569,7 +572,10 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
                 .string()
                 .optional()
                 .describe("Requested regulation when showing earlier statistics"),
-            notice: z.string().optional().describe("Display this warning with historical results"),
+            notice: z
+                .string()
+                .optional()
+                .describe("Caveat about the data source or period; tell the user"),
             battles: z.number().describe("Battles in the month's sample"),
             pokemonCount: z.number().describe("Distinct Pokémon recorded"),
             pokemon: z.array(
@@ -598,7 +604,10 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
                 .string()
                 .optional()
                 .describe("Requested regulation when showing earlier statistics"),
-            notice: z.string().optional().describe("Display this warning with historical results"),
+            notice: z
+                .string()
+                .optional()
+                .describe("Caveat about the data source or period; tell the user"),
             usagePercent: z.number().describe("Share of teams, 0–100"),
             rank: z.number(),
             abilities: z.array(share),
@@ -638,7 +647,10 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
                 .string()
                 .optional()
                 .describe("Requested regulation when showing earlier statistics"),
-            notice: z.string().optional().describe("Display this warning with historical results"),
+            notice: z
+                .string()
+                .optional()
+                .describe("Caveat about the data source or period; tell the user"),
             teammates: z.array(
                 z.object({
                     name: z.string(),
@@ -668,7 +680,10 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
                 .string()
                 .optional()
                 .describe("Requested regulation when showing earlier statistics"),
-            notice: z.string().optional().describe("Display this warning with historical results"),
+            notice: z
+                .string()
+                .optional()
+                .describe("Caveat about the data source or period; tell the user"),
             checks: z.array(
                 z.object({
                     name: z.string(),
@@ -1128,7 +1143,17 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             trickRoom: z.boolean(),
             team: z.array(counterRow),
             bestAnswer: counterRow.nullable(),
-            suggestions: z.array(counterRow.extend({ usagePercent: z.number() })),
+            suggestions: z.array(
+                counterRow.extend({
+                    usagePercent: z
+                        .number()
+                        .describe("Share of teams, 0–100; 0 when `rank` is given"),
+                    rank: z
+                        .number()
+                        .optional()
+                        .describe("In-game usage rank, when that is the source"),
+                }),
+            ),
             assumptions: assumptionsOutput,
         },
         run: (args, env) => findCounters(args, env),
@@ -1189,7 +1214,14 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             threats: z.array(
                 z.object({
                     pokemon: z.string(),
-                    usagePercent: z.number().nullable().describe("Share of teams, 0–100"),
+                    usagePercent: z
+                        .number()
+                        .nullable()
+                        .describe("Share of teams, 0–100; null when the source only ranks Pokémon"),
+                    rank: z
+                        .number()
+                        .optional()
+                        .describe("In-game usage rank, when that is the source"),
                     set: z.string().describe("Nature and stat points used for the threat"),
                     ability: z.string(),
                     item: z.string().nullable(),

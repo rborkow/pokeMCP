@@ -160,10 +160,26 @@ function buildKv(): Map<string, unknown> {
         Moves: { suckerpunch: 998, kowtowcleave: 970, ironhead: 630, protect: 600, "": 2 },
         Spreads: { "Adamant:32/32/0/0/2/0": 600, "Adamant:0/32/0/0/2/32": 400 },
         Teammates: { Basculegion: 470, Sneasler: 400, Garchomp: 360 },
+    });
+    // Only Smogon publishes checks and counters, so they live under its newest format.
+    kv.set(`${MONTHLY_TREND_FORMAT}:_index`, {
+        info: { metagame: MONTHLY_TREND_FORMAT },
+        pokemon: { Kingambit: 0.49, Whimsicott: 0.12 },
+        version: 2,
+    });
+    kv.set(`${MONTHLY_TREND_FORMAT}:kingambit`, {
+        displayName: "Kingambit",
+        usage: 0.49,
+        Abilities: { defiant: 1000 },
         "Checks and Counters": {
             Sneasler: { n: 500, p: 0.5, d: 0.02 },
             Garchomp: { n: 400, p: 0.6, d: 0.03 },
         },
+    });
+    kv.set(`${MONTHLY_TREND_FORMAT}:whimsicott`, {
+        displayName: "Whimsicott",
+        usage: 0.12,
+        Abilities: { prankster: 100 },
     });
     kv.set(`${STATS_FORMAT}:whimsicott`, {
         displayName: "Whimsicott",
@@ -318,7 +334,10 @@ describe("connector data tools", () => {
         );
         assert.equal(out.formats[0].bringCount, 4);
         for (const format of out.formats) {
-            assert.equal(format.usageStats, Boolean(getRegulation(format.id)?.showdownFormatId));
+            assert.equal(
+                format.usageStats,
+                Boolean(statsKeyFor(getRegulation(format.id) as RegulationSet)),
+            );
         }
         for (const format of out.formats) {
             assert.ok(["upcoming", "current", "ended"].includes(format.status));
@@ -829,13 +848,13 @@ describe("Mega names in the game's word order", () => {
     before(async () => {
         const kv = buildKv();
         const index = kv.get(`${STATS_FORMAT}:_index`) as { pokemon: Record<string, number> };
-        index.pokemon["Charizard-Mega-Y"] = 0.2;
-        kv.set(`${STATS_FORMAT}:charizardmegay`, {
-            displayName: "Charizard-Mega-Y",
+        index.pokemon.Charizard = 0.2;
+        kv.set(`${STATS_FORMAT}:charizard`, {
+            displayName: "Charizard",
             usage: 0.2,
-            Abilities: { drought: 100 },
-            Items: { charizarditey: 100 },
-            Moves: { heatwave: 100, solarbeam: 80, protect: 100 },
+            Abilities: { Blaze: 100 },
+            Items: { "Charizardite Y": 100 },
+            Moves: { "Heat Wave": 100, "Solar Beam": 80, Protect: 100 },
             Spreads: { "Modest:2/0/0/32/0/32": 100 },
             Teammates: {},
         });

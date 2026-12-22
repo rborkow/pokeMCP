@@ -108,7 +108,11 @@ bun run upload-stats
   driven by each regulation's `showdownFormatId` (see `src/regulations/`), not the
   VGC/doubles discovery patterns — `fetch-stats` reads it from the registry. The
   stats tools resolve `champions-regma` with `resolveRegulation`
-  (`src/connector/formats.ts`) and read stats under its `showdownFormatId`.
+  (`src/connector/formats.ts`) and read stats under its `showdownFormatId`, or under
+  `munchstats:{regulation}` while that is unset (`statsKeyFor`).
+- Pokémon Champions, in-game: weekly rankings from MunchStats, for the regulation in effect
+  until Smogon publishes it. `update-munchstats.yml` runs `fetch-munchstats` and
+  `upload-munchstats`; see [`src/CLAUDE.md`](src/CLAUDE.md) for how the records differ.
 
 ### Debugging & Monitoring
 
@@ -213,6 +217,7 @@ pass). Once it has been run, nothing pushes to `main` directly, workflows includ
 | ---------------------- | ----------------------- | ---------------------------------------------------------- |
 | `build.yml`            | Pull requests           | Build verification (worker dry-run, teambuilder, docs, MCP Apps views) |
 | `update-stats.yml`     | Monthly (5th) or manual | Fetch Smogon stats into KV/D1, open the report review PR and dispatch its checks |
+| `update-munchstats.yml` | Weekly (Tuesday) or manual | Fetch MunchStats' in-game Champions rankings into KV/D1 (waits for `production` approval) |
 | `security-review.yml`  | PRs touching sensitive paths | Claude security review, posted as PR comments (advisory) |
 | `deploy.yml`           | Manual (choice input)   | Manual deploy of worker/teambuilder/docs (`--env production`) |
 | `backfill-history.yml` | Manual                  | Backfill D1 meta-history from Smogon archives              |

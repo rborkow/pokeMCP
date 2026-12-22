@@ -6,6 +6,9 @@
 import type { UsageStatistics } from "smogon";
 import { BoundedTtlCache } from "./bounded-cache.js";
 import { toID } from "./data-loader.js";
+import { type MegaShare, megaRecord, normalizeInGameRecord, rankedAs } from "./ingame-records.js";
+import type { MegaForm } from "./regulations/mega-data.js";
+import { getRegulation } from "./regulations/registry.js";
 
 // --- Caches ---
 
@@ -65,6 +68,8 @@ export interface PokemonStats {
     Teammates?: Record<string, number>;
     "Checks and Counters"?: Record<string, any>;
     "Tera Types"?: Record<string, number>;
+    /** Set on a Mega Evolution read out of its base Pokémon's in-game record. */
+    megaShare?: MegaShare;
     [key: string]: any;
 }
 
@@ -94,9 +99,20 @@ export async function getFormatIndex(format: string, env: Env): Promise<FormatIn
     return null;
 }
 
+/** The Mega Evolutions of the regulation an in-game stats key belongs to; null for Smogon's keys. */
+function inGameMegaForms(format: string): readonly MegaForm[] | null {
+    const prefix = `${MUNCHSTATS_KV_PREFIX}:`;
+    if (!format.startsWith(prefix)) return null;
+    return getRegulation(format.slice(prefix.length))?.megaForms ?? [];
+}
+
 /**
  * Get stats for a single Pokemon in a format.
  * Used by the per-Pokémon tools.
+ *
+ * In-game (MunchStats) records are returned in the same shape as Smogon's, and
+ * a Mega Evolution is read out of its base Pokémon's record; see
+ * ingame-records.ts.
  */
 export async function getPokemonStats(
     pokemonName: string,
@@ -104,6 +120,12 @@ export async function getPokemonStats(
     env: Env,
 ): Promise<PokemonStats | null> {
     const pokemonId = toID(pokemonName);
+    const megaForms = inGameMegaForms(format);
+    const mega = megaForms?.find((f) => toID(f.megaName) === pokemonId);
+    if (megaForms && mega) {
+        const base = await getPokemonStats(rankedAs(mega), format, env);
+        return base && megaRecord(base, mega, megaForms);
+    }
     const cacheKey = `${format}:${pokemonId}`;
 
     const cached = pokemonCache.get(cacheKey);
@@ -117,11 +139,12 @@ export async function getPokemonStats(
 
     const read = (async () => {
         try {
-            const stats = (await env.POKEMON_STATS.get(
+            const stored = (await env.POKEMON_STATS.get(
                 `${format}:${pokemonId}`,
                 "json",
             )) as PokemonStats | null;
-            if (stats?.displayName) {
+            if (stored?.displayName) {
+                const stats = megaForms ? normalizeInGameRecord(stored, megaForms) : stored;
                 pokemonCache.set(cacheKey, stats);
                 return stats;
             }
