@@ -47,10 +47,10 @@ function usageResult(
 }
 
 // The output schemas require usagePercent, and clients may hold an older copy
-// of them, so the field stays and the notice says what its 0 means.
+// of them, so the field stays and its description says what 0 means.
 const RANK_ONLY =
-    "Source: in-game rankings captured by MunchStats. The game publishes ranks, not usage " +
-    "percentages, so usagePercent is 0 and means unknown.";
+    "This regulation's data comes from in-game rankings, which don't include percentages yet. " +
+    "Source: MunchStats.";
 
 function noStatsYet(regulation: RegulationSet): string {
     return (
@@ -349,8 +349,8 @@ export async function getTeammates(
             ...ranked.map((t, i) => `${i + 1}. ${t.name}`),
         ].join("\n");
         return usageResult(data, text, args.format, [
-            "Source: in-game rankings captured by MunchStats. Teammates are in order; the game " +
-                "publishes no percentages, so percent is 0 and means unknown.",
+            RANK_ONLY,
+            "Teammates are listed in order.",
             ...(stats.megaShare
                 ? [
                       `The game counts ${stats.megaShare.base} and its Mega Evolutions together, so ` +

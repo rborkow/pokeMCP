@@ -582,7 +582,9 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
                 z.object({
                     rank: z.number(),
                     name: z.string(),
-                    usagePercent: z.number().describe("Share of teams, 0–100"),
+                    usagePercent: z
+                        .number()
+                        .describe("Share of teams, 0–100; 0 when the source only ranks Pokémon"),
                 }),
             ),
         },
@@ -608,7 +610,9 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
                 .string()
                 .optional()
                 .describe("Caveat about the data source or period; tell the user"),
-            usagePercent: z.number().describe("Share of teams, 0–100"),
+            usagePercent: z
+                .number()
+                .describe("Share of teams, 0–100; 0 when the source only ranks Pokémon"),
             rank: z.number(),
             abilities: z.array(share),
             items: z.array(share),
@@ -654,7 +658,11 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             teammates: z.array(
                 z.object({
                     name: z.string(),
-                    percent: z.number().describe("Share of this Pokémon's teams, 0–100"),
+                    percent: z
+                        .number()
+                        .describe(
+                            "Share of this Pokémon's teams, 0–100; 0 when the source only ranks them",
+                        ),
                 }),
             ),
         },

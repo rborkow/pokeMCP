@@ -487,7 +487,7 @@ describe("usage tools over in-game data", () => {
 
     it("explains that a rank is not a percentage", async () => {
         const { data } = await run(getTopUsage({ format: FORMAT } as never, env));
-        assert.match(data.notice, /publishes ranks, not usage percentages/);
+        assert.match(data.notice, /in-game rankings, which don't include percentages yet/);
     });
 
     it("answers checks and counters from Smogon's newest regulation, and says so", async () => {
