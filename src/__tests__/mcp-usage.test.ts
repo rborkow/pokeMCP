@@ -79,6 +79,8 @@ describe("client classification", () => {
             ["glimind-probe", "SentinelOracle"],
             ["codexguild-catalog-review", "node"],
             [null, "Googlebot/2.1"],
+            [null, "Google-Extended"],
+            [null, "Google-InspectionTool/1.0"],
         ] as [string | null, string][]) {
             assert.equal(classifyClient(name, userAgent), "monitor", `${name} ${userAgent}`);
         }

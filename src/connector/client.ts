@@ -34,7 +34,7 @@ const hasWord = (word: string, value: string) =>
  * before this family existed, so add a name only when it is frequent.
  */
 const MONITOR =
-    /prob(e|er|ing)|bots?([^a-z]|$)|crawl|scan|monitor|liveness|health|check|catalog|directory|registry|census|index|watch|verif|survey|observatory|snapshot|mcpbeat|glama|histor|talaria|toolpulse|collector|audit/i;
+    /^google-|prob(e|er|ing)|bots?([^a-z]|$)|crawl|scan|monitor|liveness|health|check|catalog|directory|registry|census|index|watch|verif|survey|observatory|snapshot|mcpbeat|glama|histor|talaria|toolpulse|collector|audit/i;
 
 /** Classify by the reported client name first, then by the User-Agent. */
 export function classifyClient(
@@ -51,8 +51,8 @@ export function classifyClient(
         if (/openai|chatgpt/i.test(value)) return "chatgpt";
         if (hasWord("muse", value)) return "muse";
         // Gemini names itself when it connects. Its requests carry the User-Agent product
-        // "Google" (Googlebot is a crawler and has its own name).
-        if (hasWord("gemini", value) || /^google([^a-z]|$)/i.test(value)) return "google";
+        // "Google" and nothing else; Googlebot and Google-Extended are crawlers.
+        if (hasWord("gemini", value) || /^google(\/|\s|$)/i.test(value)) return "google";
     }
     // After every assistant check, so an assistant is never taken for a crawler.
     if ([clientName, userAgent].some((value) => value && MONITOR.test(value))) return "monitor";
