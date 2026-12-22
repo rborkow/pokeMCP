@@ -201,6 +201,8 @@ interface TypicalSet {
     from: string;
     /** True when the regulation has no sets for the Pokémon and an earlier one's were used. */
     borrowed: boolean;
+    /** True when the set mostly describes other forms of the Pokémon than the one asked for. */
+    pooled?: boolean;
 }
 
 const typicalSets = new BoundedTtlCache<TypicalSet>(600, 5 * 60 * 1000);
@@ -338,9 +340,12 @@ export async function loadTypical(
     const key = `${regulation.id}:${statsId}:${toId(statsName)}`;
     const cached = typicalSets.get(key);
     if (cached) return cached;
+    const read = () => readTypical(statsName, statsId, regulation, env);
     let typical: TypicalSet | null;
     try {
-        typical = await readTypical(statsName, statsId, regulation, env);
+        // Retry once: playedForm() picks the form from this read, and the calculation that
+        // follows reads again, so a single failure could pair a base form with its Mega Stone.
+        typical = await read().catch(read);
     } catch (e) {
         // A failed read is not a missing record. Falling back to an earlier regulation
         // here would cache its set and report that this one has none.
@@ -374,15 +379,15 @@ async function readTypical(
     if (earlier?.showdownFormatId && earlier.showdownFormatId !== statsId) {
         const older = await readPokemonStats(name, earlier.showdownFormatId, env);
         if (older) {
-            const why = `because ${regulation.shortLabel} has no sets for it`;
+            const why = `because ${regulation.shortLabel} has too few sets for it`;
             return summarize(older, `${earlier.shortLabel} usage, ${why}`, true);
         }
     }
     if (!usage || !recorded) return null;
-    return summarize(
-        usage,
-        `${source.label} usage for ${usage.megaShare?.base}, mostly sets that do not become this Mega`,
-    );
+    // Nothing better exists. The other forms' set beats a neutral nature and no stat points,
+    // and the result says whose it is.
+    const from = `${source.label} usage for ${usage.megaShare?.base}, mostly sets that do not become this Mega`;
+    return { ...summarize(usage, from), pooled: true };
 }
 
 /**
@@ -1332,7 +1337,9 @@ export async function checkTeamThreats(
         const self = fighter(set.value, moves);
         const rank = ranks ? inGameRank(ranks, threatNames[position]) : undefined;
         if (rank) threatRanks.set(echo.pokemon, rank);
-        if (typical?.borrowed) assumptions.push(`${echo.pokemon}: set from ${typical.from}`);
+        if (typical?.borrowed || typical?.pooled) {
+            assumptions.push(`${echo.pokemon}: set from ${typical.from}`);
+        }
         threats.push({
             pokemon: echo.pokemon,
             // The game publishes ranks only; 0% would read as "nobody uses it".

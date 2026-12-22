@@ -12,7 +12,12 @@ import {
     normalizeMunchstatsSnapshot,
 } from "../../scripts/lib/munchstats.js";
 import { findCounters } from "../connector/counters.js";
-import { calculateDamage, checkTeamThreats, loadTypical } from "../connector/matchup.js";
+import {
+    calculateDamage,
+    checkTeamThreats,
+    loadTypical,
+    playedForm,
+} from "../connector/matchup.js";
 import { validateTeam } from "../connector/team.js";
 import {
     getChecksAndCounters,
@@ -21,6 +26,8 @@ import {
     getTopUsage,
 } from "../connector/usage.js";
 import { getAbility, getPokemon, toID } from "../data-loader.js";
+import { megaRecord } from "../ingame-records.js";
+import type { MegaForm } from "../regulations/mega-data.js";
 import { getRegulation } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
 import { useInGameUsage } from "./helpers/in-game-usage.js";
@@ -48,6 +55,8 @@ const NAMES = [
     "Volcarona",
     "Gyarados",
     "Sneasler",
+    "Tyranitar",
+    "Aggron",
 ];
 const DETAILS: Record<string, Detail> = {
     Incineroar: {
@@ -83,6 +92,24 @@ const DETAILS: Record<string, Detail> = {
         ],
         nature: "Timid",
         spread: "2/0/0/32/0/32",
+    },
+    Tyranitar: {
+        abilities: [["Sand Stream", "99.0"]],
+        items: [["Tyranitarite", "80.0"]],
+        moves: [["Rock Slide", "90.0"]],
+        nature: "Adamant",
+        spread: "32/32/2/0/0/0",
+    },
+    // A minority Mega with no earlier record.
+    Aggron: {
+        abilities: [["Sturdy", "90.0"]],
+        items: [
+            ["Leftovers", "60.0"],
+            ["Aggronite", "20.0"],
+        ],
+        moves: [["Heavy Slam", "90.0"]],
+        nature: "Impish",
+        spread: "32/2/32/0/0/0",
     },
     // Mostly played without Mega Evolving.
     Gyarados: {
@@ -296,7 +323,10 @@ describe("default sets from in-game data", () => {
     it("takes a less common Mega's set from the earlier regulation, and says so", async () => {
         const { data } = await damage({ pokemon: "Charizard-Mega-X" }, "Flare Blitz");
         assert.equal(data.attacker.nature, "Jolly");
-        assert.match(data.assumptions.join("\n"), /M-C usage, because .*M-D has no sets for it/);
+        assert.match(
+            data.assumptions.join("\n"),
+            /M-C usage, because .*M-D has too few sets for it/,
+        );
     });
 
     it("does the same for an only Mega that most of its sets do not become", async () => {
@@ -367,6 +397,49 @@ it("find_counters suggests played forms with their in-game ranks", async () => {
     );
     assert.match(text, /In-game rank: #\d+/);
     assert.doesNotMatch(text, /Usage: 0%/);
+});
+
+it("retries a failed read, so a passing failure doesn't change the form or the set", async () => {
+    let failures = 1;
+    const flaky = {
+        POKEMON_STATS: {
+            get: async (key: string) => {
+                if (key === `munchstats:${FORMAT}:tyranitar` && failures-- > 0)
+                    throw new Error("x");
+                return kv.get(key) ?? null;
+            },
+        },
+    } as unknown as Env;
+    const regulation = getRegulation(FORMAT) as RegulationSet;
+    assert.equal(await playedForm("Tyranitar", regulation, flaky), "Tyranitar-Mega");
+});
+
+it("says when a Mega's only recorded sets mostly belong to other forms", async () => {
+    const { data } = await damage({ pokemon: "Aggron-Mega" }, "Heavy Slam");
+    assert.equal(data.attacker.nature, "Impish");
+    assert.match(data.assumptions.join("\n"), /mostly sets that do not become this Mega/);
+    const threats = await run(
+        checkTeamThreats(
+            {
+                team: [
+                    { pokemon: "Garchomp", nature: "Jolly", statPoints: {}, moves: ["Earthquake"] },
+                ],
+                threats: ["Aggron-Mega"],
+                format: FORMAT,
+            } as never,
+            env,
+        ),
+    );
+    assert.match(threats.data.assumptions.join("\n"), /mostly sets that do not become this Mega/);
+});
+
+it("keeps only the rank of a Mega whose record has no items", () => {
+    const form = getRegulation(FORMAT)?.megaForms.find((f) => f.megaName === "Aggron-Mega");
+    const record = megaRecord(
+        { displayName: "Aggron", usage: 0, rank: 9, Moves: { heavyslam: 90 }, Teammates: { X: 1 } },
+        form as MegaForm,
+    );
+    assert.deepEqual(record, { displayName: "Aggron-Mega", usage: 0, rank: 9 });
 });
 
 describe("usage tools over in-game data", () => {

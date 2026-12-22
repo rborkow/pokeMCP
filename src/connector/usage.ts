@@ -40,7 +40,10 @@ function usageResult(
         return ok({ ...data, notice: notes.join(" ") }, `${text}\n\n${notes.join("\n")}`);
     }
     const notice = `${requested.shortLabel} statistics are not published yet. Showing historical ${data.format} data only. Current usage may differ.`;
-    return ok({ ...data, requestedFormat: requested.id, notice }, `${notice}\n\n${text}`);
+    return ok(
+        { ...data, requestedFormat: requested.id, notice: [notice, ...notes].join(" ") },
+        [notice, text, ...(notes.length ? [notes.join("\n")] : [])].join("\n\n"),
+    );
 }
 
 // The output schemas require usagePercent, and clients may hold an older copy

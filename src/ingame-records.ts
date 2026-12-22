@@ -114,8 +114,11 @@ export function normalizeInGameRecord(
  */
 export function megaRecord(base: PokemonStats, form: MegaForm): PokemonStats | null {
     const { Abilities: _, Items: items, ...rest } = base;
-    // Ranked too low for its sets to be collected: the rank is all there is.
-    if (!items) return { ...rest, displayName: form.megaName };
+    // Without items nothing says how often it is this Mega, so only the rank can be kept.
+    // Normally the Pokémon just ranks too low for its sets to be collected.
+    if (!items) {
+        return { displayName: form.megaName, usage: base.usage, rank: base.rank };
+    }
     const stone = toID(form.megaStone);
     const stonePercent = items[stone] ?? 0;
     if (stonePercent <= 0) return null;
