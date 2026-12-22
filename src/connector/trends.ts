@@ -151,7 +151,7 @@ async function loadRegulationHistory(regulation: RegulationSet, env: Env): Promi
 async function loadComparableHistory(
     args: RangeArgs,
     env: Env,
-): Promise<{ history: History; notice?: string }> {
+): Promise<{ history: History; notice?: string; requested?: RegulationSet }> {
     const history = await loadHistory(args.format, env);
     if (history.ok === false || args.from || args.to) return { history };
     if (history.dates.length >= MIN_MOMENTUM_FALLBACK) return { history };
@@ -165,9 +165,11 @@ async function loadComparableHistory(
         const unit = cadence === "weekly" ? "week" : "month";
         return {
             history: older,
+            requested: regulation,
             notice:
-                `${regulation.shortLabel} has only one ${unit} of data so far, so this shows ` +
-                `${candidate.shortLabel}, the regulation before it. Pokémon and rules changed ` +
+                `${regulation.shortLabel} has only one ${unit} of data` +
+                `${regulation.endDate ? "" : " so far"}, so this shows ${candidate.shortLabel}, ` +
+                `${candidate === earlier[0] ? "the regulation before it" : "the newest earlier regulation with enough data"}. Pokémon and rules changed ` +
                 "between them, so don't read these as current trends.",
         };
     }
@@ -285,11 +287,19 @@ export async function getMetaShifts(
     args: RangeArgs & { limit?: number },
     env: Env,
 ): Promise<ToolOutcome> {
-    const { history, notice } = await loadComparableHistory(args, env);
+    const { history, notice, requested } = await loadComparableHistory(args, env);
     if (history.ok === false) return fail(history.error, history.reason);
     const { regulation, statsId, dates, source, cadence, metric } = history;
-    // The output schema has no field for it, so structured data shows it as the format.
     const lead = notice ? [notice, ""] : [];
+    // The published output schema has no field for the notice, and a client may read only the
+    // structured data, so the regulation's name there says it was substituted.
+    const fields = formatFields(regulation);
+    const shown = notice
+        ? {
+              ...fields,
+              formatName: `${fields.formatName} (shown instead of ${requested.shortLabel})`,
+          }
+        : fields;
 
     const defaultWindow = cadence === "weekly" ? 4 : 3;
     const { from, to } = resolveRange(
@@ -327,7 +337,7 @@ export async function getMetaShifts(
             rankChange: m.rankDelta,
         });
         const data = {
-            ...formatFields(regulation),
+            ...shown,
             source,
             cadence,
             metric,
@@ -374,7 +384,7 @@ export async function getMetaShifts(
         rank: m.toRank,
     });
     const data = {
-        ...formatFields(regulation),
+        ...shown,
         from,
         to,
         risers: shifts.risers.map(mover),

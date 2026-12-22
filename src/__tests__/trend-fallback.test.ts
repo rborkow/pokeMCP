@@ -78,6 +78,8 @@ describe("comparing snapshots in a regulation's first week", () => {
             assert.ok(result.ok);
             const data = result.data as Record<string, any>;
             assert.equal(data.format, EARLIER, "names the regulation the numbers are from");
+            // For clients that show only the structured data.
+            assert.match(data.formatName, /shown instead of Champions Reg M-D/);
             assert.equal(data.risers[0].name, "Garchomp");
             assert.equal(data.risers[0].changePoints, 20);
             assert.match(
@@ -96,6 +98,21 @@ describe("comparing snapshots in a regulation's first week", () => {
             assert.equal(result.text.match(/this shows Champions Reg M-C/g)?.length, 1);
         });
     }
+
+    it("does not call an older regulation the one before, when that one is too short too", async () => {
+        const older = getRegulation("champions-regmb")?.showdownFormatId as string;
+        const months = BOARDS[EARLIER_ID];
+        BOARDS[older] = months;
+        BOARDS[EARLIER_ID] = { "2026-11": months["2026-11"] };
+        try {
+            const result = await call("get_meta_shifts", { format: NEW });
+            assert.ok(result.ok);
+            assert.match(result.text, /Reg M-B, the newest earlier regulation with enough data/);
+        } finally {
+            BOARDS[EARLIER_ID] = months;
+            delete BOARDS[older];
+        }
+    });
 
     it("answers for the regulation itself when the caller names dates", async () => {
         for (const name of ["get_meta_shifts", "get_usage_momentum"]) {
