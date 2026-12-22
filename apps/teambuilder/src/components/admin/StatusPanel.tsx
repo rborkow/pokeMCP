@@ -49,7 +49,7 @@ function tournaments(
         ? `The newest ${name} event is from ${day(latest)}.`
         : `No ${name} events are stored yet.`;
     if (problem === "missing") return { text: "Results have never been collected." };
-    if (problem === "failed") return { text: "The last daily check failed.", detail: newest };
+    if (problem === "failed") return { text: "The last daily check didn't finish.", detail: newest };
     if (problem === "late") {
         return {
             text: `Last checked ${checkedAt ? day(checkedAt) : "at an unknown time"}, but it runs daily.`,

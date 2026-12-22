@@ -20,6 +20,8 @@ const RANKINGS_LATE_MS = 8 * DAY_MS;
 const LADDER_DUE_DAY = 7;
 /** Results are collected daily at 06:00 UTC. */
 const TOURNAMENTS_LATE_MS = 30 * HOUR_MS;
+/** A run takes a minute or two. One still open after this died without saying so. */
+const RUN_LIMIT_MS = HOUR_MS;
 /** Events are held every day, so a week without a new one means they are being missed. */
 const EVENTS_LATE_MS = 7 * DAY_MS;
 
@@ -28,7 +30,7 @@ export type SourceProblem =
     | "missing"
     /** Past its schedule. */
     | "late"
-    /** The last run failed. */
+    /** The last run failed or never finished. */
     | "failed"
     /** The job runs, but finds no recent events for the regulation in effect. */
     | "no_recent_events"
@@ -86,8 +88,12 @@ export function assessTournaments(
     const checkedAt = job?.started_at ?? null;
     let problem: SourceProblem | null = null;
     if (!job) problem = "missing";
-    else if (job.status === "failed") problem = "failed";
-    else if (isLate(checkedAt, TOURNAMENTS_LATE_MS, now)) problem = "late";
+    else if (
+        job.status === "failed" ||
+        (job.status === "running" && isLate(checkedAt, RUN_LIMIT_MS, now))
+    ) {
+        problem = "failed";
+    } else if (isLate(checkedAt, TOURNAMENTS_LATE_MS, now)) problem = "late";
     // A regulation in its first week has not had time for results.
     else if (isLate(newestEvent ?? regulationStart, EVENTS_LATE_MS, now)) {
         problem = "no_recent_events";

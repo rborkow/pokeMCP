@@ -33,10 +33,6 @@ export default function AdminDashboard() {
     const clients = useAdminData<ClientsData>(`clients?range=${range}`);
     const performance = useAdminData<PerformanceData>(`performance?range=${range}`);
 
-    // Numbers for another range or assistant would sit under the wrong label while loading.
-    const inRange = <T extends { range: string }>(data: T | null) =>
-        data?.range === range ? data : null;
-    const waitsNow = waits.data?.client === client ? inRange(waits.data) : null;
     const stale = [freshness, activity, tools, waits, clients, performance].some(
         (state) => state.data && state.error,
     );
@@ -87,9 +83,9 @@ export default function AdminDashboard() {
                     </p>
                 )}
                 <Figures
-                    activity={inRange(activity.data)}
-                    clients={inRange(clients.data)}
-                    waits={waitsNow}
+                    activity={activity.data}
+                    clients={clients.data}
+                    waits={waits.data}
                     client={client}
                 />
             </div>
@@ -97,8 +93,8 @@ export default function AdminDashboard() {
             <ActivityLanes state={activity} client={client} onSelect={setClient} />
             <ToolsTable
                 state={tools}
-                waits={waitsNow}
-                comparable={inRange(activity.data)?.comparable ?? false}
+                waits={waits.data}
+                comparable={activity.data?.comparable ?? false}
                 client={client}
             />
             <FailureReasons state={tools} client={client} />

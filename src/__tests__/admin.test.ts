@@ -37,6 +37,12 @@ describe("data freshness", () => {
         const started = "2026-12-02";
         assert.equal(assessTournaments(ran(0.2), ago(1), started, NOW).problem, null);
         assert.equal(assessTournaments(ran(0.2, "failed"), ago(1), started, NOW).problem, "failed");
+        // Still running after five hours: it died. After ten minutes: it is running.
+        assert.equal(
+            assessTournaments(ran(0.2, "running"), ago(1), started, NOW).problem,
+            "failed",
+        );
+        assert.equal(assessTournaments(ran(0.007, "running"), ago(1), started, NOW).problem, null);
         assert.equal(assessTournaments(ran(2), ago(1), started, NOW).problem, "late");
         assert.equal(assessTournaments(null, null, started, NOW).problem, "missing");
         assert.equal(

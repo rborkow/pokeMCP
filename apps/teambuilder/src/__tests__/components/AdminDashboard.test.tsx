@@ -94,6 +94,9 @@ const RESPONSES: Record<string, unknown> = {
     },
 };
 
+/** Requests that answer with an error, for example "tools?range=30d". */
+const failing = new Set<string>();
+
 function mockAdminApi(overrides: Record<string, unknown> = {}) {
     const requested: string[] = [];
     vi.stubGlobal(
@@ -103,7 +106,7 @@ function mockAdminApi(overrides: Record<string, unknown> = {}) {
             requested.push(url.pathname.replace("/api/admin/", "") + url.search);
             const endpoint = url.pathname.split("/").pop() ?? "";
             const body = { ...RESPONSES, ...overrides }[endpoint];
-            if (body === undefined) {
+            if (body === undefined || failing.has(requested.at(-1) ?? "")) {
                 return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401 });
             }
             const client = url.searchParams.get("client");
@@ -126,6 +129,7 @@ const figure = (label: string) => screen.getByText(label, { selector: "dt" }).pa
 describe("admin dashboard", () => {
     afterEach(() => {
         vi.unstubAllGlobals();
+        failing.clear();
     });
 
     it("puts what needs a look first, in words as well as color", async () => {
@@ -219,16 +223,25 @@ describe("admin dashboard", () => {
         ).toEqual(["240", "12", "180", "60"]);
     });
 
-    it("asks for the range that is picked, and does not show old numbers under it", async () => {
+    it("clears every panel when another range is picked, even if it fails to load", async () => {
         const requested = mockAdminApi();
         const { click } = await user();
         render(<AdminDashboard />);
         await waitFor(() => expect(figure("Tool calls")).toHaveTextContent("240"));
+        await screen.findByText("get_pokemon_usage");
+        await screen.findByText("claude-ai");
 
+        for (const endpoint of ["activity", "tools", "waits", "clients", "performance"]) {
+            failing.add(`${endpoint}?range=30d`);
+        }
         await click(screen.getByRole("button", { name: "30 days" }));
         await waitFor(() => expect(requested).toContain("activity?range=30d"));
-        // The stub still answers for 7 days.
+        expect(await screen.findAllByText("Couldn't load this: Unauthorized")).toHaveLength(5);
         expect(figure("Tool calls")).toHaveTextContent("…");
+        for (const old of ["get_pokemon_usage", "claude-ai", "Call a tool"]) {
+            expect(screen.queryByText(old)).not.toBeInTheDocument();
+        }
+        expect(screen.queryByText(/503 requests/)).not.toBeInTheDocument();
     });
 
     it("keeps working when one part fails to load", async () => {
