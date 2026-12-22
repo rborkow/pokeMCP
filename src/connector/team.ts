@@ -3,7 +3,7 @@
  * validating a team against one.
  */
 import { toID } from "../data-loader.js";
-import { REGULATIONS } from "../regulations/registry.js";
+import { REGULATIONS, statsKeyFor } from "../regulations/registry.js";
 import { validateTeamForRegulationId } from "../regulations/validator.js";
 import type { TeamPokemon } from "../types.js";
 import {
@@ -50,7 +50,7 @@ export function listFormats(today = new Date().toISOString().slice(0, 10)): Tool
             speciesClause: r.enforceSpeciesClause,
             itemClause: r.enforceItemClause,
             megaEvolutions: r.megaForms.length,
-            usageStats: Boolean(r.showdownFormatId),
+            usageStats: Boolean(statsKeyFor(r)),
         }));
 
     const text = [

@@ -55,8 +55,11 @@ Sensitive paths:
   reviewers read it.
 - **Names and formats**: look up Pokémon, moves and items through `toID()`. Resolve
   a tool's `format` argument through `resolveRegulation` (`src/connector/formats.ts`) and read
-  stats under the regulation's `showdownFormatId`. Never hard-code a regulation id where the
-  registry default applies.
+  stats under `statsKeyFor(regulation)`: its `showdownFormatId`, or the in-game MunchStats key
+  while that is unset. Never hard-code a regulation id where the registry default applies.
+- **Two stats shapes**: in-game records have ranks, display-name keys and Megas counted with
+  their base Pokémon. Read them through `getPokemonStats`, which converts them, and cover a usage
+  change against both shapes.
 - **Stats in KV**: the Worker reads only the sharded keys that `bun run upload-stats` writes
   (`{format}:_index` and `{format}:{pokemonid}`). A whole stats JSON under a bare format key is
   never read.

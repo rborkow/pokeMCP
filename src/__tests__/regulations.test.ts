@@ -39,10 +39,10 @@ function makeEnvWithLegality(
     const store = new Map<string, string>();
     if (blob) store.set(kvKey, JSON.stringify(blob));
     const kv = {
-        async get(key: string, type?: string) {
+        async get(key: string, options?: { type?: string }) {
             const raw = store.get(key);
             if (raw === undefined) return null;
-            return type === "json" ? JSON.parse(raw) : raw;
+            return options?.type === "json" ? JSON.parse(raw) : raw;
         },
     };
     return { POKEMON_STATS: kv } as unknown as Env;

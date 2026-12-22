@@ -19,6 +19,11 @@ import {
 import { getMetaShifts, getUsageMomentum, getUsageTrend } from "../connector/trends.js";
 import { getPokemonUsage, getTeammates, getTopUsage } from "../connector/usage.js";
 import { resolveRange, snapshotPeriodIndex } from "../meta-history.js";
+import { getRegulation } from "../regulations/registry.js";
+import type { RegulationSet } from "../regulations/types.js";
+import { useInGameUsage } from "./helpers/in-game-usage.js";
+
+useInGameUsage(getRegulation("champions-regmd") as RegulationSet);
 
 function mockWeeklyD1(
     snapshots: Record<string, { id: string; name: string; rank: number }[]>,

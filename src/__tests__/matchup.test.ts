@@ -20,41 +20,51 @@ import { type ConnectorCallInfo, registerConnectorTools } from "../connector/reg
 import { CONNECTOR_INFO } from "../connector/tools.js";
 import { getRegulation, listRegulationIds, statsKeyFor } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
+import { useInGameUsage } from "./helpers/in-game-usage.js";
 
 // Usage data lives where the default regulation reads it: its own statistics,
 // or an earlier regulation's while it has none. A regulation with neither is
 // left empty for the "no usage data" cases: the usage cache is shared across
 // the file, so those cases must not reuse a format that has data.
 const REG = getCurrentRegulation();
+useInGameUsage(REG);
 const STATS_FORMAT = statsKeyFor(usageRegulationFor(REG) as RegulationSet) as string;
 const EMPTY_FORMAT = listRegulationIds().find(
     (id) => id !== REG.id && statsKeyFor(getRegulation(id) as RegulationSet) !== STATS_FORMAT,
 ) as string;
 
+// In the shape the in-game data is stored in: display names for keys, and a Mega
+// Evolution recorded with its base Pokémon.
 const USAGE: Record<string, Record<string, unknown>> = {
     kingambit: {
         displayName: "Kingambit",
         usage: 0.4,
-        Abilities: { defiant: 90, supremeoverlord: 10 },
-        Items: { blackglasses: 50, chopleberry: 30, nothing: 20 },
+        Abilities: { Defiant: 90, "Supreme Overlord": 10 },
+        Items: { "Black Glasses": 50, "Chople Berry": 30, Nothing: 20 },
         Spreads: { "Adamant:32/32/2/0/0/0": 60, "Brave:32/32/0/0/2/0": 40 },
-        Moves: { suckerpunch: 95, kowtowcleave: 90, protect: 80, ironhead: 60, swordsdance: 30 },
+        Moves: {
+            "Sucker Punch": 95,
+            "Kowtow Cleave": 90,
+            Protect: 80,
+            "Iron Head": 60,
+            "Swords Dance": 30,
+        },
     },
-    charizardmegay: {
-        displayName: "Charizard-Mega-Y",
+    charizard: {
+        displayName: "Charizard",
         usage: 0.2,
-        Abilities: { drought: 100 },
-        Items: { charizarditey: 100 },
+        Abilities: { Blaze: 60, "Solar Power": 40 },
+        Items: { "Charizardite Y": 100 },
         Spreads: { "Timid:2/0/0/32/0/32": 100 },
-        Moves: { heatwave: 95, protect: 90, solarbeam: 60 },
+        Moves: { "Heat Wave": 95, Protect: 90, "Solar Beam": 60 },
     },
     sneasler: {
         displayName: "Sneasler",
         usage: 0.3,
-        Abilities: { unburden: 80, poisontouch: 20 },
-        Items: { whiteherb: 60, focussash: 40 },
+        Abilities: { Unburden: 80, "Poison Touch": 20 },
+        Items: { "White Herb": 60, "Focus Sash": 40 },
         Spreads: { "Jolly:2/32/0/0/0/32": 70, "Adamant:2/32/0/0/0/32": 30 },
-        Moves: { closecombat: 99, direclaw: 80, protect: 70, fakeout: 50 },
+        Moves: { "Close Combat": 99, "Dire Claw": 80, Protect: 70, "Fake Out": 50 },
     },
 };
 

@@ -86,6 +86,19 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
   statistics (`getDefaultUsageRegulation`). While the regulation in effect has no statistics,
   calculations take unstated sets from the newest earlier regulation's (`usageSource` in
   `connector/matchup.ts`) and say so in their assumptions.
+- Usage has two sources. A regulation with a `showdownFormatId` reads Smogon's monthly ladder
+  data; one without reads MunchStats' in-game rankings (`statsKeyFor`), which differ in shape:
+  ranks instead of percentages, display names instead of ids as keys, Megas counted with their
+  base Pokémon, and sets for the most used Pokémon only. `ingame-records.ts` converts a record
+  when `getPokemonStats` reads it, so tools see one shape. Read records only through
+  `getPokemonStats`, never show rank data's `usage` (always 0) as a percentage, and test a
+  usage change against both shapes (`__tests__/ingame-usage.test.ts` builds the in-game one
+  with the ingestion's own normalizer).
+- Output objects publish `additionalProperties: false`, and hosts cache tool definitions, so a
+  new output field, even an optional one, makes a client with the old schema reject the result.
+  Put new facts in existing text, `notice` or `assumptions` fields.
+- A Mega's ability comes from `champions-dex.ts` or `regulations/mega-data.ts`: the bundled
+  Pokédex lists the base Pokémon's ability for most Megas new to Champions.
 - `@smogon/calc` releases lag new regulations. `connector/champions-calc.ts` lets the
   Champions data fall back to its Gen 9 data for listed Pokémon and items, and lists items
   whose boost its Champions mechanics leave out. Moves a balance update adds go in
@@ -154,6 +167,7 @@ index.ts               routes and the daily schedule
 ├── connector/         the public MCP tools (above)
 ├── regulations/       regulation registry, eligible-list loader, team validator, Mega data
 ├── stats.ts           KV loaders for current-month usage + checks-and-counters parsing
+├── ingame-records.ts  converts MunchStats' in-game records to the Smogon shape
 ├── meta-history.ts    D1 reads and trend computations over monthly usage history
 ├── data-loader.ts     bundled Pokémon Showdown data (data/*.ts) and full learnsets
 ├── tournaments/ingestion.ts   daily Limitless tournament ingestion into META_DB
@@ -198,6 +212,8 @@ CORS for the non-MCP routes allows `pokemcp.com`, `docs.pokemcp.com` and localho
 - **`POKEMON_STATS` KV**: `{format}:_index` (info + name → usage) and `{format}:{pokemonid}`
   per Pokémon, written by `bun run upload-stats`; `{regulation}:_legality` eligible lists,
   written by `upload-champions-legality`. The index does not record which month it is.
+  `munchstats:{regulation}:_index` and `munchstats:{regulation}:{pokemonid}` hold the weekly
+  in-game rankings, written by `upload-munchstats`.
 - **`META_DB` D1**: `meta_snapshot` / `usage_snapshot` (one slice per format and month) and
   `tournament_event` / `tournament_team` / `ingestion_job`.
 

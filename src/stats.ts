@@ -6,10 +6,19 @@
 import type { UsageStatistics } from "smogon";
 import { BoundedTtlCache } from "./bounded-cache.js";
 import { toID } from "./data-loader.js";
+import { type MegaShare, megaRecord, normalizeInGameRecord, rankedAs } from "./ingame-records.js";
+import type { MegaForm } from "./regulations/mega-data.js";
+import { getRegulation } from "./regulations/registry.js";
 
 // --- Caches ---
 
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+
+// How long a Cloudflare location keeps a stats key before reading it from KV's central
+// store again. The default is a minute, so at this traffic most reads were cold. The data
+// changes weekly at most; an upload, or a key that did not exist before, takes up to this
+// long to show.
+const KV_READ = { type: "json", cacheTtl: 3600 } as const;
 
 // Format indexes are small (info + a usage map) and there is one per regulation.
 const indexCache = new BoundedTtlCache<FormatIndex>(8, CACHE_TTL_MS);
@@ -65,6 +74,8 @@ export interface PokemonStats {
     Teammates?: Record<string, number>;
     "Checks and Counters"?: Record<string, any>;
     "Tera Types"?: Record<string, number>;
+    /** Set on a Mega Evolution read out of its base Pokémon's in-game record. */
+    megaShare?: MegaShare;
     [key: string]: any;
 }
 
@@ -81,7 +92,7 @@ export async function getFormatIndex(format: string, env: Env): Promise<FormatIn
     try {
         const index = (await env.POKEMON_STATS.get(
             `${format}:_index`,
-            "json",
+            KV_READ,
         )) as FormatIndex | null;
         if (index && index.version === 2) {
             indexCache.set(format, index);
@@ -94,16 +105,47 @@ export async function getFormatIndex(format: string, env: Env): Promise<FormatIn
     return null;
 }
 
+/** The Mega Evolutions of the regulation an in-game stats key belongs to; null for Smogon's keys. */
+function inGameMegaForms(format: string): readonly MegaForm[] | null {
+    const prefix = `${MUNCHSTATS_KV_PREFIX}:`;
+    if (!format.startsWith(prefix)) return null;
+    return getRegulation(format.slice(prefix.length))?.megaForms ?? [];
+}
+
 /**
  * Get stats for a single Pokemon in a format.
  * Used by the per-Pokémon tools.
+ *
+ * In-game (MunchStats) records are returned in the same shape as Smogon's, and
+ * a Mega Evolution is read out of its base Pokémon's record; see
+ * ingame-records.ts.
  */
 export async function getPokemonStats(
     pokemonName: string,
     format: string,
     env: Env,
 ): Promise<PokemonStats | null> {
+    try {
+        return await readPokemonStats(pokemonName, format, env);
+    } catch (e) {
+        console.error(`Error fetching ${toID(pokemonName)} stats for ${format}:`, e);
+        return null;
+    }
+}
+
+/** `getPokemonStats`, but a failed read throws, so null always means there is no record. */
+export async function readPokemonStats(
+    pokemonName: string,
+    format: string,
+    env: Env,
+): Promise<PokemonStats | null> {
     const pokemonId = toID(pokemonName);
+    const megaForms = inGameMegaForms(format);
+    const mega = megaForms?.find((f) => toID(f.megaName) === pokemonId);
+    if (megaForms && mega) {
+        const base = await readPokemonStats(rankedAs(mega), format, env);
+        return base && megaRecord(base, mega);
+    }
     const cacheKey = `${format}:${pokemonId}`;
 
     const cached = pokemonCache.get(cacheKey);
@@ -116,19 +158,14 @@ export async function getPokemonStats(
     if (pending) return pending;
 
     const read = (async () => {
-        try {
-            const stats = (await env.POKEMON_STATS.get(
-                `${format}:${pokemonId}`,
-                "json",
-            )) as PokemonStats | null;
-            if (stats?.displayName) {
-                pokemonCache.set(cacheKey, stats);
-                return stats;
-            }
-        } catch (e) {
-            console.error(`Error fetching ${pokemonId} stats for ${format}:`, e);
-        }
-        return null;
+        const stored = (await env.POKEMON_STATS.get(
+            `${format}:${pokemonId}`,
+            KV_READ,
+        )) as PokemonStats | null;
+        if (!stored?.displayName) return null;
+        const stats = megaForms ? normalizeInGameRecord(stored, megaForms) : stored;
+        pokemonCache.set(cacheKey, stats);
+        return stats;
     })();
     inFlight.set(cacheKey, read);
     try {

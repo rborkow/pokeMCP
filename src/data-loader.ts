@@ -1,5 +1,5 @@
 // Direct imports for Cloudflare Workers (no filesystem access)
-import { CHAMPIONS_SPECIES_CORRECTIONS } from "./champions-dex.js";
+import { CHAMPIONS_NEW_ABILITIES, CHAMPIONS_SPECIES_CORRECTIONS } from "./champions-dex.js";
 import { CHAMPIONS_LEARN_SOURCE, CHAMPIONS_LEARNSET_ADDITIONS } from "./champions-learnsets.js";
 
 import { Abilities } from "./data/abilities.js";
@@ -142,7 +142,7 @@ export function getPokemonFormatData(name: string) {
  */
 export function getAbility(name: string) {
     const id = toID(name);
-    return abilitiesData[id];
+    return abilitiesData[id] ?? CHAMPIONS_NEW_ABILITIES[id];
 }
 
 /**

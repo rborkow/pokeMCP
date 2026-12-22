@@ -9,11 +9,14 @@ import {
     bestHit,
     buildField,
     commonAttacks,
+    describeRanks,
     fighter,
     type Hit,
+    inGameRank,
     inSlotOrder,
     loadCalc,
     loadTypical,
+    playedForm,
     type ResolvedSet,
     resolveSet,
     type SetInput,
@@ -194,6 +197,7 @@ export async function findCounters(
         b.margin - a.margin ||
         a.pokemon.localeCompare(b.pokemon);
     const suggestions: (ReturnType<typeof evaluate> & { usagePercent: number })[] = [];
+    const inGameRanks = new Map<string, number>();
     if (!team.some((row) => RANK[row.verdict] <= RANK.Check) && args.suggest !== false) {
         const source = usageSource(regulation);
         const [index, legal] = await Promise.all([
@@ -228,7 +232,12 @@ export async function findCounters(
             candidates.push([name, usage]);
         }
         // Every candidate's set loads at once: one after another, 40 usage reads took seconds.
-        const prepared = await Promise.all(candidates.map(([name]) => prepare({ pokemon: name })));
+        const prepared = await Promise.all(
+            candidates.map(async ([name]) =>
+                prepare({ pokemon: await playedForm(name, regulation, env) }),
+            ),
+        );
+        const ranks = index.info?.usageKind === "rank" ? (index.ranks ?? {}) : null;
         for (const [position, [name, usage]] of candidates.entries()) {
             const member = prepared[position];
             if (member.ok === false) {
@@ -239,6 +248,8 @@ export async function findCounters(
             }
             const row = evaluate(member.value);
             if (RANK[row.verdict] <= RANK.Check) {
+                const place = ranks ? inGameRank(ranks, name) : undefined;
+                if (place) inGameRanks.set(row.pokemon, place);
                 suggestions.push({ ...row, usagePercent: round2(usage * 100) });
                 assumptions.push(...member.value.notes);
             }
@@ -254,6 +265,15 @@ export async function findCounters(
             }
         }
         suggestions.splice(args.limit ?? DEFAULT_COUNTER_LIMIT);
+        const shown = new Map(
+            suggestions.flatMap(({ pokemon }) => {
+                const place = inGameRanks.get(pokemon);
+                return place ? [[pokemon, place] as const] : [];
+            }),
+        );
+        if (shown.size) {
+            assumptions.push(`${describeRanks(shown)}; usagePercent 0 means unknown`);
+        }
         assumptions.push(
             `suggestions search only the top ${MAX_COUNTER_CANDIDATES} usage entries, legal species not on the team, one form per species; independently most common set components may not co-occur`,
         );
@@ -290,7 +310,12 @@ export async function findCounters(
             ...team.flatMap(rowText),
             `Best team answer: ${bestAnswer ? `${bestAnswer.pokemon} (${bestAnswer.verdict})` : "no team given"}`,
             "Suggestions:",
-            ...suggestions.flatMap((row) => [...rowText(row), `Usage: ${row.usagePercent}%`]),
+            ...suggestions.flatMap((row) => [
+                ...rowText(row),
+                inGameRanks.has(row.pokemon)
+                    ? `In-game rank: #${inGameRanks.get(row.pokemon)}`
+                    : `Usage: ${row.usagePercent}%`,
+            ]),
             ...(suggestions.length ? [] : ["None."]),
             "Assumed:",
             ...data.assumptions.map((line) => `- ${line}`),

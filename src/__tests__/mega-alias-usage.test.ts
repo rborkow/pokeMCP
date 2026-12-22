@@ -14,7 +14,9 @@ import { checkTeamThreats } from "../connector/matchup.js";
 import { getUsageTrend } from "../connector/trends.js";
 import { statsKeyFor } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
+import { useInGameUsage } from "./helpers/in-game-usage.js";
 
+useInGameUsage(getCurrentRegulation());
 const STATS_FORMAT = statsKeyFor(
     usageRegulationFor(getCurrentRegulation()) as RegulationSet,
 ) as string;
@@ -24,16 +26,21 @@ const TREND_FORMAT = DEFAULT_USAGE.showdownFormatId ?? DEFAULT_USAGE.id;
 const kv = new Map<string, unknown>([
     [
         `${STATS_FORMAT}:_index`,
-        { info: { metagame: STATS_FORMAT }, pokemon: { "Charizard-Mega-Y": 0.2 }, version: 2 },
+        {
+            info: { metagame: STATS_FORMAT, usageKind: "rank" },
+            pokemon: { Charizard: 0 },
+            ranks: { Charizard: 14 },
+            version: 2,
+        },
     ],
     [
-        `${STATS_FORMAT}:charizardmegay`,
+        `${STATS_FORMAT}:charizard`,
         {
-            displayName: "Charizard-Mega-Y",
-            usage: 0.2,
-            Abilities: { drought: 100 },
-            Items: { charizarditey: 100 },
-            Moves: { heatwave: 100, protect: 100 },
+            displayName: "Charizard",
+            usage: 0,
+            Abilities: { Blaze: 100 },
+            Items: { "Charizardite Y": 100 },
+            Moves: { "Heat Wave": 100, Protect: 100 },
             Spreads: { "Modest:2/0/0/32/0/32": 100 },
             Teammates: {},
         },
@@ -41,9 +48,9 @@ const kv = new Map<string, unknown>([
 ]);
 const rows = ["2026-09", "2026-10"].map((date, i) => ({
     date,
-    display_name: "Charizard-Mega-Y",
-    usage: 0.2 + i / 100,
-    rank: 6,
+    display_name: "Charizard",
+    usage: 0,
+    rank: 14 - i,
 }));
 const env = {
     POKEMON_STATS: { get: async (key: string) => kv.get(key) ?? null },
@@ -55,7 +62,7 @@ const env = {
                     if (sql.includes("FROM meta_snapshot"))
                         return { results: rows.map(({ date }) => ({ date })) };
                     if (sql.includes("pokemon_id = ?"))
-                        return { results: args[2] === "charizardmegay" ? rows : [] };
+                        return { results: args[2] === "charizard" ? rows : [] };
                     return { results: [] };
                 },
             }),
@@ -64,7 +71,7 @@ const env = {
 } as unknown as Env;
 
 describe("Mega names in the game's word order, in usage looked up by name", () => {
-    it("check_team_threats reports the threat's usage", async () => {
+    it("check_team_threats reports the threat's in-game rank", async () => {
         const outcome = await checkTeamThreats(
             {
                 team: [
@@ -75,7 +82,10 @@ describe("Mega names in the game's word order, in usage looked up by name", () =
             env,
         );
         assert.equal(outcome.ok, true, outcome.ok === false ? outcome.message : "");
-        if (outcome.ok) assert.equal(outcome.data.threats[0].usagePercent, 20);
+        if (outcome.ok) {
+            assert.equal(outcome.data.threats[0].usagePercent, null);
+            assert.match((outcome.data.assumptions as string[]).join("\n"), /Charizard-Mega-Y #14/);
+        }
     });
 
     it("get_usage_trend finds the history", async () => {

@@ -31,10 +31,10 @@ function makeEnvWithLegality(blob: LegalityKvBlob): Env {
     const store = new Map<string, string>([[CHAMPIONS_REGMA.legalityKvKey, JSON.stringify(blob)]]);
     return {
         POKEMON_STATS: {
-            async get(key: string, type?: string) {
+            async get(key: string, options?: { type?: string }) {
                 const raw = store.get(key);
                 if (raw === undefined) return null;
-                return type === "json" ? JSON.parse(raw) : raw;
+                return options?.type === "json" ? JSON.parse(raw) : raw;
             },
         },
     } as unknown as Env;
