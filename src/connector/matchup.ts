@@ -203,6 +203,8 @@ interface TypicalSet {
     borrowed: boolean;
     /** True when the set mostly describes other forms of the Pokémon than the one asked for. */
     pooled?: boolean;
+    /** Set when `item` is not the most common one, to say why. */
+    itemNote?: string;
 }
 
 const typicalSets = new BoundedTtlCache<TypicalSet>(600, 5 * 60 * 1000);
@@ -369,7 +371,12 @@ async function readTypical(
         const shared = usage.megaShare
             ? `, where the game counts ${usage.megaShare.base} and its Mega Evolutions together`
             : "";
-        return summarize(usage, `${source.label} usage${source.note}${shared}`);
+        const typical = summarize(usage, `${source.label} usage${source.note}${shared}`);
+        // Smogon's item weights are not percentages, and it lists each Mega on its own.
+        const inGame = !usageRegulationFor(regulation)?.showdownFormatId;
+        return inGame && !usage.megaShare
+            ? withoutMinorityStone(name, typical, usage, regulation)
+            : typical;
     }
 
     // The in-game data has sets for the most used Pokémon only, and a Pokémon's
@@ -388,6 +395,31 @@ async function readTypical(
     // and the result says whose it is.
     const from = `${source.label} usage for ${usage.megaShare?.base}, mostly sets that do not become this Mega`;
     return { ...summarize(usage, from), pooled: true };
+}
+
+/**
+ * A Mega Stone can be a Pokémon's most common item while most of its sets hold
+ * something else (Latiosite, 29% of Latios). The default is then the base form
+ * with its most common other item, not a stone holder that never Mega Evolves.
+ */
+function withoutMinorityStone(
+    name: string,
+    typical: TypicalSet,
+    usage: PokemonStats,
+    regulation: RegulationSet,
+): TypicalSet {
+    const isStone = (item: string) => megaFormHeldBy(name, item, regulation.megaForms);
+    if (!typical.item || !isStone(typical.item)) return typical;
+    const items = Object.entries(usage.Items ?? {});
+    const stones = items.filter(([item]) => isStone(item));
+    if (stones.reduce((sum, [, percent]) => sum + percent, 0) >= 50) return typical;
+    const item = topKey(usage.Items, ["nothing", ...stones.map(([id]) => id)]);
+    if (!item) return typical;
+    return {
+        ...typical,
+        item,
+        itemNote: "leaving out its Mega Stone, which most sets do not hold",
+    };
 }
 
 /**
@@ -514,7 +546,7 @@ export async function resolveSet(
         item = common?.name ?? null;
         assumptions.push(
             item
-                ? `${species.name}: ${item} (${from}; no item was given)`
+                ? `${species.name}: ${item} (${from}${typical?.itemNote ? `, ${typical.itemNote}` : ""}; no item was given)`
                 : `${species.name}: no item (none was given)`,
         );
     }

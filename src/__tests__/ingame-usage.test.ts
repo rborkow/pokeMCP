@@ -57,6 +57,7 @@ const NAMES = [
     "Sneasler",
     "Tyranitar",
     "Aggron",
+    "Latios",
 ];
 const DETAILS: Record<string, Detail> = {
     Incineroar: {
@@ -110,6 +111,18 @@ const DETAILS: Record<string, Detail> = {
         moves: [["Heavy Slam", "90.0"]],
         nature: "Impish",
         spread: "32/2/32/0/0/0",
+    },
+    // The stone is its most common item, but most sets hold something else.
+    Latios: {
+        abilities: [["Levitate", "100.0"]],
+        items: [
+            ["Latiosite", "29.0"],
+            ["Haban Berry", "25.0"],
+            ["Life Orb", "20.0"],
+        ],
+        moves: [["Draco Meteor", "90.0"]],
+        nature: "Timid",
+        spread: "2/0/0/32/0/32",
     },
     // Mostly played without Mega Evolving.
     Gyarados: {
@@ -431,6 +444,14 @@ it("says when a Mega's only recorded sets mostly belong to other forms", async (
         ),
     );
     assert.match(threats.data.assumptions.join("\n"), /mostly sets that do not become this Mega/);
+});
+
+it("plays a Pokémon unevolved when its top item is a stone most sets do not hold", async () => {
+    const regulation = getRegulation(FORMAT) as RegulationSet;
+    assert.equal(await playedForm("Latios", regulation, env), "Latios");
+    const { data } = await damage({ pokemon: "Latios" }, "Draco Meteor");
+    assert.equal(data.attacker.item, "Haban Berry");
+    assert.match(data.assumptions.join("\n"), /leaving out its Mega Stone/);
 });
 
 it("keeps only the rank of a Mega whose record has no items", () => {
