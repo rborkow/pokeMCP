@@ -82,8 +82,6 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
   KV and D1: the Workers clock does not advance during computation.
 - Momentum needs three monthly snapshots. Regulations last about three months, so a higher
   minimum makes the tool unusable for the regulation being played.
-- Tournament results hold text organizers and players typed. `connector/tournaments.ts` cleans
-  every string and never returns a player's name; keep both.
 - Do not hard-code a regulation as "current". `list_formats` derives each one's status from
   its dates. Legality and calculation tools default to the regulation in effect
   (`getCurrentRegulation`); usage tools default to the newest regulation with published
@@ -114,6 +112,8 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
 - `@smogon/calc` is pinned to an exact version and loaded on first use (it is about 900 KB
   of data for every generation). `matchup.test.ts` pins results worked out by hand, so a
   library change shows up as a failing test. Champions is generation 0 in that library.
+- Tournament results hold text organizers and players typed. `connector/tournaments.ts` cleans
+  every string and never returns a player's name; keep both.
 - After changing a tool, run `bun run generate-tool-docs` (README + apps/docs tools page).
 
 ### MCP Apps views (`connector/views/`)
