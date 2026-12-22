@@ -63,6 +63,32 @@ describe("client classification", () => {
         assert.equal(classifyClient(undefined, undefined), "other");
     });
 
+    it("recognises Muse and Gemini", () => {
+        assert.equal(classifyClient("muse-custom-connector", "Mozilla/5.0"), "muse");
+        assert.equal(classifyClient(null, "muse-custom-connector/1.0"), "muse");
+        assert.equal(classifyClient(null, "Muse-PokeMCP-Client/1.0"), "muse");
+        assert.equal(classifyClient("Gemini", "Google"), "google");
+        // A tool call carries only the User-Agent.
+        assert.equal(classifyClient(null, "Google"), "google");
+    });
+
+    it("sets directories and uptime checks apart from people's assistants", () => {
+        for (const [name, userAgent] of [
+            ["hostedmcp-liveness", "HostedMCPBot/1.0"],
+            ["mcpbeat", "mcpbeat"],
+            ["glimind-probe", "SentinelOracle"],
+            ["codexguild-catalog-review", "node"],
+            [null, "Googlebot/2.1"],
+        ] as [string | null, string][]) {
+            assert.equal(classifyClient(name, userAgent), "monitor", `${name} ${userAgent}`);
+        }
+        // Ordinary clients and an assistant's own check stay where they belong.
+        assert.equal(classifyClient("museum-guide", "node"), "other");
+        assert.equal(classifyClient("coda-agent-runtime", "coda-agent-runtime"), "other");
+        assert.equal(classifyClient("mcp", "python-httpx/0.27.0"), "other");
+        assert.equal(classifyClient("claude-code-health", "node"), "claude");
+    });
+
     it("prefers the client name over the User-Agent", () => {
         assert.equal(classifyClient("openai-mcp", "claude-proxy"), "chatgpt");
     });

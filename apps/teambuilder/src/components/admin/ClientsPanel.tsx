@@ -18,6 +18,9 @@ const CLIENT_LABELS: Record<string, string> = {
     claude: "Claude",
     chatgpt: "ChatGPT",
     codex: "Codex",
+    muse: "Muse",
+    google: "Google (Gemini)",
+    monitor: "Directories and monitors",
     other: "Other clients",
     "": "Not recorded",
 };

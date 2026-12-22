@@ -112,7 +112,7 @@ describe("admin dashboard", () => {
         expect(screen.getByText("typical; slowest 5% above 410ms")).toBeInTheDocument();
         expect(screen.getByText("1.8% of 512, 2 rate-limited")).toBeInTheDocument();
         expect(
-            screen.getByText("from Claude, ChatGPT and Codex; 14 more from crawlers and other clients"),
+            screen.getByText("from Claude, ChatGPT and other assistants; 14 more from crawlers and other clients"),
         ).toBeInTheDocument();
 
         expect(new Set(requested)).toEqual(
