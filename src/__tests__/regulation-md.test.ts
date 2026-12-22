@@ -39,9 +39,9 @@ function envWithLegality(regulation: RegulationSet, pokemon: string[]): Env {
     };
     return {
         POKEMON_STATS: {
-            async get(key: string, type?: string) {
+            async get(key: string, options?: { type?: string }) {
                 if (key !== regulation.legalityKvKey) return null;
-                return type === "json" ? blob : JSON.stringify(blob);
+                return options?.type === "json" ? blob : JSON.stringify(blob);
             },
         },
     } as unknown as Env;

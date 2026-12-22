@@ -50,7 +50,9 @@ export async function loadRegulation(
 
     let blob: unknown;
     try {
-        blob = await env.POKEMON_STATS.get(reg.legalityKvKey, "json");
+        // The list changes a few times per regulation, so keep it at the edge longer than the
+        // default minute. A new upload takes up to this long to show.
+        blob = await env.POKEMON_STATS.get(reg.legalityKvKey, { type: "json", cacheTtl: 900 });
     } catch (e) {
         throw new LegalityNotIngestedError(reg.id, e);
     }

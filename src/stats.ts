@@ -14,6 +14,12 @@ import { getRegulation } from "./regulations/registry.js";
 
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
+// How long a Cloudflare location keeps a stats key before reading it from KV's central
+// store again. The default is a minute, so at this traffic most reads were cold. The data
+// changes weekly at most; an upload, or a key that did not exist before, takes up to this
+// long to show.
+const KV_READ = { type: "json", cacheTtl: 3600 } as const;
+
 // Format indexes are small (info + a usage map) and there is one per regulation.
 const indexCache = new BoundedTtlCache<FormatIndex>(8, CACHE_TTL_MS);
 
@@ -86,7 +92,7 @@ export async function getFormatIndex(format: string, env: Env): Promise<FormatIn
     try {
         const index = (await env.POKEMON_STATS.get(
             `${format}:_index`,
-            "json",
+            KV_READ,
         )) as FormatIndex | null;
         if (index && index.version === 2) {
             indexCache.set(format, index);
@@ -154,7 +160,7 @@ export async function readPokemonStats(
     const read = (async () => {
         const stored = (await env.POKEMON_STATS.get(
             `${format}:${pokemonId}`,
-            "json",
+            KV_READ,
         )) as PokemonStats | null;
         if (!stored?.displayName) return null;
         const stats = megaForms ? normalizeInGameRecord(stored, megaForms) : stored;
