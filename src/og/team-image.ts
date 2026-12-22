@@ -94,7 +94,6 @@ function getFormatName(format: string): string {
  * Build the Satori element tree for a team OG image.
  * Satori uses a React-like element tree but without JSX.
  */
-// biome-ignore lint: Satori element types are loosely defined
 function buildTeamImageElement(sharedTeam: SharedTeam): any {
     const pokemonCards: any[] = sharedTeam.team.map((member) => ({
         type: "div" as const,
