@@ -15,6 +15,7 @@ import {
 import type { MegaForm } from "../regulations/mega-data.js";
 import { REGULATIONS } from "../regulations/registry.js";
 import type { PokemonSpecies } from "../types.js";
+import { canonicalPokemonName, formsWithWords, unknownNameReason } from "./names.js";
 import { closestNames } from "./suggestions.js";
 import { fail, ok, type ToolOutcome } from "./types.js";
 
@@ -60,27 +61,17 @@ export interface ResolvedPokemon {
  * Mega Evolutions as their own entries, including Champions-only Megas the
  * bundled dex lacks, so every tool has to accept those names back.
  */
-/**
- * Two spellings models often use for a Mega: the game's word order ("Mega Charizard Y") and
- * Tatsugiri's Mega without its form. The three Tatsugiri forms Mega Evolve into Pokémon that
- * are the same in battle, so "Tatsugiri-Mega" takes the Curly form, which plain Tatsugiri is.
- */
-export function canonicalMegaName(input: string): string {
-    const trimmed = input.trim();
-    // Only when the rest names a Pokémon and the whole doesn't ("Mega-nium" stays Meganium).
-    const prefixed = /^mega[\s-]+(.+?)(?:[\s-]+([xyz]))?$/i.exec(trimmed);
-    const name =
-        prefixed && findPokemon(prefixed[1]) && !findPokemon(trimmed)
-            ? `${prefixed[1]}-Mega${prefixed[2] ? `-${prefixed[2].toUpperCase()}` : ""}`
-            : trimmed;
-    return toID(name) === "tatsugirimega" ? "Tatsugiri-Curly-Mega" : name;
-}
-
 export function resolvePokemon(raw: string): ResolvedPokemon | undefined {
-    const input = canonicalMegaName(raw);
+    const input = canonicalPokemonName(raw);
     const mega = findMegaForm(input);
     const species = findPokemon(input);
     if (species) return { name: species.name, species, mega, types: species.types };
+    // Tatsugiri's other two forms have no Pokédex entry of their own to describe.
+    const form = getPokemon(input);
+    const formBase = form?.baseSpecies ? findPokemon(form.baseSpecies) : undefined;
+    if (form?.isCosmeticForme && formBase) {
+        return { name: form.name, species: formBase, types: formBase.types };
+    }
 
     if (mega) {
         const base = findPokemon(mega.basePokemon);
@@ -115,6 +106,8 @@ export function isKnownPokemon(input: string): boolean {
 function suggestNames(input: string): string[] {
     const id = toID(input);
     if (id.length < 3) return [];
+    const forms = formsWithWords(input);
+    if (forms.length) return forms.slice(0, 3);
     const names = getAllPokemonNames();
     const starts = names.filter((n) => toID(n).startsWith(id));
     const contains = names.filter((n) => !toID(n).startsWith(id) && toID(n).includes(id));
@@ -149,7 +142,8 @@ function statLine(stats: Record<string, number>): string {
 
 export function lookupPokemon(args: { pokemon: string }): ToolOutcome {
     const resolved = resolvePokemon(args.pokemon);
-    if (!resolved) return fail(pokemonNotFound(args.pokemon), "unknown_pokemon");
+    if (!resolved)
+        return fail(pokemonNotFound(args.pokemon), unknownNameReason("pokemon", args.pokemon));
     const { species, mega } = resolved;
     if (resolved.unknownMega) {
         const known = mega
@@ -283,7 +277,8 @@ function describeSource(sources: string[]): string {
 
 export function validateMoveset(args: { pokemon: string; moves: string[] }): ToolOutcome {
     const resolved = resolvePokemon(args.pokemon);
-    if (!resolved) return fail(pokemonNotFound(args.pokemon), "unknown_pokemon");
+    if (!resolved)
+        return fail(pokemonNotFound(args.pokemon), unknownNameReason("pokemon", args.pokemon));
     // A Mega Evolution knows exactly the moves of its base Pokémon.
     const species = { name: resolved.name };
 
@@ -363,7 +358,9 @@ export function analyzeTeamTypes(args: { team: string[] }): ToolOutcome {
     }
     if (team.length === 0) {
         // A recognised Mega without type data is a gap in our data, not a typo.
-        const reason = notFound.some(isKnownPokemon) ? "data_gap" : "unknown_pokemon";
+        const reason = notFound.some(isKnownPokemon)
+            ? "data_gap"
+            : unknownNameReason("pokemon", notFound[0] ?? "");
         return fail(pokemonNotFound(notFound[0] ?? ""), reason);
     }
 

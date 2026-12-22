@@ -20,7 +20,7 @@ import {
     getDefaultUsageRegulation,
     usageRegulationFor,
 } from "../connector/formats.js";
-import { canonicalMegaName } from "../connector/pokemon.js";
+import { canonicalPokemonName } from "../connector/names.js";
 import { type ConnectorCallInfo, registerConnectorTools } from "../connector/register.js";
 import { listFormats } from "../connector/team.js";
 import { CONNECTOR_INFO, CONNECTOR_INSTRUCTIONS, CONNECTOR_TOOLS } from "../connector/tools.js";
@@ -879,12 +879,12 @@ describe("Mega names in the game's word order", () => {
     });
 
     it("rewrites only names that aren't Pokémon already", () => {
-        assert.equal(canonicalMegaName("Mega Charizard Y"), "Charizard-Mega-Y");
-        assert.equal(canonicalMegaName("Mega Tatsugiri"), "Tatsugiri-Curly-Mega");
-        assert.equal(canonicalMegaName("Tatsugiri-Mega"), "Tatsugiri-Curly-Mega");
-        assert.equal(canonicalMegaName("Mega-nium"), "Mega-nium");
-        assert.equal(canonicalMegaName("Meganium"), "Meganium");
-        assert.equal(canonicalMegaName("Megaman"), "Megaman");
+        assert.equal(canonicalPokemonName("Mega Charizard Y"), "Charizard-Mega-Y");
+        assert.equal(canonicalPokemonName("Mega Tatsugiri"), "Tatsugiri-Curly-Mega");
+        assert.equal(canonicalPokemonName("Tatsugiri-Mega"), "Tatsugiri-Curly-Mega");
+        assert.equal(canonicalPokemonName("Mega-nium"), "Mega-nium");
+        assert.equal(canonicalPokemonName("Meganium"), "Meganium");
+        assert.equal(canonicalPokemonName("Megaman"), "Megaman");
     });
 });
 
@@ -926,6 +926,6 @@ describe("plan_matchup public connector", () => {
             opponent: [set, "Notapokemonatall", ...Array(4).fill(set)],
         });
         assert.match(message, /Notamoveatall/);
-        assert.equal(calls[calls.length - 1].reason, "unknown_name");
+        assert.equal(calls[calls.length - 1].reason, "unknown_move");
     });
 });

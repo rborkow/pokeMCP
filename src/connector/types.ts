@@ -18,8 +18,11 @@ export type ToolOutcome<T = Record<string, unknown>> =
  * Why a tool call failed, recorded with usage (never the arguments). Stored
  * as a string, so add values rather than renaming them.
  *
- * - unknown_pokemon: the name matched no Pokémon, or one outside the battle data
- * - unknown_name: a move, ability, item or nature that doesn't exist
+ * - unknown_pokemon: the name matched no Pokémon
+ * - non_english_name: a name with no Latin letters
+ * - unknown_move, unknown_item, unknown_ability, unknown_nature: no such thing
+ * - not_in_champions: a real Pokémon, move, item or ability the game doesn't have
+ * - unknown_name: any of those four, until December 2026; no longer recorded
  * - invalid_input: well-formed names but impossible values (stat points)
  * - no_usage: the Pokémon exists but the format has no usage data for what was asked
  * - data_gap: the bundled game data lacks the Pokémon's stats or moves
@@ -29,7 +32,12 @@ export type ToolOutcome<T = Record<string, unknown>> =
  */
 export type FailReason =
     | "unknown_pokemon"
-    | "unknown_name"
+    | "non_english_name"
+    | "unknown_move"
+    | "unknown_item"
+    | "unknown_ability"
+    | "unknown_nature"
+    | "not_in_champions"
     | "invalid_input"
     | "no_usage"
     | "data_gap"

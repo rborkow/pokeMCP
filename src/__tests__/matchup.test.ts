@@ -660,7 +660,7 @@ describe("find_counters", () => {
             suggest: false,
         });
         assert.match(unknown.error, /Check the spelling/);
-        assert.equal(counterCalls[counterCalls.length - 1].reason, "unknown_name");
+        assert.equal(counterCalls[counterCalls.length - 1].reason, "unknown_move");
         const absent = await call("find_counters", {
             threat: { pokemon: "Pelipper" },
             format: EMPTY_FORMAT,

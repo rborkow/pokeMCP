@@ -17,7 +17,7 @@ import {
     type SetInput,
     usageSource,
 } from "./matchup.js";
-import { correction } from "./suggestions.js";
+import { resolveNamed } from "./names.js";
 import { fail, ok } from "./types.js";
 
 export const PLAN_SCORE = {
@@ -254,14 +254,9 @@ export async function planMatchup(
             };
         const moves: string[] = [];
         for (const name of names) {
-            const move = gen.moves.get(toID(name));
-            if (!move)
-                return {
-                    ok: false as const,
-                    error: `Unknown move "${name}". Check the spelling.${correction(name, gen.moves)}`,
-                    reason: "unknown_name" as const,
-                };
-            moves.push(move.name);
+            const move = resolveNamed<any>("move", gen.moves, name);
+            if (move.ok === false) return move;
+            moves.push(move.value.name);
         }
         if (!input.moves) filled.push(`moves=${moves.join(", ")}`);
         // Returned rather than pushed: the sets load concurrently, and the notes keep slot order.

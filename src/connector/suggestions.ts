@@ -36,10 +36,16 @@ export function closestNames(input: string, names: Iterable<string>): string[] {
         .map((m) => m.name);
 }
 
+/** Up to three names that have the input as a whole word: "Sitrus" → "Sitrus Berry". */
+function namesContaining(input: string, names: string[]): string[] {
+    const id = toID(input);
+    if (id.length < 3) return [];
+    return names.filter((name) => name.split(/[\s-]+/).some((w) => toID(w) === id)).slice(0, 3);
+}
+
 export function correction(input: string, table: Iterable<{ name: string }>): string {
-    const suggestions = closestNames(
-        input,
-        Array.from(table, (entry) => entry.name),
-    );
+    const names = Array.from(table, (entry) => entry.name);
+    const close = closestNames(input, names);
+    const suggestions = close.length ? close : namesContaining(input, names);
     return suggestions.length ? ` Did you mean ${suggestions.join(", ")}?` : "";
 }

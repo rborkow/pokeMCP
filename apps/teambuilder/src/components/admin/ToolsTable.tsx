@@ -16,6 +16,13 @@ interface ToolsData {
 /** Failure reason codes recorded by the connector (FailReason in src/connector/types.ts). */
 const REASON_LABELS: Record<string, string> = {
     unknown_pokemon: "unknown Pokémon",
+    non_english_name: "name not in English",
+    unknown_move: "unknown move",
+    unknown_item: "unknown item",
+    unknown_ability: "unknown ability",
+    unknown_nature: "unknown nature",
+    not_in_champions: "not in Pokémon Champions",
+    // Recorded until December 2026, before the kinds were told apart.
     unknown_name: "unknown move, item, ability or nature",
     invalid_input: "impossible values",
     no_usage: "no usage data for it",

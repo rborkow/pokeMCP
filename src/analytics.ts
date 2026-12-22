@@ -3,7 +3,8 @@
  * (dataset `pokemcp-analytics`) and read back by the admin API (admin.ts).
  *
  * Nothing here identifies a person, and no tool arguments or results are
- * recorded: only which tool, which format, whether it worked, how long it
+ * recorded: only which tool, which format, whether it worked, the kind of
+ * problem if it did not (such as "unknown_move", never the name), how long it
  * took, and which assistant software made the request.
  *
  * Each event type is one value of `index1`. Column positions are part of the

@@ -72,8 +72,11 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
   a third of the moves actually used on the ladder.
 - Tools accept the Mega names the usage tools report ("Charizard-Mega-Y"), including Megas
   the bundled dex lacks — resolve names with `resolvePokemon()` in `connector/pokemon.ts`.
-  They also take the game's word order ("Mega Charizard Y") and "Tatsugiri-Mega"; anything
-  that reads usage by name goes through `canonicalMegaName()` first, or the lookup misses.
+  They also take the game's word order ("Mega Charizard Y", "Alolan Ninetales") and players'
+  short names ("Landorus-T"). `canonicalPokemonName()` in `connector/names.ts` does this, only
+  when a spelling can mean one Pokémon; anything that reads usage by name goes through it
+  first, or the lookup misses. Look moves, items, abilities and natures up with
+  `resolveNamed()`, which tells a wrong name from a real one that isn't in Champions.
 - A tool that needs several usage records reads them concurrently (`inSlotOrder` keeps the
   first failure in input order). Reading them one after another was most of `plan_matchup`,
   `check_team_threats` and `find_counters`' latency. Usage durations only show waiting on
