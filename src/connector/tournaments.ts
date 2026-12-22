@@ -21,6 +21,8 @@ export const DEFAULT_TEAM_LIMIT = 5;
 export const MAX_TEAM_LIMIT = 15;
 /** Newest events read per regulation: about a month of them, and a few hundred teams. */
 const MAX_EVENTS = 40;
+/** Rows read before sorting by regulation: far more than one regulation's dates have held. */
+const MAX_WINDOW_EVENTS = 1_000;
 const COMMON_LIMIT = 12;
 const DAY_MS = 24 * 60 * 60 * 1_000;
 const EVENT_URL = /^https:\/\/play\.limitlesstcg\.com\/tournament\/[A-Za-z0-9_-]+$/;
@@ -112,9 +114,11 @@ function readTeam(json: string): TeamPokemon[] {
     if (!Array.isArray(slots)) return [];
     return slots.slice(0, 6).flatMap((slot) => {
         // Limitless ids are Showdown-shaped where its display names are not.
-        // resolvePokemon returns an unknown "<Pokémon>-Mega" as typed, so its answer is
-        // cleaned as well.
-        const known = (value: unknown) => cleanText(resolvePokemon(cleanText(value))?.name);
+        // resolvePokemon returns an invented "<Pokémon>-Mega" as typed, so ask isKnownPokemon first.
+        const known = (value: unknown) => {
+            const typed = cleanText(value);
+            return isKnownPokemon(typed) ? resolvePokemon(typed)?.name : undefined;
+        };
         const name = known(slot?.id) || known(slot?.name) || UNRECOGNIZED;
         const moves = Array.isArray(slot?.moves) ? slot.moves : [];
         const item = gameName(slot?.item, itemName);
@@ -159,7 +163,7 @@ async function loadResults(regulation: RegulationSet, env: Env): Promise<Results
             "json_extract(data_json, '$.sourceFormat') AS source_format FROM tournament_event " +
             "WHERE event_date >= ? AND event_date <= ? ORDER BY event_date DESC LIMIT ?",
     )
-        .bind(from, to, MAX_EVENTS * 2)
+        .bind(from, to, MAX_WINDOW_EVENTS)
         .all<EventRow>();
     const events = (rows.results ?? [])
         .filter((row) => {
