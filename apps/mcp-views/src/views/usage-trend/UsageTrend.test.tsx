@@ -5,6 +5,8 @@ import {
     USAGE_TREND_FIXTURE,
     USAGE_TREND_LONG_FIXTURE,
     USAGE_TREND_ONE_FIXTURE,
+    USAGE_TREND_RANK_FIXTURE,
+    USAGE_TREND_RANK_ONE_FIXTURE,
     USAGE_TREND_REGMA_FIXTURE,
 } from "./fixture.js";
 import { isUsageTrendData } from "./types.js";
@@ -15,6 +17,8 @@ const FIXTURES = [
     USAGE_TREND_REGMA_FIXTURE,
     USAGE_TREND_ONE_FIXTURE,
     USAGE_TREND_LONG_FIXTURE,
+    USAGE_TREND_RANK_FIXTURE,
+    USAGE_TREND_RANK_ONE_FIXTURE,
 ];
 
 /** The point labels drawn on the chart, as [value, rank line] pairs. */
@@ -296,6 +300,36 @@ describe("UsageTrend", () => {
         );
         expect(quoted).not.toContain("<script>");
         expect(quoted).toMatch(/aria-label="&quot;>&lt;script>/);
+    });
+});
+
+describe("UsageTrend over in-game ranks", () => {
+    it("shows ranks and never the 0 that stands in for a missing percentage", () => {
+        for (const data of [USAGE_TREND_RANK_FIXTURE, USAGE_TREND_RANK_ONE_FIXTURE]) {
+            const html = render(<UsageTrend data={data} />);
+            expect(html).not.toContain("%");
+            expect(html).not.toContain("<svg");
+            expect(html).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+        }
+    });
+
+    it("says how far the rank moved, and marks the best week in the table", () => {
+        const html = render(<UsageTrend data={USAGE_TREND_RANK_FIXTURE} />);
+        expect(html).toContain(
+            "Incineroar: rank 6 in the week of January 4, up 4 places since December 14, 2026</h1>",
+        );
+        expect(html).toContain("December 14, 2026 to January 4, 2027, weekly");
+        expect(html).toContain("(4 weeks)");
+        expect(html).toMatch(/December 28, 2026<span class="peak-tag"> \(peak\)<\/span>/);
+        expect(html.match(/peak-tag/g)?.length).toBe(1);
+    });
+
+    it("says one week is not a trend yet", () => {
+        const html = render(<UsageTrend data={USAGE_TREND_RANK_ONE_FIXTURE} />);
+        expect(html).toContain("Incineroar: rank 10 in the week of December 14</h1>");
+        expect(html).toContain("only one week of data");
+        expect(html).toContain("(1 week)");
+        expect(html).not.toContain("peak-tag");
     });
 });
 

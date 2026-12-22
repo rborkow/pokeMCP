@@ -43,6 +43,13 @@ const yearOf = (index: number) => Math.floor(index / 12);
 const monthName = (index: number, withYear: boolean) =>
     withYear ? `${MONTHS[index % 12]} ${yearOf(index)}` : MONTHS[index % 12];
 
+/** "December 14, 2026" for a weekly snapshot's date, read from the string like the months. */
+const weekName = (date: string, withYear = true) => {
+    const day = `${MONTHS[Number(date.slice(5, 7)) - 1]} ${Number(date.slice(8, 10))}`;
+    return withYear ? `${day}, ${date.slice(0, 4)}` : day;
+};
+const weeks = (count: number) => `${count} ${count === 1 ? "week" : "weeks"}`;
+
 /**
  * One decimal, except that a usage above zero never reads as "0.0%": the tool
  * rounds to two decimals, so small shares get both.
@@ -108,12 +115,13 @@ export function headline(data: UsageTrendData): string {
         const first = data.points[0];
         const last = data.points[data.points.length - 1];
         const delta = first.rank - last.rank;
-        const now = `${data.pokemon}: rank #${last.rank} (${last.month})`;
+        const now = `${data.pokemon}: rank ${last.rank} in the week of ${weekName(last.month, false)}`;
         if (data.points.length === 1) return now;
-        if (delta === 0) return `${now}, unchanged since ${first.month}`;
+        const since = weekName(first.month, first.month.slice(0, 4) !== last.month.slice(0, 4));
+        if (delta === 0) return `${now}, unchanged since ${since}`;
         const abs = Math.abs(delta);
         const dir = delta > 0 ? "up" : "down";
-        return `${now}, ${dir} ${abs} ${abs === 1 ? "rank" : "ranks"} since ${first.month}`;
+        return `${now}, ${dir} ${abs} ${abs === 1 ? "place" : "places"} since ${since}`;
     }
     const summary = summarise(data);
     const { last, withYear } = summary;
@@ -555,10 +563,17 @@ function RankTrend({ data }: { data: UsageTrendData }) {
             <h1 class="view-title">{headline(data)}</h1>
             <p class="view-subtitle">
                 {regulation && `${regulation} · `}
-                {data.from === data.to ? data.to : `${data.from} to ${data.to}`} (weekly)
+                {data.from === data.to
+                    ? `Week of ${weekName(data.to)}`
+                    : `${weekName(data.from)} to ${weekName(data.to)}, weekly`}
             </p>
+            {points.length === 1 && (
+                <p class="trend-note">
+                    There is only one week of data in this range, so there is no trend to show yet.
+                </p>
+            )}
             <details class="trend-table" open>
-                <summary>Weekly rank history ({points.length} weeks)</summary>
+                <summary>Weekly rank history ({weeks(points.length)})</summary>
                 <table>
                     <thead>
                         <tr>
@@ -570,8 +585,8 @@ function RankTrend({ data }: { data: UsageTrendData }) {
                         {points.map((p, i) => (
                             <tr key={p.month}>
                                 <th scope="row">
-                                    {p.month}
-                                    {i === peakIndex && <span class="peak-tag"> (peak)</span>}
+                                    {weekName(p.month)}
+                                    {points.length > 1 && i === peakIndex && <span class="peak-tag"> (peak)</span>}
                                 </th>
                                 <td>{rankLabel(p.rank)}</td>
                             </tr>
