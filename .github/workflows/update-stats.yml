@@ -60,6 +60,12 @@ jobs:
           path: src/cached-stats/
           retention-days: 30
 
+      # Runs the connector's own tools over the fetched data. If they can't read it, the run
+      # stops here and the last good data stays in place.
+      - name: Check the tools can read the data
+        if: ${{ !inputs.tournaments_only }}
+        run: bun run check-usage smogon
+
       - name: Upload stats to KV
         if: ${{ !inputs.tournaments_only }}
         run: bun run upload-stats

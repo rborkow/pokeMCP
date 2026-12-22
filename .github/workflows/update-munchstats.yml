@@ -59,6 +59,11 @@ jobs:
           path: src/cached-munchstats/
           retention-days: 30
 
+      # Runs the connector's own tools over the fetched data. If they can't read it, the run
+      # stops here and the last good data stays in place.
+      - name: Check the tools can read the data
+        run: bun run check-usage munchstats
+
       - name: Upload MunchStats snapshot to KV
         if: ${{ !inputs.dry_run }}
         run: bun run upload-munchstats

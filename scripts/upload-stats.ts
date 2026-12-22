@@ -23,11 +23,8 @@ import {
     writeFileSync,
 } from "node:fs";
 import { basename, join } from "node:path";
+import { type KvEntry, usageKvEntries } from "./lib/kv-entries.js";
 import { shouldFailRun } from "./lib/stats-run-policy.js";
-
-function toID(text: string): string {
-    return text.toLowerCase().replace(/[^a-z0-9]+/g, "");
-}
 
 const KV_NAMESPACE_ID = process.env.KV_NAMESPACE_ID || "58525ad4ec5c454eb3e1ae7586414483";
 const CACHE_DIR = "src/cached-stats";
@@ -35,9 +32,7 @@ const MIN_FILE_SIZE = 300;
 // wrangler bulk put limit: 10,000 keys or 100MB per call. We batch conservatively.
 const BULK_BATCH_SIZE = 500;
 
-type BulkEntry = { key: string; value: string };
-
-function kvBulkPut(entries: BulkEntry[]): void {
+function kvBulkPut(entries: KvEntry[]): void {
     if (entries.length === 0) return;
 
     const tmpFile = `/tmp/kv-bulk-${Date.now()}.json`;
@@ -104,22 +99,11 @@ function uploadFormat(file: string): "uploaded" | "skipped" {
     );
 
     // 1. Per-Pokemon keys — uploaded FIRST
-    const pokemonEntries: BulkEntry[] = [];
-    for (const name of pokemonNames) {
-        const id = toID(name);
-        const value = { displayName: name, ...pokemonData[name] };
-        pokemonEntries.push({ key: `${format}:${id}`, value: JSON.stringify(value) });
-    }
+    const { pokemon: pokemonEntries, index } = usageKvEntries(format, info, pokemonData);
 
     // 2. Index key — uploaded LAST, only after every Pokemon key is live.
     // If the index went up first and a later batch failed, production would
     // serve a live index referencing per-Pokemon keys that 404.
-    const pokemonUsageMap: Record<string, number> = {};
-    for (const name of pokemonNames) {
-        pokemonUsageMap[name] = pokemonData[name].usage ?? 0;
-    }
-    const index = { info, pokemon: pokemonUsageMap, version: 2 };
-    const indexEntry: BulkEntry = { key: `${format}:_index`, value: JSON.stringify(index) };
 
     // Upload Pokemon batches first
     const totalBatches = Math.ceil(pokemonEntries.length / BULK_BATCH_SIZE);
@@ -132,7 +116,7 @@ function uploadFormat(file: string): "uploaded" | "skipped" {
 
     // Then the index, in its own final put
     console.log("  Uploading index (last)...");
-    kvBulkPut([indexEntry]);
+    kvBulkPut([index]);
 
     console.log(`  Done: ${pokemonEntries.length + 1} keys uploaded for ${format}`);
     return "uploaded";

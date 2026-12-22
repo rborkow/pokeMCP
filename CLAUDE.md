@@ -50,7 +50,7 @@ bun run format
 # Local development server
 bun run dev
 
-# Deploy to production — prefer CI/CD: merging to main triggers Cloudflare Workers Builds
+# Deploy to production — prefer CI/CD: merge to main, then approve the deploy run
 bun run deploy:production
 ```
 
@@ -80,6 +80,11 @@ bun run upload-stats
 > keys it writes (`{format}:_index` + `{format}:{pokemonid}`). Putting a whole
 > stats JSON under a bare format key (e.g. `"gen9ou"`) stores data the server
 > never reads.
+
+Before an upload, `bun run check-usage smogon` (or `munchstats`) runs the connector's own tools
+over the fetched files and exits non-zero if they can't read them. Both workflows run it, so a
+source that changes its format stops the run and the last good data stays live. A warning names
+single new Pokémon, items or moves the bundled data doesn't have yet.
 
 **Update Schedule:**
 
@@ -206,8 +211,8 @@ See [`src/CLAUDE.md`](src/CLAUDE.md) for KV data structures, vector metadata, er
 
 ## CI/CD Pipeline
 
-Cloudflare owns all production deploys. GitHub Actions runs PR build verification, the Claude
-security review, and the monthly stats refresh. `scripts/github/apply-review-settings.sh`
+GitHub Actions runs PR build verification, production deploys of both Workers, the Claude
+security review, and the stats refreshes. `scripts/github/apply-review-settings.sh`
 protects `main` with a ruleset (changes land through PRs, and the three `build.yml` jobs must
 pass). Once it has been run, nothing pushes to `main` directly, workflows included.
 
@@ -215,29 +220,27 @@ pass). Once it has been run, nothing pushes to `main` directly, workflows includ
 
 | Workflow               | Trigger                 | Purpose                                                    |
 | ---------------------- | ----------------------- | ---------------------------------------------------------- |
-| `build.yml`            | Pull requests           | Build verification (worker dry-run, teambuilder, docs, MCP Apps views) |
+| `build.yml`            | Pull requests, `main`   | Build verification (worker dry-run, teambuilder, docs, MCP Apps views) |
 | `update-stats.yml`     | Monthly (5th) or manual | Fetch Smogon stats into KV/D1, open the report review PR and dispatch its checks |
 | `update-munchstats.yml` | Weekly (Tuesday) or manual | Fetch MunchStats' in-game Champions rankings into KV/D1 (waits for `production` approval) |
 | `security-review.yml`  | PRs touching sensitive paths | Claude security review, posted as PR comments (advisory) |
-| `deploy.yml`           | Manual (choice input)   | Manual deploy of worker/teambuilder/docs (`--env production`) |
+| `deploy.yml`           | Called by `build.yml` on `main`, or manual | Deploy worker and teambuilder, after approval |
 | `backfill-history.yml` | Manual                  | Backfill D1 meta-history from Smogon archives              |
-
-**Cloudflare Deploy Projects:**
-
-| Project                       | Surface         | Deploy on push to `main`                  |
-| ----------------------------- | --------------- | ----------------------------------------- |
-| Workers Builds `pokemon-mcp-production`   | MCP Worker      | `bunx wrangler deploy --env production`   |
-| Workers Builds `pokemcp-teambuilder`      | Teambuilder UI  | `bun run pages:build && bunx wrangler deploy --config wrangler.toml` |
-| Pages Git integration                     | Documentation   | `bun run build` in `apps/docs/`           |
 
 **Deployment Flow:**
 
 1. Push changes to a feature branch
 2. Create PR → triggers `build.yml` checks (bun install + lint/build/dry-run)
-3. Merge to main → Cloudflare Workers Builds / Pages pick up the push and redeploy:
+3. Merge to main → `build.yml` runs again on `main`, then calls `deploy.yml`, which waits for
+   approval of the `production` environment. **Nothing is live until that run is approved**, and
+   a later merge queues behind it
+4. Once approved, it deploys the Workers in order:
    - MCP Worker → https://api.pokemcp.com
    - Teambuilder → https://www.pokemcp.com
-   - Documentation → https://docs.pokemcp.com
+
+The documentation site (https://docs.pokemcp.com) is built by Cloudflare Pages from its own Git
+integration, with `bun run build` in `apps/docs/`. Workers Builds stays disconnected, so the two
+don't deploy over each other (`docs/RELAUNCH_RUNBOOK.md`).
 
 **Required GitHub Secrets (for `build.yml` and `update-stats.yml`):**
 
@@ -278,7 +281,7 @@ client to `https://api.pokemcp.com/mcp` and call a tool; the tools are read-only
    start empty, so stats and trend tools return their "unavailable" errors until
    seeded with `wrangler kv bulk put --local` / `wrangler d1 execute --local`.
 3. Create a PR - CI will verify builds pass
-4. After merge, Cloudflare Workers Builds redeploys automatically
+4. After merge, approve the production deploy run
 
 ### Team Builder Testing
 
