@@ -34,6 +34,7 @@ It needs no account and takes no personal information. It is listed in [Claude's
 | `plan_matchup` | Plan a six-versus-six matchup |
 | `find_counters` | Find answers to one threat |
 | `check_team_threats` | Check a team against the most-used Pokémon |
+| `get_tournament_teams` | Find top-cut tournament teams |
 <!-- AUTOGEN:TOOLS:END -->
 
 The tools live in `src/connector/`; run `bun run generate-tool-docs` after changing them. They cover Pokémon Champions regulations only. The legacy `/sse` and `/api/tools` endpoints stay retired and return `410 Gone`.

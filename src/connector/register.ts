@@ -1,5 +1,5 @@
 import type { McpServer } from "@modelcontextprotocol/server";
-import { CONNECTOR_TOOLS } from "./tools.js";
+import { connectorTools } from "./tools.js";
 import type { FailReason, ToolOutcome } from "./types.js";
 import { registerViews, viewsEnabled, viewToolMeta } from "./views/index.js";
 
@@ -40,7 +40,7 @@ export function registerConnectorTools(
     const withViews = viewsEnabled(env);
     if (withViews) registerViews(server);
 
-    for (const tool of CONNECTOR_TOOLS) {
+    for (const tool of connectorTools(env)) {
         server.registerTool(
             tool.name,
             {

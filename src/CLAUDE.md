@@ -10,7 +10,7 @@ It calls no AI model.
 
 ## The connector (`connector/`)
 
-17 read-only tools, no auth, Champions regulations only. It is intended for the Claude and
+18 read-only tools, no auth, Champions regulations only. It is intended for the Claude and
 ChatGPT directories, so tool names, descriptions, annotations and output schemas are a
 published contract.
 
@@ -26,6 +26,8 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
 │                         meta-history.ts computations)
 ├── connector/matchup.ts  calculate_damage, compare_speed, check_team_threats
 │                         (@smogon/calc in Champions mode + KV usage for default sets)
+├── connector/tournaments.ts  get_tournament_teams (D1). The `TOURNAMENT_TOOL`
+│                         variable set to "off" withdraws it
 ├── connector/formats.ts  `format` = a regulation id; defaults: regulation in effect / newest with stats
 └── connector/views/      MCP Apps views: `ui://` resources + `_meta.ui` on tools that have one
                           (view-html.ts is generated from apps/mcp-views)
@@ -115,6 +117,8 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
 - `@smogon/calc` is pinned to an exact version and loaded on first use (it is about 900 KB
   of data for every generation). `matchup.test.ts` pins results worked out by hand, so a
   library change shows up as a failing test. Champions is generation 0 in that library.
+- Tournament results hold text organizers and players typed. `connector/tournaments.ts` returns
+  only game terms it recognizes, quotes the event's name, and never returns a player's; keep all three.
 - After changing a tool, run `bun run generate-tool-docs` (README + apps/docs tools page).
 
 ### MCP Apps views (`connector/views/`)
