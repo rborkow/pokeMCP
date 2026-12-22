@@ -63,7 +63,7 @@
     },
     "dependencies": {
         "@modelcontextprotocol/ext-apps": "2.0.4",
-        "@modelcontextprotocol/server": "^2.4.0",
+        "@modelcontextprotocol/server": "^2.6.0",
         "@resvg/resvg-wasm": "^2.6.2",
         "@smogon/calc": "0.12.0",
         "mimetext": "^3.0.28",
@@ -73,9 +73,9 @@
     },
     "devDependencies": {
         "@biomejs/biome": "^2.3.8",
-        "@modelcontextprotocol/client": "^2.4.0",
-        "@types/node": "^24.10.2",
-        "tsx": "^4.19.2",
+        "@modelcontextprotocol/client": "^2.6.0",
+        "@types/node": "^24.19.5",
+        "tsx": "^4.23.16",
         "typescript": "5.9.3",
         "wrangler": "4.110.0"
     }
