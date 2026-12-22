@@ -34,6 +34,7 @@ const KINDS = [
     ["Moves", "moves"],
     ["Abilities", "abilities"],
 ] as const;
+const PARTS = ["Abilities", "Items", "Moves", "Spreads"] as const;
 /** Smogon's entries for an empty slot. */
 const EMPTY = new Set(["", "nothing", "noability", "noitem"]);
 
@@ -82,14 +83,22 @@ export async function checkUsage(
         Moves: new Set<string>(),
         Abilities: new Set<string>(),
     };
+    const unreadable: string[] = [];
+    const partial: string[] = [];
     for (const name of names) {
         const stats = await getPokemonStats(name, prefix, env);
+        if (!stats) unreadable.push(name);
+        // A record with none of the parts is fine: in-game sets cover only the most used Pokémon.
+        const parts = PARTS.filter((part) => Object.keys(stats?.[part] ?? {}).length);
+        if (parts.length && parts.length < PARTS.length) partial.push(name);
         for (const [field] of KINDS) {
             for (const [id, weight] of Object.entries(stats?.[field] ?? {})) {
                 if (weight > 0 && !EMPTY.has(id)) seen[field].add(id);
             }
         }
     }
+    report(unreadable, names.length, "records can't be read");
+    report(partial, names.length, "records have only part of a set");
     for (const [field, table] of KINDS) {
         const ids = [...seen[field]];
         if (!ids.length) {

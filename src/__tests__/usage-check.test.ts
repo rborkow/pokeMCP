@@ -126,6 +126,21 @@ describe("the check on fetched statistics", () => {
     });
 });
 
+describe("the check on Pokémon below the most used", () => {
+    it("notices records that lost part of their set, and accepts ones with none", async () => {
+        mock.restoreAll();
+        mock.method(Date, "now", () => 4_000_000_000_000);
+        const { Spreads: _, ...rest } = SET;
+        const { problems, warnings } = await checkInGame({
+            ...inGame(),
+            Pikachu: { displayName: "Pikachu", rank: 25, usage: 0, ...rest },
+            Ditto: { displayName: "Ditto", rank: 26, usage: 0 },
+        });
+        assert.deepEqual(problems, []);
+        assert.ok(warnings.some((w) => /records have only part of a set: Pikachu$/.test(w)));
+    });
+});
+
 describe("usageKvEntries", () => {
     it("writes one key per Pokémon and an index, with ranks only for rank data", () => {
         const { pokemon, index } = usageKvEntries(IN_GAME_KEY, { usageKind: "rank" }, inGame());

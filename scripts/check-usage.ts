@@ -3,6 +3,9 @@
  * uploaded (see lib/usage-check.ts). Exits non-zero when the tools can't read
  * them, which stops the workflow and leaves the last good data in place.
  *
+ * Only Champions regulations are checked. fetch-stats also collects other formats, but the
+ * connector never reads those.
+ *
  * Usage:
  *   bun run check-usage munchstats   # src/cached-munchstats/, before upload-munchstats
  *   bun run check-usage smogon       # Champions formats in src/cached-stats/, before upload-stats
