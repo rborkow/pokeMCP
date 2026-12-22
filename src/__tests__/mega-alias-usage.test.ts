@@ -14,7 +14,9 @@ import { checkTeamThreats } from "../connector/matchup.js";
 import { getUsageTrend } from "../connector/trends.js";
 import { statsKeyFor } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
+import { useInGameUsage } from "./helpers/in-game-usage.js";
 
+useInGameUsage(getCurrentRegulation());
 const STATS_FORMAT = statsKeyFor(
     usageRegulationFor(getCurrentRegulation()) as RegulationSet,
 ) as string;
@@ -82,7 +84,7 @@ describe("Mega names in the game's word order, in usage looked up by name", () =
         assert.equal(outcome.ok, true, outcome.ok === false ? outcome.message : "");
         if (outcome.ok) {
             assert.equal(outcome.data.threats[0].usagePercent, null);
-            assert.equal(outcome.data.threats[0].rank, 14);
+            assert.match((outcome.data.assumptions as string[]).join("\n"), /Charizard-Mega-Y #14/);
         }
     });
 

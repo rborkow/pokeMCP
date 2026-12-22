@@ -20,12 +20,14 @@ import { type ConnectorCallInfo, registerConnectorTools } from "../connector/reg
 import { CONNECTOR_INFO } from "../connector/tools.js";
 import { getRegulation, listRegulationIds, statsKeyFor } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
+import { useInGameUsage } from "./helpers/in-game-usage.js";
 
 // Usage data lives where the default regulation reads it: its own statistics,
 // or an earlier regulation's while it has none. A regulation with neither is
 // left empty for the "no usage data" cases: the usage cache is shared across
 // the file, so those cases must not reuse a format that has data.
 const REG = getCurrentRegulation();
+useInGameUsage(REG);
 const STATS_FORMAT = statsKeyFor(usageRegulationFor(REG) as RegulationSet) as string;
 const EMPTY_FORMAT = listRegulationIds().find(
     (id) => id !== REG.id && statsKeyFor(getRegulation(id) as RegulationSet) !== STATS_FORMAT,

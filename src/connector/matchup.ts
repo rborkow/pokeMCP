@@ -26,9 +26,9 @@ import { statsKeyFor } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
 import {
     getFormatIndex,
-    getPokemonStats,
     type PokemonStats,
     rankedPokemonEntries,
+    readPokemonStats,
 } from "../stats.js";
 import {
     CALC_ENTRY_BOOSTS,
@@ -334,10 +334,19 @@ export async function loadTypical(
     const { statsId } = usageSource(regulation);
     if (!statsId || !env?.POKEMON_STATS) return null;
     const statsName = canonicalMegaName(name);
-    const key = `${statsId}:${toId(statsName)}`;
+    // The set's wording and fallback depend on the regulation asked about, not only its source.
+    const key = `${regulation.id}:${statsId}:${toId(statsName)}`;
     const cached = typicalSets.get(key);
     if (cached) return cached;
-    const typical = await readTypical(statsName, statsId, regulation, env);
+    let typical: TypicalSet | null;
+    try {
+        typical = await readTypical(statsName, statsId, regulation, env);
+    } catch (e) {
+        // A failed read is not a missing record. Falling back to an earlier regulation
+        // here would cache its set and report that this one has none.
+        console.error(`Error reading the typical set for ${key}:`, e);
+        return null;
+    }
     if (typical) typicalSets.set(key, typical);
     return typical;
 }
@@ -349,9 +358,9 @@ async function readTypical(
     env: Env,
 ): Promise<TypicalSet | null> {
     const source = usageSource(regulation);
-    const usage = await getPokemonStats(name, statsId, env);
+    const usage = await readPokemonStats(name, statsId, env);
     const recorded = Boolean(usage?.Spreads || usage?.Moves);
-    if (usage && recorded && usage.megaShare?.mainMega !== false) {
+    if (usage && recorded && (!usage.megaShare || usage.megaShare.mostSets)) {
         const shared = usage.megaShare
             ? `, where the game counts ${usage.megaShare.base} and its Mega Evolutions together`
             : "";
@@ -363,7 +372,7 @@ async function readTypical(
     // own sets for it are the better estimate.
     const earlier = smogonRegulationFor(regulation);
     if (earlier?.showdownFormatId && earlier.showdownFormatId !== statsId) {
-        const older = await getPokemonStats(name, earlier.showdownFormatId, env);
+        const older = await readPokemonStats(name, earlier.showdownFormatId, env);
         if (older) {
             const why = `because ${regulation.shortLabel} has no sets for it`;
             return summarize(older, `${earlier.shortLabel} usage, ${why}`, true);
@@ -1184,6 +1193,12 @@ export function inGameRank(ranks: Record<string, number>, name: string): number 
     return Object.entries(ranks).find(([ranked]) => toId(ranked) === id)?.[1];
 }
 
+/** The assumption that carries in-game ranks, which have no usage percentage. */
+export function describeRanks(ranks: ReadonlyMap<string, number>): string {
+    const list = [...ranks].map(([name, rank]) => `${name} #${rank}`).join(", ");
+    return `in-game usage ranks (the game publishes no percentages): ${list}`;
+}
+
 function failure(error: string, reason: Failure["reason"]): Failure {
     return { ok: false, error, reason };
 }
@@ -1306,6 +1321,9 @@ export async function checkTeamThreats(
         }),
     );
     const threats = [];
+    // Ranks go in the text and assumptions, not as a new field: clients check results
+    // against a tool schema they may have cached, whose rows allow no extra fields.
+    const threatRanks = new Map<string, number>();
     for (const [position, set] of threatSets.entries()) {
         if (set.ok === false) return fail(set.error, set.reason);
         const { pokemon, echo, typical } = set.value;
@@ -1313,6 +1331,7 @@ export async function checkTeamThreats(
         const speed = getFinalSpeed(gen, pokemon, field, side) as number;
         const self = fighter(set.value, moves);
         const rank = ranks ? inGameRank(ranks, threatNames[position]) : undefined;
+        if (rank) threatRanks.set(echo.pokemon, rank);
         if (typical?.borrowed) assumptions.push(`${echo.pokemon}: set from ${typical.from}`);
         threats.push({
             pokemon: echo.pokemon,
@@ -1320,7 +1339,6 @@ export async function checkTeamThreats(
             usagePercent: ranks
                 ? null
                 : (usagePercent.get(toId(canonicalMegaName(threatNames[position]))) ?? null),
-            ...(rank ? { rank } : {}),
             set: describeSpread(echo.nature, echo.statPoints),
             ability: echo.ability,
             item: echo.item,
@@ -1333,6 +1351,7 @@ export async function checkTeamThreats(
             hasUsageData: !!typical,
         });
     }
+    if (threatRanks.size) assumptions.push(describeRanks(threatRanks));
     assumptions.push(
         `each threat uses its most common spread, ability, item and attacks in ${threatSource.label} usage${threatSource.note}`,
     );
@@ -1349,7 +1368,7 @@ export async function checkTeamThreats(
         `Team speeds: ${team.map((m) => `${m.name} ${m.speed}`).join(", ")}`,
         "",
         ...threats.flatMap((threat) => [
-            `**${threat.pokemon}**${threat.usagePercent !== null ? ` (${threat.usagePercent}% usage)` : threat.rank ? ` (#${threat.rank} in-game)` : ""} — ` +
+            `**${threat.pokemon}**${threat.usagePercent !== null ? ` (${threat.usagePercent}% usage)` : threatRanks.has(threat.pokemon) ? ` (#${threatRanks.get(threat.pokemon)} in-game)` : ""} — ` +
                 `speed ${threat.speed}; ${threat.set}; ${threat.ability || "no ability data"}; ${threat.item ?? "no item"}`,
             `- Your best hit: ${hitText(threat.bestAnswer, (hit) => hit.attacker)}`,
             `- Its best hit: ${hitText(threat.biggestRisk, (hit) => `into ${hit.defender},`)}`,

@@ -9,6 +9,7 @@ import {
     bestHit,
     buildField,
     commonAttacks,
+    describeRanks,
     fighter,
     type Hit,
     inGameRank,
@@ -195,10 +196,8 @@ export async function findCounters(
         RANK[a.verdict] - RANK[b.verdict] ||
         b.margin - a.margin ||
         a.pokemon.localeCompare(b.pokemon);
-    const suggestions: (ReturnType<typeof evaluate> & {
-        usagePercent: number;
-        rank?: number;
-    })[] = [];
+    const suggestions: (ReturnType<typeof evaluate> & { usagePercent: number })[] = [];
+    const inGameRanks = new Map<string, number>();
     if (!team.some((row) => RANK[row.verdict] <= RANK.Check) && args.suggest !== false) {
         const source = usageSource(regulation);
         const [index, legal] = await Promise.all([
@@ -250,11 +249,8 @@ export async function findCounters(
             const row = evaluate(member.value);
             if (RANK[row.verdict] <= RANK.Check) {
                 const place = ranks ? inGameRank(ranks, name) : undefined;
-                suggestions.push({
-                    ...row,
-                    usagePercent: round2(usage * 100),
-                    ...(place ? { rank: place } : {}),
-                });
+                if (place) inGameRanks.set(row.pokemon, place);
+                suggestions.push({ ...row, usagePercent: round2(usage * 100) });
                 assumptions.push(...member.value.notes);
             }
         }
@@ -269,6 +265,15 @@ export async function findCounters(
             }
         }
         suggestions.splice(args.limit ?? DEFAULT_COUNTER_LIMIT);
+        const shown = new Map(
+            suggestions.flatMap(({ pokemon }) => {
+                const place = inGameRanks.get(pokemon);
+                return place ? [[pokemon, place] as const] : [];
+            }),
+        );
+        if (shown.size) {
+            assumptions.push(`${describeRanks(shown)}; usagePercent 0 means unknown`);
+        }
         assumptions.push(
             `suggestions search only the top ${MAX_COUNTER_CANDIDATES} usage entries, legal species not on the team, one form per species; independently most common set components may not co-occur`,
         );
@@ -307,7 +312,9 @@ export async function findCounters(
             "Suggestions:",
             ...suggestions.flatMap((row) => [
                 ...rowText(row),
-                row.rank ? `In-game rank: #${row.rank}` : `Usage: ${row.usagePercent}%`,
+                inGameRanks.has(row.pokemon)
+                    ? `In-game rank: #${inGameRanks.get(row.pokemon)}`
+                    : `Usage: ${row.usagePercent}%`,
             ]),
             ...(suggestions.length ? [] : ["None."]),
             "Assumed:",

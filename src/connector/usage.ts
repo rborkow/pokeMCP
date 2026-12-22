@@ -247,7 +247,7 @@ function inGameNotes(stats: PokemonStats, regulation: RegulationSet): string[] {
         notes.push(
             `The game records ${mega.base} together with its Mega Evolutions: ` +
                 `${round2(mega.stonePercent)}% of its sets hold this Mega's stone, and the rank, ` +
-                `moves and spreads cover all of them.${mega.mainMega ? "" : " Most of them are another form."}`,
+                `moves and spreads cover all of them.${mega.mostSets ? "" : " Most of them are another form."}`,
         );
     }
     if (stats.Spreads) {
@@ -348,6 +348,13 @@ export async function getTeammates(
         return usageResult(data, text, args.format, [
             "Source: in-game rankings captured by MunchStats. Teammates are in order; the game " +
                 "publishes no percentages, so percent is 0 and means unknown.",
+            ...(stats.megaShare
+                ? [
+                      `The game counts ${stats.megaShare.base} and its Mega Evolutions together, so ` +
+                          `these are the teammates of all of them. ${round2(stats.megaShare.stonePercent)}% ` +
+                          "of its sets hold this Mega's stone.",
+                  ]
+                : []),
         ]);
     }
 

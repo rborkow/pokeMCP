@@ -25,8 +25,8 @@ export interface MegaShare {
     base: string;
     /** Percentage of its sets that hold this Mega's stone. */
     stonePercent: number;
-    /** False when another of its Mega Stones is more common, so the sets mostly describe that one. */
-    mainMega: boolean;
+    /** Whether most of its sets hold the stone. If not, the moves and spreads mostly describe other forms. */
+    mostSets: boolean;
 }
 
 // Megas the game ranks under a name other than their `basePokemon`.
@@ -112,22 +112,18 @@ export function normalizeInGameRecord(
  * A Mega Evolution's own record, taken from the normalized record it shares
  * with its base Pokémon. Null when sets are recorded and none holds its stone.
  */
-export function megaRecord(
-    base: PokemonStats,
-    form: MegaForm,
-    forms: readonly MegaForm[],
-): PokemonStats | null {
+export function megaRecord(base: PokemonStats, form: MegaForm): PokemonStats | null {
     const { Abilities: _, Items: items, ...rest } = base;
     // Ranked too low for its sets to be collected: the rank is all there is.
     if (!items) return { ...rest, displayName: form.megaName };
     const stone = toID(form.megaStone);
     const stonePercent = items[stone] ?? 0;
     if (stonePercent <= 0) return null;
-    // Charizard has two Megas, for example: Charizardite Y 96%, Charizardite X 3%.
-    const mainMega = !forms.some(
-        (f) => f.basePokemon === form.basePokemon && (items[toID(f.megaStone)] ?? 0) > stonePercent,
-    );
-    const share: MegaShare = { base: base.displayName, stonePercent, mainMega };
+    const share: MegaShare = {
+        base: base.displayName,
+        stonePercent,
+        mostSets: stonePercent >= 50,
+    };
     return {
         ...rest,
         displayName: form.megaName,

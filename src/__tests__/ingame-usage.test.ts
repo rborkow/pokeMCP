@@ -11,14 +11,23 @@ import {
     type MunchstatsApiResponse,
     normalizeMunchstatsSnapshot,
 } from "../../scripts/lib/munchstats.js";
-import { calculateDamage, checkTeamThreats } from "../connector/matchup.js";
+import { findCounters } from "../connector/counters.js";
+import { calculateDamage, checkTeamThreats, loadTypical } from "../connector/matchup.js";
 import { validateTeam } from "../connector/team.js";
-import { getChecksAndCounters, getPokemonUsage, getTopUsage } from "../connector/usage.js";
+import {
+    getChecksAndCounters,
+    getPokemonUsage,
+    getTeammates,
+    getTopUsage,
+} from "../connector/usage.js";
 import { getAbility, getPokemon, toID } from "../data-loader.js";
 import { getRegulation } from "../regulations/registry.js";
+import type { RegulationSet } from "../regulations/types.js";
+import { useInGameUsage } from "./helpers/in-game-usage.js";
 
 const FORMAT = "champions-regmd";
 const EARLIER = "champions-regmc";
+useInGameUsage(getRegulation(FORMAT) as RegulationSet);
 const EARLIER_KEY = getRegulation(EARLIER)?.showdownFormatId as string;
 
 type List = [string, string][];
@@ -37,6 +46,8 @@ const NAMES = [
     "Kingambit",
     "Garchomp",
     "Volcarona",
+    "Gyarados",
+    "Sneasler",
 ];
 const DETAILS: Record<string, Detail> = {
     Incineroar: {
@@ -72,6 +83,24 @@ const DETAILS: Record<string, Detail> = {
         ],
         nature: "Timid",
         spread: "2/0/0/32/0/32",
+    },
+    // Mostly played without Mega Evolving.
+    Gyarados: {
+        abilities: [["Intimidate", "95.0"]],
+        items: [
+            ["Sitrus Berry", "70.0"],
+            ["Gyaradosite", "10.0"],
+        ],
+        moves: [["Waterfall", "90.0"]],
+        nature: "Careful",
+        spread: "32/2/0/0/32/0",
+    },
+    Sneasler: {
+        abilities: [["Unburden", "80.0"]],
+        items: [["White Herb", "60.0"]],
+        moves: [["Close Combat", "99.0"]],
+        nature: "Jolly",
+        spread: "2/32/0/0/0/32",
     },
     // Its own stone is misread as another species'.
     Latias: {
@@ -122,6 +151,7 @@ const snapshot = normalizeMunchstatsSnapshot({
                 moves_list: d.moves,
                 natures_list: [[d.nature, "80.0"]],
                 spreads_list: [[d.spread, "40.0"]],
+                teammates_list: [["Garchomp", "#1"]],
             } as unknown as MunchstatsApiResponse,
         ]),
     ),
@@ -167,6 +197,22 @@ kv.set(`${EARLIER_KEY}:charizardmegax`, {
     Moves: { flareblitz: 100 },
     Spreads: { "Jolly:2/32/0/0/0/32": 100 },
 });
+kv.set(`${EARLIER_KEY}:gyaradosmega`, {
+    displayName: "Gyarados-Mega",
+    usage: 0.01,
+    Abilities: { moldbreaker: 100 },
+    Items: { gyaradosite: 100 },
+    Moves: { waterfall: 100 },
+    Spreads: { "Adamant:2/32/0/0/0/32": 100 },
+});
+kv.set(`${EARLIER_KEY}:sneasler`, {
+    displayName: "Sneasler",
+    usage: 0.2,
+    Abilities: { poisontouch: 100 },
+    Items: { focussash: 100 },
+    Moves: { direclaw: 100 },
+    Spreads: { "Adamant:2/32/0/0/0/32": 100 },
+});
 const legality = getRegulation(FORMAT)?.legalityKvKey as string;
 kv.set(legality, {
     regulationId: FORMAT,
@@ -205,6 +251,25 @@ const damage = (attacker: object, move: string) =>
         ),
     );
 
+// First, before another test caches the set.
+it("does not borrow or cache an earlier set when reading the current one fails", async () => {
+    let failing = true;
+    const flaky = {
+        POKEMON_STATS: {
+            get: async (key: string) => {
+                if (failing && key === `munchstats:${FORMAT}:sneasler`) throw new Error("boom");
+                return kv.get(key) ?? null;
+            },
+        },
+    } as unknown as Env;
+    const regulation = getRegulation(FORMAT) as RegulationSet;
+    assert.equal(await loadTypical("Sneasler", regulation, flaky), null);
+    failing = false;
+    const typical = await loadTypical("Sneasler", regulation, flaky);
+    assert.equal(typical?.borrowed, false);
+    assert.equal(typical?.spread?.nature, "Jolly");
+});
+
 describe("default sets from in-game data", () => {
     it("reads abilities, items and spreads recorded by display name", async () => {
         const { data } = await damage({ pokemon: "Incineroar" }, "Flare Blitz");
@@ -234,6 +299,12 @@ describe("default sets from in-game data", () => {
         assert.match(data.assumptions.join("\n"), /M-C usage, because .*M-D has no sets for it/);
     });
 
+    it("does the same for an only Mega that most of its sets do not become", async () => {
+        const { data } = await damage({ pokemon: "Gyarados-Mega" }, "Waterfall");
+        assert.equal(data.attacker.nature, "Adamant");
+        assert.match(data.assumptions.join("\n"), /M-C usage, because/);
+    });
+
     it("takes a set from the earlier regulation when the Pokémon ranks too low for one", async () => {
         const { data } = await damage({ pokemon: "Volcarona" }, "Heat Wave");
         assert.equal(data.attacker.nature, "Modest");
@@ -259,19 +330,43 @@ describe("default sets from in-game data", () => {
             ),
         );
         assert.deepEqual(
-            data.threats.map((t: { pokemon: string; rank: number }) => [t.pokemon, t.rank]),
-            [
-                ["Incineroar", 1],
-                ["Charizard-Mega-Y", 2],
-                ["Latias-Mega", 3],
-                ["Froslass-Mega", 4],
-                ["Kingambit", 5],
-            ],
+            data.threats.map((t: { pokemon: string }) => t.pokemon),
+            ["Incineroar", "Charizard-Mega-Y", "Latias-Mega", "Froslass-Mega", "Kingambit"],
         );
+        // A new field would break clients that validate rows against a cached schema.
+        assert.ok(data.threats.every((t: object) => !("rank" in t)));
+        assert.match(data.assumptions.join("\n"), /Incineroar #1, Charizard-Mega-Y #2/);
         for (const threat of data.threats) assert.equal(threat.usagePercent, null);
         assert.match(text, /#2 in-game/);
         assert.doesNotMatch(text, /0% usage/);
     });
+});
+
+it("find_counters suggests played forms with their in-game ranks", async () => {
+    const { data, text } = await run(
+        findCounters(
+            {
+                threat: {
+                    pokemon: "Garchomp",
+                    nature: "Jolly",
+                    statPoints: {},
+                    moves: ["Earthquake"],
+                    item: "none",
+                    ability: "Rough Skin",
+                },
+                format: FORMAT,
+            } as never,
+            env,
+        ),
+    );
+    assert.ok(data.suggestions.length > 0);
+    assert.ok(data.suggestions.every((row: object) => !("rank" in row)));
+    assert.match(
+        data.assumptions.join("\n"),
+        /in-game usage ranks .*#\d+; usagePercent 0 means unknown/,
+    );
+    assert.match(text, /In-game rank: #\d+/);
+    assert.doesNotMatch(text, /Usage: 0%/);
 });
 
 describe("usage tools over in-game data", () => {
@@ -287,6 +382,13 @@ describe("usage tools over in-game data", () => {
     it("reads a misread Mega Stone as the holder's own", async () => {
         const { data } = await run(getPokemonUsage({ pokemon: "Latias", format: FORMAT }, env));
         assert.deepEqual(data.items[0], { name: "Latiasite", percent: 59 });
+    });
+
+    it("says a Mega Evolution's teammates are its base Pokémon's too", async () => {
+        const { data } = await run(
+            getTeammates({ pokemon: "Charizard-Mega-X", format: FORMAT }, env),
+        );
+        assert.match(data.notice, /teammates of all of them\. 3% of its sets/);
     });
 
     it("explains that a rank is not a percentage", async () => {

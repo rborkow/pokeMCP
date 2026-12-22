@@ -27,6 +27,7 @@ import { CONNECTOR_INFO, CONNECTOR_INSTRUCTIONS, CONNECTOR_TOOLS } from "../conn
 import { getFullLearnset, getPokemonLearnset } from "../data-loader.js";
 import { getRegulation, listRegulationIds, statsKeyFor } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
+import { useInGameUsage } from "./helpers/in-game-usage.js";
 
 // --- Fixtures ---
 
@@ -35,6 +36,7 @@ import type { RegulationSet } from "../regulations/types.js";
 // where that regulation reads it: its own statistics, or an earlier
 // regulation's while it has none.
 const REG = getCurrentRegulation();
+useInGameUsage(REG);
 const STATS_FORMAT = statsKeyFor(usageRegulationFor(REG) as RegulationSet) as string;
 // Monthly Smogon trend fixtures hang off Reg M-C (the newest regulation with
 // Smogon monthly chaos data), while Reg M-D's weekly MunchStats trends are

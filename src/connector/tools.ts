@@ -1147,11 +1147,7 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
                 counterRow.extend({
                     usagePercent: z
                         .number()
-                        .describe("Share of teams, 0–100; 0 when `rank` is given"),
-                    rank: z
-                        .number()
-                        .optional()
-                        .describe("In-game usage rank, when that is the source"),
+                        .describe("Share of teams, 0–100; 0 when the source only ranks Pokémon"),
                 }),
             ),
             assumptions: assumptionsOutput,
@@ -1218,10 +1214,6 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
                         .number()
                         .nullable()
                         .describe("Share of teams, 0–100; null when the source only ranks Pokémon"),
-                    rank: z
-                        .number()
-                        .optional()
-                        .describe("In-game usage rank, when that is the source"),
                     set: z.string().describe("Nature and stat points used for the threat"),
                     ability: z.string(),
                     item: z.string().nullable(),

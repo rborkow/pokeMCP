@@ -94,6 +94,9 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
   `getPokemonStats`, never show rank data's `usage` (always 0) as a percentage, and test a
   usage change against both shapes (`__tests__/ingame-usage.test.ts` builds the in-game one
   with the ingestion's own normalizer).
+- Output objects publish `additionalProperties: false`, and hosts cache tool definitions, so a
+  new output field, even an optional one, makes a client with the old schema reject the result.
+  Put new facts in existing text, `notice` or `assumptions` fields.
 - A Mega's ability comes from `champions-dex.ts` or `regulations/mega-data.ts`: the bundled
   Pokédex lists the base Pokémon's ability for most Megas new to Champions.
 - `@smogon/calc` releases lag new regulations. `connector/champions-calc.ts` lets the

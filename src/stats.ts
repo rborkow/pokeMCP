@@ -119,12 +119,26 @@ export async function getPokemonStats(
     format: string,
     env: Env,
 ): Promise<PokemonStats | null> {
+    try {
+        return await readPokemonStats(pokemonName, format, env);
+    } catch (e) {
+        console.error(`Error fetching ${toID(pokemonName)} stats for ${format}:`, e);
+        return null;
+    }
+}
+
+/** `getPokemonStats`, but a failed read throws, so null always means there is no record. */
+export async function readPokemonStats(
+    pokemonName: string,
+    format: string,
+    env: Env,
+): Promise<PokemonStats | null> {
     const pokemonId = toID(pokemonName);
     const megaForms = inGameMegaForms(format);
     const mega = megaForms?.find((f) => toID(f.megaName) === pokemonId);
     if (megaForms && mega) {
-        const base = await getPokemonStats(rankedAs(mega), format, env);
-        return base && megaRecord(base, mega, megaForms);
+        const base = await readPokemonStats(rankedAs(mega), format, env);
+        return base && megaRecord(base, mega);
     }
     const cacheKey = `${format}:${pokemonId}`;
 
@@ -138,20 +152,14 @@ export async function getPokemonStats(
     if (pending) return pending;
 
     const read = (async () => {
-        try {
-            const stored = (await env.POKEMON_STATS.get(
-                `${format}:${pokemonId}`,
-                "json",
-            )) as PokemonStats | null;
-            if (stored?.displayName) {
-                const stats = megaForms ? normalizeInGameRecord(stored, megaForms) : stored;
-                pokemonCache.set(cacheKey, stats);
-                return stats;
-            }
-        } catch (e) {
-            console.error(`Error fetching ${pokemonId} stats for ${format}:`, e);
-        }
-        return null;
+        const stored = (await env.POKEMON_STATS.get(
+            `${format}:${pokemonId}`,
+            "json",
+        )) as PokemonStats | null;
+        if (!stored?.displayName) return null;
+        const stats = megaForms ? normalizeInGameRecord(stored, megaForms) : stored;
+        pokemonCache.set(cacheKey, stats);
+        return stats;
     })();
     inFlight.set(cacheKey, read);
     try {
