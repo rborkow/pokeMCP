@@ -417,34 +417,6 @@ export default {
             }
         }
 
-        // OG image generation for shared teams
-        if (url.pathname.startsWith("/og/team/") && request.method === "GET") {
-            const id = url.pathname.replace("/og/team/", "");
-            if (!id || id.includes("/")) {
-                return new Response("Invalid team ID", { status: 400 });
-            }
-
-            try {
-                const sharedTeam = await getSharedTeam(env.SHARED_TEAMS, id);
-                if (!sharedTeam) {
-                    return new Response("Team not found", { status: 404 });
-                }
-
-                const { renderTeamOgImage } = await import("./og/render.js");
-                const png = await renderTeamOgImage(sharedTeam);
-
-                return new Response(png, {
-                    headers: {
-                        "Content-Type": "image/png",
-                        "Cache-Control": "public, max-age=604800, s-maxage=604800",
-                    },
-                });
-            } catch (error) {
-                console.error("OG image generation error:", error);
-                return new Response("Failed to generate image", { status: 500 });
-            }
-        }
-
         // Admin dashboard API endpoints
         if (url.pathname.startsWith("/admin/")) {
             return handleAdminRequest(request, env);
@@ -480,7 +452,6 @@ export default {
                         "favicon.ico": "/favicon.ico, /favicon.svg (GET) - Connector icon",
                         "api/feedback": "/api/feedback (POST) - Submit feedback",
                         "api/team/:id": "/api/team/:id (GET) - Read a legacy shared team",
-                        "og/team/:id": "/og/team/:id (GET) - OG image for shared team",
                         "admin/api/freshness":
                             "/admin/api/freshness (GET) - How current the stored data is (protected)",
                         "admin/api/activity":
