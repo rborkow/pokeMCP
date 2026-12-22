@@ -38,6 +38,7 @@
         "backfill-history": "tsx scripts/backfill-history.ts",
         "append-history": "tsx scripts/append-history.ts",
         "fetch-munchstats": "tsx scripts/fetch-munchstats.ts",
+        "check-usage": "tsx scripts/check-usage.ts",
         "upload-munchstats": "tsx scripts/upload-munchstats.ts",
         "append-munchstats-history": "tsx scripts/append-munchstats-history.ts",
         "verify-munchstats": "tsx scripts/verify-munchstats.ts",

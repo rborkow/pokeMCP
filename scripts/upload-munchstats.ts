@@ -13,20 +13,18 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { type KvEntry, usageKvEntries } from "./lib/kv-entries.js";
 import {
     MUNCHSTATS_CACHE_DIR,
     MUNCHSTATS_KV_PREFIX,
     type MunchstatsCacheFile,
-    toID,
 } from "./lib/munchstats.js";
 
 const KV_NAMESPACE_ID = process.env.KV_NAMESPACE_ID || "58525ad4ec5c454eb3e1ae7586414483";
 const BULK_BATCH_SIZE = 500;
 const MIN_POKEMON = 50;
 
-type BulkEntry = { key: string; value: string };
-
-function kvBulkPut(entries: BulkEntry[]): void {
+function kvBulkPut(entries: KvEntry[]): void {
     if (entries.length === 0) return;
     const tmpFile = `/tmp/kv-munchstats-bulk-${Date.now()}.json`;
     writeFileSync(tmpFile, JSON.stringify(entries));
@@ -70,10 +68,7 @@ function uploadCacheFile(filePath: string): void {
     console.log(`\nUploading ${prefix} (${entries.length} Pokémon, week ${parsed.date})...`);
 
     // 1. Per-Pokémon keys FIRST
-    const pokemonEntries: BulkEntry[] = entries.map((entry) => ({
-        key: `${prefix}:${toID(entry.displayName)}`,
-        value: JSON.stringify(entry),
-    }));
+    const { pokemon: pokemonEntries, index } = usageKvEntries(prefix, info, pokemonData);
 
     const totalBatches = Math.ceil(pokemonEntries.length / BULK_BATCH_SIZE);
     for (let i = 0; i < pokemonEntries.length; i += BULK_BATCH_SIZE) {
@@ -84,15 +79,8 @@ function uploadCacheFile(filePath: string): void {
     }
 
     // 2. Index key LAST so production never points at missing per-Pokémon keys
-    const pokemonUsageMap: Record<string, number> = {};
-    const ranks: Record<string, number> = {};
-    for (const entry of entries) {
-        pokemonUsageMap[entry.displayName] = entry.usage ?? 0;
-        ranks[entry.displayName] = entry.rank;
-    }
-    const index = { info, pokemon: pokemonUsageMap, ranks, version: 2 };
     console.log("  Uploading _index (last)...");
-    kvBulkPut([{ key: `${prefix}:_index`, value: JSON.stringify(index) }]);
+    kvBulkPut([index]);
     console.log(`  Done: ${pokemonEntries.length + 1} keys uploaded for ${prefix}`);
 }
 

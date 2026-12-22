@@ -59,7 +59,8 @@ Sensitive paths:
   while that is unset. Never hard-code a regulation id where the registry default applies.
 - **Two stats shapes**: in-game records have ranks, display-name keys and Megas counted with
   their base Pokémon. Read them through `getPokemonStats`, which converts them, and cover a usage
-  change against both shapes.
+  change against both shapes. A new source gets a case in `scripts/check-usage.ts`, so real data
+  goes through the tools before it is stored.
 - **Stats in KV**: the Worker reads only the sharded keys that `bun run upload-stats` writes
   (`{format}:_index` and `{format}:{pokemonid}`). A whole stats JSON under a bare format key is
   never read.
