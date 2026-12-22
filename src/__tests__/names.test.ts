@@ -202,6 +202,12 @@ describe("names a calculation doesn't take", () => {
         }
     });
 
+    it("never swaps a form the calculator lacks for its different base Pokémon", async () => {
+        for (const pokemon of ["Qwilfish-Hisui", "Hisuian Qwilfish", "Galarian Mr. Mime"]) {
+            assert.equal((await failure({ pokemon }))[0], "not_in_champions", pokemon);
+        }
+    });
+
     it("records which kind of name was wrong and suggests full names", async () => {
         const [itemReason, itemMessage] = await failure({ item: "Sitrus" });
         assert.equal(itemReason, "unknown_item");
