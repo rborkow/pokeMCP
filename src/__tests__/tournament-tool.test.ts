@@ -4,8 +4,9 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { before, describe, it } from "node:test";
 import { z } from "zod";
-import { CONNECTOR_TOOLS, connectorTools, TOURNAMENT_TOOL } from "../connector/tools.js";
+import { CONNECTOR_TOOLS, connectorTools } from "../connector/tools.js";
 import { cleanText } from "../connector/tournaments.js";
+import type { ConnectorTool } from "../connector/types.js";
 
 /** A file in the repository, by its path from this directory. */
 const read = (path: string): string =>
@@ -56,9 +57,11 @@ function database(events: any[]): Env {
     return { META_DB } as unknown as Env;
 }
 
+const TOOL = CONNECTOR_TOOLS.find((t) => t.name === "get_tournament_teams") as ConnectorTool;
+
 async function call(args: Record<string, unknown>, env: Env) {
-    const result = await TOURNAMENT_TOOL.run(args, env);
-    if (result.ok) z.strictObject(TOURNAMENT_TOOL.outputSchema).parse(result.data);
+    const result = await TOOL.run(args, env);
+    if (result.ok) z.strictObject(TOOL.outputSchema).parse(result.data);
     return result;
 }
 
@@ -217,11 +220,12 @@ describe("get_tournament_teams", () => {
         assert.match((result.data as any).notice, /validate_team/);
     });
 
-    it("is served only where the variable is on", () => {
+    it("is served unless the variable is off", () => {
         assert.equal(connectorTools(undefined), CONNECTOR_TOOLS);
-        assert.equal(connectorTools({ TOURNAMENT_TOOL: "off" }), CONNECTOR_TOOLS);
-        assert.ok(connectorTools({ TOURNAMENT_TOOL: "on" }).includes(TOURNAMENT_TOOL));
-        assert.ok(!CONNECTOR_TOOLS.includes(TOURNAMENT_TOOL));
+        assert.equal(connectorTools({ TOURNAMENT_TOOL: "on" }), CONNECTOR_TOOLS);
+        const without = connectorTools({ TOURNAMENT_TOOL: "off" });
+        assert.ok(!without.includes(TOOL));
+        assert.equal(without.length, CONNECTOR_TOOLS.length - 1);
     });
 });
 

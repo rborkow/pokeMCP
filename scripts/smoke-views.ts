@@ -18,9 +18,7 @@ async function smoke(pin?: "2026-07-28") {
     try {
         await client.connect(transport);
         const { tools } = await client.listTools();
-        // A deployment can also serve tools a variable switches on (staging does).
-        const served = new Set(tools.map((t) => t.name));
-        assert.ok(CONNECTOR_TOOLS.every((t) => served.has(t.name)));
+        assert.equal(tools.length, CONNECTOR_TOOLS.length);
         const expected = CONNECTOR_TOOLS.filter((t) => t.view);
         assert.equal(expected.length, 5);
         const { resources } = await client.listResources();

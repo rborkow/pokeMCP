@@ -100,8 +100,8 @@
         "ENVIRONMENT": "development",
         // MCP Apps views on the connector (src/connector/views): "on" or "off".
         "MCP_APPS": "on",
-        // The get_tournament_teams tool (src/connector/tournaments.ts): "on" or "off". Off in
-        // production until the directory listings describe it.
+        // The get_tournament_teams tool (src/connector/tournaments.ts): "off" withdraws
+        // it; anything else serves it.
         "TOURNAMENT_TOOL": "on"
     },
     /**
@@ -179,7 +179,7 @@
             "vars": {
                 "ENVIRONMENT": "production",
                 "MCP_APPS": "on",
-                "TOURNAMENT_TOOL": "off"
+                "TOURNAMENT_TOOL": "on"
             },
             "kv_namespaces": [
                 {
