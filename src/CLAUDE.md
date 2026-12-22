@@ -188,7 +188,8 @@ index.ts               routes and the daily schedule
 ├── share.ts + og/     legacy shared-team reads and their OG images
 ├── mcp-usage.ts       the MCP endpoint with usage recording around it
 ├── analytics.ts       Analytics Engine writes (connections, requests, tool calls)
-└── admin.ts           Cloudflare Access-protected usage API for the site's /admin dashboard
+├── admin.ts           Cloudflare Access-protected usage API for the site's /admin dashboard
+└── admin-freshness.ts how current the stored rankings, ladder statistics and tournaments are
 ```
 
 `IngestionCoordinator` in `index.ts` is a retired Durable Object stub. It exists only because
@@ -208,7 +209,7 @@ an applied migration names the class; removing it needs a `deleted_classes` migr
 | `/api/team/share` | POST | Retired — `410 Gone` |
 | `/og/team/:id` | GET | OG image (satori + resvg WASM) for a shared team |
 | `/api/feedback` | POST | Feedback to R2 and email. No page on the site posts to it any more |
-| `/admin/api/{overview,usage,tools,clients,performance,diagnostics}` | GET | Usage API behind Cloudflare Access, read by the site's `/admin` dashboard. `diagnostics` tests the write and read paths |
+| `/admin/api/{freshness,activity,tools,waits,clients,performance,diagnostics}` | GET | Usage API behind Cloudflare Access, read by the site's `/admin` dashboard. `diagnostics` tests the write and read paths |
 | `/` | GET | Server info JSON |
 
 CORS for the non-MCP routes allows `pokemcp.com`, `docs.pokemcp.com` and localhost.

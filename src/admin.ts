@@ -1,15 +1,13 @@
 /**
- * Admin API endpoints for usage monitoring dashboard
+ * Admin API behind the site's /admin dashboard.
  *
- * Queries Cloudflare Analytics Engine via the REST API and returns
- * structured data for the admin dashboard. All endpoints are protected
- * by Cloudflare Access JWT validation.
- *
- * Analytics Engine data point schema (written by src/analytics.ts):
- *   Event types (indexes[0]): "tool_call", "ai_chat", "session"
- *   See analytics.ts for full blob/double slot mappings.
+ * Usage comes from Cloudflare Analytics Engine over its REST API, and data
+ * freshness from KV and D1 (admin-freshness.ts). Every endpoint requires a
+ * valid Cloudflare Access token. Event types and column meanings are
+ * documented in analytics.ts.
  */
-import { ASSISTANT_FAMILIES } from "./connector/client.js";
+import { getFreshness } from "./admin-freshness.js";
+import type { ClientFamily } from "./connector/client.js";
 
 // --- Cloudflare Access JWT validation ---
 
@@ -179,22 +177,70 @@ async function queryAnalyticsEngine(
     throw new Error("Analytics Engine query failed: max retries exceeded");
 }
 
-function parseRange(range: string | null): string {
-    switch (range) {
-        case "1h":
-            return "'1' HOUR";
-        case "24h":
-        case null:
-            return "'24' HOUR";
-        case "7d":
-            return "'7' DAY";
-        case "30d":
-            return "'30' DAY";
-        case "90d":
-            return "'90' DAY";
-        default:
-            return "'24' HOUR";
-    }
+interface Range {
+    id: string;
+    ms: number;
+    /** The length as an Analytics Engine interval, and twice that. */
+    sql: string;
+    doubled: string;
+    /** Width of one chart column. */
+    bucket: string;
+}
+
+const HOUR_MS = 3_600_000;
+const RANGES: readonly Range[] = [
+    { id: "1h", ms: HOUR_MS, sql: "'1' HOUR", doubled: "'2' HOUR", bucket: "'5' MINUTE" },
+    {
+        id: "24h",
+        ms: 24 * HOUR_MS,
+        sql: "'24' HOUR",
+        doubled: "'48' HOUR",
+        bucket: "'1' HOUR",
+    },
+    {
+        id: "7d",
+        ms: 7 * 24 * HOUR_MS,
+        sql: "'7' DAY",
+        doubled: "'14' DAY",
+        bucket: "'6' HOUR",
+    },
+    {
+        id: "30d",
+        ms: 30 * 24 * HOUR_MS,
+        sql: "'30' DAY",
+        doubled: "'60' DAY",
+        bucket: "'1' DAY",
+    },
+    // Analytics Engine keeps about 90 days, so this has no earlier period to compare with.
+    {
+        id: "90d",
+        ms: 90 * 24 * HOUR_MS,
+        sql: "'90' DAY",
+        doubled: "'90' DAY",
+        bucket: "'1' DAY",
+    },
+];
+
+/** Only these fixed values reach SQL, never the parameter itself. */
+function parseRange(url: URL): Range {
+    const id = url.searchParams.get("range") ?? "24h";
+    return RANGES.find((range) => range.id === id) ?? RANGES[1];
+}
+
+const CLIENT_FAMILIES: readonly ClientFamily[] = [
+    "claude",
+    "chatgpt",
+    "codex",
+    "muse",
+    "google",
+    "monitor",
+    "other",
+];
+
+/** The assistant to narrow to, or undefined for everyone. Fixed values, like the range. */
+function parseClient(url: URL): ClientFamily | undefined {
+    const client = url.searchParams.get("client");
+    return CLIENT_FAMILIES.find((family) => family === client);
 }
 
 // --- Admin API handlers ---
@@ -203,8 +249,14 @@ function parseRange(range: string | null): string {
 // `_sample_interval` so they stay right if Analytics Engine samples the data.
 
 const DATASET = '"pokemcp-analytics"';
-/** Client families that are assistants, as a SQL list. Fixed values, not user input. */
-const ASSISTANT_SQL = ASSISTANT_FAMILIES.map((family) => `'${family}'`).join(", ");
+const TOOL_CALLS = "index1 = 'tool_call' AND blob8 != 'probe'";
+const CALLS = `sum(_sample_interval) as calls,
+            sum(if(blob3 = '0', _sample_interval, 0)) as failed`;
+const WAITS = `quantileExactWeighted(0.5)(double1, _sample_interval) as p50_ms,
+            quantileExactWeighted(0.95)(double1, _sample_interval) as p95_ms`;
+/** Splits a doubled window into the range asked for and the one before it. */
+const period = (range: Range) =>
+    `if(timestamp > NOW() - INTERVAL ${range.sql}, 'current', 'previous') as period`;
 
 /**
  * Run a query whose failure must not take the rest of a response with it.
@@ -223,142 +275,129 @@ async function queryOptional(
     }
 }
 
-async function handleOverview(env: Env, url: URL): Promise<Response> {
-    const range = parseRange(url.searchParams.get("range"));
+/** Tool calls over time by assistant, and their totals against the period before. */
+async function handleActivity(env: Env, url: URL): Promise<Response> {
+    const range = parseRange(url);
 
-    // Serialize queries to avoid Analytics Engine rate limits
-    const toolCalls = await queryAnalyticsEngine(
+    // Serialized, like every handler here, to stay under Analytics Engine's rate limit.
+    const buckets = await queryAnalyticsEngine(
         env,
         `SELECT
-            sum(_sample_interval) as total,
-            sum(if(blob3 = '1', _sample_interval, 0)) as successes,
-            sum(double1 * _sample_interval) / sum(_sample_interval) as avg_response_ms
+            toStartOfInterval(timestamp, INTERVAL ${range.bucket}) as bucket,
+            blob6 as client,
+            ${CALLS}
         FROM ${DATASET}
-        WHERE index1 = 'tool_call' AND blob8 != 'probe'
-            AND timestamp > NOW() - INTERVAL ${range}`,
+        WHERE ${TOOL_CALLS} AND timestamp > NOW() - INTERVAL ${range.sql}
+        GROUP BY bucket, client
+        ORDER BY bucket ASC`,
     );
-    const sessions = await queryAnalyticsEngine(
+    const totals = await queryAnalyticsEngine(
         env,
-        `SELECT
-            sum(if(blob1 = 'connect', _sample_interval, 0)) as connections,
-            sum(if(blob1 = 'connect' AND blob7 IN (${ASSISTANT_SQL}), _sample_interval, 0))
-                as assistant_connections
+        `SELECT ${period(range)}, blob6 as client, ${CALLS}
         FROM ${DATASET}
-        WHERE index1 = 'session'
-            AND timestamp > NOW() - INTERVAL ${range}`,
+        WHERE ${TOOL_CALLS} AND timestamp > NOW() - INTERVAL ${range.doubled}
+        GROUP BY period, client`,
     );
-    const requests = await queryAnalyticsEngine(
+    const oldest = await queryAnalyticsEngine(
         env,
-        `SELECT
-            sum(_sample_interval) as total,
-            sum(if(blob2 != '200' AND blob2 != '202', _sample_interval, 0)) as errors,
-            sum(if(blob2 = '429', _sample_interval, 0)) as rate_limited,
-            sum(double1 * _sample_interval) / sum(_sample_interval) as avg_ms
-        FROM ${DATASET}
-        WHERE index1 = 'mcp_request' AND blob5 != 'probe'
-            AND timestamp > NOW() - INTERVAL ${range}`,
-    );
-    const percentiles = await queryOptional(
-        env,
-        `SELECT
-            quantileExactWeighted(0.5)(double1, _sample_interval) as p50_ms,
-            quantileExactWeighted(0.95)(double1, _sample_interval) as p95_ms
-        FROM ${DATASET}
-        WHERE index1 = 'mcp_request' AND blob5 != 'probe'
-            AND blob2 != '429'
-            AND timestamp > NOW() - INTERVAL ${range}`,
+        `SELECT min(timestamp) as oldest FROM ${DATASET} WHERE ${TOOL_CALLS}`,
     );
 
     return jsonResponse({
-        range,
-        toolCalls: toolCalls.data[0] || {},
-        sessions: sessions.data[0] || {},
-        requests: { ...(requests.data[0] || {}), ...(percentiles.data[0] || {}) },
-        percentilesError: percentiles.error,
+        range: range.id,
+        comparable: coversPreviousPeriod(oldest.data[0]?.oldest, range, Date.now()),
+        buckets: buckets.data,
+        totals: totals.data,
     });
 }
 
-async function handleUsage(env: Env, url: URL): Promise<Response> {
-    const range = parseRange(url.searchParams.get("range"));
-    const intervalParam = url.searchParams.get("interval") || "hour";
-    const interval = intervalParam === "day" ? "day" : "hour";
-
-    const bucketFn = interval === "day" ? "toStartOfDay(timestamp)" : "toStartOfHour(timestamp)";
-
-    const result = await queryAnalyticsEngine(
-        env,
-        `SELECT
-            ${bucketFn} as bucket,
-            index1 as event_type,
-            sum(_sample_interval) as count
-        FROM ${DATASET}
-        WHERE timestamp > NOW() - INTERVAL ${range}
-            AND ((index1 = 'tool_call' AND blob8 != 'probe') OR index1 = 'session')
-        GROUP BY bucket, event_type
-        ORDER BY bucket ASC`,
-    );
-
-    return jsonResponse({ range, interval, data: result.data });
+/**
+ * Whether recording had started by the beginning of the previous period.
+ * Otherwise the change would compare a full period with part of one.
+ */
+export function coversPreviousPeriod(oldest: unknown, range: { ms: number }, now: number): boolean {
+    // "2026-11-12 20:02:13", in UTC without saying so.
+    const time = Date.parse(`${String(oldest).replace(" ", "T")}Z`);
+    return time <= now - 2 * range.ms;
 }
 
 async function handleTools(env: Env, url: URL): Promise<Response> {
-    const range = parseRange(url.searchParams.get("range"));
+    const range = parseRange(url);
 
-    const result = await queryAnalyticsEngine(
+    const tools = await queryAnalyticsEngine(
         env,
-        `SELECT
-            blob1 as tool_name,
-            sum(_sample_interval) as calls,
-            sum(if(blob3 = '1', _sample_interval, 0)) as successes,
-            sum(double1 * _sample_interval) / sum(_sample_interval) as avg_response_ms
+        `SELECT ${period(range)}, blob1 as tool, blob6 as client, ${CALLS}
         FROM ${DATASET}
-        WHERE index1 = 'tool_call' AND blob8 != 'probe'
-            AND timestamp > NOW() - INTERVAL ${range}
-        GROUP BY tool_name
-        ORDER BY calls DESC`,
+        WHERE ${TOOL_CALLS} AND timestamp > NOW() - INTERVAL ${range.doubled}
+        GROUP BY period, tool, client`,
     );
-    const formats = await queryAnalyticsEngine(
-        env,
-        `SELECT
-            blob2 as format,
-            sum(_sample_interval) as calls
-        FROM ${DATASET}
-        WHERE index1 = 'tool_call' AND blob8 != 'probe'
-            AND timestamp > NOW() - INTERVAL ${range}
-        GROUP BY format
-        ORDER BY calls DESC`,
-    );
-
     // Failure reasons were first recorded in late November 2026; older failed
     // calls have an empty blob7 and show as "not recorded".
     const failures = await queryAnalyticsEngine(
         env,
         `SELECT
-            blob1 as tool_name,
+            blob1 as tool,
             blob7 as reason,
+            blob6 as client,
             sum(_sample_interval) as failures
         FROM ${DATASET}
-        WHERE index1 = 'tool_call' AND blob8 != 'probe'
-            AND blob3 = '0'
-            AND timestamp > NOW() - INTERVAL ${range}
-        GROUP BY tool_name, reason
-        ORDER BY failures DESC
-        LIMIT 100`,
+        WHERE ${TOOL_CALLS} AND blob3 = '0' AND timestamp > NOW() - INTERVAL ${range.sql}
+        GROUP BY tool, reason, client
+        ORDER BY failures DESC`,
+    );
+
+    return jsonResponse({ range: range.id, tools: tools.data, failures: failures.data });
+}
+
+/**
+ * How long tool calls waited for stored data. A Worker's clock stands still
+ * while code runs and only moves on when it waits, so recorded durations are
+ * that wait and leave computing out.
+ *
+ * Percentiles can't be added up across assistants, so this takes the filter.
+ */
+async function handleWaits(env: Env, url: URL): Promise<Response> {
+    const range = parseRange(url);
+    const client = parseClient(url);
+    const calls = `${TOOL_CALLS}${client ? ` AND blob6 = '${client}'` : ""}`;
+
+    const total = await queryOptional(
+        env,
+        `SELECT ${period(range)}, ${WAITS}
+        FROM ${DATASET}
+        WHERE ${calls} AND timestamp > NOW() - INTERVAL ${range.doubled}
+        GROUP BY period`,
+    );
+    const tools = await queryOptional(
+        env,
+        `SELECT blob1 as tool, ${WAITS}
+        FROM ${DATASET}
+        WHERE ${calls} AND timestamp > NOW() - INTERVAL ${range.sql}
+        GROUP BY tool`,
     );
 
     return jsonResponse({
-        range,
-        tools: result.data,
-        formats: formats.data,
-        failures: failures.data,
+        range: range.id,
+        client: client ?? null,
+        total: total.data,
+        tools: tools.data,
+        error: total.error ?? tools.error,
     });
 }
 
 /** Who is connecting: which assistant, and what its client calls itself. */
 async function handleClients(env: Env, url: URL): Promise<Response> {
-    const range = parseRange(url.searchParams.get("range"));
+    const range = parseRange(url);
 
     const connections = await queryAnalyticsEngine(
+        env,
+        `SELECT ${period(range)}, blob7 as client, sum(_sample_interval) as connections
+        FROM ${DATASET}
+        WHERE index1 = 'session' AND blob1 = 'connect'
+            AND timestamp > NOW() - INTERVAL ${range.doubled}
+        GROUP BY period, client`,
+    );
+    const names = await queryAnalyticsEngine(
         env,
         `SELECT
             blob7 as client,
@@ -366,31 +405,19 @@ async function handleClients(env: Env, url: URL): Promise<Response> {
             blob8 as user_agent,
             sum(_sample_interval) as connections
         FROM ${DATASET}
-        WHERE index1 = 'session'
-            AND blob1 = 'connect'
-            AND timestamp > NOW() - INTERVAL ${range}
+        WHERE index1 = 'session' AND blob1 = 'connect'
+            AND timestamp > NOW() - INTERVAL ${range.sql}
         GROUP BY client, client_name, user_agent
         ORDER BY connections DESC
         LIMIT 50`,
     );
-    const toolCalls = await queryAnalyticsEngine(
-        env,
-        `SELECT
-            blob6 as client,
-            sum(_sample_interval) as calls
-        FROM ${DATASET}
-        WHERE index1 = 'tool_call' AND blob8 != 'probe'
-            AND timestamp > NOW() - INTERVAL ${range}
-        GROUP BY client
-        ORDER BY calls DESC`,
-    );
 
-    return jsonResponse({ range, connections: connections.data, toolCalls: toolCalls.data });
+    return jsonResponse({ range: range.id, connections: connections.data, names: names.data });
 }
 
 /** How the endpoint is performing: every request by kind, with errors and latency. */
 async function handlePerformance(env: Env, url: URL): Promise<Response> {
-    const range = parseRange(url.searchParams.get("range"));
+    const range = parseRange(url);
 
     const requests = await queryAnalyticsEngine(
         env,
@@ -401,7 +428,7 @@ async function handlePerformance(env: Env, url: URL): Promise<Response> {
             sum(double1 * _sample_interval) / sum(_sample_interval) as avg_ms
         FROM ${DATASET}
         WHERE index1 = 'mcp_request' AND blob5 != 'probe'
-            AND timestamp > NOW() - INTERVAL ${range}
+            AND timestamp > NOW() - INTERVAL ${range.sql}
         GROUP BY kind
         ORDER BY requests DESC`,
     );
@@ -413,7 +440,7 @@ async function handlePerformance(env: Env, url: URL): Promise<Response> {
             quantileExactWeighted(0.95)(double1, _sample_interval) as p95_ms
         FROM ${DATASET}
         WHERE index1 = 'mcp_request' AND blob5 != 'probe'
-            AND timestamp > NOW() - INTERVAL ${range}
+            AND timestamp > NOW() - INTERVAL ${range.sql}
         GROUP BY kind`,
     );
     const statuses = await queryAnalyticsEngine(
@@ -423,14 +450,14 @@ async function handlePerformance(env: Env, url: URL): Promise<Response> {
             sum(_sample_interval) as requests
         FROM ${DATASET}
         WHERE index1 = 'mcp_request' AND blob5 != 'probe'
-            AND timestamp > NOW() - INTERVAL ${range}
+            AND timestamp > NOW() - INTERVAL ${range.sql}
         GROUP BY status
         ORDER BY requests DESC`,
     );
 
     const byKind = new Map(percentiles.data.map((row) => [row.kind, row]));
     return jsonResponse({
-        range,
+        range: range.id,
         requests: requests.data.map((row) => ({ ...row, ...(byKind.get(row.kind) || {}) })),
         statuses: statuses.data,
         percentilesError: percentiles.error,
@@ -544,12 +571,14 @@ export async function handleAdminRequest(request: Request, env: Env): Promise<Re
 
     try {
         switch (path) {
-            case "overview":
-                return await handleOverview(env, url);
-            case "usage":
-                return await handleUsage(env, url);
+            case "freshness":
+                return jsonResponse(await getFreshness(env));
+            case "activity":
+                return await handleActivity(env, url);
             case "tools":
                 return await handleTools(env, url);
+            case "waits":
+                return await handleWaits(env, url);
             case "clients":
                 return await handleClients(env, url);
             case "performance":

@@ -1,60 +1,55 @@
 import { useEffect, useState } from "react";
 
-interface FetchState<T> {
+const REFRESH_MS = 60_000;
+
+export interface FetchState<T> {
+    /** The last good answer. Kept while refreshing and when a refresh fails. */
     data: T | null;
     loading: boolean;
     error: string | null;
+    /** When `data` arrived, epoch milliseconds. */
+    updatedAt: number | null;
 }
 
-export function useAdminData<T>(endpoint: string, range: string): FetchState<T> {
+/** Read an admin endpoint, for example "tools?range=7d", and refresh it every minute. */
+export function useAdminData<T>(endpoint: string): FetchState<T> {
     const [state, setState] = useState<FetchState<T>>({
         data: null,
         loading: true,
         error: null,
+        updatedAt: null,
     });
 
     useEffect(() => {
-        let cancelled = false;
+        const controller = new AbortController();
 
         async function fetchData() {
-            setState((prev) => ({ ...prev, loading: true, error: null }));
-
+            setState((prev) => ({ ...prev, loading: true }));
             try {
-                const separator = endpoint.includes("?") ? "&" : "?";
-                const response = await fetch(`/api/admin/${endpoint}${separator}range=${range}`);
-
+                const response = await fetch(`/api/admin/${endpoint}`, {
+                    signal: controller.signal,
+                });
                 if (!response.ok) {
-                    const errorData = await response.json().catch(() => ({}));
-                    throw new Error(
-                        (errorData as { error?: string }).error || `HTTP ${response.status}`,
-                    );
+                    const body = (await response.json().catch(() => ({}))) as { error?: string };
+                    throw new Error(body.error || `HTTP ${response.status}`);
                 }
-
                 const data = (await response.json()) as T;
-                if (!cancelled) {
-                    setState({ data, loading: false, error: null });
-                }
+                if (controller.signal.aborted) return;
+                setState({ data, loading: false, error: null, updatedAt: Date.now() });
             } catch (err) {
-                if (!cancelled) {
-                    setState({
-                        data: null,
-                        loading: false,
-                        error: err instanceof Error ? err.message : "Unknown error",
-                    });
-                }
+                if (controller.signal.aborted) return;
+                const error = err instanceof Error ? err.message : "Unknown error";
+                setState((prev) => ({ ...prev, loading: false, error }));
             }
         }
 
         fetchData();
-
-        // Refresh every 60 seconds
-        const interval = setInterval(fetchData, 60_000);
-
+        const interval = setInterval(fetchData, REFRESH_MS);
         return () => {
-            cancelled = true;
+            controller.abort();
             clearInterval(interval);
         };
-    }, [endpoint, range]);
+    }, [endpoint]);
 
     return state;
 }

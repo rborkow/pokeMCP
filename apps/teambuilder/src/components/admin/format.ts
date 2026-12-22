@@ -8,15 +8,14 @@ export function toNumber(value: unknown): number {
 export function formatNumber(value: unknown): string {
     const n = toNumber(value);
     if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-    if (n >= 10_000) return `${(n / 1_000).toFixed(1)}K`;
     return Math.round(n).toLocaleString();
 }
 
 export function formatMs(value: unknown): string {
     if (value === undefined || value === null || value === "") return "–";
     const n = toNumber(value);
-    if (n >= 1000) return `${(n / 1000).toFixed(1)}s`;
-    return `${Math.round(n)}ms`;
+    if (n >= 1000) return `${(n / 1000).toFixed(1)} s`;
+    return `${Math.round(n)} ms`;
 }
 
 export function formatPercent(part: unknown, whole: unknown): string {
