@@ -80,6 +80,8 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
   KV and D1: the Workers clock does not advance during computation.
 - Momentum needs three monthly snapshots. Regulations last about three months, so a higher
   minimum makes the tool unusable for the regulation being played.
+  While a new regulation has a single snapshot, `get_meta_shifts` and `get_usage_momentum` use
+  the newest earlier regulation that can be compared and say so (`loadComparableHistory`).
 - Do not hard-code a regulation as "current". `list_formats` derives each one's status from
   its dates. Legality and calculation tools default to the regulation in effect
   (`getCurrentRegulation`); usage tools default to the newest regulation with published

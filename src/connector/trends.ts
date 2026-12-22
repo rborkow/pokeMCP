@@ -27,6 +27,7 @@ import {
     SMOGON_SOURCE,
     snapshotPeriodIndex,
 } from "../meta-history.js";
+import { REGULATIONS } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
 import { formatFields, resolveUsageRegulation } from "./formats.js";
 import { canonicalMegaName, findMegaForm, isKnownPokemon } from "./pokemon.js";
@@ -55,7 +56,10 @@ type History =
 
 /** Resolve the format and load the snapshot dates it has history for. */
 async function loadHistory(format: string | undefined, env: Env): Promise<History> {
-    const regulation = resolveUsageRegulation(format);
+    return loadRegulationHistory(resolveUsageRegulation(format), env);
+}
+
+async function loadRegulationHistory(regulation: RegulationSet, env: Env): Promise<History> {
     if (!regulation.showdownFormatId && !regulation.munchstatsFormatId) {
         return {
             ok: false,
@@ -136,6 +140,38 @@ async function loadHistory(format: string | undefined, env: Env): Promise<Histor
             "Use get_top_usage for the current month's ranking.",
         reason: "insufficient_history",
     };
+}
+
+/**
+ * History for the tools that compare snapshots. A regulation has a single one for its first
+ * week or two, which is when people ask what is changing, so they get the newest earlier
+ * regulation that can be compared, and `notice` says so. A caller who named dates asked about
+ * those dates, so they get this regulation's own answer.
+ */
+async function loadComparableHistory(
+    args: RangeArgs,
+    env: Env,
+): Promise<{ history: History; notice?: string }> {
+    const history = await loadHistory(args.format, env);
+    if (history.ok === false || args.from || args.to) return { history };
+    if (history.dates.length >= MIN_MOMENTUM_FALLBACK) return { history };
+    const { regulation, cadence } = history;
+    const earlier = REGULATIONS.filter((r) => r.startDate < regulation.startDate).sort((a, b) =>
+        b.startDate.localeCompare(a.startDate),
+    );
+    for (const candidate of earlier) {
+        const older = await loadRegulationHistory(candidate, env);
+        if (older.ok === false || older.dates.length < MIN_MOMENTUM_FALLBACK) continue;
+        const unit = cadence === "weekly" ? "week" : "month";
+        return {
+            history: older,
+            notice:
+                `${regulation.shortLabel} has only one ${unit} of data so far, so this shows ` +
+                `${candidate.shortLabel}, the regulation before it. Pokémon and rules changed ` +
+                "between them, so don't read these as current trends.",
+        };
+    }
+    return { history };
 }
 
 const signed = (points: number) => `${points >= 0 ? "+" : ""}${points}`;
@@ -249,9 +285,11 @@ export async function getMetaShifts(
     args: RangeArgs & { limit?: number },
     env: Env,
 ): Promise<ToolOutcome> {
-    const history = await loadHistory(args.format, env);
+    const { history, notice } = await loadComparableHistory(args, env);
     if (history.ok === false) return fail(history.error, history.reason);
     const { regulation, statsId, dates, source, cadence, metric } = history;
+    // The output schema has no field for it, so structured data shows it as the format.
+    const lead = notice ? [notice, ""] : [];
 
     const defaultWindow = cadence === "weekly" ? 4 : 3;
     const { from, to } = resolveRange(
@@ -311,6 +349,7 @@ export async function getMetaShifts(
         const moverLine = (m: (typeof data.risers)[number]) =>
             `- ${m.name}: ${signed(m.rankChange)} ranks (#${m.fromRank} → #${m.rank})`;
         const text = [
+            ...lead,
             `**Rank shifts — ${regulation.shortLabel}** (${from} to ${to}, weekly via MunchStats)`,
             ...section("Risers:", data.risers.map(moverLine)),
             ...section("Fallers:", data.fallers.map(moverLine)),
@@ -355,6 +394,7 @@ export async function getMetaShifts(
         `- ${m.name}: ${signed(m.changePoints)} points (${m.fromPercent}% → ${m.toPercent}%), now #${m.rank}`;
     const threshold = toPercent(ENTRY_THRESHOLD);
     const text = [
+        ...lead,
         `**Usage shifts — ${regulation.shortLabel}** (${from} to ${to})`,
         ...section("Risers:", data.risers.map(moverLine)),
         ...section("Fallers:", data.fallers.map(moverLine)),
@@ -376,9 +416,10 @@ export async function getUsageMomentum(
     args: RangeArgs & { limit?: number },
     env: Env,
 ): Promise<ToolOutcome> {
-    const history = await loadHistory(args.format, env);
+    const { history, notice } = await loadComparableHistory(args, env);
     if (history.ok === false) return fail(history.error, history.reason);
     const { regulation, statsId, dates, source, cadence, metric } = history;
+    const lead = notice ? [notice, ""] : [];
 
     const unitSingular = cadence === "weekly" ? "week" : "month";
     const unitPlural = cadence === "weekly" ? "weeks" : "months";
@@ -410,11 +451,12 @@ export async function getUsageMomentum(
         snapshotPeriodIndex(inRange[inRange.length - 1], cadence) -
             snapshotPeriodIndex(inRange[0], cadence),
     );
-    const note = twoPoint
+    const twoPointNote = twoPoint
         ? `Only two ${cadenceAdj} snapshots (${from} and ${to}), so these are the straight changes ` +
           "between them, not fitted trends. Speeding up and volatility need " +
           `${MIN_MOMENTUM_HISTORY} ${unitPlural} and are left out.`
         : undefined;
+    const note = [notice, twoPointNote].filter(Boolean).join(" ") || undefined;
     const section = (title: string, lines: string[]) => [
         "",
         title,
@@ -465,8 +507,9 @@ export async function getUsageMomentum(
             `- ${m.name}: ${signed(m.slopeRanksPerPeriod)} ranks/${unitSingular}, now #${m.rank}` +
             `${m.accelerating ? " (speeding up)" : ""}`;
         const text = [
+            ...lead,
             `**Rank momentum — ${regulation.shortLabel}** (${from} to ${to}, ${inRange.length} weekly snapshots via MunchStats)`,
-            note ??
+            twoPointNote ??
                 "Descriptive rank trends fitted to past weekly in-game rankings, not forecasts.",
             ...section("Rising:", data.rising.map(trendLine)),
             ...section("Declining:", data.declining.map(trendLine)),
@@ -522,8 +565,9 @@ export async function getUsageMomentum(
         `- ${m.name}: ${signed(m.slopePointsPerMonth)} points/month, now ${m.usagePercent}%` +
         `${m.accelerating ? " (speeding up)" : ""}`;
     const text = [
+        ...lead,
         `**Usage momentum — ${regulation.shortLabel}** (${from} to ${to}, ${inRange.length} monthly snapshots)`,
-        note ?? "Descriptive trends fitted to past monthly usage, not forecasts.",
+        twoPointNote ?? "Descriptive trends fitted to past monthly usage, not forecasts.",
         ...section("Rising:", data.rising.map(trendLine)),
         ...section("Declining:", data.declining.map(trendLine)),
         ...(twoPoint

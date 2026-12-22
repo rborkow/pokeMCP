@@ -753,7 +753,8 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
         description:
             "Compare a regulation's usage between two months: the biggest risers and fallers, " +
             "Pokémon that newly reached meaningful usage and Pokémon that dropped out. Use it to " +
-            "see how the metagame changed. Needs at least two months of history.",
+            "see how the metagame changed. Needs two snapshots: while a new regulation has only " +
+            "one, the result covers the regulation before it and says so.",
         inputSchema: {
             format: usageFormatInput,
             ...rangeInput,
@@ -786,7 +787,8 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             "rising, fastest declining and most volatile. These are descriptive trends, not " +
             "forecasts. Works best with three or more months of history in the range. With only " +
             "two (common early in a regulation) it reports the straight change between them, " +
-            "leaves the volatile list empty and says so in `note`. Treat the result as a " +
+            "leaves the volatile list empty and says so in `note`. While a new regulation has only one " +
+            "snapshot, the result covers the regulation before it, and `note` says so. Treat the result as a " +
             "direction, not a measurement.",
         inputSchema: {
             format: usageFormatInput,
@@ -801,7 +803,10 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             note: z
                 .string()
                 .optional()
-                .describe("Present when the range has only two snapshots: what was left out"),
+                .describe(
+                    "Present when the range has only two snapshots (what was left out) or the " +
+                        "result covers an earlier regulation than the one asked for",
+                ),
             rising: z.array(momentumEntry),
             declining: z.array(momentumEntry),
             volatile: z.array(
