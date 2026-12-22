@@ -1,7 +1,8 @@
 /**
  * Verify that `upload-munchstats` took effect in `POKEMON_STATS` KV:
  * reads back `munchstats:{regulationId}:_index` and confirms it matches the
- * weekly snapshot fetched in this run.
+ * weekly snapshot fetched in this run. KV can return the previous value for a
+ * minute or more after a write, so a mismatch is read again before it counts.
  *
  * Usage:
  *   bun run verify-munchstats
@@ -17,8 +18,12 @@ import {
     MUNCHSTATS_SOURCE,
     type MunchstatsCacheFile,
 } from "./lib/munchstats.js";
+import { pollProblems } from "./lib/poll.js";
 
 const KV_NAMESPACE_ID = process.env.KV_NAMESPACE_ID || "58525ad4ec5c454eb3e1ae7586414483";
+
+const ATTEMPTS = 7;
+const WAIT_MS = 30_000;
 
 function kvGet(key: string): string | null {
     try {
@@ -32,14 +37,14 @@ function kvGet(key: string): string | null {
     }
 }
 
-function main() {
+/** One read of every regulation fetched in this run. */
+function check(): { problems: string[]; verified: string[] } {
     const targets = listMunchstatsRegulations();
     if (targets.length === 0) {
-        console.error("No regulations have munchstatsFormatId configured.");
-        process.exit(1);
+        return { problems: ["No regulations have munchstatsFormatId configured."], verified: [] };
     }
 
-    let verified = 0;
+    const verified: string[] = [];
     const problems: string[] = [];
 
     for (const reg of targets) {
@@ -78,21 +83,41 @@ function main() {
                     `${reg.id}: rank count mismatch (KV=${liveCount}, fetched=${expectedCount})`,
                 );
             } else {
-                verified++;
-                console.log(`✅ ${reg.id}: KV index matches ${fetched.date} (${liveCount} ranked)`);
+                verified.push(
+                    `✅ ${reg.id}: KV index matches ${fetched.date} (${liveCount} ranked)`,
+                );
             }
         } catch (err) {
             problems.push(`${reg.id}: malformed JSON in ${key}: ${String(err)}`);
         }
     }
 
+    return { problems, verified };
+}
+
+async function main() {
+    let verified: string[] = [];
+    const problems = await pollProblems(
+        () => {
+            const result = check();
+            verified = result.verified;
+            return result.problems;
+        },
+        ATTEMPTS,
+        () => {
+            console.log(`KV does not match yet; reading again in ${WAIT_MS / 1000} s.`);
+            return new Promise((resolve) => setTimeout(resolve, WAIT_MS));
+        },
+    );
+
+    for (const line of verified) console.log(line);
     for (const p of problems) console.error(`::error::${p}`);
     if (problems.length > 0) process.exit(1);
-    if (verified === 0) {
+    if (verified.length === 0) {
         console.error("::error::No MunchStats regulations were verified.");
         process.exit(1);
     }
-    console.log(`\nVerified ${verified} MunchStats index(es) in KV.`);
+    console.log(`\nVerified ${verified.length} MunchStats index(es) in KV.`);
 }
 
 main();
