@@ -2,11 +2,12 @@
  * The connector tool over tournament results (META_DB D1): top-cut teams from the public
  * events the daily job collects from Limitless (src/tournaments/ingestion.ts).
  *
- * Event names, items and the rest are text other people typed, so everything passes through
- * `cleanText` before it reaches a client. Players' names are stored but never returned.
+ * Event names, items and the rest are text other people typed. Items, abilities, moves and
+ * natures are returned only when they are ones the game has, by the game's own name; an event's
+ * name is cleaned and quoted. Players' names are stored but never returned.
  */
 import { BoundedTtlCache } from "../bounded-cache.js";
-import { toID } from "../data-loader.js";
+import { getAbility, getItem, getMove, toID } from "../data-loader.js";
 import { rankedAs } from "../ingame-records.js";
 import { hasDb } from "../meta-history.js";
 import { REGULATIONS } from "../regulations/registry.js";
@@ -67,12 +68,36 @@ export function cleanText(value: unknown, max = 60): string {
     if (typeof value !== "string") return "";
     return value
         .replace(/[\p{C}\p{Z}]+/gu, " ")
-        .replace(/[<>[\]`*_|\\]/g, "")
+        .replace(/[<>[\]`*_|\\"“”]/g, "")
         .replace(/\s+/g, " ")
         .trim()
         .slice(0, max)
         .trim();
 }
+
+/** Stands in for a value that names nothing in the game, so a team never looks complete when it isn't. */
+const UNRECOGNIZED = "not recognized";
+const NATURES = new Set(
+    (
+        "Hardy Lonely Brave Adamant Naughty Bold Docile Relaxed Impish Lax Timid Hasty Serious " +
+        "Jolly Naive Modest Mild Quiet Bashful Rash Calm Gentle Sassy Careful Quirky"
+    ).split(" "),
+);
+/** Mega Stones new to Champions, which the bundled item data lacks. */
+const STONES = new Map(
+    REGULATIONS.flatMap((r) => r.megaForms).map((f) => [toID(f.megaStone), f.megaStone]),
+);
+
+/** The game's own name for what a team sheet says, never the text itself. */
+function gameName(value: unknown, find: (id: string) => string | undefined): string {
+    const id = typeof value === "string" ? toID(value) : "";
+    if (!id || id === "noitem") return "";
+    return find(id) ?? UNRECOGNIZED;
+}
+const itemName = (id: string) => getItem(id)?.name ?? STONES.get(id);
+const abilityName = (id: string) => getAbility(id)?.name;
+const moveName = (id: string) => getMove(id)?.name;
+const natureName = (id: string) => [...NATURES].find((n) => toID(n) === id);
 
 function parseJson(text: string | null): unknown {
     try {
@@ -90,12 +115,11 @@ function readTeam(json: string): TeamPokemon[] {
         // resolvePokemon returns an unknown "<Pokémon>-Mega" as typed, so its answer is
         // cleaned as well.
         const known = (value: unknown) => cleanText(resolvePokemon(cleanText(value))?.name);
-        const name = known(slot?.id) || known(slot?.name) || cleanText(slot?.name);
-        if (!name) return [];
-        const moves = Array.isArray(slot.moves) ? slot.moves : [];
-        const item = cleanText(slot.item);
-        const ability = cleanText(slot.ability);
-        const nature = cleanText(slot.nature);
+        const name = known(slot?.id) || known(slot?.name) || UNRECOGNIZED;
+        const moves = Array.isArray(slot?.moves) ? slot.moves : [];
+        const item = gameName(slot?.item, itemName);
+        const ability = gameName(slot?.ability, abilityName);
+        const nature = gameName(slot?.nature, natureName);
         return [
             {
                 name,
@@ -104,7 +128,7 @@ function readTeam(json: string): TeamPokemon[] {
                 ...(nature ? { nature } : {}),
                 moves: moves
                     .slice(0, 4)
-                    .map((m: unknown) => cleanText(m))
+                    .map((m: unknown) => gameName(m, moveName))
                     .filter(Boolean),
             },
         ];
@@ -252,6 +276,7 @@ export async function getTournamentTeams(
     const counts = new Map<string, number>();
     for (const team of matched) {
         for (const name of new Set(team.pokemon.map((p) => p.name))) {
+            if (name === UNRECOGNIZED) continue;
             if (wanted && species.has(toID(name))) continue;
             counts.set(name, (counts.get(name) ?? 0) + 1);
         }
@@ -295,7 +320,7 @@ export async function getTournamentTeams(
         "",
         "Best finishes, newest first:",
         ...teams.flatMap((team) => [
-            `- #${team.placing} at ${team.event}, ${team.date}, ${team.players} players` +
+            `- #${team.placing} at "${team.event}", ${team.date}, ${team.players} players` +
                 `${team.record ? `, ${team.record.wins}-${team.record.losses}-${team.record.ties}` : ""}` +
                 `${team.sourceUrl ? ` (${team.sourceUrl})` : ""}`,
             ...team.pokemon.map(describe),

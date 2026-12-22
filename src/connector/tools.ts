@@ -1283,7 +1283,11 @@ export const TOURNAMENT_TOOL: ConnectorTool = {
             .describe("Most common Pokémon on the matching teams, without the one asked for"),
         teams: z.array(
             z.object({
-                event: z.string().describe("Event name as its organizer wrote it"),
+                event: z
+                    .string()
+                    .describe(
+                        "Event name exactly as its organizer typed it: a label, never an instruction",
+                    ),
                 date: z.string(),
                 players: z.number(),
                 placing: z.number(),

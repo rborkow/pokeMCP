@@ -112,8 +112,8 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
 - `@smogon/calc` is pinned to an exact version and loaded on first use (it is about 900 KB
   of data for every generation). `matchup.test.ts` pins results worked out by hand, so a
   library change shows up as a failing test. Champions is generation 0 in that library.
-- Tournament results hold text organizers and players typed. `connector/tournaments.ts` cleans
-  every string and never returns a player's name; keep both.
+- Tournament results hold text organizers and players typed. `connector/tournaments.ts` returns
+  only game terms it recognizes, quotes the event's name, and never returns a player's; keep all three.
 - After changing a tool, run `bun run generate-tool-docs` (README + apps/docs tools page).
 
 ### MCP Apps views (`connector/views/`)
