@@ -11,7 +11,9 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import { listMunchstatsRegulations } from "../src/regulations/registry.js";
+import { usageKvEntries } from "./lib/kv-entries.js";
 import {
     MUNCHSTATS_CACHE_DIR,
     MUNCHSTATS_KV_PREFIX,
@@ -66,7 +68,13 @@ function check(): { problems: string[]; verified: string[] } {
                 info?: { source?: string; fetchedAt?: string };
                 ranks?: Record<string, number>;
             };
-            const expectedCount = Object.keys(fetched.data.data).length;
+            // What upload-munchstats wrote, built the same way.
+            const { index } = usageKvEntries(
+                `${MUNCHSTATS_KV_PREFIX}:${reg.id}`,
+                fetched.data.info,
+                fetched.data.data,
+            );
+            const expected = JSON.parse(index.value) as { ranks?: Record<string, number> };
             const liveCount = Object.keys(live.ranks ?? {}).length;
             if (live.version !== 2) {
                 problems.push(`${reg.id}: expected version 2, got ${live.version}`);
@@ -78,9 +86,9 @@ function check(): { problems: string[]; verified: string[] } {
                 problems.push(
                     `${reg.id}: stale KV fetchedAt (${live.info?.fetchedAt} !== ${fetched.fetchedAt})`,
                 );
-            } else if (liveCount !== expectedCount) {
+            } else if (!liveCount || !isDeepStrictEqual(live.ranks, expected.ranks)) {
                 problems.push(
-                    `${reg.id}: rank count mismatch (KV=${liveCount}, fetched=${expectedCount})`,
+                    `${reg.id}: ranks differ from the fetched snapshot (${liveCount} in KV)`,
                 );
             } else {
                 verified.push(
