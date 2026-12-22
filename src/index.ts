@@ -452,10 +452,13 @@ export default {
                         "favicon.ico": "/favicon.ico, /favicon.svg (GET) - Connector icon",
                         "api/feedback": "/api/feedback (POST) - Submit feedback",
                         "api/team/:id": "/api/team/:id (GET) - Read a legacy shared team",
-                        "admin/api/overview":
-                            "/admin/api/overview (GET) - Usage overview (protected)",
-                        "admin/api/usage": "/admin/api/usage (GET) - Time-series usage (protected)",
+                        "admin/api/freshness":
+                            "/admin/api/freshness (GET) - How current the stored data is (protected)",
+                        "admin/api/activity":
+                            "/admin/api/activity (GET) - Tool calls over time (protected)",
                         "admin/api/tools": "/admin/api/tools (GET) - Tool metrics (protected)",
+                        "admin/api/waits":
+                            "/admin/api/waits (GET) - Time spent waiting for data (protected)",
                         "admin/api/clients":
                             "/admin/api/clients (GET) - Connections by assistant (protected)",
                         "admin/api/performance":

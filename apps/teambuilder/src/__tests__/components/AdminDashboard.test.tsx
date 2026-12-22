@@ -1,71 +1,91 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import AdminDashboard from "@/app/admin/page";
-import { render, screen, waitFor } from "../test-utils";
+import { render, screen, waitFor, within } from "../test-utils";
 
-// What the worker's admin API returns. Analytics Engine sends some numbers as
-// strings, so the fixtures mix both.
-/** An Analytics Engine bucket ("YYYY-MM-DD HH:00:00", UTC) `hours` before now. */
-function hoursAgoBucket(hours: number): string {
-    const date = new Date(Date.now() - hours * 3_600_000);
+/** An Analytics Engine bucket ("YYYY-MM-DD HH:00:00", UTC) for the current 6 hours. */
+function currentBucket(): string {
+    const step = 6 * 3_600_000;
+    const date = new Date(Math.floor(Date.now() / step) * step);
     return `${date.toISOString().slice(0, 13).replace("T", " ")}:00:00`;
 }
 
+// What the worker's admin API returns. Analytics Engine sends some numbers as
+// strings, so the fixtures mix both.
 const RESPONSES: Record<string, unknown> = {
-    overview: {
-        toolCalls: { total: "240", successes: "228", avg_response_ms: 92.4 },
-        sessions: { connections: "75", assistant_connections: "61" },
-        requests: {
-            total: "512",
-            errors: "9",
-            rate_limited: "2",
-            avg_ms: 140,
-            p50_ms: 118,
-            p95_ms: 410,
+    freshness: {
+        regulation: "Pokémon Champions — Regulation M-D",
+        rankings: {
+            problem: null,
+            latest: "2026-12-22",
+            checkedAt: "2026-12-22T03:10:55.907Z",
+        },
+        ladder: { problem: "late", latest: "2026-10", checkedAt: "2026-11-05T00:00:00Z" },
+        tournaments: {
+            problem: "no_recent_events",
+            latest: "2026-12-06",
+            checkedAt: "2026-12-22T06:00:00Z",
         },
     },
-    // An hour ago, so it stays inside the chart's window whenever the test runs
-    // (a fixed date fell out of it once it was older than the chart's slot limit).
-    usage: { data: [{ bucket: hoursAgoBucket(1), event_type: "tool_call", count: "12" }] },
+    activity: {
+        range: "7d",
+        comparable: true,
+        buckets: [
+            { bucket: currentBucket(), client: "claude", calls: "180", failed: "2" },
+            { bucket: currentBucket(), client: "chatgpt", calls: 60, failed: "10" },
+        ],
+        totals: [
+            { period: "current", client: "claude", calls: "180", failed: "2" },
+            { period: "current", client: "chatgpt", calls: 60, failed: "10" },
+            { period: "previous", client: "claude", calls: "90", failed: 0 },
+            { period: "previous", client: "chatgpt", calls: "110", failed: 0 },
+        ],
+    },
     tools: {
-        tools: [{ tool_name: "get_pokemon_usage", calls: 90, successes: 88, avg_response_ms: 75 }],
-        formats: [{ format: "champions-regmc", calls: 200 }],
+        range: "7d",
+        tools: [
+            { period: "current", tool: "get_pokemon_usage", client: "claude", calls: 90, failed: 2 },
+            { period: "current", tool: "get_pokemon_usage", client: "chatgpt", calls: 30, failed: 10 },
+            { period: "previous", tool: "get_pokemon_usage", client: "claude", calls: 60, failed: 0 },
+            { period: "current", tool: "lookup_pokemon", client: "claude", calls: 90, failed: 0 },
+        ],
         failures: [
-            { tool_name: "get_pokemon_usage", reason: "no_usage", failures: 2 },
-            { tool_name: "lookup_pokemon", reason: "", failures: 1 },
+            { tool: "get_pokemon_usage", reason: "no_usage", client: "chatgpt", failures: "10" },
+            { tool: "get_pokemon_usage", reason: "no_usage", client: "claude", failures: 1 },
+            { tool: "get_pokemon_usage", reason: "", client: "claude", failures: 1 },
+        ],
+    },
+    waits: {
+        range: "7d",
+        client: null,
+        total: [
+            { period: "current", p50_ms: 0, p95_ms: 252 },
+            { period: "previous", p50_ms: 0, p95_ms: 169 },
+        ],
+        tools: [
+            { tool: "get_pokemon_usage", p50_ms: 142, p95_ms: 330 },
+            { tool: "lookup_pokemon", p50_ms: 0, p95_ms: 0 },
         ],
     },
     clients: {
+        range: "7d",
         connections: [
+            { period: "current", client: "claude", connections: "40" },
+            { period: "current", client: "chatgpt", connections: "21" },
+            { period: "current", client: "monitor", connections: "500" },
+        ],
+        names: [
             {
                 client: "claude",
                 client_name: "claude-ai",
                 user_agent: "Claude-User",
                 connections: "40",
             },
-            {
-                client: "chatgpt",
-                client_name: "openai-mcp",
-                user_agent: "openai-mcp",
-                connections: "21",
-            },
-        ],
-        toolCalls: [
-            { client: "claude", calls: "180" },
-            { client: "chatgpt", calls: "60" },
         ],
     },
     performance: {
+        range: "7d",
         requests: [
-            {
-                kind: "tools/call",
-                requests: "240",
-                errors: "0",
-                avg_ms: 120,
-                p50_ms: 96,
-                p95_ms: 380,
-            },
-            { kind: "initialize", requests: "61", errors: "0", avg_ms: 30, p50_ms: 22, p95_ms: 70 },
-            { kind: "rate_limited", requests: "2", errors: "2", avg_ms: 0, p50_ms: 0, p95_ms: 0 },
+            { kind: "tools/call", requests: "240", errors: "0", avg_ms: 120, p50_ms: 96, p95_ms: 380 },
         ],
         statuses: [
             { status: "200", requests: "501" },
@@ -74,137 +94,178 @@ const RESPONSES: Record<string, unknown> = {
     },
 };
 
+/** Requests that answer with an error, for example "tools?range=30d". */
+const failing = new Set<string>();
+
 function mockAdminApi(overrides: Record<string, unknown> = {}) {
     const requested: string[] = [];
     vi.stubGlobal(
         "fetch",
         vi.fn(async (input: RequestInfo | URL) => {
-            const url = String(input);
-            const endpoint = /\/api\/admin\/([a-z]+)/.exec(url)?.[1] ?? "";
-            requested.push(endpoint);
+            const url = new URL(String(input), "https://www.pokemcp.com");
+            requested.push(url.pathname.replace("/api/admin/", "") + url.search);
+            const endpoint = url.pathname.split("/").pop() ?? "";
             const body = { ...RESPONSES, ...overrides }[endpoint];
-            if (body === undefined) return new Response("{}", { status: 404 });
-            return new Response(JSON.stringify(body), { status: 200 });
+            if (body === undefined || failing.has(requested.at(-1) ?? "")) {
+                return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401 });
+            }
+            const client = url.searchParams.get("client");
+            return new Response(
+                JSON.stringify(endpoint === "waits" ? { ...(body as object), client } : body),
+            );
         }),
     );
     return requested;
 }
 
+async function user() {
+    const { default: userEvent } = await import("@testing-library/user-event");
+    return userEvent.setup();
+}
+
+/** A headline number's whole text: label, value and comparison. */
+const figure = (label: string) => screen.getByText(label, { selector: "dt" }).parentElement;
+
 describe("admin dashboard", () => {
-    beforeEach(() => {
-        vi.useRealTimers();
-    });
     afterEach(() => {
         vi.unstubAllGlobals();
+        failing.clear();
     });
 
-    it("shows connections, tool calls, response time and failures", async () => {
-        const requested = mockAdminApi();
+    it("puts what needs a look first, in words as well as color", async () => {
+        mockAdminApi();
         render(<AdminDashboard />);
 
+        await screen.findByText("The newest Reg M-D event is from December 6.");
+        await screen.findByText("No server errors in 503 requests.");
+        const items = within(screen.getByRole("list", { name: "Status" })).getAllByRole("listitem");
+        expect(items.map((item) => within(item).getByRole("img").getAttribute("aria-label"))).toEqual(
+            ["Needs a look", "Needs a look", "Fine", "Fine"],
+        );
+        expect(items[0]).toHaveTextContent(
+            "The newest month is October 2026, and a later one is due.",
+        );
+        expect(items[3]).toHaveTextContent("Stored December 22.");
+        expect(screen.getByText("2 turned away by the rate limit.")).toBeInTheDocument();
+    });
+
+    it("compares the headline numbers with the period before", async () => {
+        mockAdminApi();
+        render(<AdminDashboard />);
+
+        await waitFor(() => expect(figure("Tool calls")).toHaveTextContent("240+20%"));
+        expect(figure("Failed calls")).toHaveTextContent("5.0%0.0% the period before");
+        // Directory checks are not people using it.
+        await waitFor(() => expect(figure("Assistant connections")).toHaveTextContent("61"));
         await waitFor(() =>
-            expect(screen.getByText("95.0% returned a result")).toBeInTheDocument(),
+            expect(figure("Data wait, slowest 5%")).toHaveTextContent("252 ms169 ms"),
         );
-        // The same counts also appear in the tables further down.
-        expect(screen.getAllByText("61").length).toBeGreaterThan(0);
-        expect(screen.getAllByText("240").length).toBeGreaterThan(0);
-        expect(screen.getByText("118ms")).toBeInTheDocument();
-        expect(screen.getByText("typical; slowest 5% above 410ms")).toBeInTheDocument();
-        expect(screen.getByText("1.8% of 512, 2 rate-limited")).toBeInTheDocument();
+    });
+
+    it("leaves comparisons out when the period before was not fully recorded", async () => {
+        mockAdminApi({ activity: { ...(RESPONSES.activity as object), comparable: false } });
+        render(<AdminDashboard />);
+
+        await waitFor(() => expect(figure("Tool calls")).toHaveTextContent("240"));
+        await screen.findByText("get_pokemon_usage");
+        expect(screen.queryByText(/period before/)).not.toBeInTheDocument();
+        expect(screen.queryByText(/%$/, { selector: "span.ml-1\\.5" })).not.toBeInTheDocument();
+    });
+
+    it("narrows the figures, tools and failures to one assistant and back", async () => {
+        const requested = mockAdminApi();
+        const { click } = await user();
+        render(<AdminDashboard />);
+
+        await click(await screen.findByRole("button", { name: /^ChatGPT: 60 calls, 16.7% failed/ }));
+        expect(figure("Tool calls")).toHaveTextContent("60");
+        expect(figure("ChatGPT connections")).toHaveTextContent("21");
+        expect(screen.queryByText("lookup_pokemon")).not.toBeInTheDocument();
+        expect(requested).toContain("waits?range=7d&client=chatgpt");
+        const reasons = screen.getByRole("region", { name: "Why calls failed" });
+        expect(within(reasons).getAllByRole("listitem")).toHaveLength(1);
+
+        await click(screen.getByRole("button", { name: "Show everyone" }));
+        expect(figure("Tool calls")).toHaveTextContent("240");
+        expect(screen.getByText("lookup_pokemon")).toBeInTheDocument();
+    });
+
+    it("says why a tool's calls failed, and for whom", async () => {
+        mockAdminApi();
+        render(<AdminDashboard />);
+
+        const tool = (await screen.findByText("get_pokemon_usage")).closest("details");
+        expect(tool).toHaveTextContent("No usage data for it11ChatGPT 10, Claude 1");
+        expect(tool).toHaveTextContent("Not recorded1Claude 1");
+        // 12 of 120 calls failed.
+        expect(within(tool as HTMLElement).getByRole("img", { name: "Fails often" })).toBeVisible();
+        await waitFor(() => expect(tool).toHaveTextContent("142 ms330 ms"));
+        // A tool that reads no stored data has no wait to show, not a 0 ms one.
+        const lookup = screen.getByText("lookup_pokemon").closest("summary");
+        expect(lookup).not.toHaveTextContent("ms");
+    });
+
+    it("has the chart's numbers in a table", async () => {
+        mockAdminApi();
+        const { click } = await user();
+        render(<AdminDashboard />);
+
+        await click(await screen.findByRole("button", { name: "Show table" }));
+        const table = screen.getByRole("region", { name: "Who is using it" });
+        expect(within(table).getByRole("columnheader", { name: "ChatGPT" })).toBeInTheDocument();
+        // Newest first: everyone, failed, Claude, ChatGPT.
+        const [, newest] = within(table).getAllByRole("row");
         expect(
-            screen.getByText("from Claude, ChatGPT and other assistants; 14 more from crawlers and other clients"),
-        ).toBeInTheDocument();
-
-        expect(new Set(requested)).toEqual(
-            new Set(["overview", "usage", "tools", "clients", "performance"]),
-        );
+            within(newest)
+                .getAllByRole("cell")
+                .slice(1)
+                .map((cell) => cell.textContent),
+        ).toEqual(["240", "12", "180", "60"]);
     });
 
-    it("splits usage by assistant and shows what each client calls itself", async () => {
-        mockAdminApi();
+    it("clears every panel when another range is picked, even if it fails to load", async () => {
+        const requested = mockAdminApi();
+        const { click } = await user();
         render(<AdminDashboard />);
+        await waitFor(() => expect(figure("Tool calls")).toHaveTextContent("240"));
+        await screen.findByText("get_pokemon_usage");
+        await screen.findByText("claude-ai");
 
-        await waitFor(() => expect(screen.getByText("Claude")).toBeInTheDocument());
-        expect(screen.getByText("ChatGPT")).toBeInTheDocument();
-        expect(screen.getByText("75.0%")).toBeInTheDocument();
-        expect(screen.getByText("25.0%")).toBeInTheDocument();
-        expect(screen.getByText("claude-ai")).toBeInTheDocument();
-        expect(screen.getAllByText("openai-mcp").length).toBeGreaterThan(0);
+        for (const endpoint of ["activity", "tools", "waits", "clients", "performance"]) {
+            failing.add(`${endpoint}?range=30d`);
+        }
+        await click(screen.getByRole("button", { name: "30 days" }));
+        await waitFor(() => expect(requested).toContain("activity?range=30d"));
+        expect(await screen.findAllByText("Couldn't load this: Unauthorized")).toHaveLength(5);
+        expect(figure("Tool calls")).toHaveTextContent("…");
+        for (const old of ["get_pokemon_usage", "claude-ai", "Call a tool"]) {
+            expect(screen.queryByText(old)).not.toBeInTheDocument();
+        }
+        expect(screen.queryByText(/503 requests/)).not.toBeInTheDocument();
     });
 
-    it("says why tool calls failed", async () => {
-        mockAdminApi();
+    it("keeps working when one part fails to load", async () => {
+        mockAdminApi({ freshness: undefined, waits: undefined });
         render(<AdminDashboard />);
 
-        await waitFor(() => expect(screen.getByText("Why calls failed")).toBeInTheDocument());
-        expect(screen.getByText("no usage data for it")).toBeInTheDocument();
-        expect(screen.getByText("not recorded")).toBeInTheDocument();
-    });
-
-    it("charts usage with an axis, a legend with totals and a table view", async () => {
-        mockAdminApi();
-        const { default: userEvent } = await import("@testing-library/user-event");
-        render(<AdminDashboard />);
-
-        const chart = await screen.findByRole("img", { name: /Tool calls and connections per hour/ });
-        expect(chart).toBeInTheDocument();
-        const legend = screen.getByRole("list", { name: "Legend" });
-        expect(legend).toHaveTextContent("Tool calls12");
-        expect(legend).toHaveTextContent("Connections0");
-
-        await userEvent.click(screen.getByRole("button", { name: "Show table" }));
-        expect(screen.getByRole("columnheader", { name: "Hour" })).toBeInTheDocument();
-        expect(screen.getAllByRole("cell", { name: "12" }).length).toBe(1);
-    });
-
-    it("lists requests by kind with typical and slow response times", async () => {
-        mockAdminApi();
-        render(<AdminDashboard />);
-
-        await waitFor(() => expect(screen.getByText("Call a tool")).toBeInTheDocument());
-        expect(screen.getByText("Connect (initialize)")).toBeInTheDocument();
-        expect(screen.getByText("Turned away by rate limit")).toBeInTheDocument();
-        expect(screen.getByText("96ms")).toBeInTheDocument();
-        expect(screen.getByText("380ms")).toBeInTheDocument();
-        expect(screen.getByText(/200 × 501, 429 × 2/)).toBeInTheDocument();
-    });
-
-    it("falls back to averages when percentiles are unavailable", async () => {
-        mockAdminApi({
-            overview: {
-                toolCalls: { total: 10, successes: 10, avg_response_ms: 50 },
-                sessions: { connections: 3 },
-                requests: { total: 20, errors: 0, rate_limited: 0, avg_ms: 140 },
-                percentilesError: "Analytics Engine query failed: 400",
-            },
-            performance: {
-                requests: [{ kind: "tools/call", requests: 10, errors: 0, avg_ms: 133 }],
-                statuses: [{ status: "200", requests: 20 }],
-                percentilesError: "Analytics Engine query failed: 400",
-            },
-        });
-        render(<AdminDashboard />);
-
-        await waitFor(() => expect(screen.getByText("140ms")).toBeInTheDocument());
-        expect(screen.getByText("average per request")).toBeInTheDocument();
-        expect(screen.getByText("133ms")).toBeInTheDocument();
-        expect(screen.getByText(/Percentiles are unavailable/)).toBeInTheDocument();
+        expect(await screen.findAllByText("Couldn't check: Unauthorized")).toHaveLength(3);
+        await waitFor(() => expect(figure("Tool calls")).toHaveTextContent("240"));
+        expect(figure("Data wait, slowest 5%")).toHaveTextContent("…");
     });
 
     it("says so when there is no usage yet", async () => {
         mockAdminApi({
-            overview: { toolCalls: {}, sessions: {}, requests: {} },
-            usage: { data: [] },
-            tools: { tools: [], formats: [] },
-            clients: { connections: [], toolCalls: [] },
-            performance: { requests: [], statuses: [] },
+            activity: { range: "7d", comparable: false, buckets: [], totals: [] },
+            tools: { range: "7d", tools: [], failures: [] },
+            clients: { range: "7d", connections: [], names: [] },
+            performance: { range: "7d", requests: [], statuses: [] },
         });
         render(<AdminDashboard />);
 
+        expect(await screen.findAllByText("No tool calls in this range.")).toHaveLength(2);
+        expect(screen.getByText("No failed calls in this range.")).toBeInTheDocument();
         await waitFor(() =>
-            expect(screen.getByText("No connections in this range")).toBeInTheDocument(),
+            expect(screen.getAllByText("No requests in this range.").length).toBeGreaterThan(0),
         );
-        expect(screen.getAllByText("No requests in this range").length).toBeGreaterThan(0);
-        expect(screen.getByText("None in this range")).toBeInTheDocument();
     });
 });
