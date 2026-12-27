@@ -157,6 +157,12 @@ describe("admin API", () => {
 
         const refused = { data: null, errors: [{ message: "not authorized" }] };
         assert.deepEqual((await server("waits", refused)).server, []);
+        // A figure Cloudflare left out must not read as 0 ms.
+        const gap = [{ current: [{ quantiles: { ...quantiles, wallTimeP95: null } }] }];
+        const partial = { data: { viewer: { accounts: gap } } };
+        assert.deepEqual((await server("waits", partial)).server, []);
+        const one = await server("waits?client=claude", {});
+        assert.deepEqual([one.server, one.graphql], [[], []], "can't be split by assistant");
         const long = await server("waits?range=90d", {});
         assert.deepEqual([long.server, long.graphql], [[], []], "longer than Cloudflare allows");
     });

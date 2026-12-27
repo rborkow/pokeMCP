@@ -145,7 +145,7 @@ describe("admin dashboard", () => {
         render(<AdminDashboard />);
         await waitFor(() =>
             expect(figure("Server time, slowest 5%")).toHaveTextContent(
-                "241 ms211 ms the period before; computing alone 118 ms",
+                "241 msall requests; 211 ms the period before; computing, slowest 5%: 118 ms",
             ),
         );
         await (await user()).click(screen.getByRole("button", { name: /^ChatGPT: 60 calls/ }));

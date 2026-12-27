@@ -360,6 +360,8 @@ async function handleWaits(env: Env, url: URL): Promise<Response> {
     const client = parseClient(url);
     const calls = `${TOOL_CALLS}${client ? ` AND blob6 = '${client}'` : ""}`;
 
+    // Beside the queries below, and not for one assistant, which it can't be narrowed to.
+    const server = client ? [] : queryServerTimes(env, range);
     const total = await queryOptional(
         env,
         `SELECT ${period(range)}, ${WAITS}
@@ -380,7 +382,7 @@ async function handleWaits(env: Env, url: URL): Promise<Response> {
         client: client ?? null,
         total: total.data,
         tools: tools.data,
-        server: await queryServerTimes(env, range),
+        server: await server,
         error: total.error ?? tools.error,
     });
 }
@@ -389,6 +391,7 @@ async function handleWaits(env: Env, url: URL): Promise<Response> {
 const WORKER_NAME = "pokemon-mcp-production";
 /** Cloudflare answers for at most 32 days at a time. */
 const MAX_SERVER_TIME_MS = 32 * 24 * HOUR_MS;
+const SERVER_TIMES_TIMEOUT_MS = 5000;
 const SERVER_TIMES = `query ($account: String!, $worker: String!, $before: Time!, $from: Time!, $to: Time!) {
     viewer { accounts(filter: { accountTag: $account }) {
         current: workersInvocationsAdaptive(limit: 1, filter: { scriptName: $worker, datetime_geq: $from, datetime_lt: $to }) {
@@ -410,11 +413,13 @@ interface ServerTime {
 /** Cloudflare's own timing of every request to the Worker. Empty when it can't be read. */
 async function queryServerTimes(env: Env, range: Range): Promise<ServerTime[]> {
     if (range.ms > MAX_SERVER_TIME_MS) return [];
+    if (!env.CLOUDFLARE_API_TOKEN || !env.CLOUDFLARE_ACCOUNT_ID) return [];
     const now = Date.now();
     const at = (msAgo: number) => new Date(now - msAgo).toISOString();
     try {
         const response = await fetch("https://api.cloudflare.com/client/v4/graphql", {
             method: "POST",
+            signal: AbortSignal.timeout(SERVER_TIMES_TIMEOUT_MS),
             headers: {
                 Authorization: `Bearer ${env.CLOUDFLARE_API_TOKEN}`,
                 "Content-Type": "application/json",
@@ -443,11 +448,17 @@ async function queryServerTimes(env: Env, range: Range): Promise<ServerTime[]> {
         }
         // Reported in microseconds.
         return (["current", "previous"] as const).flatMap((period) =>
-            account[period].map(({ quantiles }) => ({
-                period,
-                p95_ms: quantiles.wallTimeP95 / 1000,
-                compute_p95_ms: quantiles.cpuTimeP95 / 1000,
-            })),
+            (account[period] ?? [])
+                .filter(
+                    ({ quantiles }) =>
+                        Number.isFinite(quantiles?.wallTimeP95) &&
+                        Number.isFinite(quantiles?.cpuTimeP95),
+                )
+                .map(({ quantiles }) => ({
+                    period,
+                    p95_ms: quantiles.wallTimeP95 / 1000,
+                    compute_p95_ms: quantiles.cpuTimeP95 / 1000,
+                })),
         );
     } catch (error) {
         console.error("[Admin] Server times not read:", error);

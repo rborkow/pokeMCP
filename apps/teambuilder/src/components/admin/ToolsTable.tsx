@@ -64,7 +64,7 @@ export function ToolsTable({ state, waits, comparable, client }: ToolsProps) {
                                 "cursor-pointer list-none py-1.5 text-right tabular-nums transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden",
                             )}
                         >
-                            <span className="truncate text-left">{tool.tool}</span>
+                            <span className="truncate text-left">{tool.tool || "Unknown tool"}</span>
                             <span className="hidden sm:block" aria-hidden>
                                 <span
                                     className="block h-2 rounded-r-sm bg-(--viz-series-1)"

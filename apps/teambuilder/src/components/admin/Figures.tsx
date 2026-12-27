@@ -63,7 +63,11 @@ export function Figures({ activity, clients, waits, client }: FiguresProps) {
         {
             label: server ? "Server time, slowest 5%" : "Data wait, slowest 5%",
             value: waits && formatMs(wait("current")),
-            note: [waitBefore, server && `computing alone ${formatMs(server.compute_p95_ms)}`]
+            note: [
+                server && "all requests",
+                waitBefore,
+                server && `computing, slowest 5%: ${formatMs(server.compute_p95_ms)}`,
+            ]
                 .filter(Boolean)
                 .join("; "),
         },
