@@ -217,7 +217,9 @@ CORS for the non-MCP routes allows `pokemcp.com`, `docs.pokemcp.com` and localho
 
 - **Bundled** (`data/*.ts`): pokedex, moves, learnsets, abilities, items, type chart — from
   Pokémon Showdown, built in at deploy time. It lags Pokémon Champions: Megas and moves added
-  only in Champions can be missing. Always normalise names with `toID()`.
+  only in Champions can be missing. Always normalise names with `toID()`. The Worker bundles
+  `learnsets-compact.ts`, generated from `learnsets.ts` by `bun run generate-learnsets`: the full
+  table was over half of its startup time. Never import `learnsets.ts` from Worker code.
 - **`POKEMON_STATS` KV**: `{format}:_index` (info + name → usage) and `{format}:{pokemonid}`
   per Pokémon, written by `bun run upload-stats`; `{regulation}:_legality` eligible lists,
   written by `upload-champions-legality`. The index does not record which month it is.
