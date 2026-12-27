@@ -63,7 +63,6 @@ async function withRefusals(
     const recorded = [...calls];
     const matched = new Set<number>();
     for (const message of [body].flat() as { id?: unknown; method?: unknown }[]) {
-        // A request refused as a whole is answered without an id, and its own row says why.
         if (message?.method !== "tools/call" || !failed.has(message.id)) continue;
         const refused = describeRejectedCall(message);
         const ran = (success: boolean) =>
@@ -173,7 +172,8 @@ export async function serveMcp(
         response.status === 400 ? await rejectionCategory(request, response) : undefined;
     const durationMs = Date.now() - started;
 
-    const reply = callBody === undefined ? undefined : response.clone();
+    // Any other status is a refusal of the request itself, which its own row records.
+    const reply = callBody !== undefined && response.ok ? response.clone() : undefined;
 
     const record = async (timing?: AnswerTiming) => {
         for (const call of reply ? await withRefusals(calls, callBody, reply) : calls) {

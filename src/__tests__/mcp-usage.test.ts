@@ -321,9 +321,33 @@ describe("usage recording", () => {
         assert.equal((await serveMcp(refused, env)).status, 406);
         assert.equal(of("tool_call").length, 3);
 
+        // The same on the 2026-07-28 revision, which answers with the call's own id.
+        const modern = (id: number, name: string, header: string) => {
+            const message = call(id, {}, name);
+            const params = {
+                ...message.params,
+                _meta: {
+                    "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+                    "io.modelcontextprotocol/clientInfo": { name: "claude-ai", version: "1" },
+                    "io.modelcontextprotocol/clientCapabilities": {},
+                },
+            };
+            const request = post({ ...message, params });
+            request.headers.set("MCP-Protocol-Version", "2026-07-28");
+            request.headers.set("Mcp-Method", "tools/call");
+            request.headers.set("Mcp-Name", header);
+            return request;
+        };
+        const mismatch = await serveMcp(modern(6, "lookup_pokemon", "list_formats"), env);
+        assert.equal(mismatch.status, 400);
+        assert.equal(of("tool_call").length, 3);
+        const unknown = await serveMcp(modern(7, "no_such_tool", "no_such_tool"), env);
+        assert.equal(unknown.status, 200);
+        assert.equal(of("tool_call").pop()?.blobs[6], "unknown_tool");
+
         const off = { ...env, TOURNAMENT_TOOL: "off" } as unknown as Env;
         await serveMcp(post(call(5, {}, "get_tournament_teams")), off);
-        assert.equal(of("tool_call")[3].blobs[6], "unknown_tool", "withdrawn");
+        assert.equal(of("tool_call").pop()?.blobs[6], "unknown_tool", "withdrawn");
     });
 
     it("answers, and records the rest, when a row can't be written", async () => {
