@@ -84,7 +84,7 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
   first failure in input order). Reading them one after another was most of `plan_matchup`,
   `check_team_threats` and `find_counters`' latency. A call's `double1` only shows waiting on
   KV and D1: the Workers clock does not advance during computation. `double2` includes
-  computing, read after a timer in `waitUntil`; neither includes starting an isolate.
+  computing, read after a cache lookup in `waitUntil` (a timer would not move the clock); neither includes starting an isolate.
 - Momentum needs three monthly snapshots. Regulations last about three months, so a higher
   minimum makes the tool unusable for the regulation being played.
   While a new regulation has a single snapshot, `get_meta_shifts` and `get_usage_momentum` use

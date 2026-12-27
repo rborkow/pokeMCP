@@ -19,7 +19,10 @@ export interface RejectedCall {
     detail: string;
 }
 
-/** Why a `tools/call` message that no tool ran for was refused. */
+/**
+ * Why the SDK refused a `tools/call` message. `unknown_tool` with a tool's name means the
+ * arguments were fine: the tool isn't offered at the moment, if no tool ran.
+ */
 export function describeRejectedCall(message: unknown): RejectedCall {
     const params = (message as { params?: { name?: unknown; arguments?: unknown } })?.params;
     const tool = CONNECTOR_TOOLS.find(({ name }) => name === params?.name);
@@ -31,7 +34,7 @@ export function describeRejectedCall(message: unknown): RejectedCall {
     const path = (issue?.path ?? []).filter((key) => typeof key === "string").join(".");
     return {
         tool: tool.name,
-        reason: "invalid_arguments",
+        reason: issue ? "invalid_arguments" : "unknown_tool",
         detail: issue ? `${path || "(all)"}:${issue.code}` : "",
     };
 }

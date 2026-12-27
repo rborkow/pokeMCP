@@ -60,7 +60,7 @@ export function Figures({ activity, clients, waits, client }: FiguresProps) {
             label: answer ? "Time to answer, slowest 5%" : "Data wait, slowest 5%",
             value: waits && formatMs(wait("current")),
             note: answer
-                ? `${failureRate(toNumber(answer.first_in_isolate), toNumber(answer.calls))} also waited for a server to start`
+                ? `${failureRate(toNumber(answer.first_in_isolate), toNumber(answer.calls))} were the first MCP request on a server`
                 : versus(
                       wait("previous") !== undefined
                           ? `${formatMs(wait("previous"))} the period before`

@@ -106,6 +106,7 @@ export default {
         // browser origin allowlist below: MCP clients such as Claude and
         // ChatGPT connect from their own infrastructure.
         if (url.pathname === "/mcp") {
+            const received = Date.now();
             const rateLimited = await mcpRateLimitResponse(request, env.MCP_RATE_LIMITER);
             if (rateLimited) {
                 recordRateLimited(request, env);
@@ -113,7 +114,7 @@ export default {
             }
             // Served statelessly in this Worker (connector/http.ts), with
             // usage recording around it (mcp-usage.ts).
-            return serveMcp(request, env, ctx);
+            return serveMcp(request, env, ctx, received);
         }
 
         // Feedback submission endpoint

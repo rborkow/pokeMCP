@@ -61,8 +61,8 @@ export interface McpRequestHooks {
      * `invalid` (not JSON) or `other`.
      */
     onRequestKind?: (kind: string) => void;
-    /** Called with the parsed body of a single (not batched) `tools/call`, before it is served. */
-    onToolCallMessage?: (message: unknown) => void;
+    /** Called with the parsed body of a `tools/call`, or of a batch, before it is served. */
+    onToolCalls?: (body: unknown) => void;
 }
 
 // MCP clients such as Claude and ChatGPT connect from their own servers, and
@@ -330,7 +330,7 @@ export async function handleMcpRequest(
 
     const kind = parsed ? requestKind(parsedBody) : "invalid";
     hooks.onRequestKind?.(kind);
-    if (kind === "tools/call") hooks.onToolCallMessage?.(parsedBody);
+    if (kind === "tools/call" || kind === "batch") hooks.onToolCalls?.(parsedBody);
 
     if (Array.isArray(parsedBody) && parsedBody.length > MAX_BATCH_MESSAGES) {
         return jsonRpcError(

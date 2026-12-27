@@ -33,36 +33,96 @@ async function rejectionCategory(request: Request, response: Response): Promise<
     return `${protocol}/other`;
 }
 
-/** Whether a single tool call was answered with an error, whatever the tool itself reported. */
-async function answeredWithError(response: Response): Promise<boolean> {
+interface Reply {
+    id?: unknown;
+    error?: unknown;
+    result?: { isError?: boolean };
+}
+
+type RecordedCall = ConnectorCallInfo & { detail?: string };
+
+/**
+ * The calls as the assistant saw them end. The SDK turns a call down itself when its
+ * arguments or its result don't fit the schema: the first never reaches a tool, and the
+ * second leaves the tool's own report saying it worked.
+ */
+async function withRefusals(
+    calls: RecordedCall[],
+    body: unknown,
+    reply: Response,
+): Promise<RecordedCall[]> {
+    let replies: Reply[];
     try {
-        const body = (await response.clone().json()) as {
-            error?: unknown;
-            result?: { isError?: boolean };
-        };
-        return body.error !== undefined || body.result?.isError === true;
+        replies = [await reply.json()].flat() as Reply[];
     } catch {
-        return false;
+        return calls;
     }
+    const failed = new Set(
+        replies.filter((r) => r?.error !== undefined || r?.result?.isError).map((r) => r.id),
+    );
+    const recorded = [...calls];
+    const matched = new Set<number>();
+    for (const message of [body].flat() as { id?: unknown; method?: unknown }[]) {
+        // A request refused as a whole is answered without an id, and its own row says why.
+        if (message?.method !== "tools/call" || !failed.has(message.id)) continue;
+        const refused = describeRejectedCall(message);
+        const ran = (success: boolean) =>
+            calls.findIndex(
+                (call, i) =>
+                    call.tool === refused.tool && call.success === success && !matched.has(i),
+            );
+        if (refused.reason === "invalid_arguments" || !refused.tool) {
+            recorded.push({ ...refused, success: false, durationMs: 0 });
+            continue;
+        }
+        const own = ran(false);
+        const index = own >= 0 ? own : ran(true);
+        if (index < 0) {
+            recorded.push({ ...refused, success: false, durationMs: 0 });
+            continue;
+        }
+        matched.add(index);
+        if (own < 0) {
+            console.error(`Connector tool ${refused.tool} returned a result its schema refuses`);
+            recorded[index] = { ...calls[index], success: false, reason: "invalid_result" };
+        }
+    }
+    return recorded;
+}
+
+/**
+ * The time with computing included. On Workers the clock stands still while code runs and
+ * moves on only when real I/O completes; a timer doesn't do, since the clock then reads the
+ * time the timer was due. So look something up in this location's cache, which adds a few
+ * milliseconds to the reading.
+ */
+async function timeAfterComputing(): Promise<number> {
+    try {
+        const { default: cache } = caches as unknown as { default?: Cache };
+        await cache?.match("https://api.pokemcp.com/.clock");
+    } catch {
+        // Not on Workers, where the clock runs normally, or the cache is unavailable.
+    }
+    return Date.now();
 }
 
 /** MCP requests this isolate has served, to tell the slow first ones apart. */
 let isolateRequests = 0;
 
 /**
- * Serve one MCP request and record it. With an execution context, recording waits
- * until the answer is on its way: the clock only moves on at a wait, so the time spent
- * computing can be read after one, without holding the answer up.
+ * Serve one MCP request and record it. With an execution context, recording happens
+ * beside the answer instead of before it, and covers the time spent computing too.
+ * `started` is when the Worker received the request.
  */
 export async function serveMcp(
     request: Request,
     env: Env,
     ctx?: Pick<ExecutionContext, "waitUntil">,
+    started = Date.now(),
 ): Promise<Response> {
-    const started = Date.now();
-    const isolateRequest = ++isolateRequests;
-    const calls: (ConnectorCallInfo & { detail?: string })[] = [];
-    let callMessage: unknown;
+    const isolateRequest = request.method === "OPTIONS" ? 0 : ++isolateRequests;
+    const calls: RecordedCall[] = [];
+    let callBody: unknown;
     const userAgent = request.headers.get("User-Agent");
     // A 2025-era tool call carries no client name, so it is attributed by
     // User-Agent. A connection, and every 2026-07-28 request, also has the name
@@ -89,8 +149,8 @@ export async function serveMcp(
             onClientInfo: (info) => {
                 client = classifyClient(info.name, userAgent);
             },
-            onToolCallMessage: (message) => {
-                callMessage = message;
+            onToolCalls: (body) => {
+                callBody = body;
             },
             onCall: (call) => calls.push(call),
         });
@@ -109,21 +169,14 @@ export async function serveMcp(
     // Browser preflights carry no work and would only add noise.
     if (request.method === "OPTIONS") return response;
 
-    // The SDK turns a call down itself when its arguments or its result don't fit the schema.
-    if (callMessage !== undefined && (await answeredWithError(response))) {
-        if (calls.length === 0) {
-            calls.push({ ...describeRejectedCall(callMessage), success: false, durationMs: 0 });
-        } else if (calls[0].success) {
-            console.error(`Connector tool ${calls[0].tool} returned a result its schema refuses`);
-            calls[0] = { ...calls[0], success: false, reason: "invalid_result" };
-        }
-    }
     const rejection =
         response.status === 400 ? await rejectionCategory(request, response) : undefined;
     const durationMs = Date.now() - started;
 
-    const record = (timing?: AnswerTiming) => {
-        for (const call of calls) {
+    const reply = callBody === undefined ? undefined : response.clone();
+
+    const record = async (timing?: AnswerTiming) => {
+        for (const call of reply ? await withRefusals(calls, callBody, reply) : calls) {
             trackToolCall(
                 env,
                 call.tool,
@@ -149,14 +202,12 @@ export async function serveMcp(
             timing,
         });
     };
-    if (!ctx) {
-        record();
-    } else {
+    if (ctx) {
         ctx.waitUntil(
-            new Promise((resolve) => setTimeout(resolve, 0)).then(() =>
-                record({ answerMs: Date.now() - started, isolateRequest }),
-            ),
+            timeAfterComputing().then((now) => record({ answerMs: now - started, isolateRequest })),
         );
+    } else {
+        await record();
     }
     return response;
 }

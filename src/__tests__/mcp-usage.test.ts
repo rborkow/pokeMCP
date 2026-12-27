@@ -294,6 +294,52 @@ describe("usage recording", () => {
         assert.doesNotMatch(JSON.stringify(points), /secret|Garchomp/i);
     });
 
+    it("counts each call of a batch, and only refusals that were about the call", async () => {
+        const { env, of } = recorder();
+        const call = (id: number, args: unknown, name = "lookup_pokemon") => ({
+            jsonrpc: "2.0",
+            id,
+            method: "tools/call",
+            params: { name, arguments: args },
+        });
+        await serveMcp(
+            post([call(1, { pokemon: "Garchomp" }), call(2, {}), call(3, { pokemon: "Nope" })]),
+            env,
+        );
+        assert.deepEqual(
+            of("tool_call").map(({ blobs }) => [blobs[2], blobs[6]]),
+            [
+                ["1", ""],
+                ["0", "unknown_pokemon"],
+                ["0", "invalid_arguments"],
+            ],
+        );
+
+        // Turned away for its headers: the request's own row says so.
+        const refused = post(call(4, { pokemon: "Garchomp" }));
+        refused.headers.set("Accept", "text/html");
+        assert.equal((await serveMcp(refused, env)).status, 406);
+        assert.equal(of("tool_call").length, 3);
+
+        const off = { ...env, TOURNAMENT_TOOL: "off" } as unknown as Env;
+        await serveMcp(post(call(5, {}, "get_tournament_teams")), off);
+        assert.equal(of("tool_call")[3].blobs[6], "unknown_tool", "withdrawn");
+    });
+
+    it("answers, and records the rest, when a row can't be written", async () => {
+        const { env, of } = recorder();
+        const { ANALYTICS } = env as unknown as {
+            ANALYTICS: { writeDataPoint: (point: DataPoint) => void };
+        };
+        const write = ANALYTICS.writeDataPoint;
+        ANALYTICS.writeDataPoint = (point) => {
+            if (point.indexes[0] === "session") throw new Error("Analytics is down");
+            write(point);
+        };
+        assert.equal((await serveMcp(post(initialize("claude-ai")), env)).status, 200);
+        assert.equal(of("mcp_request").length, 1);
+    });
+
     it("times the whole answer after sending it, and numbers the isolate's requests", async () => {
         const { env, points, of } = recorder();
         const pending: Promise<unknown>[] = [];

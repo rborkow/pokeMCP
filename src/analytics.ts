@@ -29,7 +29,7 @@
  *
  * double2 and double3 began in December 2026, so a row has them when double3 is above 0. A
  * Worker's clock stands still while code runs, so double1 leaves computing out; double2 is
- * read after a timer, once the answer is sent, and includes it. Neither includes starting the
+ * read after a cache lookup beside the answer, and includes it. Neither includes starting the
  * isolate, which happens before any of our code: a request whose double3 is 1 waited for that too.
  *
  * Rows written before November 2026 also include `ai_chat` events and
@@ -41,12 +41,17 @@ import type { FailReason } from "./connector/types.js";
 /** Valid source tags for tracking */
 export type TrackingSource = "web" | "mcp" | "rest";
 
-function dataset(env: Env, event: string): AnalyticsEngineDataset | null {
+/** Write one row. A failure is logged, never thrown: recording must not break an answer. */
+function write(env: Env, event: string, columns: { blobs: string[]; doubles: number[] }): void {
     if (!env.ANALYTICS) {
         console.warn(`[Analytics] SKIP ${event}: ANALYTICS binding missing`);
-        return null;
+        return;
     }
-    return env.ANALYTICS;
+    try {
+        env.ANALYTICS.writeDataPoint({ indexes: [event], ...columns });
+    } catch (error) {
+        console.error(`[Analytics] ${event} not recorded:`, error);
+    }
 }
 
 /** How long an answer took including computing, and how new the isolate that gave it was. */
@@ -74,8 +79,7 @@ export function trackToolCall(
     timing?: AnswerTiming,
     detail?: string,
 ): void {
-    dataset(env, "tool_call")?.writeDataPoint({
-        indexes: ["tool_call"],
+    write(env, "tool_call", {
         blobs: [
             toolName,
             format ?? "",
@@ -96,8 +100,7 @@ export function trackConnection(
     env: Env,
     client: { name: string; version: string; family: ClientFamily; userAgentProduct: string },
 ): void {
-    dataset(env, "session")?.writeDataPoint({
-        indexes: ["session"],
+    write(env, "session", {
         blobs: [
             "connect",
             // Random, never sent to the client and never reused: it only keeps
@@ -127,8 +130,7 @@ export function trackMcpRequest(
         timing?: AnswerTiming;
     },
 ): void {
-    dataset(env, "mcp_request")?.writeDataPoint({
-        indexes: ["mcp_request"],
+    write(env, "mcp_request", {
         blobs: [
             request.kind,
             String(request.status),
