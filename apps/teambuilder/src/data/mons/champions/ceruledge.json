@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,160 +17,172 @@
    "usage": 0.0142463,
    "rank": 60,
    "raw": 68967
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0127886,
+   "rank": 64,
+   "raw": 38763
   }
  ],
  "abilities": [
   [
    "Flash Fire",
-   97.17187905282834
+   96.8854090308403
   ],
   [
    "Weak Armor",
-   2.828120947171654
+   3.114590969159707
   ]
  ],
  "items": [
   [
-   "Focus Sash",
-   37.734665540376284
+   "Grassy Seed",
+   43.491010740910475
   ],
   [
-   "Grassy Seed",
-   35.467814954529366
+   "Focus Sash",
+   19.85653781421364
   ],
   [
    "Colbur Berry",
-   9.795968009157692
+   15.662242310912347
   ],
   [
    "Life Orb",
-   6.470180874135714
+   11.871767103205052
   ],
   [
    "Leftovers",
-   3.747650710124919
-  ],
-  [
-   "Psychic Seed",
-   2.8612927972598827
-  ],
-  [
-   "Sitrus Berry",
-   1.1162741952006274
+   3.6324367449604886
   ],
   [
    "Charcoal",
-   0.6799852425356655
+   1.7850028026911897
+  ],
+  [
+   "Sitrus Berry",
+   0.6945929575760026
+  ],
+  [
+   "Psychic Seed",
+   0.5802119745440459
   ]
  ],
  "moves": [
   [
    "Bitter Blade",
-   24.984788719177903
+   24.97216816593837
   ],
   [
    "Shadow Sneak",
-   20.904660129068304
-  ],
-  [
-   "Swords Dance",
-   18.54632060914834
+   22.86427951427301
   ],
   [
    "Protect",
-   16.305336724436213
+   20.26024256159402
   ],
   [
-   "Poltergeist",
-   10.695265805188306
+   "Swords Dance",
+   16.68415541824731
   ],
   [
    "Bulk Up",
-   3.8377138980716587
+   6.3905985289005995
+  ],
+  [
+   "Poltergeist",
+   5.805332011693762
   ],
   [
    "Close Combat",
-   2.4310532842316883
+   1.1032284703988633
+  ],
+  [
+   "Will-O-Wisp",
+   0.6062132005775953
   ],
   [
    "Shadow Claw",
-   0.7853507267820837
+   0.30380749497274123
   ],
   [
    "Ally Switch",
-   0.34586670797808666
-  ],
-  [
-   "Psych Up",
-   0.24850236006667892
+   0.1990232576272458
   ]
  ],
  "spreads": [
   [
-   "Jolly:2/32/0/0/0/32",
-   32.368655869030846
-  ],
-  [
    "Adamant:31/7/24/0/3/1",
-   17.63536606094225
+   19.618915699868946
   ],
   [
-   "Jolly:1/32/0/0/1/32",
-   5.647700833592413
+   "Jolly:2/32/0/0/0/32",
+   15.330226433853861
   ],
   [
-   "Adamant:31/25/10/0/0/0",
-   3.2267233677566542
+   "Adamant:13/32/21/0/0/0",
+   4.134796447517645
   ],
   [
-   "Adamant:2/32/0/0/0/32",
-   2.6774441497718358
+   "Adamant:11/15/8/0/0/32",
+   3.6738203172255535
+  ],
+  [
+   "Adamant:31/32/3/0/0/0",
+   3.1657055892115404
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Rillaboom",
-   9.306565732709947
-  ],
-  [
-   "Raichu-Mega-Y",
-   6.892238816360161
-  ],
-  [
-   "Lopunny-Mega",
-   6.809052520117491
+   10.911075972335544
   ],
   [
    "Milotic",
-   6.66098651731391
+   8.168532210748687
   ],
   [
-   "Ninetales-Alola",
-   6.056703937281645
-  ],
-  [
-   "Basculegion",
-   5.86681570469094
-  ],
-  [
-   "Farigiraf",
-   5.801814739825542
+   "Raichu-Mega-Y",
+   7.505993928062432
   ],
   [
    "Staraptor-Mega",
-   5.5641096990182515
+   5.163076885814702
+  ],
+  [
+   "Farigiraf",
+   4.783455137729984
+  ],
+  [
+   "Ninetales-Alola",
+   4.089302631672627
+  ],
+  [
+   "Sneasler",
+   4.042429067749226
   ],
   [
    "Gholdengo",
-   4.86283142574788
+   3.7960566674115492
   ],
   [
-   "Kingambit",
-   4.70667306431066
+   "Basculegion",
+   3.6841090785685315
+  ],
+  [
+   "Golisopod-Mega",
+   3.681218130987412
   ]
  ],
  "counters": [
+  {
+   "name": "Sneasler",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
   {
    "name": "Basculegion",
    "score": 0,
@@ -178,13 +190,7 @@
    "switchPct": 0
   },
   {
-   "name": "Farigiraf",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Incineroar",
+   "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -196,25 +202,25 @@
    "switchPct": 0
   },
   {
+   "name": "Charizard-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Whimsicott",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
    "name": "Indeedee-F",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Pelipper",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Raichu-Mega-Y",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Archaludon",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -230,29 +236,12 @@
     "Swords Dance",
     "Protect"
    ],
-   "count": 5,
-   "bestPlacing": 1,
-   "bestPlayer": "enzofm15",
-   "eventName": "Amyverse VGC Champions Arena #16 ❤️ Cash Prize!",
-   "eventSlug": "2026-10-26-amyverse-vgc-champions-arena-16-cash-prize",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ad75a2d8a8383117e3eff78",
-   "nature": "Adamant"
-  },
-  {
-   "item": "Life Orb",
-   "ability": "Flash Fire",
-   "moves": [
-    "Bitter Blade",
-    "Shadow Sneak",
-    "Bulk Up",
-    "Protect"
-   ],
    "count": 1,
-   "bestPlacing": 2,
-   "bestPlayer": "SeroSmurf",
-   "eventName": "Off Meta Fight Club #7 (NEW Rules)",
-   "eventSlug": "2026-10-15-off-meta-fight-club-7-new-rules",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6aca6fc6115c12b73a5a0b4c",
+   "bestPlacing": 5,
+   "bestPlayer": "Leonardo Rinaldi",
+   "eventName": "Sketch Academy Sunday Regulation M-C Tournament",
+   "eventSlug": "2026-11-30-sketch-academy-sunday-regulation-m-c-tournament",
+   "sourceUrl": "https://play.limitlesstcg.com/tournament/6af17730c931f53978d9707c",
    "nature": "Adamant"
   }
  ]

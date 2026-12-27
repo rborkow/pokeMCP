@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.2159496,
    "rank": 5,
    "raw": 464830
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.2132461,
+   "rank": 6,
+   "raw": 303672
   }
  ],
  "abilities": [
@@ -34,137 +40,131 @@
  "moves": [
   [
    "Heat Wave",
-   24.80448678940509
+   24.943087077323636
   ],
   [
    "Protect",
-   24.23149887399049
+   24.914873724480525
   ],
   [
    "Weather Ball",
-   24.161396713925516
+   23.535452432693408
   ],
   [
    "Solar Beam",
-   10.641129861126272
+   15.354121243869576
   ],
   [
    "Ancient Power",
-   9.07149400817577
+   5.749469781245028
   ],
   [
    "Hurricane",
-   4.100863594694424
+   2.541134639449408
   ],
   [
-   "Dragon Pulse",
-   0.8481951280043261
-  ],
-  [
-   "Roar",
-   0.44981741369617123
-  ],
-  [
-   "Helping Hand",
-   0.40299245446708204
+   "Air Slash",
+   0.8915927246624414
   ],
   [
    "Scorching Sands",
-   0.3590039580126949
+   0.7585736550912353
+  ],
+  [
+   "Overheat",
+   0.26411680280577293
+  ],
+  [
+   "Roar",
+   0.22411857002515703
   ]
  ],
  "spreads": [
   [
+   "Modest:30/0/31/1/0/4",
+   6.355783521268303
+  ],
+  [
    "Modest:2/0/0/32/0/32",
-   5.720050576742007
-  ],
-  [
-   "Timid:2/0/0/32/0/32",
-   5.586180708274272
-  ],
-  [
-   "Timid:22/0/19/2/0/23",
-   4.094497940540612
-  ],
-  [
-   "Timid:16/0/18/6/0/26",
-   3.5793666114949088
+   5.965682512994467
   ],
   [
    "Modest:20/0/32/1/0/13",
-   3.2225936990736477
+   5.0744311464506335
+  ],
+  [
+   "Timid:2/0/0/32/0/32",
+   4.889458157524839
+  ],
+  [
+   "Timid:6/0/18/10/0/32",
+   3.2270061191188955
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Garchomp",
-   10.960242292039013
-  ],
-  [
-   "Venusaur",
-   6.248991903372624
-  ],
-  [
-   "Farigiraf",
-   5.7830260517181635
-  ],
-  [
-   "Kingambit",
-   5.672931955904144
-  ],
-  [
-   "Archaludon",
-   5.5816476984382755
+   10.093676076880334
   ],
   [
    "Whimsicott",
-   5.4797041034576965
+   9.40940318236237
   ],
   [
-   "Incineroar",
-   5.3885449333455435
-  ],
-  [
-   "Sylveon",
-   5.339166785811148
+   "Kingambit",
+   9.112083732860189
   ],
   [
    "Sneasler",
-   5.196420054869303
+   8.229426948893796
   ],
   [
-   "Pelipper",
-   3.5502531425972483
+   "Basculegion",
+   6.1792595053432455
+  ],
+  [
+   "Farigiraf",
+   3.6981543278119524
+  ],
+  [
+   "Incineroar",
+   3.5521946960022652
+  ],
+  [
+   "Salamence-Mega",
+   3.4593199693370047
+  ],
+  [
+   "Venusaur",
+   3.3653062592974887
+  ],
+  [
+   "Sylveon",
+   3.1975413996006936
   ]
  ],
  "counters": [
   {
-   "name": "Torkoal",
+   "name": "Indeedee-F",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Farigiraf",
+   "name": "Metagross-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Incineroar",
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Gholdengo",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Floette-Mega",
+   "name": "Pawmot",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -176,13 +176,19 @@
    "switchPct": 0
   },
   {
-   "name": "Tyranitar-Mega",
+   "name": "Milotic",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Salamence-Mega",
+   "name": "Sylveon",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Pelipper",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

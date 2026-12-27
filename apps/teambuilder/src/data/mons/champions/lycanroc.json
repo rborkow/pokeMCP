@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,172 +17,178 @@
    "usage": 0.0058433999999999995,
    "rank": 91,
    "raw": 4925
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0090089,
+   "rank": 76,
+   "raw": 5497
   }
  ],
  "abilities": [
   [
    "Sand Rush",
-   99.36895378186598
+   99.53428785635607
   ],
   [
    "Keen Eye",
-   0.5878540372980846
+   0.44521308815849175
   ],
   [
    "Steadfast",
-   0.04319218083594956
+   0.02049905548543514
   ]
  ],
  "items": [
   [
    "Focus Sash",
-   99.21056077051834
-  ],
-  [
-   "Air Balloon",
-   0.39037420321714134
+   99.62409097952907
   ],
   [
    "Life Orb",
-   0.2747399583957607
+   0.2292073870988765
   ],
   [
-   "Wide Lens",
-   0.04827618673426638
+   "Muscle Band",
+   0.06461919288647222
   ],
   [
    "Hard Stone",
-   0.03475397855730868
-  ],
-  [
-   "Expert Belt",
-   0.02644925587353472
+   0.05610398857531915
   ],
   [
    "Choice Scarf",
-   0.006208421833985373
+   0.022298753909348108
   ],
   [
-   "King's Rock",
-   0.005951592209704806
+   "Expert Belt",
+   0.0018969573068377925
+  ],
+  [
+   "Chople Berry",
+   0.0006225214636216896
+  ],
+  [
+   "Wide Lens",
+   0.0005500497139478278
   ]
  ],
  "moves": [
   [
    "Rock Slide",
-   24.93072956054144
+   24.931802110627448
   ],
   [
    "Close Combat",
-   24.823238223558427
+   24.51489618514346
   ],
   [
    "Protect",
-   24.68271564890043
+   24.479203238308564
   ],
   [
    "Psychic Fangs",
-   22.651670723952797
-  ],
-  [
-   "Endeavor",
-   1.7678383375595974
+   24.192778587341987
   ],
   [
    "Accelerock",
-   0.3946223190660619
+   0.7782716477743572
+  ],
+  [
+   "Endeavor",
+   0.5426644775701586
+  ],
+  [
+   "Roar",
+   0.31177309549896115
+  ],
+  [
+   "Drill Run",
+   0.06666489196111121
   ],
   [
    "Howl",
-   0.1420610911424898
-  ],
-  [
-   "Quick Guard",
-   0.07927631816862758
-  ],
-  [
-   "Charm",
-   0.07649430791363562
+   0.06600090449457009
   ],
   [
    "Swords Dance",
-   0.06816071573873943
+   0.02184160747294501
   ]
  ],
  "spreads": [
   [
    "Adamant:0/32/0/0/2/32",
-   72.81497652748214
-  ],
-  [
-   "Adamant:0/32/1/0/1/32",
-   14.299083536189716
-  ],
-  [
-   "Jolly:1/32/0/0/1/32",
-   6.755327325921135
+   91.20544338291697
   ],
   [
    "Adamant:2/32/0/0/0/32",
-   3.458761175802057
+   3.9270927146450285
   ],
   [
    "Adamant:1/32/0/0/1/32",
-   1.1264483291722127
+   2.292859228276321
+  ],
+  [
+   "Jolly:1/32/0/0/1/32",
+   1.214145024082821
+  ],
+  [
+   "Jolly:2/32/0/0/0/32",
+   0.5766241818523495
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Tyranitar",
-   18.903170159526812
+   19.24420355519923
   ],
   [
    "Indeedee-F",
-   18.64146260932315
+   19.11737713271058
   ],
   [
-   "Gardevoir-Mega",
-   12.466268106928359
-  ],
-  [
-   "Sneasler",
-   8.784535007767351
-  ],
-  [
-   "Sinistcha",
-   7.356367589359351
+   "Pyroar-Mega",
+   11.950554463415312
   ],
   [
    "Annihilape",
-   4.884085639061761
+   9.675034731074017
   ],
   [
-   "Basculegion-F",
-   3.902579802465176
+   "Whimsicott",
+   9.13934336737938
   ],
   [
    "Metagross-Mega",
-   3.429231068588369
+   9.063133500394864
   ],
   [
-   "Garchomp-Mega-Z",
-   2.593684938826281
+   "Gholdengo",
+   3.8761117439173405
   ],
   [
-   "Salamence-Mega",
-   2.162562000200062
+   "Gardevoir-Mega",
+   3.7696908341986144
+  ],
+  [
+   "Sneasler",
+   2.6744597359675413
+  ],
+  [
+   "Kommo-o",
+   2.494143537282285
   ]
  ],
  "counters": [
   {
-   "name": "Incineroar",
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Rillaboom",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -194,25 +200,13 @@
    "switchPct": 0
   },
   {
-   "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
    "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Indeedee-F",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sinistcha",
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -222,25 +216,13 @@
    "score": 0,
    "koPct": 0,
    "switchPct": 0
+  },
+  {
+   "name": "Staraptor-Mega",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
   }
  ],
- "builds": [
-  {
-   "item": "Focus Sash",
-   "ability": "Sand Rush",
-   "moves": [
-    "Rock Slide",
-    "Close Combat",
-    "Protect",
-    "Psychic Fangs"
-   ],
-   "count": 1,
-   "bestPlacing": 4,
-   "bestPlayer": "Aldrich",
-   "eventName": "IV-Clash - $$$ for Indonesian participant",
-   "eventSlug": "2026-10-10-iv-clash-for-indonesian-participant",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ac24e1d245696afb351603f",
-   "nature": "Adamant"
-  }
- ]
+ "builds": []
 }

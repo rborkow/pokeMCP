@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,172 +17,178 @@
    "usage": 0.011158300000000001,
    "rank": 68,
    "raw": 84790
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.016716599999999998,
+   "rank": 53,
+   "raw": 73906
   }
  ],
  "abilities": [
   [
    "Magic Bounce",
-   97.32674037324776
+   96.29361506583898
   ],
   [
    "Healer",
-   2.599512507074484
+   3.5791326944912925
   ],
   [
    "Anticipation",
-   0.0737471196777537
+   0.12725223966973265
   ]
  ],
  "items": [
   [
    "Life Orb",
-   73.81412854583054
-  ],
-  [
-   "Focus Sash",
-   13.441474693191765
-  ],
-  [
-   "Twisted Spoon",
-   2.721606491642808
-  ],
-  [
-   "Sitrus Berry",
-   2.3287383270703987
+   84.21386419570527
   ],
   [
    "Psychic Seed",
-   1.9685023488208366
+   3.4728650284867455
+  ],
+  [
+   "Focus Sash",
+   3.416080907664206
+  ],
+  [
+   "Twisted Spoon",
+   2.142067327020827
+  ],
+  [
+   "Sitrus Berry",
+   1.4860218956790407
   ],
   [
    "Leftovers",
-   1.2009658616593495
-  ],
-  [
-   "Babiri Berry",
-   1.0712095284188707
+   1.4608143868736676
   ],
   [
    "Fairy Feather",
-   0.9270895370905413
+   1.0655489634658784
+  ],
+  [
+   "Babiri Berry",
+   0.7883079348509338
   ]
  ],
  "moves": [
   [
-   "Trick Room",
-   23.9748900161685
+   "Dazzling Gleam",
+   24.387440153218563
   ],
   [
-   "Dazzling Gleam",
-   23.912097033844667
+   "Trick Room",
+   24.07248323909834
   ],
   [
    "Expanding Force",
-   21.467254446915035
+   21.814738377457683
   ],
   [
    "Protect",
-   18.061139851714085
-  ],
-  [
-   "Mystical Fire",
-   3.9489559031601624
+   20.368769911866586
   ],
   [
    "Psychic",
-   3.3311158154156826
+   2.930044526244915
+  ],
+  [
+   "Mystical Fire",
+   2.1300724848379184
   ],
   [
    "Magic Powder",
-   2.3831879805417078
+   1.472395773885536
   ],
   [
    "Calm Mind",
-   0.45956992685528525
+   0.5433114250186909
   ],
   [
-   "Giga Drain",
-   0.42537416633107744
+   "Psyshock",
+   0.29355709623798487
   ],
   [
    "Draining Kiss",
-   0.36036409623957355
+   0.2918382088989777
   ]
  ],
  "spreads": [
   [
    "Quiet:32/0/2/32/0/0",
-   48.85495345851761
-  ],
-  [
-   "Quiet:32/0/0/32/2/0",
-   12.258451398516181
+   50.61814358847613
   ],
   [
    "Quiet:27/0/7/32/0/0",
-   11.02329102260442
+   12.38915715472437
   ],
   [
-   "Quiet:27/0/21/18/0/0",
-   1.9718182787078757
+   "Quiet:32/0/0/32/2/0",
+   11.536106038098538
+  ],
+  [
+   "Modest:32/0/2/32/0/0",
+   1.8296582658036833
   ],
   [
    "Sassy:32/0/0/2/32/0",
-   1.896169356062034
+   1.7802215882869121
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Indeedee-F",
-   16.8092736167928
-  ],
-  [
-   "Camerupt-Mega",
-   9.73293862197172
-  ],
-  [
-   "Farigiraf",
-   8.077556110582819
-  ],
-  [
-   "Kingambit",
-   7.214316580521249
-  ],
-  [
-   "Torkoal",
-   6.841013015526581
-  ],
-  [
-   "Incineroar",
-   6.1354833777247135
+   17.143181701073686
   ],
   [
    "Sneasler",
-   4.7921706943059865
+   8.853240814185485
   ],
   [
-   "Mawile-Mega",
-   3.711461835172162
+   "Camerupt-Mega",
+   7.070861853907512
+  ],
+  [
+   "Torkoal",
+   5.832745812433651
+  ],
+  [
+   "Kingambit",
+   3.7439546028337816
+  ],
+  [
+   "Blastoise-Mega",
+   3.7285930338812987
+  ],
+  [
+   "Farigiraf",
+   3.515336916387419
+  ],
+  [
+   "Incineroar",
+   3.2676160604716205
   ],
   [
    "Golisopod-Mega",
-   3.523587062587679
+   3.173209705456543
   ],
   [
-   "Gallade",
-   1.950642600296137
+   "Charizard-Mega-Y",
+   2.9911920933232192
   ]
  ],
  "counters": [
   {
-   "name": "Pelipper",
+   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Archaludon",
+   "name": "Rillaboom",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -194,13 +200,25 @@
    "switchPct": 0
   },
   {
-   "name": "Basculegion",
+   "name": "Incineroar",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Garchomp",
+   "name": "Farigiraf",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Charizard-Mega-Y",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -210,71 +228,7 @@
    "score": 0,
    "koPct": 0,
    "switchPct": 0
-  },
-  {
-   "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Kingambit",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
   }
  ],
- "builds": [
-  {
-   "item": "Life Orb",
-   "ability": "Magic Bounce",
-   "moves": [
-    "Expanding Force",
-    "Dazzling Gleam",
-    "Protect",
-    "Trick Room"
-   ],
-   "count": 6,
-   "bestPlacing": 3,
-   "bestPlayer": "RoarMistico",
-   "eventName": "Off Meta Fight Club #8 ($40 USD prize pool)",
-   "eventSlug": "2026-10-29-off-meta-fight-club-8-40-usd-prize-pool",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ada821a97e21d82e5c6cc67",
-   "nature": "Quiet"
-  },
-  {
-   "item": "Life Orb",
-   "ability": "Magic Bounce",
-   "moves": [
-    "Expanding Force",
-    "Trick Room",
-    "Mystical Fire",
-    "Dazzling Gleam"
-   ],
-   "count": 1,
-   "bestPlacing": 5,
-   "bestPlayer": "NervoX",
-   "eventName": "Off Meta Fight Club #8 ($40 USD prize pool)",
-   "eventSlug": "2026-10-29-off-meta-fight-club-8-40-usd-prize-pool",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6ada821a97e21d82e5c6cc67",
-   "nature": "Quiet"
-  },
-  {
-   "item": "Life Orb",
-   "ability": "Magic Bounce",
-   "moves": [
-    "Psychic",
-    "Trick Room",
-    "Dazzling Gleam",
-    "Protect"
-   ],
-   "count": 1,
-   "bestPlacing": 6,
-   "bestPlayer": "Heathbar",
-   "eventName": "Wolfey Patreon Tournament - Spooky Cup!",
-   "eventSlug": "2026-10-25-wolfey-patreon-tournament-spooky-cup",
-   "sourceUrl": "https://play.limitlesstcg.com/tournament/6acf6032115c12b73a5a39fe",
-   "nature": "Quiet"
-  }
- ]
+ "builds": []
 }

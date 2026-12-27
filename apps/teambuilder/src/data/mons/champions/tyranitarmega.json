@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.0532044,
    "rank": 37,
    "raw": 249848
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.055025500000000005,
+   "rank": 31,
+   "raw": 164710
   }
  ],
  "abilities": [
@@ -34,108 +40,108 @@
  "moves": [
   [
    "Rock Slide",
-   24.837057035488478
+   24.87167386386143
   ],
   [
    "Protect",
-   24.68550999525526
+   24.860197223574254
   ],
   [
    "Knock Off",
-   24.439452868393126
-  ],
-  [
-   "Low Kick",
-   14.638017929813122
+   24.378949826234976
   ],
   [
    "Dragon Dance",
-   6.983472229274638
+   13.302551488508515
+  ],
+  [
+   "Low Kick",
+   8.243658049160928
   ],
   [
    "Ice Punch",
-   1.4242650811179436
+   1.6894096814240533
   ],
   [
    "High Horsepower",
-   0.980918921608806
+   0.769703495102933
   ],
   [
    "Crunch",
-   0.3937064837066199
+   0.48989783575835444
+  ],
+  [
+   "Superpower",
+   0.42457485780232074
   ],
   [
    "Fire Punch",
-   0.35565890083584645
-  ],
-  [
-   "Brick Break",
-   0.309124392085272
+   0.17489859641251865
   ]
  ],
  "spreads": [
   [
+   "Jolly:18/16/0/0/0/32",
+   22.798680375705015
+  ],
+  [
    "Jolly:2/32/0/0/0/32",
-   12.717192552422757
+   9.450979067972936
   ],
   [
    "Jolly:17/17/0/0/0/32",
-   12.207567821206352
-  ],
-  [
-   "Jolly:18/16/0/0/0/32",
-   7.362947351996888
+   9.090589921558777
   ],
   [
    "Adamant:2/32/0/0/0/32",
-   4.311659022210819
+   4.46829149675619
   ],
   [
-   "Adamant:32/32/0/0/2/0",
-   3.7244862875090066
+   "Jolly:16/18/0/0/0/32",
+   4.315626871359466
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Excadrill",
-   15.334556049327528
-  ],
-  [
-   "Salamence-Mega",
-   8.01735409775295
-  ],
-  [
-   "Sneasler",
-   7.1409053980578205
-  ],
-  [
-   "Gholdengo",
-   6.759197972715217
+   16.16733734499645
   ],
   [
    "Milotic",
-   6.310223919928551
+   10.33639367553716
   ],
   [
-   "Rillaboom",
-   5.26572951182239
-  ],
-  [
-   "Indeedee",
-   4.577972012780837
-  ],
-  [
-   "Corviknight",
-   4.4833639359565245
-  ],
-  [
-   "Indeedee-F",
-   4.125488647908466
+   "Gholdengo",
+   9.32140658190538
   ],
   [
    "Sinistcha",
-   3.8796043733503307
+   9.073704365684044
+  ],
+  [
+   "Staraptor-Mega",
+   8.313713758168175
+  ],
+  [
+   "Sneasler",
+   5.056715220265792
+  ],
+  [
+   "Salamence-Mega",
+   4.912705340700907
+  ],
+  [
+   "Rillaboom",
+   3.552085570521063
+  ],
+  [
+   "Indeedee-F",
+   2.780250771669877
+  ],
+  [
+   "Indeedee",
+   2.3574654348993755
   ]
  ],
  "counters": [
@@ -146,31 +152,7 @@
    "switchPct": 0
   },
   {
-   "name": "Volcarona",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Froslass-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Dragapult",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Sneasler",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Garchomp-Mega-Z",
+   "name": "Indeedee-F",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -182,7 +164,31 @@
    "switchPct": 0
   },
   {
-   "name": "Sinistcha",
+   "name": "Floette-Mega",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Farigiraf",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Raichu-Mega-X",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Whimsicott",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

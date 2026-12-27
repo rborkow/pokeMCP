@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.1395663,
    "rank": 12,
    "raw": 466699
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.14018,
+   "rank": 14,
+   "raw": 276526
   }
  ],
  "abilities": [
@@ -34,113 +40,119 @@
  "moves": [
   [
    "Zap Cannon",
-   24.941290378476666
-  ],
-  [
-   "Protect",
-   24.344578087785816
+   24.93988849991526
   ],
   [
    "Focus Blast",
-   24.301661954209568
+   24.402747077901353
+  ],
+  [
+   "Protect",
+   24.150506911602157
   ],
   [
    "Fake Out",
-   20.503767013074278
+   21.622119085455033
   ],
   [
    "Encore",
-   4.153316185821015
+   3.216671839628892
   ],
   [
    "Volt Switch",
-   0.341012443355034
-  ],
-  [
-   "Feint",
-   0.2631001399930617
-  ],
-  [
-   "Substitute",
-   0.2520127507022426
+   0.527239780538634
   ],
   [
    "Electroweb",
-   0.20937348293505886
+   0.29874019659222234
+  ],
+  [
+   "Substitute",
+   0.19903227031598264
+  ],
+  [
+   "Feint",
+   0.1830420860963221
   ],
   [
    "Grass Knot",
-   0.1545809876289384
+   0.1337008514903103
   ]
  ],
  "spreads": [
   [
    "Timid:32/0/11/0/0/23",
-   17.156686755239303
+   15.635756169911453
   ],
   [
    "Timid:2/0/0/32/0/32",
-   7.145992686435424
+   6.842709449058369
   ],
   [
-   "Timid:29/0/5/0/0/32",
-   3.7643610734851043
-  ],
-  [
-   "Timid:32/0/2/0/0/32",
-   2.8775322677167035
+   "Timid:26/0/14/0/0/26",
+   5.709842534506828
   ],
   [
    "Timid:26/0/11/0/0/29",
-   2.64819358262287
+   3.2360588969413886
+  ],
+  [
+   "Hasty:0/2/0/32/0/32",
+   2.2106791796981953
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Rillaboom",
-   14.954550058052988
+   15.157576549803158
   ],
   [
    "Incineroar",
-   9.292747329096684
+   9.238282399992165
   ],
   [
    "Gholdengo",
-   7.525248051955978
-  ],
-  [
-   "Volcarona",
-   5.942245216681987
+   6.200207236970545
   ],
   [
    "Arcanine-Hisui",
-   4.354736955230419
+   4.618727235961517
   ],
   [
-   "Sneasler",
-   4.2312024949641085
-  ],
-  [
-   "Garchomp-Mega-Z",
-   3.872828559760197
-  ],
-  [
-   "Kingambit",
-   3.8011070407908383
-  ],
-  [
-   "Basculegion",
-   3.773164419743686
+   "Primarina",
+   4.614938796308927
   ],
   [
    "Staraptor-Mega",
-   3.5187729424135687
+   4.375874292271
+  ],
+  [
+   "Milotic",
+   4.120342225311679
+  ],
+  [
+   "Volcarona",
+   4.090918346860905
+  ],
+  [
+   "Farigiraf",
+   3.9196369744401522
+  ],
+  [
+   "Sneasler",
+   3.7162111487948777
   ]
  ],
  "counters": [
   {
-   "name": "Sneasler",
+   "name": "Politoed",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Archaludon",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -152,37 +164,31 @@
    "switchPct": 0
   },
   {
-   "name": "Salamence-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
    "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Basculegion",
+   "name": "Sneasler",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Staraptor-Mega",
+   "name": "Farigiraf",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Pawmot",
+   "name": "Whimsicott",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Volcarona",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
