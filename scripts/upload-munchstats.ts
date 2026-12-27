@@ -48,6 +48,33 @@ function kvBulkPut(entries: KvEntry[]): void {
     }
 }
 
+/**
+ * Write one key by itself, which fails the run if KV refuses it. A bulk write can leave
+ * single keys out and still succeed, and wrangler doesn't say which.
+ */
+function kvPut({ key, value }: KvEntry): void {
+    const tmpFile = `/tmp/kv-munchstats-key-${Date.now()}.json`;
+    writeFileSync(tmpFile, value);
+    try {
+        execFileSync(
+            "npx",
+            [
+                "wrangler",
+                "kv",
+                "key",
+                "put",
+                "--remote",
+                `--namespace-id=${KV_NAMESPACE_ID}`,
+                key,
+                `--path=${tmpFile}`,
+            ],
+            { stdio: "pipe", timeout: 120_000 },
+        );
+    } finally {
+        unlinkSync(tmpFile);
+    }
+}
+
 function uploadCacheFile(filePath: string): void {
     const parsed = JSON.parse(readFileSync(filePath, "utf-8")) as MunchstatsCacheFile;
     const regulationId = parsed.regulationId;
@@ -84,8 +111,10 @@ function uploadCacheFile(filePath: string): void {
 
     // 3. Index key LAST so production never points at missing per-Pokémon keys
     console.log("  Uploading _index (last)...");
-    kvBulkPut([index, indexReceipt(index, parsed.fetchedAt)]);
-    console.log(`  Done: ${pokemonEntries.length + 2} keys uploaded for ${prefix}`);
+    kvPut(index);
+    // Then the copy that verify-munchstats reads, so it exists only if the index was written
+    kvBulkPut([indexReceipt(index, parsed.fetchedAt)]);
+    console.log(`  Done: ${pokemonEntries.length + 3} keys uploaded for ${prefix}`);
 }
 
 function main() {

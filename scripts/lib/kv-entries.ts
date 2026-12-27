@@ -15,8 +15,8 @@ export interface KvEntry {
 }
 
 /**
- * A copy of an index under a key only this upload uses, written in the same request, for the
- * upload's check to read. The index's own key can't show that a write arrived: the Worker asks
+ * A copy of an index under a key only this upload uses, written once the index itself has
+ * been, for the upload's check to read. The index's own key can't show that a write arrived: the Worker asks
  * KV to keep it for an hour, and until then a read may return the previous one.
  */
 export function indexReceipt(index: KvEntry, fetchedAt: string): KvEntry {

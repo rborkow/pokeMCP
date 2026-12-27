@@ -1,6 +1,6 @@
 /**
  * Verify that `upload-munchstats` took effect in `POKEMON_STATS` KV:
- * reads back the copy of `munchstats:{regulationId}:_index` written with it and
+ * reads back the copy of `munchstats:{regulationId}:_index` written after it and
  * confirms it matches the weekly snapshot fetched in this run. The index itself can
  * read as the previous one for an hour (see `indexReceipt`). A new key can still take
  * a moment to appear, so a problem is read again before it counts.
