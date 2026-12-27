@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.13247820000000002,
    "rank": 14,
    "raw": 253351
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.1563893,
+   "rank": 11,
+   "raw": 186427
   }
  ],
  "abilities": [
@@ -34,113 +40,119 @@
  "moves": [
   [
    "Protect",
-   24.963812437632097
+   24.89765025109386
   ],
   [
    "Dazzling Gleam",
-   23.632197460898414
+   22.116259871197354
   ],
   [
    "Moonblast",
-   19.210448846811122
+   20.082152465877442
   ],
   [
    "Calm Mind",
-   18.548717963247977
+   18.916530744987135
   ],
   [
    "Draining Kiss",
-   6.824392117122971
+   7.667489525296711
   ],
   [
    "Light of Ruin",
-   6.377425034443278
+   5.883169352045989
   ],
   [
    "Psychic",
-   0.19210106817314773
-  ],
-  [
-   "Helping Hand",
-   0.06589780890329729
+   0.15365134235274847
   ],
   [
    "Substitute",
-   0.048221792088857476
+   0.09689093230093244
   ],
   [
    "Energy Ball",
-   0.03914712556582605
+   0.04371989826569229
+  ],
+  [
+   "Synthesis",
+   0.04098090335451039
   ]
  ],
  "spreads": [
   [
+   "Modest:10/0/25/16/0/15",
+   12.600494688655791
+  ],
+  [
    "Modest:2/0/0/32/0/32",
-   8.652806189387386
+   7.7240342618622835
   ],
   [
    "Timid:2/0/0/32/0/32",
-   7.040400341650782
+   5.19491384200827
   ],
   [
-   "Modest:10/0/25/16/0/15",
-   4.062952144601762
+   "Modest:18/0/22/17/0/9",
+   4.755406712100089
   ],
   [
-   "Modest:28/0/17/5/0/16",
-   3.1259531731462142
-  ],
-  [
-   "Modest:32/0/0/32/0/2",
-   2.830363189857544
+   "Modest:28/0/14/15/0/9",
+   4.611765561422064
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
-   "Rillaboom",
-   11.432715415648472
+   "Sneasler",
+   12.37024838559052
   ],
   [
    "Incineroar",
-   10.980766860016887
-  ],
-  [
-   "Sneasler",
-   10.411908519128882
+   11.662579041556116
   ],
   [
    "Kingambit",
-   8.178897177141216
+   10.92522412748652
+  ],
+  [
+   "Rillaboom",
+   10.075916681829455
   ],
   [
    "Basculegion",
-   8.098370765297041
-  ],
-  [
-   "Garchomp",
-   4.363606211433195
+   9.350202286811827
   ],
   [
    "Salamence-Mega",
-   4.193393191094171
-  ],
-  [
-   "Gholdengo",
-   3.3968635514827734
-  ],
-  [
-   "Volcarona",
-   3.2220270395748
+   5.000041449496982
   ],
   [
    "Whimsicott",
-   2.8785105333223844
+   4.185510002248543
+  ],
+  [
+   "Garchomp",
+   4.139112725074426
+  ],
+  [
+   "Sinistcha",
+   3.6089618077177907
+  ],
+  [
+   "Delphox-Mega",
+   3.346159697719054
   ]
  ],
  "counters": [
   {
-   "name": "Kingambit",
+   "name": "Salamence-Mega",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Sylveon",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -152,37 +164,31 @@
    "switchPct": 0
   },
   {
+   "name": "Tyranitar-Mega",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Grimmsnarl",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
    "name": "Camerupt-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Torkoal",
+   "name": "Blastoise-Mega",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Gardevoir-Mega",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Gholdengo",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Garchomp-Mega-Z",
+   "name": "Sinistcha",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

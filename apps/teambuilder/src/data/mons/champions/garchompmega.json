@@ -4,7 +4,7 @@
  "slug": "champions",
  "formatId": "gen9championsvgc2026regmc",
  "formatLabel": "Pokémon Champions — Regulation M-C",
- "dataThrough": "2026-10",
+ "dataThrough": "2026-11",
  "history": [
   {
    "month": "2026-09",
@@ -17,6 +17,12 @@
    "usage": 0.0099445,
    "rank": 69,
    "raw": 33013
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.011311400000000001,
+   "rank": 69,
+   "raw": 30251
   }
  ],
  "abilities": [
@@ -34,119 +40,113 @@
  "moves": [
   [
    "Protect",
-   16.645824580091784
-  ],
-  [
-   "Earth Power",
-   12.21081493444671
-  ],
-  [
-   "Power Gem",
-   11.947492907897235
+   24.68187238148644
   ],
   [
    "Rock Slide",
-   11.546622313609626
+   21.28597171330389
   ],
   [
    "Stomping Tantrum",
-   10.518865318406231
-  ],
-  [
-   "Dragon Pulse",
-   9.667837486387056
-  ],
-  [
-   "Flamethrower",
-   8.33807221780719
+   20.2718305044929
   ],
   [
    "Scale Shot",
-   7.776009705495726
+   17.769474995337312
   ],
   [
    "Dragon Claw",
-   4.380521173283601
+   4.077685358605425
   ],
   [
    "Earthquake",
-   2.705979948831356
+   2.94382411243909
+  ],
+  [
+   "Earth Power",
+   2.6937077925991515
+  ],
+  [
+   "Power Gem",
+   1.8390641171393969
+  ],
+  [
+   "Draco Meteor",
+   1.6174136401934613
+  ],
+  [
+   "Dragon Pulse",
+   0.9011907121041657
   ]
  ],
  "spreads": [
   [
-   "Quiet:32/0/0/32/2/0",
-   32.55479758183431
+   "Adamant:9/20/0/0/22/15",
+   29.61785325250389
   ],
   [
-   "Adamant:9/20/0/0/22/15",
-   11.695153121887095
+   "Adamant:9/20/0/0/21/16",
+   13.636190835419695
+  ],
+  [
+   "Adamant:15/21/1/0/25/4",
+   6.510357961960107
+  ],
+  [
+   "Adamant:2/32/0/0/0/32",
+   5.436197040489428
   ],
   [
    "Jolly:2/32/0/0/0/32",
-   5.668434308941092
-  ],
-  [
-   "Modest:2/0/0/32/0/32",
-   2.703729722812036
-  ],
-  [
-   "Adamant:10/16/0/0/10/30",
-   2.6215322866219117
+   3.90467922154767
   ]
  ],
  "teraTypes": [],
  "teammates": [
   [
    "Sneasler",
-   14.700936038628909
+   15.310515772003818
   ],
   [
    "Kingambit",
-   12.202657857335456
-  ],
-  [
-   "Farigiraf",
-   8.166603216788976
-  ],
-  [
-   "Charizard-Mega-Y",
-   7.614732476852268
-  ],
-  [
-   "Gardevoir-Mega",
-   7.154897784827577
+   13.581473912033577
   ],
   [
    "Incineroar",
-   7.025898682525401
+   13.52947620608218
   ],
   [
    "Rillaboom",
-   6.2656495879677045
+   13.249447548754892
   ],
   [
    "Floette-Mega",
-   5.549232861748001
+   12.35861922922037
   ],
   [
    "Tyranitar",
-   2.472634373158153
+   2.4836036158749972
   ],
   [
-   "Gholdengo",
-   1.9162632208507453
+   "Indeedee-F",
+   1.878140259520686
+  ],
+  [
+   "Farigiraf",
+   1.3664585483433567
+  ],
+  [
+   "Excadrill",
+   1.2267062887224067
+  ],
+  [
+   "Sinistcha",
+   0.966807018285205
   ]
  ],
  "counters": [
   {
    "name": "Incineroar",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
-   "name": "Garchomp",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
@@ -158,31 +158,31 @@
    "switchPct": 0
   },
   {
-   "name": "Rillaboom",
-   "score": 0,
-   "koPct": 0,
-   "switchPct": 0
-  },
-  {
    "name": "Basculegion",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Archaludon",
+   "name": "Kingambit",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Pelipper",
+   "name": "Farigiraf",
    "score": 0,
    "koPct": 0,
    "switchPct": 0
   },
   {
-   "name": "Sylveon",
+   "name": "Rillaboom",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Charizard-Mega-Y",
    "score": 0,
    "koPct": 0,
    "switchPct": 0

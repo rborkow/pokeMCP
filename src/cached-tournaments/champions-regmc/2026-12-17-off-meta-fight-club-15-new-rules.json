@@ -1,0 +1,965 @@
+{
+ "id": "6b1f44990b0fde77631dd8a9",
+ "slug": "2026-12-17-off-meta-fight-club-15-new-rules",
+ "name": "Off Meta Fight Club #15 (NEW RULES!)",
+ "date": "2026-12-17T01:00:00.000Z",
+ "players": 52,
+ "format": "M-C",
+ "regulationId": "champions-regmc",
+ "source": "limitless",
+ "sourceUrl": "https://play.limitlesstcg.com/tournament/6b1f44990b0fde77631dd8a9",
+ "attribution": "Data via Limitless (play.limitlesstcg.com)",
+ "fetchedAt": "2026-12-27T19:22:58.600Z",
+ "topCut": [
+  {
+   "placing": 1,
+   "player": "Flaneurx",
+   "country": "BR",
+   "record": {
+    "wins": 7,
+    "losses": 1,
+    "ties": 0
+   },
+   "team": [
+    {
+     "id": "rotom-wash",
+     "name": "Wash Rotom",
+     "item": "Wide Lens",
+     "ability": "Levitate",
+     "moves": [
+      "Discharge",
+      "Hydro Pump",
+      "Will-O-Wisp",
+      "Protect"
+     ],
+     "nature": "Modest"
+    },
+    {
+     "id": "garchomp",
+     "name": "Garchomp",
+     "item": "Choice Scarf",
+     "ability": "Rough Skin",
+     "moves": [
+      "Earthquake",
+      "Stomping Tantrum",
+      "Rock Slide",
+      "Dragon Claw"
+     ],
+     "nature": "Adamant"
+    },
+    {
+     "id": "jolteon",
+     "name": "Jolteon",
+     "item": "Focus Sash",
+     "ability": "Volt Absorb",
+     "moves": [
+      "Discharge",
+      "Detect",
+      "Light Screen",
+      "Electroweb"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "charizard",
+     "name": "Charizard",
+     "item": "Charizardite Y",
+     "ability": "Blaze",
+     "moves": [
+      "Heat Wave",
+      "Solar Beam",
+      "Weather Ball",
+      "Protect"
+     ],
+     "nature": "Modest"
+    },
+    {
+     "id": "gliscor",
+     "name": "Gliscor",
+     "item": "Toxic Orb",
+     "ability": "Poison Heal",
+     "moves": [
+      "Protect",
+      "Toxic",
+      "Breaking Swipe",
+      "Earthquake"
+     ],
+     "nature": "Impish"
+    },
+    {
+     "id": "sceptile",
+     "name": "Sceptile",
+     "item": "Sceptilite",
+     "ability": "Overgrow",
+     "moves": [
+      "Detect",
+      "Giga Drain",
+      "Dragon Pulse",
+      "Earth Power"
+     ],
+     "nature": "Modest"
+    }
+   ]
+  },
+  {
+   "placing": 2,
+   "player": "gamervision",
+   "country": "US",
+   "record": {
+    "wins": 7,
+    "losses": 1,
+    "ties": 0
+   },
+   "team": [
+    {
+     "id": "klefki",
+     "name": "Klefki",
+     "item": "Light Clay",
+     "ability": "Prankster",
+     "moves": [
+      "Dazzling Gleam",
+      "Light Screen",
+      "Reflect",
+      "Thunder Wave"
+     ],
+     "nature": "Calm"
+    },
+    {
+     "id": "pidgeot",
+     "name": "Pidgeot",
+     "item": "Pidgeotite",
+     "ability": "Big Pecks",
+     "moves": [
+      "Hurricane",
+      "Heat Wave",
+      "Tailwind",
+      "Protect"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "chimecho",
+     "name": "Chimecho",
+     "item": "Chimechite",
+     "ability": "Levitate",
+     "moves": [
+      "Psychic",
+      "Flash Cannon",
+      "Calm Mind",
+      "Protect"
+     ],
+     "nature": "Modest"
+    },
+    {
+     "id": "scrafty",
+     "name": "Scrafty",
+     "item": "Assault Vest",
+     "ability": "Intimidate",
+     "moves": [
+      "Knock Off",
+      "Close Combat",
+      "Fake Out",
+      "Poison Jab"
+     ],
+     "nature": "Adamant"
+    },
+    {
+     "id": "zangoose",
+     "name": "Zangoose",
+     "item": "Toxic Orb",
+     "ability": "Toxic Boost",
+     "moves": [
+      "Facade",
+      "Fake Out",
+      "Knock Off",
+      "Protect"
+     ],
+     "nature": "Adamant"
+    },
+    {
+     "id": "chandelure",
+     "name": "Chandelure",
+     "item": "Sitrus Berry",
+     "ability": "Flash Fire",
+     "moves": [
+      "Heat Wave",
+      "Shadow Ball",
+      "Trick Room",
+      "Protect"
+     ],
+     "nature": "Quiet"
+    }
+   ]
+  },
+  {
+   "placing": 3,
+   "player": "M0ckingEJ",
+   "country": "AU",
+   "record": {
+    "wins": 5,
+    "losses": 2,
+    "ties": 0
+   },
+   "team": [
+    {
+     "id": "froslass",
+     "name": "Froslass",
+     "item": "Froslassite",
+     "ability": "Snow Cloak",
+     "moves": [
+      "Blizzard",
+      "Shadow Ball",
+      "Aurora Veil",
+      "Protect"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "sceptile",
+     "name": "Sceptile",
+     "item": "Sceptilite",
+     "ability": "Overgrow",
+     "moves": [
+      "Energy Ball",
+      "Dragon Pulse",
+      "Earth Power",
+      "Detect"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "vivillon",
+     "name": "Vivillon",
+     "item": "Focus Sash",
+     "ability": "Compound Eyes",
+     "moves": [
+      "Struggle Bug",
+      "Sleep Powder",
+      "Tailwind",
+      "Protect"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "jolteon",
+     "name": "Jolteon",
+     "item": "Flame Orb",
+     "ability": "Quick Feet",
+     "moves": [
+      "Electroweb",
+      "Volt Switch",
+      "Fake Tears",
+      "Detect"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "typhlosion-hisui",
+     "name": "Hisuian Typhlosion",
+     "item": "Choice Specs",
+     "ability": "Frisk",
+     "moves": [
+      "Eruption",
+      "Heat Wave",
+      "Overheat",
+      "Shadow Ball"
+     ],
+     "nature": "Modest"
+    },
+    {
+     "id": "samurott-hisui",
+     "name": "Hisuian Samurott",
+     "item": "Assault Vest",
+     "ability": "Sharpness",
+     "moves": [
+      "Night Slash",
+      "Aqua Cutter",
+      "Sacred Sword",
+      "Sucker Punch"
+     ],
+     "nature": "Adamant"
+    }
+   ]
+  },
+  {
+   "placing": 4,
+   "player": "Tricki",
+   "country": "DE",
+   "record": {
+    "wins": 5,
+    "losses": 2,
+    "ties": 0
+   },
+   "team": [
+    {
+     "id": "golurk",
+     "name": "Golurk",
+     "item": "Golurkite",
+     "ability": "Iron Fist",
+     "moves": [
+      "Headlong Rush",
+      "Poltergeist",
+      "Fire Punch",
+      "Protect"
+     ],
+     "nature": "Adamant"
+    },
+    {
+     "id": "conkeldurr",
+     "name": "Conkeldurr",
+     "item": "Flame Orb",
+     "ability": "Guts",
+     "moves": [
+      "Drain Punch",
+      "Mach Punch",
+      "Knock Off",
+      "Detect"
+     ],
+     "nature": "Brave"
+    },
+    {
+     "id": "farigiraf",
+     "name": "Farigiraf",
+     "item": "Sitrus Berry",
+     "ability": "Armor Tail",
+     "moves": [
+      "Psychic Noise",
+      "Trick Room",
+      "Helping Hand",
+      "Protect"
+     ],
+     "nature": "Calm"
+    },
+    {
+     "id": "regieleki",
+     "name": "Regieleki",
+     "item": "Focus Sash",
+     "ability": "Transistor",
+     "moves": [
+      "Thunderbolt",
+      "Electroweb",
+      "Extreme Speed",
+      "Protect"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "baxcalibur",
+     "name": "Baxcalibur",
+     "item": "Life Orb",
+     "ability": "Thermal Exchange",
+     "moves": [
+      "Glaive Rush",
+      "Ice Shard",
+      "High Horsepower",
+      "Protect"
+     ],
+     "nature": "Adamant"
+    },
+    {
+     "id": "lopunny",
+     "name": "Lopunny",
+     "item": "Lopunnite",
+     "ability": "Cute Charm",
+     "moves": [
+      "Fake Out",
+      "Close Combat",
+      "Triple Axel",
+      "Protect"
+     ],
+     "nature": "Jolly"
+    }
+   ]
+  },
+  {
+   "placing": 5,
+   "player": "shaikhvgc786",
+   "country": "IN",
+   "record": {
+    "wins": 5,
+    "losses": 1,
+    "ties": 0
+   },
+   "team": [
+    {
+     "id": "vivillon",
+     "name": "Vivillon",
+     "item": "Focus Sash",
+     "ability": "Compound Eyes",
+     "moves": [
+      "Sleep Powder",
+      "Hurricane",
+      "Rage Powder",
+      "Protect"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "absol",
+     "name": "Absol",
+     "item": "Absolite Z",
+     "ability": "Super Luck",
+     "moves": [
+      "Close Combat",
+      "Night Slash",
+      "Shadow Claw",
+      "Protect"
+     ],
+     "nature": "Jolly"
+    },
+    {
+     "id": "indeedee-f",
+     "name": "Indeedee ♀",
+     "item": "Rocky Helmet",
+     "ability": "Psychic Surge",
+     "moves": [
+      "Psychic",
+      "Protect",
+      "Follow Me",
+      "Helping Hand"
+     ],
+     "nature": "Relaxed"
+    },
+    {
+     "id": "gardevoir",
+     "name": "Gardevoir",
+     "item": "Gardevoirite",
+     "ability": "Trace",
+     "moves": [
+      "Hyper Voice",
+      "Expanding Force",
+      "Taunt",
+      "Protect"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "hawlucha",
+     "name": "Hawlucha",
+     "item": "Hawluchanite",
+     "ability": "Mold Breaker",
+     "moves": [
+      "Entrainment",
+      "Close Combat",
+      "Stone Edge",
+      "Protect"
+     ],
+     "nature": "Jolly"
+    },
+    {
+     "id": "snorlax",
+     "name": "Snorlax",
+     "item": "Leftovers",
+     "ability": "Thick Fat",
+     "moves": [
+      "Fissure",
+      "Body Press",
+      "Stockpile",
+      "Protect"
+     ],
+     "nature": "Relaxed"
+    }
+   ]
+  },
+  {
+   "placing": 6,
+   "player": "Josiah10",
+   "country": "ID",
+   "record": {
+    "wins": 5,
+    "losses": 1,
+    "ties": 0
+   },
+   "team": [
+    {
+     "id": "whimsicott",
+     "name": "Whimsicott",
+     "item": "Focus Sash",
+     "ability": "Prankster",
+     "moves": [
+      "Encore",
+      "Beat Up",
+      "Moonblast",
+      "Tailwind"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "virizion",
+     "name": "Virizion",
+     "item": "Miracle Seed",
+     "ability": "Justified",
+     "moves": [
+      "Horn Leech",
+      "Sacred Sword",
+      "Protect",
+      "Stone Edge"
+     ],
+     "nature": "Jolly"
+    },
+    {
+     "id": "diggersby",
+     "name": "Diggersby",
+     "item": "Choice Band",
+     "ability": "Huge Power",
+     "moves": [
+      "U-turn",
+      "High Horsepower",
+      "Rock Slide",
+      "Iron Head"
+     ],
+     "nature": "Jolly"
+    },
+    {
+     "id": "palafin",
+     "name": "Palafin",
+     "item": "Choice Scarf",
+     "ability": "Zero to Hero",
+     "moves": [
+      "Jet Punch",
+      "Flip Turn",
+      "Wave Crash",
+      "Close Combat"
+     ],
+     "nature": "Adamant"
+    },
+    {
+     "id": "froslass",
+     "name": "Froslass",
+     "item": "Froslassite",
+     "ability": "Snow Cloak",
+     "moves": [
+      "Blizzard",
+      "Aurora Veil",
+      "Protect",
+      "Shadow Ball"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "glaceon",
+     "name": "Glaceon",
+     "item": "Bright Powder",
+     "ability": "Snow Cloak",
+     "moves": [
+      "Blizzard",
+      "Calm mind",
+      "Protect",
+      "Freeze Dry"
+     ],
+     "nature": "Modest"
+    }
+   ]
+  },
+  {
+   "placing": 7,
+   "player": "Ronak",
+   "country": "IN",
+   "record": {
+    "wins": 4,
+    "losses": 2,
+    "ties": 0
+   },
+   "team": [
+    {
+     "id": "sceptile",
+     "name": "Sceptile",
+     "item": "Sceptilite",
+     "ability": "Overgrow",
+     "moves": [
+      "Detect",
+      "Dragon Pulse",
+      "Energy Ball",
+      "Earth Power"
+     ],
+     "nature": "Modest"
+    },
+    {
+     "id": "sinistcha",
+     "name": "Sinistcha",
+     "item": "Sitrus Berry",
+     "ability": "Hospitality",
+     "moves": [
+      "Life Dew",
+      "Rage Powder",
+      "Trick Room",
+      "Matcha Gotcha"
+     ],
+     "nature": "Relaxed"
+    },
+    {
+     "id": "jolteon",
+     "name": "Jolteon",
+     "item": "Focus Sash",
+     "ability": "Volt Absorb",
+     "moves": [
+      "Discharge",
+      "Volt Switch",
+      "Electroweb",
+      "Detect"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "basculegion",
+     "name": "Basculegion",
+     "item": "Choice Band",
+     "ability": "Adaptability",
+     "moves": [
+      "Last Respects",
+      "Wave Crash",
+      "Aqua Jet",
+      "Flip Turn"
+     ],
+     "nature": "Jolly"
+    },
+    {
+     "id": "hawlucha",
+     "name": "Hawlucha",
+     "item": "Hawluchanite",
+     "ability": "Mold Breaker",
+     "moves": [
+      "Detect",
+      "Entrainment",
+      "Close Combat",
+      "Brave Bird"
+     ],
+     "nature": "Jolly"
+    },
+    {
+     "id": "snorlax",
+     "name": "Snorlax",
+     "item": "Leftovers",
+     "ability": "Thick Fat",
+     "moves": [
+      "Smack Down",
+      "Fissure",
+      "Stockpile",
+      "Protect"
+     ],
+     "nature": "Relaxed"
+    }
+   ]
+  },
+  {
+   "placing": 8,
+   "player": "Kotori",
+   "country": "JP",
+   "record": {
+    "wins": 4,
+    "losses": 2,
+    "ties": 0
+   },
+   "team": [
+    {
+     "id": "garchomp",
+     "name": "Garchomp",
+     "item": "Garchompite Z",
+     "ability": "Levitate",
+     "moves": [
+      "Draco Meteor",
+      "Power Gem",
+      "Earth Power",
+      "Protect"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "vanilluxe",
+     "name": "Vanilluxe",
+     "item": "Light Clay",
+     "ability": "Snow Warning",
+     "moves": [
+      "Blizzard",
+      "Aurora Veil",
+      "Freeze-Dry",
+      "Protect"
+     ],
+     "nature": "Modest"
+    },
+    {
+     "id": "annihilape",
+     "name": "Annihilape",
+     "item": "Leftovers",
+     "ability": "Defiant",
+     "moves": [
+      "Rage Fist",
+      "Drain Punch",
+      "Bulk Up",
+      "Protect"
+     ],
+     "nature": "Careful"
+    },
+    {
+     "id": "persian-alola",
+     "name": "Alolan Persian",
+     "item": "Sitrus Berry",
+     "ability": "Fur Coat",
+     "moves": [
+      "Beat Up",
+      "Fake Out",
+      "Parting Shot",
+      "Foul Play"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "vivillon",
+     "name": "Vivillon",
+     "item": "Focus Sash",
+     "ability": "Compound Eyes",
+     "moves": [
+      "Sleep Powder",
+      "Hurricane",
+      "Protect",
+      "Pollen Puff"
+     ],
+     "nature": "Timid"
+    },
+    {
+     "id": "manectric",
+     "name": "Manectric",
+     "item": "Manectite",
+     "ability": "Lightning Rod",
+     "moves": [
+      "Volt Switch",
+      "Thunderbolt",
+      "Overheat",
+      "Protect"
+     ],
+     "nature": "Timid"
+    }
+   ]
+  }
+ ],
+ "topCutUsage": [
+  {
+   "id": "jolteon",
+   "name": "Jolteon",
+   "count": 3,
+   "pct": 37.5
+  },
+  {
+   "id": "sceptile",
+   "name": "Sceptile",
+   "count": 3,
+   "pct": 37.5
+  },
+  {
+   "id": "vivillon",
+   "name": "Vivillon",
+   "count": 3,
+   "pct": 37.5
+  },
+  {
+   "id": "garchomp",
+   "name": "Garchomp",
+   "count": 2,
+   "pct": 25
+  },
+  {
+   "id": "froslass",
+   "name": "Froslass",
+   "count": 2,
+   "pct": 25
+  },
+  {
+   "id": "hawlucha",
+   "name": "Hawlucha",
+   "count": 2,
+   "pct": 25
+  },
+  {
+   "id": "snorlax",
+   "name": "Snorlax",
+   "count": 2,
+   "pct": 25
+  },
+  {
+   "id": "rotom-wash",
+   "name": "Wash Rotom",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "charizard",
+   "name": "Charizard",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "gliscor",
+   "name": "Gliscor",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "klefki",
+   "name": "Klefki",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "pidgeot",
+   "name": "Pidgeot",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "chimecho",
+   "name": "Chimecho",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "scrafty",
+   "name": "Scrafty",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "zangoose",
+   "name": "Zangoose",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "chandelure",
+   "name": "Chandelure",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "typhlosion-hisui",
+   "name": "Hisuian Typhlosion",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "samurott-hisui",
+   "name": "Hisuian Samurott",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "golurk",
+   "name": "Golurk",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "conkeldurr",
+   "name": "Conkeldurr",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "farigiraf",
+   "name": "Farigiraf",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "regieleki",
+   "name": "Regieleki",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "baxcalibur",
+   "name": "Baxcalibur",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "lopunny",
+   "name": "Lopunny",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "absol",
+   "name": "Absol",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "indeedee-f",
+   "name": "Indeedee ♀",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "gardevoir",
+   "name": "Gardevoir",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "whimsicott",
+   "name": "Whimsicott",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "virizion",
+   "name": "Virizion",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "diggersby",
+   "name": "Diggersby",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "palafin",
+   "name": "Palafin",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "glaceon",
+   "name": "Glaceon",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "sinistcha",
+   "name": "Sinistcha",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "basculegion",
+   "name": "Basculegion",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "vanilluxe",
+   "name": "Vanilluxe",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "annihilape",
+   "name": "Annihilape",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "persian-alola",
+   "name": "Alolan Persian",
+   "count": 1,
+   "pct": 12.5
+  },
+  {
+   "id": "manectric",
+   "name": "Manectric",
+   "count": 1,
+   "pct": 12.5
+  }
+ ]
+}

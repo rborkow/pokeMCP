@@ -1,0 +1,204 @@
+{
+ "id": "rhyperior",
+ "name": "Rhyperior",
+ "slug": "champions",
+ "formatId": "gen9championsvgc2026regmc",
+ "formatLabel": "Pokémon Champions — Regulation M-C",
+ "dataThrough": "2026-11",
+ "history": [
+  {
+   "month": "2026-09",
+   "usage": 0.0016878000000000002,
+   "rank": 157,
+   "raw": 10130
+  },
+  {
+   "month": "2026-10",
+   "usage": 0.0014568,
+   "rank": 157,
+   "raw": 11992
+  },
+  {
+   "month": "2026-11",
+   "usage": 0.0050882,
+   "rank": 95,
+   "raw": 14462
+  }
+ ],
+ "abilities": [
+  [
+   "Solid Rock",
+   80.48770119269507
+  ],
+  [
+   "Lightning Rod",
+   19.411890589687964
+  ],
+  [
+   "Reckless",
+   0.10040821761696331
+  ]
+ ],
+ "items": [
+  [
+   "Life Orb",
+   46.433294935078536
+  ],
+  [
+   "White Herb",
+   43.17059342647543
+  ],
+  [
+   "Focus Sash",
+   6.4476293369248525
+  ],
+  [
+   "Sitrus Berry",
+   1.0751004062785225
+  ],
+  [
+   "Leftovers",
+   0.4195935313678685
+  ],
+  [
+   "Rindo Berry",
+   0.3412017617569645
+  ],
+  [
+   "nothing",
+   0.33871060519610235
+  ],
+  [
+   "Expert Belt",
+   0.29093700551524554
+  ]
+ ],
+ "moves": [
+  [
+   "Rock Slide",
+   24.698172582219193
+  ],
+  [
+   "Ice Punch",
+   18.416571963392137
+  ],
+  [
+   "Protect",
+   15.151779755116632
+  ],
+  [
+   "High Horsepower",
+   13.767016327492001
+  ],
+  [
+   "Earthquake",
+   12.5958704902258
+  ],
+  [
+   "Roar",
+   9.431431770498168
+  ],
+  [
+   "Rock Wrecker",
+   2.0344715701616893
+  ],
+  [
+   "Superpower",
+   1.0750647970108682
+  ],
+  [
+   "Supercell Slam",
+   0.32162443408164587
+  ],
+  [
+   "Stone Edge",
+   0.25910396979654454
+  ]
+ ],
+ "spreads": [
+  [
+   "Brave:32/32/0/0/2/0",
+   44.43203331107438
+  ],
+  [
+   "Brave:9/32/0/0/25/0",
+   14.27462678596422
+  ],
+  [
+   "Adamant:2/32/0/0/0/32",
+   5.761744135062101
+  ],
+  [
+   "Adamant:0/32/2/0/0/32",
+   5.6863152332598865
+  ],
+  [
+   "Adamant:9/32/0/0/0/25",
+   5.682084077523554
+  ]
+ ],
+ "teraTypes": [],
+ "teammates": [
+  [
+   "Charizard-Mega-Y",
+   16.880016001542504
+  ],
+  [
+   "Indeedee-F",
+   10.130825236057278
+  ],
+  [
+   "Farigiraf",
+   8.920593817597263
+  ],
+  [
+   "Sneasler",
+   8.522397027670529
+  ],
+  [
+   "Gardevoir",
+   8.075493681460822
+  ],
+  [
+   "Heliolisk",
+   7.940619126471615
+  ],
+  [
+   "Venusaur",
+   7.491321390869153
+  ],
+  [
+   "Sylveon",
+   6.6512466630671
+  ],
+  [
+   "Incineroar",
+   5.715505785579261
+  ],
+  [
+   "Torkoal",
+   3.020564135845101
+  ]
+ ],
+ "counters": [
+  {
+   "name": "Incineroar",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Kingambit",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  },
+  {
+   "name": "Rillaboom",
+   "score": 0,
+   "koPct": 0,
+   "switchPct": 0
+  }
+ ],
+ "builds": []
+}
