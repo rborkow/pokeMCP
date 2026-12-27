@@ -37,8 +37,10 @@ const sections: { title: string; body: ReactNode }[] = [
                         for which format;
                     </li>
                     <li>
-                        whether it succeeded, how long it took and, if it failed, the kind of
-                        problem, such as a move name we did not recognize (never the name itself);
+                        whether it succeeded, how long it took, how many requests our server had
+                        handled before it and, if it failed, the kind of
+                        problem, such as a move name we did not recognize (never the name itself) or
+                        which of the tool&apos;s inputs was in the wrong form;
                     </li>
                     <li>
                         which assistant software made it, such as Claude or ChatGPT, taken from the
@@ -185,7 +187,7 @@ export default function PrivacyPage() {
             <SiteHeader />
             <main className="prep-shell pb-20 pt-10">
                 <header className="border-b border-border pb-8">
-                    <p className="text-sm text-muted-foreground">Last updated November 12, 2026</p>
+                    <p className="text-sm text-muted-foreground">Last updated December 27, 2026</p>
                     <h1 className="mt-2 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
                         Privacy policy
                     </h1>

@@ -6,7 +6,9 @@
 import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
 
+import { z } from "zod";
 import { classifyClient, cleanClientLabel, userAgentProduct } from "../connector/client.js";
+import { CONNECTOR_TOOLS } from "../connector/tools.js";
 import { recordRateLimited, serveMcp } from "../mcp-usage.js";
 
 interface DataPoint {
@@ -261,6 +263,150 @@ describe("usage recording", () => {
                 ["other", "200"],
             ],
         );
+    });
+
+    it("records calls the SDK refuses, without anything the caller sent", async () => {
+        const { env, points, of } = recorder();
+        const call = (name: string, args: unknown) =>
+            serveMcp(
+                post({
+                    jsonrpc: "2.0",
+                    id: 6,
+                    method: "tools/call",
+                    params: { name, arguments: args },
+                }),
+                env,
+            );
+        await call("lookup_pokemon", {});
+        await call("calculate_damage", {
+            attacker: { pokemon: "Garchomp", secretkey: 1 },
+            defender: { pokemon: "Incineroar" },
+            move: "Earthquake",
+        });
+        await call("calculate_damage", {
+            attacker: { pokemon: "Garchomp", boosts: { "secret note": "x" } },
+            defender: { pokemon: "Incineroar" },
+            move: "Earthquake",
+        });
+        await call("secret_tool", {});
+        assert.deepEqual(
+            of("tool_call").map(({ blobs }) => [blobs[0], blobs[2], blobs[6], blobs[8]]),
+            [
+                ["lookup_pokemon", "0", "invalid_arguments", "pokemon:invalid_type"],
+                ["calculate_damage", "0", "invalid_arguments", "attacker:unrecognized_keys"],
+                ["calculate_damage", "0", "invalid_arguments", "attacker.boosts:unrecognized_keys"],
+                ["", "0", "unknown_tool", undefined],
+            ],
+        );
+        assert.equal(of("tool_call")[0].blobs[7], "", "not tagged as a probe");
+        assert.doesNotMatch(JSON.stringify(points), /secret|Garchomp/i);
+    });
+
+    it("has no tool input that takes free-form keys, which a refusal's detail would repeat", () => {
+        const open = CONNECTOR_TOOLS.filter(({ inputSchema }) =>
+            /"additionalProperties":(?!false)|"patternProperties"/.test(
+                JSON.stringify(z.toJSONSchema(z.object(inputSchema), { io: "input" })),
+            ),
+        );
+        assert.deepEqual(
+            open.map(({ name }) => name),
+            [],
+        );
+        const record = z.object({ any: z.record(z.string(), z.number()) });
+        assert.match(JSON.stringify(z.toJSONSchema(record)), /"additionalProperties":(?!false)/);
+    });
+
+    it("counts each call of a batch, and only refusals that were about the call", async () => {
+        const { env, of } = recorder();
+        const call = (id: number, args: unknown, name = "lookup_pokemon") => ({
+            jsonrpc: "2.0",
+            id,
+            method: "tools/call",
+            params: { name, arguments: args },
+        });
+        await serveMcp(
+            post([call(1, { pokemon: "Garchomp" }), call(2, {}), call(3, { pokemon: "Nope" })]),
+            env,
+        );
+        assert.deepEqual(
+            of("tool_call").map(({ blobs }) => [blobs[2], blobs[6]]),
+            [
+                ["1", ""],
+                ["0", "unknown_pokemon"],
+                ["0", "invalid_arguments"],
+            ],
+        );
+
+        // Turned away for its headers: the request's own row says so.
+        const refused = post(call(4, { pokemon: "Garchomp" }));
+        refused.headers.set("Accept", "text/html");
+        assert.equal((await serveMcp(refused, env)).status, 406);
+        assert.equal(of("tool_call").length, 3);
+
+        // The same on the 2026-07-28 revision, which answers with the call's own id.
+        const modern = (id: number, name: string, header: string) => {
+            const message = call(id, {}, name);
+            const params = {
+                ...message.params,
+                _meta: {
+                    "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+                    "io.modelcontextprotocol/clientInfo": { name: "claude-ai", version: "1" },
+                    "io.modelcontextprotocol/clientCapabilities": {},
+                },
+            };
+            const request = post({ ...message, params });
+            request.headers.set("MCP-Protocol-Version", "2026-07-28");
+            request.headers.set("Mcp-Method", "tools/call");
+            request.headers.set("Mcp-Name", header);
+            return request;
+        };
+        const mismatch = await serveMcp(modern(6, "lookup_pokemon", "list_formats"), env);
+        assert.equal(mismatch.status, 400);
+        assert.equal(of("tool_call").length, 3);
+        await serveMcp(modern(8, "lookup_pokemon", "lookup_pokemon"), env);
+        assert.equal(of("tool_call").pop()?.blobs[8], "pokemon:invalid_type");
+        const unknown = await serveMcp(modern(7, "no_such_tool", "no_such_tool"), env);
+        assert.equal(unknown.status, 200);
+        assert.equal(of("tool_call").pop()?.blobs[6], "unknown_tool");
+
+        const off = { ...env, TOURNAMENT_TOOL: "off" } as unknown as Env;
+        await serveMcp(post(call(5, {}, "get_tournament_teams")), off);
+        assert.equal(of("tool_call").pop()?.blobs[6], "unknown_tool", "withdrawn");
+    });
+
+    it("answers, and records the rest, when a row can't be written", async () => {
+        const { env, of } = recorder();
+        const { ANALYTICS } = env as unknown as {
+            ANALYTICS: { writeDataPoint: (point: DataPoint) => void };
+        };
+        const write = ANALYTICS.writeDataPoint;
+        ANALYTICS.writeDataPoint = (point) => {
+            if (point.indexes[0] === "session") throw new Error("Analytics is down");
+            write(point);
+        };
+        assert.equal((await serveMcp(post(initialize("claude-ai")), env)).status, 200);
+        assert.equal(of("mcp_request").length, 1);
+    });
+
+    it("times the whole answer after sending it, and numbers the isolate's requests", async () => {
+        const { env, points, of } = recorder();
+        const pending: Promise<unknown>[] = [];
+        const ctx = { waitUntil: (work: Promise<unknown>) => void pending.push(work) };
+        const message = {
+            jsonrpc: "2.0",
+            id: 7,
+            method: "tools/call",
+            params: { name: "lookup_pokemon", arguments: { pokemon: "Garchomp" } },
+        };
+        await serveMcp(post(message), env, ctx);
+        assert.equal(points.length, 0, "nothing holds the answer up");
+        await serveMcp(post(message), env, ctx);
+        await Promise.all(pending);
+        const [first, second] = of("tool_call").map((point) => point.doubles);
+        assert.equal(first.length, 3);
+        assert.ok(first[1] >= first[0]);
+        assert.equal(second[2], first[2] + 1);
+        assert.equal(of("mcp_request")[0].doubles.length, 3);
     });
 
     it("does not record browser preflights", async () => {

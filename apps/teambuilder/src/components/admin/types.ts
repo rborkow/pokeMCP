@@ -22,6 +22,17 @@ export interface WaitsData {
     client: string | null;
     total: { period: Period; p50_ms: Count; p95_ms: Count }[];
     tools: { tool: string; p50_ms: Count; p95_ms: Count }[];
+    /** Whole answers, computing included. Recorded since December 2026; absent from an older API. */
+    answers?: {
+        total: {
+            period: Period;
+            p50_ms: Count;
+            p95_ms: Count;
+            calls: Count;
+            first_in_isolate: Count;
+        }[];
+        tools: { tool: string; p50_ms: Count; p95_ms: Count }[];
+    };
     error?: string;
 }
 
