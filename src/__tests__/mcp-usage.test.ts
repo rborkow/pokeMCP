@@ -341,6 +341,8 @@ describe("usage recording", () => {
         const mismatch = await serveMcp(modern(6, "lookup_pokemon", "list_formats"), env);
         assert.equal(mismatch.status, 400);
         assert.equal(of("tool_call").length, 3);
+        await serveMcp(modern(8, "lookup_pokemon", "lookup_pokemon"), env);
+        assert.equal(of("tool_call").pop()?.blobs[8], "pokemon:invalid_type");
         const unknown = await serveMcp(modern(7, "no_such_tool", "no_such_tool"), env);
         assert.equal(unknown.status, 200);
         assert.equal(of("tool_call").pop()?.blobs[6], "unknown_tool");
