@@ -1268,7 +1268,10 @@ export const CONNECTOR_TOOLS: ConnectorTool[] = [
             notice: z
                 .string()
                 .optional()
-                .describe("Present when the results are from an earlier regulation than requested"),
+                .describe(
+                    "Present when the results are from an earlier regulation than requested, or " +
+                        "when no team has the Pokémon asked for",
+                ),
             pokemon: z.string().optional().describe("The Pokémon asked for, when one was"),
             from: z.string().describe("Date of the oldest event covered, YYYY-MM-DD"),
             to: z.string().describe("Date of the newest event covered, YYYY-MM-DD"),

@@ -268,14 +268,14 @@ export async function getTournamentTeams(
         : results.teams;
     const eventCount = results.events.length;
     const scope = `${eventCount} ${regulation.shortLabel} ${eventCount === 1 ? "event" : "events"}`;
-    if (wanted && matched.length === 0) {
-        return fail(
-            `${wanted.name} is on none of the ${results.teams.length} top-cut teams recorded from ` +
-                `${scope}. Call this without a Pokémon to see the teams that are, or ` +
-                "get_pokemon_usage for its usage.",
-            "no_usage",
-        );
-    }
+    // "None" is an answer, not a failure, and hosts count an error against the tool. It goes in
+    // `notice` and the text: clients may hold an older schema that refuses a new field.
+    const none =
+        wanted && matched.length === 0
+            ? `${wanted.name} is on none of the ${results.teams.length} top-cut teams recorded from ` +
+              `${scope}. Call this without a Pokémon to see the teams that are, or ` +
+              "get_pokemon_usage for its usage."
+            : undefined;
 
     const counts = new Map<string, number>();
     for (const team of matched) {
@@ -297,7 +297,7 @@ export async function getTournamentTeams(
     const dates = results.events.map((event) => event.date).sort();
     const data = {
         ...formatFields(regulation),
-        ...(notice ? { notice } : {}),
+        ...(notice || none ? { notice: [notice, none].filter(Boolean).join(" ") } : {}),
         ...(wanted ? { pokemon: wanted.name } : {}),
         from: dates[0],
         to: dates[dates.length - 1],
@@ -313,6 +313,10 @@ export async function getTournamentTeams(
         `  - ${p.name}${p.item ? ` @ ${p.item}` : ""}` +
         `${[p.ability, p.nature].filter(Boolean).length ? ` (${[p.ability, p.nature].filter(Boolean).join(", ")})` : ""}` +
         `${p.moves.length ? `: ${p.moves.join(", ")}` : ""}`;
+    if (none) {
+        const covered = `Events from ${data.from} to ${data.to}. Data via Limitless (play.limitlesstcg.com).`;
+        return ok(data, [...(notice ? [notice, ""] : []), none, "", covered].join("\n"));
+    }
     const text = [
         ...(notice ? [notice, ""] : []),
         `**Top-cut teams${wanted ? ` with ${wanted.name}` : ""} — ${regulation.shortLabel}**`,

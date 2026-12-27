@@ -217,7 +217,12 @@ describe("get_tournament_teams", () => {
         const invented = await call({ format: FORMAT, pokemon: "Sneasler-Mega" }, env);
         assert.ok(invented.ok === false && invented.reason === "unknown_pokemon");
         const absent = await call({ format: FORMAT, pokemon: "Luvdisc" }, env);
-        assert.ok(absent.ok === false && absent.reason === "no_usage");
+        assert.ok(absent.ok, "no team having it is an answer, not a failure");
+        assert.match(absent.text, /^Luvdisc is on none of the \d+ top-cut teams/);
+        assert.match((absent.data as any).notice, /^Luvdisc is on none/);
+        assert.equal((absent.data as any).matchingTeams, 0);
+        assert.deepEqual((absent.data as any).teams, []);
+        assert.deepEqual((absent.data as any).commonPokemon, []);
         const none = await call({ format: "champions-regma" }, env);
         assert.ok(none.ok === false && none.reason === "insufficient_history");
         const offline = await call({ format: FORMAT }, {} as Env);
