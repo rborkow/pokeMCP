@@ -6,7 +6,9 @@
 import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
 
+import { z } from "zod";
 import { classifyClient, cleanClientLabel, userAgentProduct } from "../connector/client.js";
+import { CONNECTOR_TOOLS } from "../connector/tools.js";
 import { recordRateLimited, serveMcp } from "../mcp-usage.js";
 
 interface DataPoint {
@@ -281,17 +283,37 @@ describe("usage recording", () => {
             defender: { pokemon: "Incineroar" },
             move: "Earthquake",
         });
+        await call("calculate_damage", {
+            attacker: { pokemon: "Garchomp", boosts: { "secret note": "x" } },
+            defender: { pokemon: "Incineroar" },
+            move: "Earthquake",
+        });
         await call("secret_tool", {});
         assert.deepEqual(
             of("tool_call").map(({ blobs }) => [blobs[0], blobs[2], blobs[6], blobs[8]]),
             [
                 ["lookup_pokemon", "0", "invalid_arguments", "pokemon:invalid_type"],
                 ["calculate_damage", "0", "invalid_arguments", "attacker:unrecognized_keys"],
+                ["calculate_damage", "0", "invalid_arguments", "attacker.boosts:unrecognized_keys"],
                 ["", "0", "unknown_tool", undefined],
             ],
         );
         assert.equal(of("tool_call")[0].blobs[7], "", "not tagged as a probe");
         assert.doesNotMatch(JSON.stringify(points), /secret|Garchomp/i);
+    });
+
+    it("has no tool input that takes free-form keys, which a refusal's detail would repeat", () => {
+        const open = CONNECTOR_TOOLS.filter(({ inputSchema }) =>
+            /"additionalProperties":(?!false)|"patternProperties"/.test(
+                JSON.stringify(z.toJSONSchema(z.object(inputSchema), { io: "input" })),
+            ),
+        );
+        assert.deepEqual(
+            open.map(({ name }) => name),
+            [],
+        );
+        const record = z.object({ any: z.record(z.string(), z.number()) });
+        assert.match(JSON.stringify(z.toJSONSchema(record)), /"additionalProperties":(?!false)/);
     });
 
     it("counts each call of a batch, and only refusals that were about the call", async () => {
