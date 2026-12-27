@@ -21,14 +21,14 @@ const SHARED_CACHE_TTL_MS = 30 * 60 * 1000;
 // an hour about one request in eight paid for that. The data changes weekly at most; an
 // upload takes up to this long to show everywhere.
 const KV_CACHE_TTL_S = 24 * 60 * 60;
-// KV remembers a missing key as long as a found one. Look again after a minute, or a
-// Pokémon or regulation uploaded for the first time could stay missing for a day.
-const KV_MISSING_TTL_S = 60;
+// KV remembers a missing key as long as a found one, and a later read can't shorten that.
+// A regulation's index appears once, with its first upload, and nothing works without it, so
+// it is kept for less long. A missing `_sets` or single record has a fallback or is rare.
+const KV_INDEX_TTL_S = 60 * 60;
 
 /** Read a statistics key, through the location's cache. */
-async function readKey(key: string, env: Env): Promise<unknown> {
-    const get = (cacheTtl: number) => env.POKEMON_STATS.get(key, { type: "json", cacheTtl });
-    return (await get(KV_CACHE_TTL_S)) ?? (await get(KV_MISSING_TTL_S));
+async function readKey(key: string, env: Env, cacheTtl = KV_CACHE_TTL_S): Promise<unknown> {
+    return env.POKEMON_STATS.get(key, { type: "json", cacheTtl });
 }
 
 // Format indexes are small (info + a usage map) and there is one per regulation.
@@ -101,7 +101,11 @@ export async function getFormatIndex(format: string, env: Env): Promise<FormatIn
     if (cached) return cached;
 
     try {
-        const index = (await readKey(`${format}:_index`, env)) as FormatIndex | null;
+        const index = (await readKey(
+            `${format}:_index`,
+            env,
+            KV_INDEX_TTL_S,
+        )) as FormatIndex | null;
         if (index && index.version === 2) {
             indexCache.set(format, index);
             return index;
@@ -241,7 +245,8 @@ export async function readSetStats(
     const stored = Object.prototype.propertyIsEnumerable.call(pack.pokemon, id)
         ? pack.pokemon[id]
         : null;
-    if (!stored) return null;
+    // The pack can be older than the index that named this Pokémon.
+    if (!stored) return readPokemonStats(pokemonName, format, env);
     const megaForms = inGameMegaForms(format);
     const stats = megaForms ? normalizeInGameRecord(stored, megaForms) : stored;
     return mega ? megaRecord(stats, mega) : stats;

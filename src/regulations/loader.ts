@@ -61,11 +61,12 @@ export async function loadRegulation(
     let blob: unknown;
     try {
         // The list changes a few times per regulation, so keep it at the edge longer than the
-        // default minute. A correction takes up to this long to show. KV remembers a missing
-        // key as long, so look again soon for a list that wasn't there.
-        const get = (cacheTtl: number) =>
-            env.POKEMON_STATS.get(reg.legalityKvKey, { type: "json", cacheTtl });
-        blob = (await get(6 * 60 * 60)) ?? (await get(60));
+        // default minute. A correction takes up to this long to show, and so does a first
+        // upload where someone already asked: KV remembers a missing key as long.
+        blob = await env.POKEMON_STATS.get(reg.legalityKvKey, {
+            type: "json",
+            cacheTtl: 60 * 60,
+        });
     } catch (e) {
         throw new LegalityNotIngestedError(reg.id, e);
     }

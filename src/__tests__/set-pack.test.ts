@@ -93,11 +93,36 @@ describe("default sets in one key", () => {
         assert.equal(await readSetStats("constructor", prefix, env), null);
     });
 
+    it("breaks ties as the full record does once misread Mega Stones are merged", async () => {
+        const prefix = "munchstats:champions-regmc";
+        const { pokemon, sets } = usageKvEntries(
+            prefix,
+            { usageKind: "rank" },
+            {
+                Blastoise: {
+                    rank: 1,
+                    Items: { "Charizardite Y": 25, "Life Orb": 50, "Charizardite X": 25 },
+                },
+            },
+        );
+        const { env } = store([...pokemon, sets]);
+        const packed = await readSetStats("Blastoise", prefix, env);
+        const full = await readPokemonStats("Blastoise", prefix, env);
+        assert.deepEqual(Object.entries(packed?.Items ?? {}), Object.entries(full?.Items ?? {}));
+    });
+
+    it("reads the single record of a Pokémon the key doesn't have yet", async () => {
+        const { sets } = usageKvEntries("setpackf", {}, smogon);
+        const { pokemon } = usageKvEntries("setpackf", {}, { Pikachu: { Moves: { protect: 1 } } });
+        const { env } = store([...pokemon, sets]);
+        assert.deepEqual((await readSetStats("Pikachu", "setpackf", env))?.Moves, { protect: 1 });
+    });
+
     it("makes one read for many Pokémon asked for at once", async () => {
         const { sets } = usageKvEntries("setpackc", {}, smogon);
         const { env, reads } = store([sets]);
         await Promise.all(
-            ["Garchomp", "Pikachu", "Garchomp"].map((n) => readSetStats(n, "setpackc", env)),
+            ["Garchomp", "garchomp", "Garchomp"].map((n) => readSetStats(n, "setpackc", env)),
         );
         assert.deepEqual(reads, ["setpackc:_sets"]);
     });
@@ -119,11 +144,11 @@ describe("default sets in one key", () => {
 });
 
 describe("KV reads", () => {
-    it("look again soon for a key that was missing", async () => {
+    it("don't let KV remember a missing index or eligible list for over an hour", async () => {
         const { env, ttls } = store([]);
         assert.equal(await getFormatIndex("setpacke", env), null);
-        assert.equal(ttls.length, 2);
-        assert.ok(ttls[0] > 3600 && ttls[1] === 60);
+        await assert.rejects(loadRegulation(REGULATIONS[0], env));
+        assert.deepEqual(ttls, [3600, 3600]);
     });
 
     it("keep the eligible list, but never a missing one", async () => {

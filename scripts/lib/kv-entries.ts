@@ -40,12 +40,14 @@ function setRecord(name: string, record: UsageRecord): UsageRecord {
     for (const part of Object.keys(SET_ENTRIES) as (keyof typeof SET_ENTRIES)[]) {
         const tally = record[part];
         if (!tally) continue;
-        // The sort is stable, so entries that tie stay in the order the full record has them.
-        kept[part] = Object.fromEntries(
+        const top = new Set(
             Object.entries(tally)
                 .sort(([, a], [, b]) => b - a)
-                .slice(0, SET_ENTRIES[part]),
+                .slice(0, SET_ENTRIES[part])
+                .map(([entry]) => entry),
         );
+        // In the full record's order: readers break ties by it, some after merging entries.
+        kept[part] = Object.fromEntries(Object.entries(tally).filter(([entry]) => top.has(entry)));
     }
     return kept;
 }
