@@ -21,9 +21,6 @@ interface ToolsProps {
 export function ToolsTable({ state, waits, comparable, client }: ToolsProps) {
     const data = state.data;
     const rows = data?.tools ?? [];
-    // Answer times once the range has any, so one column never mixes the two.
-    const answered = (waits?.answers?.tools.length ?? 0) > 0;
-    const times = answered ? waits?.answers?.tools : waits?.tools;
     const tools = [...new Set(rows.map((row) => row.tool))]
         .map((tool) => {
             const own = rows.filter((row) => row.tool === tool);
@@ -32,7 +29,7 @@ export function ToolsTable({ state, waits, comparable, client }: ToolsProps) {
                 calls: sum(own, "calls", "current", client),
                 failed: sum(own, "failed", "current", client),
                 before: sum(own, "calls", "previous", client),
-                wait: times?.find((row) => row.tool === tool),
+                wait: waits?.tools.find((row) => row.tool === tool),
             };
         })
         .filter((tool) => tool.calls > 0)
@@ -42,12 +39,7 @@ export function ToolsTable({ state, waits, comparable, client }: ToolsProps) {
     return (
         <Section
             title="Tools"
-            intro={
-                "Open a tool to see why its calls failed. " +
-                (answered
-                    ? "Time to answer covers reading data and computing, but not starting a server or the network in between, so assistants see more."
-                    : "Data wait is time spent reading stored data; computing time isn't recorded.")
-            }
+            intro="Open a tool to see why its calls failed. Data wait is time spent reading stored data; computing time isn't included."
             state={state}
             empty={tools.length === 0 && "No tool calls in this range."}
         >
@@ -57,12 +49,12 @@ export function ToolsTable({ state, waits, comparable, client }: ToolsProps) {
                 <span>Calls</span>
                 <span className="hidden sm:block">Change</span>
                 <span>Failed</span>
-                <span className="hidden sm:block">{answered ? "Typical time to answer" : "Typical data wait"}</span>
+                <span className="hidden sm:block">Typical data wait</span>
                 <span className="hidden sm:block">Slowest 5%</span>
             </div>
             {tools.map((tool) => {
                 const often = failsOften(tool.failed, tool.calls);
-                // No data wait at the 95th percentile means the tool reads no stored data.
+                // Nothing at the 95th percentile means the tool reads no stored data.
                 const waited = tool.wait && toNumber(tool.wait.p95_ms) > 0;
                 return (
                     <details key={tool.tool} className="border-t border-border text-sm">

@@ -132,24 +132,26 @@ describe("admin dashboard", () => {
         failing.clear();
     });
 
-    it("shows whole answer times once they are recorded", async () => {
+    it("shows Cloudflare's server time, except for one assistant, which it can't time", async () => {
         mockAdminApi({
             waits: {
                 ...(RESPONSES.waits as object),
-                answers: {
-                    total: [
-                        { period: "current", p50_ms: 20, p95_ms: 410, calls: 200, first_in_isolate: 30 },
-                    ],
-                    tools: [{ tool: "lookup_pokemon", p50_ms: 4, p95_ms: 61 }],
-                },
+                server: [
+                    { period: "current", p95_ms: 241.2, compute_p95_ms: 117.8 },
+                    { period: "previous", p95_ms: 211.2, compute_p95_ms: 110.2 },
+                ],
             },
         });
         render(<AdminDashboard />);
         await waitFor(() =>
-            expect(figure("Time to answer, slowest 5%")).toHaveTextContent("410 ms15"),
+            expect(figure("Server time, slowest 5%")).toHaveTextContent(
+                "241 msall requests; 211 ms the period before; computing, slowest 5%: 118 ms",
+            ),
         );
-        expect(screen.getByText("61 ms")).toBeInTheDocument();
-        expect(screen.getByText("Typical time to answer")).toBeInTheDocument();
+        await (await user()).click(screen.getByRole("button", { name: /^ChatGPT: 60 calls/ }));
+        await waitFor(() =>
+            expect(figure("Data wait, slowest 5%")).toHaveTextContent("252 ms169 ms"),
+        );
     });
 
     it("puts what needs a look first, in words as well as color", async () => {

@@ -7,7 +7,7 @@
  * for exactly what is stored. Imports nothing Workers-only, so it runs under
  * `node --test` with a stand-in for the Analytics Engine binding.
  */
-import { type AnswerTiming, trackConnection, trackMcpRequest, trackToolCall } from "./analytics.js";
+import { trackConnection, trackMcpRequest, trackToolCall } from "./analytics.js";
 import { classifyClient, cleanClientLabel, userAgentProduct } from "./connector/client.js";
 import { handleMcpRequest } from "./connector/http.js";
 import type { ConnectorCallInfo } from "./connector/register.js";
@@ -89,28 +89,12 @@ async function withRefusals(
     return recorded;
 }
 
-/**
- * The time with computing included. On Workers the clock stands still while code runs and
- * moves on only when real I/O completes; a timer doesn't do, since the clock then reads the
- * time the timer was due. So look something up in this location's cache, which adds a few
- * milliseconds to the reading.
- */
-async function timeAfterComputing(): Promise<number> {
-    try {
-        const { default: cache } = caches as unknown as { default?: Cache };
-        await cache?.match("https://api.pokemcp.com/.clock");
-    } catch {
-        // Not on Workers, where the clock runs normally, or the cache is unavailable.
-    }
-    return Date.now();
-}
-
 /** MCP requests this isolate has served, to tell the slow first ones apart. */
 let isolateRequests = 0;
 
 /**
  * Serve one MCP request and record it. With an execution context, recording happens
- * beside the answer instead of before it, and covers the time spent computing too.
+ * beside the answer instead of before it.
  * `started` is when the Worker received the request.
  */
 export async function serveMcp(
@@ -175,7 +159,7 @@ export async function serveMcp(
     // Any other status is a refusal of the request itself, which its own row records.
     const reply = callBody !== undefined && response.ok ? response.clone() : undefined;
 
-    const record = async (timing?: AnswerTiming) => {
+    const record = async (isolateRequest?: number) => {
         for (const call of reply ? await withRefusals(calls, callBody, reply) : calls) {
             trackToolCall(
                 env,
@@ -188,7 +172,7 @@ export async function serveMcp(
                 client,
                 call.reason,
                 probe,
-                timing,
+                isolateRequest,
                 call.detail,
             );
         }
@@ -199,13 +183,11 @@ export async function serveMcp(
             rejection,
             durationMs,
             client,
-            timing,
+            isolateRequest,
         });
     };
     if (ctx) {
-        ctx.waitUntil(
-            timeAfterComputing().then((now) => record({ answerMs: now - started, isolateRequest })),
-        );
+        ctx.waitUntil(record(isolateRequest));
     } else {
         await record();
     }
