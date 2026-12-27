@@ -5,7 +5,7 @@
  */
 import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
-import { usageKvEntries } from "../../scripts/lib/kv-entries.js";
+import { indexReceipt, usageKvEntries } from "../../scripts/lib/kv-entries.js";
 import { loadTypical } from "../connector/matchup.js";
 import { loadRegulation } from "../regulations/loader.js";
 import { REGULATIONS } from "../regulations/registry.js";
@@ -147,6 +147,16 @@ describe("default sets in one key", () => {
         failing = false;
         assert.equal((await readSetStats("Garchomp", "setpackd", env))?.Teammates, undefined);
         assert.deepEqual(reads, ["setpackd:garchomp", "setpackd:_sets"]);
+    });
+});
+
+describe("the copy an upload is checked by", () => {
+    it("has a key of its own per upload, the index's value, and goes away", () => {
+        const { index } = usageKvEntries("munchstats:x", { usageKind: "rank" }, inGame);
+        const receipt = indexReceipt(index, "2026-12-27T19:39:30.827Z");
+        assert.equal(receipt.key, "munchstats:x:_index:2026-12-27T19:39:30.827Z");
+        assert.equal(receipt.value, index.value);
+        assert.equal(receipt.expiration_ttl, 86400);
     });
 });
 

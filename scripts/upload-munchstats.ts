@@ -14,7 +14,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { type KvEntry, usageKvEntries } from "./lib/kv-entries.js";
+import { indexReceipt, type KvEntry, usageKvEntries } from "./lib/kv-entries.js";
 import {
     MUNCHSTATS_CACHE_DIR,
     MUNCHSTATS_KV_PREFIX,
@@ -84,7 +84,7 @@ function uploadCacheFile(filePath: string): void {
 
     // 3. Index key LAST so production never points at missing per-Pokémon keys
     console.log("  Uploading _index (last)...");
-    kvBulkPut([index]);
+    kvBulkPut([index, indexReceipt(index, parsed.fetchedAt)]);
     console.log(`  Done: ${pokemonEntries.length + 2} keys uploaded for ${prefix}`);
 }
 
