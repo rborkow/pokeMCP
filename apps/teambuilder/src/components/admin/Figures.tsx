@@ -1,6 +1,6 @@
 "use client";
 
-import { formatMs, formatNumber, toNumber } from "./format";
+import { formatMs, formatNumber } from "./format";
 import { ASSISTANTS, clientLabel } from "./labels";
 import { change, failureRate, sum } from "./totals";
 import type { ActivityData, ClientsData, WaitsData } from "./types";
@@ -30,11 +30,15 @@ export function Figures({ activity, clients, waits, client }: FiguresProps) {
         );
     const connections = connected("current");
 
-    // Data wait until answer times have been recorded in the range.
-    const answer = waits?.answers?.total.find((row) => row.period === "current");
-    const times = answer ? waits?.answers?.total : waits?.total;
+    // Cloudflare's timing covers computing too, but can't be narrowed to one assistant.
+    const server = client ? undefined : waits?.server?.find((row) => row.period === "current");
+    const times = server ? waits?.server : waits?.total;
     const wait = (period: "current" | "previous") =>
         times?.find((row) => row.period === period)?.p95_ms;
+    const waitBefore =
+        comparable && wait("previous") !== undefined
+            ? `${formatMs(wait("previous"))} the period before`
+            : null;
 
     const callsChange = change(calls, callsBefore);
     const connectionsChange = change(connections, connected("previous"));
@@ -57,15 +61,11 @@ export function Figures({ activity, clients, waits, client }: FiguresProps) {
             note: versus(connectionsChange && `${connectionsChange} on the period before`),
         },
         {
-            label: answer ? "Time to answer, slowest 5%" : "Data wait, slowest 5%",
+            label: server ? "Server time, slowest 5%" : "Data wait, slowest 5%",
             value: waits && formatMs(wait("current")),
-            note: answer
-                ? `${failureRate(toNumber(answer.first_in_isolate), toNumber(answer.calls))} were the first MCP request on a server`
-                : versus(
-                      wait("previous") !== undefined
-                          ? `${formatMs(wait("previous"))} the period before`
-                          : null,
-                  ),
+            note: [waitBefore, server && `computing alone ${formatMs(server.compute_p95_ms)}`]
+                .filter(Boolean)
+                .join("; "),
         },
     ];
 

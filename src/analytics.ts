@@ -19,7 +19,7 @@
  *                 success; see FailReason), blob8 optional probe tag, blob9 which input
  *                 a call was refused for (our field name and an issue code, only with
  *                 reason invalid_arguments); double1 wait for stored data in ms,
- *                 double2 time to answer in ms, double3 the request's number in its isolate
+ *                 double2 always 0 (see below), double3 the request's number in its isolate
  *   session       blob1 "connect", blob2 random id, blob3 "mcp", blob4 "mcp",
  *                 blob5 reported client name, blob6 reported client version,
  *                 blob7 client family, blob8 User-Agent product
@@ -27,10 +27,11 @@
  *                 family, blob4 rejection category, blob5 optional probe tag; doubles as in
  *                 tool_call
  *
- * double2 and double3 began in December 2026, so a row has them when double3 is above 0. A
- * Worker's clock stands still while code runs, so double1 leaves computing out; double2 is
- * read after a cache lookup beside the answer, and includes it. Neither includes starting the
- * isolate, which happens before any of our code: a request whose double3 is 1 waited for that too.
+ * double3 began in December 2026. A Worker's clock stands still while code runs, so double1
+ * leaves computing out. double2 tried to include it on 2026-12-27 by reading the clock after a
+ * cache lookup; in production that showed 5-8 ms for calls that Cloudflare measured at 55 ms of
+ * computing, so ignore it. The admin API reads Cloudflare's own figures instead. A request whose
+ * double3 is 1 also waited for its isolate to start, which no figure here includes.
  *
  * Rows written before November 2026 also include `ai_chat` events and
  * `tool_call` rows with other values in blob5; nothing writes those any more.
@@ -54,15 +55,9 @@ function write(env: Env, event: string, columns: { blobs: string[]; doubles: num
     }
 }
 
-/** How long an answer took including computing, and how new the isolate that gave it was. */
-export interface AnswerTiming {
-    answerMs: number;
-    /** 1 for the first MCP request an isolate serves. */
-    isolateRequest: number;
-}
-
-const timingColumns = (timing: AnswerTiming | undefined) =>
-    timing ? [timing.answerMs, timing.isolateRequest] : [];
+/** double2 and double3. `isolateRequest` is 1 for the first MCP request an isolate serves. */
+const isolateColumns = (isolateRequest: number | undefined) =>
+    isolateRequest === undefined ? [] : [0, isolateRequest];
 
 /** Record one tool call. Fire-and-forget: writeDataPoint does not block. */
 export function trackToolCall(
@@ -76,7 +71,7 @@ export function trackToolCall(
     client?: ClientFamily,
     reason?: FailReason,
     probe = false,
-    timing?: AnswerTiming,
+    isolateRequest?: number,
     detail?: string,
 ): void {
     write(env, "tool_call", {
@@ -91,7 +86,7 @@ export function trackToolCall(
             ...(probe || detail ? [probe ? "probe" : ""] : []),
             ...(detail ? [detail] : []),
         ],
-        doubles: [responseTimeMs, ...timingColumns(timing)],
+        doubles: [responseTimeMs, ...isolateColumns(isolateRequest)],
     });
 }
 
@@ -127,7 +122,7 @@ export function trackMcpRequest(
         client: ClientFamily;
         rejection?: string;
         probe?: boolean;
-        timing?: AnswerTiming;
+        isolateRequest?: number;
     },
 ): void {
     write(env, "mcp_request", {
@@ -139,6 +134,6 @@ export function trackMcpRequest(
                 ? [request.rejection ?? "", request.probe ? "probe" : ""]
                 : []),
         ],
-        doubles: [request.durationMs, ...timingColumns(request.timing)],
+        doubles: [request.durationMs, ...isolateColumns(request.isolateRequest)],
     });
 }

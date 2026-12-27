@@ -91,9 +91,14 @@ describe("admin API", () => {
         CLOUDFLARE_ACCOUNT_ID: "account",
     } as unknown as Env;
 
-    async function call(path: string) {
+    async function call(path: string, serverTimes: unknown = {}) {
+        const graphql: Record<string, string>[] = [];
         const queries: string[] = [];
-        globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
+        globalThis.fetch = (async (url: unknown, init?: RequestInit) => {
+            if (String(url).endsWith("/graphql")) {
+                graphql.push(JSON.parse(String(init?.body)).variables);
+                return new Response(JSON.stringify(serverTimes));
+            }
             queries.push(String(init?.body));
             return new Response(JSON.stringify({ data: [], rows: 0 }));
         }) as typeof fetch;
@@ -101,7 +106,7 @@ describe("admin API", () => {
             new Request(`https://api.pokemcp.com/admin/api/${path}`),
             env,
         );
-        return { status: response.status, body: await response.json(), queries };
+        return { status: response.status, body: await response.json(), queries, graphql };
     }
 
     it("compares each range with the one before it", async () => {
@@ -132,11 +137,28 @@ describe("admin API", () => {
         }
     });
 
-    it("times whole answers only from rows that have them", async () => {
-        const { queries } = await call("waits");
-        const answers = queries.filter((sql) => /double2/.test(sql));
-        assert.equal(answers.length, 2);
-        for (const sql of answers) assert.match(sql, /double3 > 0/);
+    it("adds Cloudflare's timing of the server, and manages without it", async () => {
+        const quantiles = { cpuTimeP95: 117_839, wallTimeP95: 241_173 };
+        const accounts = [{ current: [{ quantiles }], previous: [] }];
+        const server = async (path: string, answer: unknown) => {
+            const { body, graphql } = await call(path, answer);
+            return { graphql, server: (body as { server: unknown }).server };
+        };
+        const day = await server("waits?range=24h", {
+            data: { viewer: { accounts } },
+            errors: null,
+        });
+        assert.deepEqual(day.server, [
+            { period: "current", p95_ms: 241.173, compute_p95_ms: 117.839 },
+        ]);
+        const { before, from, to } = day.graphql[0];
+        assert.equal(Date.parse(to) - Date.parse(from), DAY);
+        assert.equal(Date.parse(from) - Date.parse(before), DAY);
+
+        const refused = { data: null, errors: [{ message: "not authorized" }] };
+        assert.deepEqual((await server("waits", refused)).server, []);
+        const long = await server("waits?range=90d", {});
+        assert.deepEqual([long.server, long.graphql], [[], []], "longer than Cloudflare allows");
     });
 
     it("refuses requests without a Cloudflare Access token in production", async () => {

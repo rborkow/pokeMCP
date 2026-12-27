@@ -22,17 +22,8 @@ export interface WaitsData {
     client: string | null;
     total: { period: Period; p50_ms: Count; p95_ms: Count }[];
     tools: { tool: string; p50_ms: Count; p95_ms: Count }[];
-    /** Whole answers, computing included. Recorded since December 2026; absent from an older API. */
-    answers?: {
-        total: {
-            period: Period;
-            p50_ms: Count;
-            p95_ms: Count;
-            calls: Count;
-            first_in_isolate: Count;
-        }[];
-        tools: { tool: string; p50_ms: Count; p95_ms: Count }[];
-    };
+    /** Cloudflare's timing of every request, for all assistants together. Empty when unavailable. */
+    server?: { period: Period; p95_ms: number; compute_p95_ms: number }[];
     error?: string;
 }
 

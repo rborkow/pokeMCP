@@ -388,7 +388,7 @@ describe("usage recording", () => {
         assert.equal(of("mcp_request").length, 1);
     });
 
-    it("times the whole answer after sending it, and numbers the isolate's requests", async () => {
+    it("records after answering, and numbers the isolate's requests", async () => {
         const { env, points, of } = recorder();
         const pending: Promise<unknown>[] = [];
         const ctx = { waitUntil: (work: Promise<unknown>) => void pending.push(work) };
@@ -404,7 +404,7 @@ describe("usage recording", () => {
         await Promise.all(pending);
         const [first, second] = of("tool_call").map((point) => point.doubles);
         assert.equal(first.length, 3);
-        assert.ok(first[1] >= first[0]);
+        assert.equal(first[1], 0);
         assert.equal(second[2], first[2] + 1);
         assert.equal(of("mcp_request")[0].doubles.length, 3);
     });
