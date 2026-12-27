@@ -313,7 +313,10 @@ export async function getTournamentTeams(
         `  - ${p.name}${p.item ? ` @ ${p.item}` : ""}` +
         `${[p.ability, p.nature].filter(Boolean).length ? ` (${[p.ability, p.nature].filter(Boolean).join(", ")})` : ""}` +
         `${p.moves.length ? `: ${p.moves.join(", ")}` : ""}`;
-    if (none) return ok(data, [...(notice ? [notice, ""] : []), none].join("\n"));
+    if (none) {
+        const covered = `Events from ${data.from} to ${data.to}. Data via Limitless (play.limitlesstcg.com).`;
+        return ok(data, [...(notice ? [notice, ""] : []), none, "", covered].join("\n"));
+    }
     const text = [
         ...(notice ? [notice, ""] : []),
         `**Top-cut teams${wanted ? ` with ${wanted.name}` : ""} — ${regulation.shortLabel}**`,
