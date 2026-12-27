@@ -1,3 +1,4 @@
+import { BoundedTtlCache } from "../bounded-cache.js";
 import { toID } from "../data-loader.js";
 import { getRegulation } from "./registry.js";
 import type { LegalityKvBlob, LoadedRegulation, RegulationSet } from "./types.js";
@@ -18,6 +19,11 @@ export class LegalityNotIngestedError extends Error {
         if (cause) (this as { cause?: unknown }).cause = cause;
     }
 }
+
+// Lists already read, so checking a team again doesn't wait for KV. Keyed by the
+// binding too: a test, or a dev session, may use more than one store.
+const loadedLists = new WeakMap<object, BoundedTtlCache<LoadedRegulation>>();
+const LIST_TTL_MS = 5 * 60 * 1000;
 
 function isLegalityKvBlob(v: unknown): v is LegalityKvBlob {
     if (!v || typeof v !== "object") return false;
@@ -48,11 +54,19 @@ export async function loadRegulation(
         throw new Error(`Unknown regulation id: ${regulation}`);
     }
 
+    const store = env.POKEMON_STATS;
+    const loaded = store && loadedLists.get(store)?.get(reg.id);
+    if (loaded) return loaded;
+
     let blob: unknown;
     try {
         // The list changes a few times per regulation, so keep it at the edge longer than the
-        // default minute. A new upload takes up to this long to show.
-        blob = await env.POKEMON_STATS.get(reg.legalityKvKey, { type: "json", cacheTtl: 900 });
+        // default minute. A correction takes up to this long to show, and so does a first
+        // upload where someone already asked: KV remembers a missing key as long.
+        blob = await env.POKEMON_STATS.get(reg.legalityKvKey, {
+            type: "json",
+            cacheTtl: 60 * 60,
+        });
     } catch (e) {
         throw new LegalityNotIngestedError(reg.id, e);
     }
@@ -63,11 +77,15 @@ export async function loadRegulation(
 
     const allowedPokemonIds = new Set(blob.pokemon.map((p) => toID(p)));
 
-    return {
+    const result: LoadedRegulation = {
         ...reg,
         allowedPokemonIds,
         allowedPokemonDisplay: blob.pokemon,
         fetchedAt: blob.fetchedAt,
         dataVersion: blob.version,
     };
+    const lists = loadedLists.get(store) ?? new BoundedTtlCache<LoadedRegulation>(8, LIST_TTL_MS);
+    lists.set(reg.id, result);
+    loadedLists.set(store, lists);
+    return result;
 }

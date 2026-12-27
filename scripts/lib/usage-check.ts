@@ -58,8 +58,8 @@ export async function checkUsage(
         (failed.length > total * TOLERANCE ? problems : warnings).push(text);
     };
 
-    const { pokemon, index } = usageKvEntries(prefix, info, data);
-    const stored = new Map([...pokemon, index].map((e) => [e.key, e.value]));
+    const { pokemon, sets, index } = usageKvEntries(prefix, info, data);
+    const stored = new Map([...pokemon, sets, index].map((e) => [e.key, e.value]));
     const env = {
         POKEMON_STATS: {
             get: async (key: string) => {

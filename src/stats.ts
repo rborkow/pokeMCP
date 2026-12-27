@@ -13,15 +13,27 @@ import { getRegulation } from "./regulations/registry.js";
 // --- Caches ---
 
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+// For the few small values nearly every call needs.
+const SHARED_CACHE_TTL_MS = 30 * 60 * 1000;
 
 // How long a Cloudflare location keeps a stats key before reading it from KV's central
-// store again. The default is a minute, so at this traffic most reads were cold. The data
-// changes weekly at most; an upload, or a key that did not exist before, takes up to this
-// long to show.
-const KV_READ = { type: "json", cacheTtl: 3600 } as const;
+// store again, which takes 100-300 ms. A location sees around eight requests an hour, so at
+// an hour about one request in eight paid for that. The data changes weekly at most; an
+// upload takes up to this long to show everywhere.
+const KV_CACHE_TTL_S = 24 * 60 * 60;
+// KV remembers a missing key as long as a found one, and a later read can't shorten that.
+// A regulation's index appears once, with its first upload, and nothing works without it, so
+// it is kept for less long. A missing `_sets` or single record has a fallback or is rare.
+const KV_INDEX_TTL_S = 60 * 60;
+
+/** Read a statistics key, through the location's cache. */
+async function readKey(key: string, env: Env, cacheTtl = KV_CACHE_TTL_S): Promise<unknown> {
+    return env.POKEMON_STATS.get(key, { type: "json", cacheTtl });
+}
 
 // Format indexes are small (info + a usage map) and there is one per regulation.
-const indexCache = new BoundedTtlCache<FormatIndex>(8, CACHE_TTL_MS);
+const indexCache = new BoundedTtlCache<FormatIndex>(8, SHARED_CACHE_TTL_MS);
+const indexInFlight = new Map<string, Promise<FormatIndex | null>>();
 
 // One Pokémon's record runs from tens of kilobytes to about a megabyte in
 // memory for the most used ones, and every session on a machine shares this
@@ -88,21 +100,31 @@ export interface PokemonStats {
 export async function getFormatIndex(format: string, env: Env): Promise<FormatIndex | null> {
     const cached = indexCache.get(format);
     if (cached) return cached;
+    const pending = indexInFlight.get(format);
+    if (pending) return pending;
 
-    try {
-        const index = (await env.POKEMON_STATS.get(
-            `${format}:_index`,
-            KV_READ,
-        )) as FormatIndex | null;
-        if (index && index.version === 2) {
-            indexCache.set(format, index);
-            return index;
+    const read = (async () => {
+        try {
+            const index = (await readKey(
+                `${format}:_index`,
+                env,
+                KV_INDEX_TTL_S,
+            )) as FormatIndex | null;
+            if (index?.version === 2) {
+                indexCache.set(format, index);
+                return index;
+            }
+        } catch (e) {
+            console.error(`Error fetching index for ${format}:`, e);
         }
-    } catch (e) {
-        console.error(`Error fetching index for ${format}:`, e);
+        return null;
+    })();
+    indexInFlight.set(format, read);
+    try {
+        return await read;
+    } finally {
+        indexInFlight.delete(format);
     }
-
-    return null;
 }
 
 /** The Mega Evolutions of the regulation an in-game stats key belongs to; null for Smogon's keys. */
@@ -110,6 +132,12 @@ function inGameMegaForms(format: string): readonly MegaForm[] | null {
     const prefix = `${MUNCHSTATS_KV_PREFIX}:`;
     if (!format.startsWith(prefix)) return null;
     return getRegulation(format.slice(prefix.length))?.megaForms ?? [];
+}
+
+/** The Mega Evolution a name means in an in-game stats key, whose record is its base Pokémon's. */
+function inGameMega(pokemonName: string, format: string): MegaForm | undefined {
+    const id = toID(pokemonName);
+    return inGameMegaForms(format)?.find((f) => toID(f.megaName) === id);
 }
 
 /**
@@ -139,13 +167,13 @@ export async function readPokemonStats(
     format: string,
     env: Env,
 ): Promise<PokemonStats | null> {
-    const pokemonId = toID(pokemonName);
-    const megaForms = inGameMegaForms(format);
-    const mega = megaForms?.find((f) => toID(f.megaName) === pokemonId);
-    if (megaForms && mega) {
+    const mega = inGameMega(pokemonName, format);
+    if (mega) {
         const base = await readPokemonStats(rankedAs(mega), format, env);
         return base && megaRecord(base, mega);
     }
+    const pokemonId = toID(pokemonName);
+    const megaForms = inGameMegaForms(format);
     const cacheKey = `${format}:${pokemonId}`;
 
     const cached = pokemonCache.get(cacheKey);
@@ -158,10 +186,7 @@ export async function readPokemonStats(
     if (pending) return pending;
 
     const read = (async () => {
-        const stored = (await env.POKEMON_STATS.get(
-            `${format}:${pokemonId}`,
-            KV_READ,
-        )) as PokemonStats | null;
+        const stored = (await readKey(`${format}:${pokemonId}`, env)) as PokemonStats | null;
         if (!stored?.displayName) return null;
         const stats = megaForms ? normalizeInGameRecord(stored, megaForms) : stored;
         pokemonCache.set(cacheKey, stats);
@@ -173,6 +198,73 @@ export async function readPokemonStats(
     } finally {
         inFlight.delete(cacheKey);
     }
+}
+
+/** `{format}:_sets`: the parts of every Pokémon's record that its default set comes from. */
+interface SetPack {
+    version: number;
+    pokemon: Record<string, PokemonStats>;
+}
+
+// Null remembers that a format has none yet, so its records are read one by one.
+const setPacks = new BoundedTtlCache<SetPack | null>(4, SHARED_CACHE_TTL_MS);
+const setPacksInFlight = new Map<string, Promise<SetPack | null>>();
+
+async function getSetPack(format: string, env: Env): Promise<SetPack | null> {
+    const cached = setPacks.get(format);
+    if (cached !== undefined) return cached;
+    const pending = setPacksInFlight.get(format);
+    if (pending) return pending;
+    const read = (async () => {
+        try {
+            const stored = (await readKey(`${format}:_sets`, env)) as SetPack | null;
+            const pack = stored?.version === 1 && stored.pokemon ? stored : null;
+            setPacks.set(format, pack);
+            return pack;
+        } catch (e) {
+            // Not remembered: the next call tries again, and this one reads single records.
+            console.error(`Error fetching sets for ${format}:`, e);
+            return null;
+        }
+    })();
+    setPacksInFlight.set(format, read);
+    try {
+        return await read;
+    } finally {
+        setPacksInFlight.delete(format);
+    }
+}
+
+/**
+ * A Pokémon's most used spreads, abilities, items and moves, for its default set.
+ *
+ * They come from one key that holds every Pokémon's, so a tool that needs twelve
+ * sets, or forty, makes one read. The lists are cut to the top entries: use
+ * `getPokemonStats` for shares, teammates or anything else. A failed read of a
+ * single record throws, as in `readPokemonStats`.
+ */
+export async function readSetStats(
+    pokemonName: string,
+    format: string,
+    env: Env,
+): Promise<PokemonStats | null> {
+    const pack = await getSetPack(format, env);
+    if (!pack) return readPokemonStats(pokemonName, format, env);
+    const mega = inGameMega(pokemonName, format);
+    const id = toID(mega ? rankedAs(mega) : pokemonName);
+    const stored = Object.prototype.propertyIsEnumerable.call(pack.pokemon, id)
+        ? pack.pokemon[id]
+        : null;
+    if (!stored) {
+        // Usually it has no statistics, which the index settles without a read per Pokémon. The
+        // pack can be older than the index, though, and then its own record has them.
+        const index = await getFormatIndex(format, env);
+        const listed = !index || Object.keys(index.pokemon).some((name) => toID(name) === id);
+        return listed ? readPokemonStats(pokemonName, format, env) : null;
+    }
+    const megaForms = inGameMegaForms(format);
+    const stats = megaForms ? normalizeInGameRecord(stored, megaForms) : stored;
+    return mega ? megaRecord(stats, mega) : stats;
 }
 
 /**
