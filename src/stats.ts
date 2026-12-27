@@ -33,6 +33,7 @@ async function readKey(key: string, env: Env, cacheTtl = KV_CACHE_TTL_S): Promis
 
 // Format indexes are small (info + a usage map) and there is one per regulation.
 const indexCache = new BoundedTtlCache<FormatIndex>(8, SHARED_CACHE_TTL_MS);
+const indexInFlight = new Map<string, Promise<FormatIndex | null>>();
 
 // One Pokémon's record runs from tens of kilobytes to about a megabyte in
 // memory for the most used ones, and every session on a machine shares this
@@ -99,22 +100,31 @@ export interface PokemonStats {
 export async function getFormatIndex(format: string, env: Env): Promise<FormatIndex | null> {
     const cached = indexCache.get(format);
     if (cached) return cached;
+    const pending = indexInFlight.get(format);
+    if (pending) return pending;
 
-    try {
-        const index = (await readKey(
-            `${format}:_index`,
-            env,
-            KV_INDEX_TTL_S,
-        )) as FormatIndex | null;
-        if (index && index.version === 2) {
-            indexCache.set(format, index);
-            return index;
+    const read = (async () => {
+        try {
+            const index = (await readKey(
+                `${format}:_index`,
+                env,
+                KV_INDEX_TTL_S,
+            )) as FormatIndex | null;
+            if (index?.version === 2) {
+                indexCache.set(format, index);
+                return index;
+            }
+        } catch (e) {
+            console.error(`Error fetching index for ${format}:`, e);
         }
-    } catch (e) {
-        console.error(`Error fetching index for ${format}:`, e);
+        return null;
+    })();
+    indexInFlight.set(format, read);
+    try {
+        return await read;
+    } finally {
+        indexInFlight.delete(format);
     }
-
-    return null;
 }
 
 /** The Mega Evolutions of the regulation an in-game stats key belongs to; null for Smogon's keys. */
@@ -245,8 +255,13 @@ export async function readSetStats(
     const stored = Object.prototype.propertyIsEnumerable.call(pack.pokemon, id)
         ? pack.pokemon[id]
         : null;
-    // The pack can be older than the index that named this Pokémon.
-    if (!stored) return readPokemonStats(pokemonName, format, env);
+    if (!stored) {
+        // Usually it has no statistics, which the index settles without a read per Pokémon. The
+        // pack can be older than the index, though, and then its own record has them.
+        const index = await getFormatIndex(format, env);
+        const listed = !index || Object.keys(index.pokemon).some((name) => toID(name) === id);
+        return listed ? readPokemonStats(pokemonName, format, env) : null;
+    }
     const megaForms = inGameMegaForms(format);
     const stats = megaForms ? normalizeInGameRecord(stored, megaForms) : stored;
     return mega ? megaRecord(stats, mega) : stats;

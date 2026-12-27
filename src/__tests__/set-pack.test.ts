@@ -113,9 +113,16 @@ describe("default sets in one key", () => {
 
     it("reads the single record of a Pokémon the key doesn't have yet", async () => {
         const { sets } = usageKvEntries("setpackf", {}, smogon);
-        const { pokemon } = usageKvEntries("setpackf", {}, { Pikachu: { Moves: { protect: 1 } } });
-        const { env } = store([...pokemon, sets]);
+        const newer = { Pikachu: { Moves: { protect: 1 } } };
+        const { pokemon, index } = usageKvEntries("setpackf", {}, newer);
+        const dropped = usageKvEntries("setpackf", {}, { Raichu: { Moves: { protect: 1 } } });
+        const { env, reads } = store([...pokemon, ...dropped.pokemon, index, sets]);
         assert.deepEqual((await readSetStats("Pikachu", "setpackf", env))?.Moves, { protect: 1 });
+        reads.length = 0;
+        // Left over from an earlier upload, and not in the statistics any more.
+        assert.equal(await readSetStats("Raichu", "setpackf", env), null);
+        assert.equal(await readSetStats("Ditto", "setpackf", env), null);
+        assert.deepEqual(reads, []);
     });
 
     it("makes one read for many Pokémon asked for at once", async () => {
