@@ -222,7 +222,11 @@ CORS for the non-MCP routes allows `pokemcp.com`, `docs.pokemcp.com` and localho
   per Pokémon, written by `bun run upload-stats`; `{regulation}:_legality` eligible lists,
   written by `upload-champions-legality`. The index does not record which month it is.
   `munchstats:{regulation}:_index` and `munchstats:{regulation}:{pokemonid}` hold the weekly
-  in-game rankings, written by `upload-munchstats`.
+  in-game rankings, written by `upload-munchstats`. Both uploads also write `{prefix}:_sets`,
+  every Pokémon's top spreads, abilities, items and moves in one key: calculations take default
+  sets from it (`readSetStats`), so twelve sets cost one read. Without it they read single
+  records. Locations keep these keys for a day (`KV_CACHE_TTL_S`), so an upload takes that long
+  to show everywhere.
 - **`META_DB` D1**: `meta_snapshot` / `usage_snapshot` (one slice per format and month) and
   `tournament_event` / `tournament_team` / `ingestion_job`.
 

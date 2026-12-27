@@ -4,6 +4,7 @@
  * Uses the `munchstats:` prefix so weekly MunchStats Champions data never
  * overwrites Smogon monthly keys:
  *   munchstats:{regulationId}:{pokemonId} — per-Pokémon sets & rank
+ *   munchstats:{regulationId}:_sets       — every Pokémon's default-set data in one key
  *   munchstats:{regulationId}:_index      — uploaded LAST (atomic swap)
  *
  * Usage:
@@ -68,7 +69,7 @@ function uploadCacheFile(filePath: string): void {
     console.log(`\nUploading ${prefix} (${entries.length} Pokémon, week ${parsed.date})...`);
 
     // 1. Per-Pokémon keys FIRST
-    const { pokemon: pokemonEntries, index } = usageKvEntries(prefix, info, pokemonData);
+    const { pokemon: pokemonEntries, sets, index } = usageKvEntries(prefix, info, pokemonData);
 
     const totalBatches = Math.ceil(pokemonEntries.length / BULK_BATCH_SIZE);
     for (let i = 0; i < pokemonEntries.length; i += BULK_BATCH_SIZE) {
@@ -78,10 +79,13 @@ function uploadCacheFile(filePath: string): void {
         kvBulkPut(batch);
     }
 
-    // 2. Index key LAST so production never points at missing per-Pokémon keys
+    // 2. Every Pokémon's default set in one key, which the calculation tools read
+    kvBulkPut([sets]);
+
+    // 3. Index key LAST so production never points at missing per-Pokémon keys
     console.log("  Uploading _index (last)...");
     kvBulkPut([index]);
-    console.log(`  Done: ${pokemonEntries.length + 1} keys uploaded for ${prefix}`);
+    console.log(`  Done: ${pokemonEntries.length + 2} keys uploaded for ${prefix}`);
 }
 
 function main() {

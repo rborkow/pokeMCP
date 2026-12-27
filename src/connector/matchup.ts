@@ -24,12 +24,7 @@ import { BoundedTtlCache } from "../bounded-cache.js";
 import { megaFormHeldBy, rankedAs } from "../ingame-records.js";
 import { statsKeyFor } from "../regulations/registry.js";
 import type { RegulationSet } from "../regulations/types.js";
-import {
-    getFormatIndex,
-    type PokemonStats,
-    rankedPokemonEntries,
-    readPokemonStats,
-} from "../stats.js";
+import { getFormatIndex, type PokemonStats, rankedPokemonEntries, readSetStats } from "../stats.js";
 import {
     CALC_ENTRY_BOOSTS,
     CALC_UNAPPLIED_ABILITIES,
@@ -368,7 +363,7 @@ async function readTypical(
     env: Env,
 ): Promise<TypicalSet | null> {
     const source = usageSource(regulation);
-    const usage = await readPokemonStats(name, statsId, env);
+    const usage = await readSetStats(name, statsId, env);
     const recorded = Boolean(usage?.Spreads || usage?.Moves);
     if (usage && recorded && (!usage.megaShare || usage.megaShare.mostSets)) {
         const shared = usage.megaShare
@@ -387,7 +382,7 @@ async function readTypical(
     // own sets for it are the better estimate.
     const earlier = smogonRegulationFor(regulation);
     if (earlier?.showdownFormatId && earlier.showdownFormatId !== statsId) {
-        const older = await readPokemonStats(name, earlier.showdownFormatId, env);
+        const older = await readSetStats(name, earlier.showdownFormatId, env);
         if (older) {
             const why = `because ${regulation.shortLabel} has too few sets for it`;
             return summarize(older, `${earlier.shortLabel} usage, ${why}`, true);

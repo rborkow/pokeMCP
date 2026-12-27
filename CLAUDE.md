@@ -77,7 +77,7 @@ bun run upload-stats
 ```
 
 > Always upload via `bun run upload-stats` — the worker only reads the sharded
-> keys it writes (`{format}:_index` + `{format}:{pokemonid}`). Putting a whole
+> keys it writes (`{format}:_index`, `{format}:_sets` and `{format}:{pokemonid}`). Putting a whole
 > stats JSON under a bare format key (e.g. `"gen9ou"`) stores data the server
 > never reads.
 

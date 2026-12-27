@@ -3,6 +3,7 @@
  *
  * For each format, uploads:
  *   {format}:_index  — lightweight index with info + pokemon usage map
+ *   {format}:_sets   — every Pokemon's default-set data in one key
  *   {format}:{id}    — individual Pokemon stats keyed by toID(name)
  *
  * Uses `wrangler kv bulk put` to batch all keys per format into a single API call,
@@ -99,7 +100,7 @@ function uploadFormat(file: string): "uploaded" | "skipped" {
     );
 
     // 1. Per-Pokemon keys — uploaded FIRST
-    const { pokemon: pokemonEntries, index } = usageKvEntries(format, info, pokemonData);
+    const { pokemon: pokemonEntries, sets, index } = usageKvEntries(format, info, pokemonData);
 
     // 2. Index key — uploaded LAST, only after every Pokemon key is live.
     // If the index went up first and a later batch failed, production would
@@ -114,11 +115,14 @@ function uploadFormat(file: string): "uploaded" | "skipped" {
         kvBulkPut(batch);
     }
 
+    // Every Pokémon's default set in one key, which the calculation tools read
+    kvBulkPut([sets]);
+
     // Then the index, in its own final put
     console.log("  Uploading index (last)...");
     kvBulkPut([index]);
 
-    console.log(`  Done: ${pokemonEntries.length + 1} keys uploaded for ${format}`);
+    console.log(`  Done: ${pokemonEntries.length + 2} keys uploaded for ${format}`);
     return "uploaded";
 }
 

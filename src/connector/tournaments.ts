@@ -63,7 +63,8 @@ interface Results {
     teams: TournamentTeam[];
 }
 
-const cache = new BoundedTtlCache<Results>(6, 5 * 60 * 1_000);
+// New results arrive once a day, and a cold read here takes two trips to D1.
+const cache = new BoundedTtlCache<Results>(6, 30 * 60 * 1_000);
 
 /** One line of plain text: no control characters, line breaks, markup or runaway length. */
 export function cleanText(value: unknown, max = 60): string {

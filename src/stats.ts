@@ -13,15 +13,26 @@ import { getRegulation } from "./regulations/registry.js";
 // --- Caches ---
 
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+// For the few small values nearly every call needs.
+const SHARED_CACHE_TTL_MS = 30 * 60 * 1000;
 
 // How long a Cloudflare location keeps a stats key before reading it from KV's central
-// store again. The default is a minute, so at this traffic most reads were cold. The data
-// changes weekly at most; an upload, or a key that did not exist before, takes up to this
-// long to show.
-const KV_READ = { type: "json", cacheTtl: 3600 } as const;
+// store again, which takes 100-300 ms. A location sees around eight requests an hour, so at
+// an hour about one request in eight paid for that. The data changes weekly at most; an
+// upload takes up to this long to show everywhere.
+const KV_CACHE_TTL_S = 24 * 60 * 60;
+// KV remembers a missing key as long as a found one. Look again after a minute, or a
+// Pokémon or regulation uploaded for the first time could stay missing for a day.
+const KV_MISSING_TTL_S = 60;
+
+/** Read a statistics key, through the location's cache. */
+async function readKey(key: string, env: Env): Promise<unknown> {
+    const get = (cacheTtl: number) => env.POKEMON_STATS.get(key, { type: "json", cacheTtl });
+    return (await get(KV_CACHE_TTL_S)) ?? (await get(KV_MISSING_TTL_S));
+}
 
 // Format indexes are small (info + a usage map) and there is one per regulation.
-const indexCache = new BoundedTtlCache<FormatIndex>(8, CACHE_TTL_MS);
+const indexCache = new BoundedTtlCache<FormatIndex>(8, SHARED_CACHE_TTL_MS);
 
 // One Pokémon's record runs from tens of kilobytes to about a megabyte in
 // memory for the most used ones, and every session on a machine shares this
@@ -90,10 +101,7 @@ export async function getFormatIndex(format: string, env: Env): Promise<FormatIn
     if (cached) return cached;
 
     try {
-        const index = (await env.POKEMON_STATS.get(
-            `${format}:_index`,
-            KV_READ,
-        )) as FormatIndex | null;
+        const index = (await readKey(`${format}:_index`, env)) as FormatIndex | null;
         if (index && index.version === 2) {
             indexCache.set(format, index);
             return index;
@@ -110,6 +118,12 @@ function inGameMegaForms(format: string): readonly MegaForm[] | null {
     const prefix = `${MUNCHSTATS_KV_PREFIX}:`;
     if (!format.startsWith(prefix)) return null;
     return getRegulation(format.slice(prefix.length))?.megaForms ?? [];
+}
+
+/** The Mega Evolution a name means in an in-game stats key, whose record is its base Pokémon's. */
+function inGameMega(pokemonName: string, format: string): MegaForm | undefined {
+    const id = toID(pokemonName);
+    return inGameMegaForms(format)?.find((f) => toID(f.megaName) === id);
 }
 
 /**
@@ -139,13 +153,13 @@ export async function readPokemonStats(
     format: string,
     env: Env,
 ): Promise<PokemonStats | null> {
-    const pokemonId = toID(pokemonName);
-    const megaForms = inGameMegaForms(format);
-    const mega = megaForms?.find((f) => toID(f.megaName) === pokemonId);
-    if (megaForms && mega) {
+    const mega = inGameMega(pokemonName, format);
+    if (mega) {
         const base = await readPokemonStats(rankedAs(mega), format, env);
         return base && megaRecord(base, mega);
     }
+    const pokemonId = toID(pokemonName);
+    const megaForms = inGameMegaForms(format);
     const cacheKey = `${format}:${pokemonId}`;
 
     const cached = pokemonCache.get(cacheKey);
@@ -158,10 +172,7 @@ export async function readPokemonStats(
     if (pending) return pending;
 
     const read = (async () => {
-        const stored = (await env.POKEMON_STATS.get(
-            `${format}:${pokemonId}`,
-            KV_READ,
-        )) as PokemonStats | null;
+        const stored = (await readKey(`${format}:${pokemonId}`, env)) as PokemonStats | null;
         if (!stored?.displayName) return null;
         const stats = megaForms ? normalizeInGameRecord(stored, megaForms) : stored;
         pokemonCache.set(cacheKey, stats);
@@ -173,6 +184,67 @@ export async function readPokemonStats(
     } finally {
         inFlight.delete(cacheKey);
     }
+}
+
+/** `{format}:_sets`: the parts of every Pokémon's record that its default set comes from. */
+interface SetPack {
+    version: number;
+    pokemon: Record<string, PokemonStats>;
+}
+
+// Null remembers that a format has none yet, so its records are read one by one.
+const setPacks = new BoundedTtlCache<SetPack | null>(4, SHARED_CACHE_TTL_MS);
+const setPacksInFlight = new Map<string, Promise<SetPack | null>>();
+
+async function getSetPack(format: string, env: Env): Promise<SetPack | null> {
+    const cached = setPacks.get(format);
+    if (cached !== undefined) return cached;
+    const pending = setPacksInFlight.get(format);
+    if (pending) return pending;
+    const read = (async () => {
+        try {
+            const stored = (await readKey(`${format}:_sets`, env)) as SetPack | null;
+            const pack = stored?.version === 1 && stored.pokemon ? stored : null;
+            setPacks.set(format, pack);
+            return pack;
+        } catch (e) {
+            // Not remembered: the next call tries again, and this one reads single records.
+            console.error(`Error fetching sets for ${format}:`, e);
+            return null;
+        }
+    })();
+    setPacksInFlight.set(format, read);
+    try {
+        return await read;
+    } finally {
+        setPacksInFlight.delete(format);
+    }
+}
+
+/**
+ * A Pokémon's most used spreads, abilities, items and moves, for its default set.
+ *
+ * They come from one key that holds every Pokémon's, so a tool that needs twelve
+ * sets, or forty, makes one read. The lists are cut to the top entries: use
+ * `getPokemonStats` for shares, teammates or anything else. A failed read of a
+ * single record throws, as in `readPokemonStats`.
+ */
+export async function readSetStats(
+    pokemonName: string,
+    format: string,
+    env: Env,
+): Promise<PokemonStats | null> {
+    const pack = await getSetPack(format, env);
+    if (!pack) return readPokemonStats(pokemonName, format, env);
+    const mega = inGameMega(pokemonName, format);
+    const id = toID(mega ? rankedAs(mega) : pokemonName);
+    const stored = Object.prototype.propertyIsEnumerable.call(pack.pokemon, id)
+        ? pack.pokemon[id]
+        : null;
+    if (!stored) return null;
+    const megaForms = inGameMegaForms(format);
+    const stats = megaForms ? normalizeInGameRecord(stored, megaForms) : stored;
+    return mega ? megaRecord(stats, mega) : stats;
 }
 
 /**
