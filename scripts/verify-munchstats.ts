@@ -1,8 +1,9 @@
 /**
  * Verify that `upload-munchstats` took effect in `POKEMON_STATS` KV:
- * reads back `munchstats:{regulationId}:_index` and confirms it matches the
- * weekly snapshot fetched in this run. KV can return the previous value for a
- * minute or more after a write, so a mismatch is read again before it counts.
+ * reads back the copy of `munchstats:{regulationId}:_index` written after it and
+ * confirms it matches the weekly snapshot fetched in this run. The index itself can
+ * read as the previous one for an hour (see `indexReceipt`). A new key can still take
+ * a moment to appear, so a problem is read again before it counts.
  *
  * Usage:
  *   bun run verify-munchstats
@@ -13,7 +14,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { listMunchstatsRegulations } from "../src/regulations/registry.js";
-import { usageKvEntries } from "./lib/kv-entries.js";
+import { indexReceipt, usageKvEntries } from "./lib/kv-entries.js";
 import {
     MUNCHSTATS_CACHE_DIR,
     MUNCHSTATS_KV_PREFIX,
@@ -56,7 +57,13 @@ function check(): { problems: string[]; verified: string[] } {
             continue;
         }
         const fetched = JSON.parse(readFileSync(file, "utf-8")) as MunchstatsCacheFile;
-        const key = `${MUNCHSTATS_KV_PREFIX}:${reg.id}:_index`;
+        // What upload-munchstats wrote, built the same way.
+        const { index } = usageKvEntries(
+            `${MUNCHSTATS_KV_PREFIX}:${reg.id}`,
+            fetched.data.info,
+            fetched.data.data,
+        );
+        const { key } = indexReceipt(index, fetched.fetchedAt);
         const raw = kvGet(key);
         if (!raw) {
             problems.push(`${reg.id}: KV key ${key} is missing`);
@@ -68,12 +75,6 @@ function check(): { problems: string[]; verified: string[] } {
                 info?: { source?: string; fetchedAt?: string };
                 ranks?: Record<string, number>;
             };
-            // What upload-munchstats wrote, built the same way.
-            const { index } = usageKvEntries(
-                `${MUNCHSTATS_KV_PREFIX}:${reg.id}`,
-                fetched.data.info,
-                fetched.data.data,
-            );
             const expected = JSON.parse(index.value) as { ranks?: Record<string, number> };
             const liveCount = Object.keys(live.ranks ?? {}).length;
             if (live.version !== 2) {
