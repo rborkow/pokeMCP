@@ -802,13 +802,13 @@ describe("connector with no data behind a format", () => {
 
 describe("getFullLearnset", () => {
     it("adds pre-evolution moves the species' own entry lacks", () => {
-        assert.equal(getPokemonLearnset("Kingambit")?.learnset?.suckerpunch, undefined);
+        assert.equal(getPokemonLearnset("Kingambit")?.suckerpunch, undefined);
         assert.ok(getFullLearnset("Kingambit")?.suckerpunch);
         assert.ok(getFullLearnset("Incineroar")?.fakeout.includes("9E"));
     });
 
     it("uses the base species for formes without a learnset", () => {
-        assert.equal(getPokemonLearnset("Landorus-Therian")?.learnset, undefined);
+        assert.equal(getPokemonLearnset("Landorus-Therian"), undefined);
         assert.ok(getFullLearnset("Landorus-Therian")?.earthpower);
         assert.ok(getFullLearnset("Charizard-Mega-Y")?.heatwave);
     });

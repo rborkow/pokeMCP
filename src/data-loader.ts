@@ -5,7 +5,7 @@ import { CHAMPIONS_LEARN_SOURCE, CHAMPIONS_LEARNSET_ADDITIONS } from "./champion
 import { Abilities } from "./data/abilities.js";
 import { FormatsData } from "./data/formats-data.js";
 import { Items } from "./data/items.js";
-import { Learnsets } from "./data/learnsets.js";
+import { CompactLearnsets } from "./data/learnsets-compact.js";
 import { Moves } from "./data/moves.js";
 import { Pokedex } from "./data/pokedex.js";
 import { TypeChart } from "./data/typechart.js";
@@ -14,7 +14,6 @@ import type {
     AbilitiesTable,
     FormatsDataTable,
     ItemsTable,
-    LearnsetsTable,
     Move,
     MovesTable,
     PokedexTable,
@@ -28,7 +27,6 @@ for (const [id, correction] of Object.entries(CHAMPIONS_SPECIES_CORRECTIONS)) {
     if (pokedexData[id]) pokedexData[id] = { ...pokedexData[id], ...correction };
 }
 const movesData = Moves as MovesTable;
-const learnsetsData = Learnsets as LearnsetsTable;
 const formatsData = FormatsData as FormatsDataTable;
 const abilitiesData = Abilities as AbilitiesTable;
 const itemsData = Items as ItemsTable;
@@ -64,12 +62,27 @@ export function getMove(name: string): Move | undefined {
     return movesData[id];
 }
 
+// Pokémon already looked up. At most one small object per Pokémon.
+const ownLearnsets = new Map<string, Record<string, string[]>>();
+
 /**
- * Get a Pokémon's learnset
+ * A Pokémon's own learnset: move id → the newest way it learns the move ("9M",
+ * "8E"). Undefined when there is no entry, as for most formes.
  */
-export function getPokemonLearnset(name: string) {
+export function getPokemonLearnset(name: string): Record<string, string[]> | undefined {
     const id = toID(name);
-    return learnsetsData[id];
+    const known = ownLearnsets.get(id);
+    if (known) return known;
+    const moves: unknown = CompactLearnsets[id];
+    // Not a string for a name every object has, such as "constructor".
+    if (typeof moves !== "string") return undefined;
+    const learnset: Record<string, string[]> = {};
+    for (const entry of moves.split(",")) {
+        const [move, source] = entry.split(":");
+        if (move) learnset[move] = [source];
+    }
+    ownLearnsets.set(id, learnset);
+    return learnset;
 }
 
 // Formes whose learnset is their base species' plus their own additions,
@@ -112,7 +125,7 @@ export function getFullLearnset(name: string): Record<string, string[]> | undefi
     let species = getPokemon(name);
     while (species && !seen.has(species.name)) {
         seen.add(species.name);
-        const own = learnsetsData[toID(species.name)]?.learnset;
+        const own = getPokemonLearnset(species.name);
         if (own) {
             found = true;
             for (const [moveId, sources] of Object.entries(own)) {
