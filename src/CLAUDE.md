@@ -64,7 +64,8 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
   through the MCP SDK's in-memory transport (`__tests__/connector.test.ts`).
 - Usage recording (`mcp-usage.ts` → `analytics.ts`) stores operational metrics only: the
   kind of request, tool, format, outcome, duration, and which assistant software made it.
-  Arguments and results are never recorded. The privacy policy lists exactly this, so change
+  Calls the SDK refuses itself (`rejected-calls.ts`) are recorded as failures too, by our own
+  schema's field names only. Arguments and results are never recorded. The privacy policy lists exactly this, so change
   both together. Stored column positions are documented in `analytics.ts`; add columns at the
   end and never reuse one.
 - Usage percentages are shares of a Pokémon's sets (denominator = its total ability weight),
@@ -81,8 +82,9 @@ connector/tools.ts      CONNECTOR_TOOLS: name, title, description, input/output 
   `resolveNamed()`, which tells a wrong name from a real one that isn't in Champions.
 - A tool that needs several usage records reads them concurrently (`inSlotOrder` keeps the
   first failure in input order). Reading them one after another was most of `plan_matchup`,
-  `check_team_threats` and `find_counters`' latency. Usage durations only show waiting on
-  KV and D1: the Workers clock does not advance during computation.
+  `check_team_threats` and `find_counters`' latency. A call's `double1` only shows waiting on
+  KV and D1: the Workers clock does not advance during computation. `double2` includes
+  computing, read after a timer in `waitUntil`; neither includes starting an isolate.
 - Momentum needs three monthly snapshots. Regulations last about three months, so a higher
   minimum makes the tool unusable for the regulation being played.
   While a new regulation has a single snapshot, `get_meta_shifts` and `get_usage_momentum` use

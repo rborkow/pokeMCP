@@ -30,6 +30,9 @@ const REASON_LABELS: Record<string, string> = {
     data_unavailable: "Data couldn't load",
     insufficient_history: "Not enough history yet",
     exception: "Unexpected error",
+    invalid_arguments: "Inputs in the wrong form",
+    unknown_tool: "No such tool",
+    invalid_result: "Result didn't fit its schema",
     "": "Not recorded",
 };
 export const reasonLabel = (reason: string) => REASON_LABELS[reason] ?? reason;

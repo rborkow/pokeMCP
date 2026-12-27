@@ -113,7 +113,7 @@ export default {
             }
             // Served statelessly in this Worker (connector/http.ts), with
             // usage recording around it (mcp-usage.ts).
-            return serveMcp(request, env);
+            return serveMcp(request, env, ctx);
         }
 
         // Feedback submission endpoint

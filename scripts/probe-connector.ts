@@ -2,14 +2,14 @@
  * Time the connector from outside, the way a client sees it.
  *
  * Each round opens a connection (`initialize`) and makes one call of each
- * kind: no I/O, KV, D1 and bundled data. A plain route is timed alongside so a
+ * kind: no I/O, KV, D1, bundled data and the damage calculator. A plain route is timed alongside so a
  * slow network or a slow Worker can be told apart from a slow MCP endpoint.
  *
  * Usage:
  *   bun run probe-connector                         # production, 12 rounds
  *   bun run probe-connector http://localhost:8787 5
  *
- * It only reads. Twelve rounds make 84 requests, well inside the rate limit.
+ * It only reads. Twelve rounds make about 130 requests, well inside the rate limit.
  */
 const BASE = process.argv[2] ?? "https://api.pokemcp.com";
 const ROUNDS = Number(process.argv[3] ?? 12);
@@ -66,6 +66,10 @@ const call = (id: number, name: string, args: Record<string, unknown>) => ({
     params: { name, arguments: args },
 });
 
+const team = ["Garchomp", "Incineroar", "Whimsicott", "Kingambit", "Sinistcha", "Charizard"].map(
+    (pokemon) => ({ pokemon }),
+);
+
 async function main() {
     const samples: Sample[] = [];
 
@@ -113,6 +117,19 @@ async function main() {
                 "validate_moveset (bundled data)",
                 call(6, "validate_moveset", { pokemon: "Garchomp", moves: ["Earthquake"] }),
             ],
+            [
+                "calculate_damage (calculator + KV)",
+                call(7, "calculate_damage", {
+                    attacker: { pokemon: "Garchomp" },
+                    defender: { pokemon: "Incineroar" },
+                    move: "Earthquake",
+                }),
+            ],
+            [
+                "find_counters (calculator + KV)",
+                call(8, "find_counters", { threat: { pokemon: "Garchomp" } }),
+            ],
+            ["plan_matchup (calculator + KV)", call(9, "plan_matchup", { team, opponent: team })],
         ];
         for (const [label, body] of requests) {
             samples.push(
@@ -128,7 +145,7 @@ async function main() {
     const cell = (value: number | string) => String(value).padStart(7);
     console.log(`${BASE}  rounds=${ROUNDS}  ${new Date().toISOString()}`);
     console.log(
-        `${"request".padEnd(34)}${cell("n")}${cell("failed")}${cell("min")}${cell("p50")}${cell("p90")}${cell("max")}  (ms)`,
+        `${"request".padEnd(36)}${cell("n")}${cell("failed")}${cell("min")}${cell("p50")}${cell("p90")}${cell("max")}  (ms)`,
     );
     let failures = 0;
     for (const label of labels) {
@@ -139,7 +156,7 @@ async function main() {
         const failed = group.filter((sample) => !sample.ok).length;
         failures += failed;
         console.log(
-            `${label.padEnd(34)}${cell(group.length)}${cell(failed)}${cell(Math.round(times[0]))}${cell(percentile(50))}${cell(percentile(90))}${cell(Math.round(times[times.length - 1]))}`,
+            `${label.padEnd(36)}${cell(group.length)}${cell(failed)}${cell(Math.round(times[0]))}${cell(percentile(50))}${cell(percentile(90))}${cell(Math.round(times[times.length - 1]))}`,
         );
     }
     if (failures > 0) process.exit(1);

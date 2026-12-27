@@ -132,6 +132,26 @@ describe("admin dashboard", () => {
         failing.clear();
     });
 
+    it("shows whole answer times once they are recorded", async () => {
+        mockAdminApi({
+            waits: {
+                ...(RESPONSES.waits as object),
+                answers: {
+                    total: [
+                        { period: "current", p50_ms: 20, p95_ms: 410, calls: 200, first_in_isolate: 30 },
+                    ],
+                    tools: [{ tool: "lookup_pokemon", p50_ms: 4, p95_ms: 61 }],
+                },
+            },
+        });
+        render(<AdminDashboard />);
+        await waitFor(() =>
+            expect(figure("Time to answer, slowest 5%")).toHaveTextContent("410 ms15"),
+        );
+        expect(screen.getByText("61 ms")).toBeInTheDocument();
+        expect(screen.getByText("Typical time to answer")).toBeInTheDocument();
+    });
+
     it("puts what needs a look first, in words as well as color", async () => {
         mockAdminApi();
         render(<AdminDashboard />);

@@ -132,6 +132,13 @@ describe("admin API", () => {
         }
     });
 
+    it("times whole answers only from rows that have them", async () => {
+        const { queries } = await call("waits");
+        const answers = queries.filter((sql) => /double2/.test(sql));
+        assert.equal(answers.length, 2);
+        for (const sql of answers) assert.match(sql, /double3 > 0/);
+    });
+
     it("refuses requests without a Cloudflare Access token in production", async () => {
         const response = await handleAdminRequest(
             new Request("https://api.pokemcp.com/admin/api/freshness"),

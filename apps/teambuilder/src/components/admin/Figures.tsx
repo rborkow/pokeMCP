@@ -1,6 +1,6 @@
 "use client";
 
-import { formatMs, formatNumber } from "./format";
+import { formatMs, formatNumber, toNumber } from "./format";
 import { ASSISTANTS, clientLabel } from "./labels";
 import { change, failureRate, sum } from "./totals";
 import type { ActivityData, ClientsData, WaitsData } from "./types";
@@ -30,8 +30,11 @@ export function Figures({ activity, clients, waits, client }: FiguresProps) {
         );
     const connections = connected("current");
 
+    // Data wait until answer times have been recorded in the range.
+    const answer = waits?.answers?.total.find((row) => row.period === "current");
+    const times = answer ? waits?.answers?.total : waits?.total;
     const wait = (period: "current" | "previous") =>
-        waits?.total.find((row) => row.period === period)?.p95_ms;
+        times?.find((row) => row.period === period)?.p95_ms;
 
     const callsChange = change(calls, callsBefore);
     const connectionsChange = change(connections, connected("previous"));
@@ -54,13 +57,15 @@ export function Figures({ activity, clients, waits, client }: FiguresProps) {
             note: versus(connectionsChange && `${connectionsChange} on the period before`),
         },
         {
-            label: "Data wait, slowest 5%",
+            label: answer ? "Time to answer, slowest 5%" : "Data wait, slowest 5%",
             value: waits && formatMs(wait("current")),
-            note: versus(
-                wait("previous") !== undefined
-                    ? `${formatMs(wait("previous"))} the period before`
-                    : null,
-            ),
+            note: answer
+                ? `${failureRate(toNumber(answer.first_in_isolate), toNumber(answer.calls))} also waited for a server to start`
+                : versus(
+                      wait("previous") !== undefined
+                          ? `${formatMs(wait("previous"))} the period before`
+                          : null,
+                  ),
         },
     ];
 

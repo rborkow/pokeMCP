@@ -263,6 +263,58 @@ describe("usage recording", () => {
         );
     });
 
+    it("records calls the SDK refuses, without anything the caller sent", async () => {
+        const { env, points, of } = recorder();
+        const call = (name: string, args: unknown) =>
+            serveMcp(
+                post({
+                    jsonrpc: "2.0",
+                    id: 6,
+                    method: "tools/call",
+                    params: { name, arguments: args },
+                }),
+                env,
+            );
+        await call("lookup_pokemon", {});
+        await call("calculate_damage", {
+            attacker: { pokemon: "Garchomp", secretkey: 1 },
+            defender: { pokemon: "Incineroar" },
+            move: "Earthquake",
+        });
+        await call("secret_tool", {});
+        assert.deepEqual(
+            of("tool_call").map(({ blobs }) => [blobs[0], blobs[2], blobs[6], blobs[8]]),
+            [
+                ["lookup_pokemon", "0", "invalid_arguments", "pokemon:invalid_type"],
+                ["calculate_damage", "0", "invalid_arguments", "attacker:unrecognized_keys"],
+                ["", "0", "unknown_tool", undefined],
+            ],
+        );
+        assert.equal(of("tool_call")[0].blobs[7], "", "not tagged as a probe");
+        assert.doesNotMatch(JSON.stringify(points), /secret|Garchomp/i);
+    });
+
+    it("times the whole answer after sending it, and numbers the isolate's requests", async () => {
+        const { env, points, of } = recorder();
+        const pending: Promise<unknown>[] = [];
+        const ctx = { waitUntil: (work: Promise<unknown>) => void pending.push(work) };
+        const message = {
+            jsonrpc: "2.0",
+            id: 7,
+            method: "tools/call",
+            params: { name: "lookup_pokemon", arguments: { pokemon: "Garchomp" } },
+        };
+        await serveMcp(post(message), env, ctx);
+        assert.equal(points.length, 0, "nothing holds the answer up");
+        await serveMcp(post(message), env, ctx);
+        await Promise.all(pending);
+        const [first, second] = of("tool_call").map((point) => point.doubles);
+        assert.equal(first.length, 3);
+        assert.ok(first[1] >= first[0]);
+        assert.equal(second[2], first[2] + 1);
+        assert.equal(of("mcp_request")[0].doubles.length, 3);
+    });
+
     it("does not record browser preflights", async () => {
         const { env, points } = recorder();
         await serveMcp(new Request(URL_MCP, { method: "OPTIONS" }), env);

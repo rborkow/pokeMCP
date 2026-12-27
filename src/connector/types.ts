@@ -29,6 +29,9 @@ export type ToolOutcome<T = Record<string, unknown>> =
  * - data_unavailable: stats, history or the legality list couldn't be loaded
  * - insufficient_history: too few monthly snapshots for the requested analysis
  * - exception: the tool threw
+ * - invalid_arguments: the arguments didn't fit the tool's input schema, so it never ran
+ * - unknown_tool: a call for a tool that doesn't exist (its name is not recorded)
+ * - invalid_result: the tool ran, but its result didn't fit its output schema and was withheld
  */
 export type FailReason =
     | "unknown_pokemon"
@@ -43,7 +46,10 @@ export type FailReason =
     | "data_gap"
     | "data_unavailable"
     | "insufficient_history"
-    | "exception";
+    | "exception"
+    | "invalid_arguments"
+    | "unknown_tool"
+    | "invalid_result";
 
 export function ok<T>(data: T, text: string): ToolOutcome<T> {
     return { ok: true, data, text };

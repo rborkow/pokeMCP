@@ -38,7 +38,8 @@ const sections: { title: string; body: ReactNode }[] = [
                     </li>
                     <li>
                         whether it succeeded, how long it took and, if it failed, the kind of
-                        problem, such as a move name we did not recognize (never the name itself);
+                        problem, such as a move name we did not recognize (never the name itself) or
+                        which of the tool&apos;s inputs was in the wrong form;
                     </li>
                     <li>
                         which assistant software made it, such as Claude or ChatGPT, taken from the

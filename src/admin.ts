@@ -254,6 +254,7 @@ const CALLS = `sum(_sample_interval) as calls,
             sum(if(blob3 = '0', _sample_interval, 0)) as failed`;
 const WAITS = `quantileExactWeighted(0.5)(double1, _sample_interval) as p50_ms,
             quantileExactWeighted(0.95)(double1, _sample_interval) as p95_ms`;
+const ANSWERS = WAITS.replace(/double1/g, "double2");
 /** Splits a doubled window into the range asked for and the one before it. */
 const period = (range: Range) =>
     `if(timestamp > NOW() - INTERVAL ${range.sql}, 'current', 'previous') as period`;
@@ -350,9 +351,9 @@ async function handleTools(env: Env, url: URL): Promise<Response> {
 }
 
 /**
- * How long tool calls waited for stored data. A Worker's clock stands still
- * while code runs and only moves on when it waits, so recorded durations are
- * that wait and leave computing out.
+ * How long tool calls waited for stored data, and how long they took to answer.
+ * A Worker's clock stands still while code runs and only moves on when it waits,
+ * so the first leaves computing out; see analytics.ts for how the second is read.
  *
  * Percentiles can't be added up across assistants, so this takes the filter.
  */
@@ -376,12 +377,32 @@ async function handleWaits(env: Env, url: URL): Promise<Response> {
         GROUP BY tool`,
     );
 
+    // The whole answer, computing included. Recorded since December 2026 (double3 marks those rows).
+    const answers = `${calls} AND double3 > 0`;
+    const answerTotal = await queryOptional(
+        env,
+        `SELECT ${period(range)}, ${ANSWERS},
+            sum(_sample_interval) as calls,
+            sum(if(double3 = 1, _sample_interval, 0)) as first_in_isolate
+        FROM ${DATASET}
+        WHERE ${answers} AND timestamp > NOW() - INTERVAL ${range.doubled}
+        GROUP BY period`,
+    );
+    const answerTools = await queryOptional(
+        env,
+        `SELECT blob1 as tool, ${ANSWERS}
+        FROM ${DATASET}
+        WHERE ${answers} AND timestamp > NOW() - INTERVAL ${range.sql}
+        GROUP BY tool`,
+    );
+
     return jsonResponse({
         range: range.id,
         client: client ?? null,
         total: total.data,
         tools: tools.data,
-        error: total.error ?? tools.error,
+        answers: { total: answerTotal.data, tools: answerTools.data },
+        error: total.error ?? tools.error ?? answerTotal.error ?? answerTools.error,
     });
 }
 

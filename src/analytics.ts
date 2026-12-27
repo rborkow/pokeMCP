@@ -16,12 +16,21 @@
  *   tool_call     blob1 tool, blob2 format, blob3 "1"/"0" success,
  *                 blob4 (was a per-session id; always empty now), blob5 "mcp",
  *                 blob6 client family, blob7 failure reason (empty on
- *                 success; see FailReason), blob8 optional probe tag; double1 duration in ms
+ *                 success; see FailReason), blob8 optional probe tag, blob9 which input
+ *                 a call was refused for (our field name and an issue code, only with
+ *                 reason invalid_arguments); double1 wait for stored data in ms,
+ *                 double2 time to answer in ms, double3 the request's number in its isolate
  *   session       blob1 "connect", blob2 random id, blob3 "mcp", blob4 "mcp",
  *                 blob5 reported client name, blob6 reported client version,
  *                 blob7 client family, blob8 User-Agent product
  *   mcp_request   blob1 kind of request, blob2 HTTP status, blob3 client
- *                 family, blob4 rejection category, blob5 optional probe tag; double1 duration in ms
+ *                 family, blob4 rejection category, blob5 optional probe tag; doubles as in
+ *                 tool_call
+ *
+ * double2 and double3 began in December 2026, so a row has them when double3 is above 0. A
+ * Worker's clock stands still while code runs, so double1 leaves computing out; double2 is
+ * read after a timer, once the answer is sent, and includes it. Neither includes starting the
+ * isolate, which happens before any of our code: a request whose double3 is 1 waited for that too.
  *
  * Rows written before November 2026 also include `ai_chat` events and
  * `tool_call` rows with other values in blob5; nothing writes those any more.
@@ -40,6 +49,16 @@ function dataset(env: Env, event: string): AnalyticsEngineDataset | null {
     return env.ANALYTICS;
 }
 
+/** How long an answer took including computing, and how new the isolate that gave it was. */
+export interface AnswerTiming {
+    answerMs: number;
+    /** 1 for the first MCP request an isolate serves. */
+    isolateRequest: number;
+}
+
+const timingColumns = (timing: AnswerTiming | undefined) =>
+    timing ? [timing.answerMs, timing.isolateRequest] : [];
+
 /** Record one tool call. Fire-and-forget: writeDataPoint does not block. */
 export function trackToolCall(
     env: Env,
@@ -52,6 +71,8 @@ export function trackToolCall(
     client?: ClientFamily,
     reason?: FailReason,
     probe = false,
+    timing?: AnswerTiming,
+    detail?: string,
 ): void {
     dataset(env, "tool_call")?.writeDataPoint({
         indexes: ["tool_call"],
@@ -63,9 +84,10 @@ export function trackToolCall(
             source ?? "",
             client ?? "",
             reason ?? "",
-            ...(probe ? ["probe"] : []),
+            ...(probe || detail ? [probe ? "probe" : ""] : []),
+            ...(detail ? [detail] : []),
         ],
-        doubles: [responseTimeMs],
+        doubles: [responseTimeMs, ...timingColumns(timing)],
     });
 }
 
@@ -102,6 +124,7 @@ export function trackMcpRequest(
         client: ClientFamily;
         rejection?: string;
         probe?: boolean;
+        timing?: AnswerTiming;
     },
 ): void {
     dataset(env, "mcp_request")?.writeDataPoint({
@@ -114,6 +137,6 @@ export function trackMcpRequest(
                 ? [request.rejection ?? "", request.probe ? "probe" : ""]
                 : []),
         ],
-        doubles: [request.durationMs],
+        doubles: [request.durationMs, ...timingColumns(request.timing)],
     });
 }
